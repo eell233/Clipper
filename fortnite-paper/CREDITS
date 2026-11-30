@@ -1,0 +1,30 @@
+How Fortnite Was Made — third-party assets
+
+Fortnite, Save the World and Epic Games are named in the narration as facts. No Epic Games logos, characters,
+screenshots, music, fonts or UI appear in the film; all on-screen artwork is original paper art drawn in code.
+Facts and sources: FACTS.md.
+
+Narration voice
+- Kokoro-82M (voice bm_george), hexgrad, Apache 2.0 — https://huggingface.co/hexgrad/Kokoro-82M
+  ONNX export: kokoro-onnx model-files-v1.0 (thewh1teagle), runtime MIT.
+
+Music samples (CC0)
+- FreePats project — freepats.zenvoid.org
+- VS Chamber Orchestra: Community Edition — Versilian Studios
+- Versilian Community Sample Library — Versilian Studios
+  Instruments: glockenspiel, ukulele, clarinet, harp, pizzicato violins and cellos, triangle, timpani, suspended cymbal.
+  Score composed for this film.
+
+Images and 3D (CC0, Poly Haven)
+- lythwood_lounge HDRI — https://polyhaven.com/a/lythwood_lounge
+- american_walnut_veneer textures — https://polyhaven.com/a/american_walnut_veneer
+- desk_lamp_arm_01 model — https://polyhaven.com/a/desk_lamp_arm_01
+
+Fonts (SIL Open Font License 1.1; subsets, see fonts/OFL.md)
+- Fredoka — The Fredoka Project Authors
+- Lilita One — Juan Montoreano
+- IM Fell English — Igino Marini
+
+Software
+- three.js (MIT); paper pop-up engine adapted from the Lemo-Opuscar library (book, paper finish, cut meshes, depth of field).
+- Sound effects synthesized in code.

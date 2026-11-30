@@ -1,0 +1,55 @@
+1
+00:00:01,000 --> 00:00:03,900
+2011. A game jam at Epic Games.
+
+2
+00:00:03,900 --> 00:00:07,336
+One idea: build a fort, then hold it.
+
+3
+00:00:08,600 --> 00:00:10,700
+That December, it was revealed on stage:
+
+4
+00:00:10,700 --> 00:00:14,282
+a game about building and surviving.
+
+5
+00:00:15,900 --> 00:00:20,930
+Then came years of rebuilding: a new engine, new art, and a new plan.
+
+6
+00:00:23,000 --> 00:00:26,300
+In July 2017, Save the World arrived:
+
+7
+00:00:26,300 --> 00:00:30,087
+friends building forts against a deadly storm.
+
+8
+00:00:31,000 --> 00:00:34,433
+That summer, battle royale games were taking off.
+
+9
+00:00:34,600 --> 00:00:38,100
+So a small team took the map, the building and the storm,
+
+10
+00:00:38,100 --> 00:00:41,023
+and made a free mode in about two months.
+
+11
+00:00:43,400 --> 00:00:45,800
+September 26, 2017.
+
+12
+00:00:45,800 --> 00:00:49,888
+One hundred players. One bus. One island.
+
+13
+00:00:49,900 --> 00:00:53,760
+Within a year, it was one of the biggest games in the world.
+
+14
+00:00:56,300 --> 00:00:58,949
+And it all started with a wall.

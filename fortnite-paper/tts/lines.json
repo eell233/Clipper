@@ -1,0 +1,59 @@
+[
+ {
+  "id": "v1",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "Twenty eleven. A game jam at Epic Games. One idea: build a fort, then hold it.",
+  "asr": "2011. A game jam at Epic Games. One idea: build a fort, then hold it."
+ },
+ {
+  "id": "v2",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "That December, it was revealed on stage: a game about building, and surviving."
+ },
+ {
+  "id": "v3",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "Then came years of rebuilding: a new engine, new art, and a new plan."
+ },
+ {
+  "id": "v4",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "In July twenty seventeen, Save the World arrived: friends building forts against a deadly storm.",
+  "asr": "In July 2017, Save the World arrived: friends building forts against a deadly storm."
+ },
+ {
+  "id": "v5",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "text": "That summer, battle royale games were taking off."
+ },
+ {
+  "id": "v6",
+  "voice": "bm_george",
+  "speed": 1.0,
+  "text": "So a small team took the map, the building, and the storm, and made a free mode in about two months."
+ },
+ {
+  "id": "v7",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "September twenty sixth, twenty seventeen. One hundred players. One bus. One island.",
+  "asr": "September 26, 2017. 100 players. One bus. One island."
+ },
+ {
+  "id": "v8",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "Within a year, it was one of the biggest games in the world."
+ },
+ {
+  "id": "v9",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "text": "And it all started with a wall."
+ }
+]
