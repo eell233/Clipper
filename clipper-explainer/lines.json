@@ -1,0 +1,71 @@
+[
+ {
+  "id": "v01",
+  "text": "Somewhere in this two-hour podcast is a forty-second clip that could take off.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v02",
+  "text": "Finding it by hand takes an afternoon. Viral clipper takes one command.",
+  "sub": "Finding it by hand takes an afternoon. viral-clipper takes one command.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v03",
+  "text": "First, it listens. Every word is transcribed, with its exact timestamp.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v04",
+  "text": "Then it reads the room: loudness spikes, laughter, scene cuts, how fast you talk.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v05",
+  "text": "Claude reads the transcript in chunks and scores every moment. Is there a hook? A payoff? Does it stand on its own?",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v06",
+  "text": "The best ones are cut on sentence edges. Never mid-word.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v07",
+  "text": "Each clip goes vertical, and a virtual camera follows whoever is talking.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v08",
+  "text": "Subtitles pop in a few words at a time, with the spoken word lit up.",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ {
+  "id": "v09",
+  "text": "A whoosh on the hook, a hit on the punchline, tucked under your voice.",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "asr": "A whoosh on the hook, a hit on the punch line tucked under your voice."
+ },
+ {
+  "id": "v10",
+  "text": "Out come ready-to-post shorts, with captions and hashtags for every platform.",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "asr": "Outcome ready to post shorts, with captions and hashtags for every platform."
+ },
+ {
+  "id": "v11",
+  "text": "One long video in. Five shorts out.",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+]

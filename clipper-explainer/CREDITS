@@ -1,0 +1,7 @@
+One Long Video — a viral-clipper explainer (Whiteboard Explainer style)
+
+Picture, drawing engine and sound: made in code (Lemo-Opuscar library, whiteboard engine adapted into engine/wb.js).
+Narration: Kokoro TTS (kokoro-onnx, Apache-2.0), voice af_heart.
+Fonts: EMS Tech single-line font (SIL OFL 1.1); Architects Daughter by Kimberly Geswein (SIL OFL 1.1, fonts/OFL-ArchitectsDaughter.txt).
+Music: original score (music.py), sampled instruments:
+Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)

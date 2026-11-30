@@ -1,0 +1,87 @@
+1
+00:00:00,550 --> 00:00:05,220
+Somewhere in this two-hour podcast is a forty-second clip that could take off.
+
+2
+00:00:05,450 --> 00:00:07,920
+Finding it by hand takes an afternoon.
+
+3
+00:00:08,120 --> 00:00:10,180
+viral-clipper takes one command.
+
+4
+00:00:10,550 --> 00:00:13,350
+First, it listens. Every word is transcribed,
+
+5
+00:00:13,390 --> 00:00:15,190
+with its exact timestamp.
+
+6
+00:00:15,450 --> 00:00:18,200
+Then it reads the room: loudness spikes, laughter,
+
+7
+00:00:18,240 --> 00:00:20,380
+scene cuts, how fast you talk.
+
+8
+00:00:20,550 --> 00:00:24,210
+Claude reads the transcript in chunks and scores every moment.
+
+9
+00:00:24,290 --> 00:00:26,180
+Is there a hook? A payoff?
+
+10
+00:00:26,220 --> 00:00:27,910
+Does it stand on its own?
+
+11
+00:00:27,950 --> 00:00:30,330
+The best ones are cut on sentence edges.
+
+12
+00:00:30,370 --> 00:00:32,170
+Never mid-word.
+
+13
+00:00:32,450 --> 00:00:33,950
+Each clip goes vertical,
+
+14
+00:00:33,990 --> 00:00:36,880
+and a virtual camera follows whoever is talking.
+
+15
+00:00:37,170 --> 00:00:39,520
+Subtitles pop in a few words at a time,
+
+16
+00:00:39,560 --> 00:00:41,410
+with the spoken word lit up.
+
+17
+00:00:41,450 --> 00:00:42,530
+A whoosh on the hook,
+
+18
+00:00:42,570 --> 00:00:43,600
+a hit on the punchline,
+
+19
+00:00:43,640 --> 00:00:45,440
+tucked under your voice.
+
+20
+00:00:48,550 --> 00:00:50,430
+Out come ready-to-post shorts,
+
+21
+00:00:50,470 --> 00:00:53,660
+with captions and hashtags for every platform.
+
+22
+00:00:55,550 --> 00:00:58,340
+One long video in. Five shorts out.
