@@ -35,7 +35,7 @@ n(0.2, 'vibraphone_bowed', 'F4', 6.0, .3, 0, .35, attack=1.2, release=1.2); n(0.
 chime(2.6, .62, -.1, .6)
 SCALE = ['F5', 'G5', 'A5', 'C6', 'D6', 'F6']
 k = 0
-for e in sorted([e for e in ev if e['type'] == 'stop' and e['t'] < 16.2 and e['tier'] <= 3], key=lambda e: e['t']):
+for e in sorted([e for e in ev if e['type'] == 'stop' and e['t'] < 17.7 and e['tier'] <= 3], key=lambda e: e['t']):
     p = SCALE[k % 6]; k += 1
     n(e['t'], 'marimba', p, .45, .5, e['pan'], .42)
     if e['line'] == 'G': n(e['t'], 'glockenspiel', S.name(M(p) + 12), .8, .5, e['pan'], .45)
@@ -53,7 +53,7 @@ def groove(a, b, gain=1.0, kick=True, snare=False):
         if kick and i % 8 == 0: n(t, 'bass_drum', None, None, .4, 0, .45 * gain)
         if snare and i % 8 == 4: n(t, 'snare2', 'stick', None, .42, .12, .28 * gain)
         t += .25; i += 1
-groove(14.3, 28.6)
+groove(16.0, 28.6)
 LAYERS = {'M': ('flute_stac', 12), 'A': ('xylophone', 12), 'H': ('violins_spic', 12), 'T': ('clarinet_stac', 0), 'I': ('harp', 12),
           'C': ('horn_stac', 0), 'Y': ('oboe_stac', 12), 'Z': ('vibraphone', 12), 'S': ('trumpet_stac', 0), 'N': ('glass', 12)}
 first_dep = {}

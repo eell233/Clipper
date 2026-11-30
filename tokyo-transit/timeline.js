@@ -22,10 +22,10 @@ const P = (path, a, b, t0, t1, year, extra = {}) => ({ path, a, b, t0, t1, year,
 const PHASES = [
   P('JY', 'IKB', 'IKB', 2.6, 6.0, 1925, { bLast: true, yearLabel: '1925', lin: true }),
   P('G', 'UEN', 'AKS', tUeno - .1, tAsakusa, 1927, { yearLabel: '1927', lin: true }),
-  P('G', 'UEN', 'SBY', 14.3, 16.0, 1939),
-  P('M', 'IKB', 'OGK', 16.4, 18.2, 1954, { yearLabel: '1954' }),
-  P('A', 'OSG', 'NMK', 18.3, 19.6, 1960, { yearLabel: '1960' }),
-  P('H', 'KSJ', 'NMG', 19.0, 20.4, 1961, { yearLabel: '1961' }),
+  P('G', 'UEN', 'SBY', 16.0, 17.6, 1939),
+  P('M', 'IKB', 'OGK', 17.7, 19.0, 1954, { yearLabel: '1954' }),
+  P('A', 'OSG', 'NMK', 18.9, 19.9, 1960, { yearLabel: '1960' }),
+  P('H', 'KSJ', 'NMG', 19.4, 20.6, 1961, { yearLabel: '1961' }),
   P('T', 'NKN', 'NFB', 0, 0, 1964, { yearLabel: '1964', keys: [[20.2, 'NKN'], [21.0, 'TDB'], [21.6, 'KYB'], [tSumida + .75, 'MNC'], [tSumida + 1.4, 'NFB']] }),
   P('I', 'NTK', 'MGR', 22.9, 24.0, 1968, { yearLabel: '1968' }),
   P('C', 'KSJ', 'YUH', 23.3, 24.4, 1969, { yearLabel: '1969' }),
@@ -57,8 +57,8 @@ const KEYS = [
   [7.2, C(16.4, 16.6, .45, 8, 0, 3)],
   [tUeno - .5, C(22.2, 11.3, 1.9, 26, -6, 16)],
   [tAsakusa + .2, C(23.0, 11.3, 2.0, 22, -4, 14)],
-  [14.2, C(22.9, 11.4, 1.95, 20, -3, 12)],
-  [15.8, C(17.5, 16.5, .55, 14, 0, 6)],
+  [15.9, C(22.9, 11.4, 1.95, 20, -3, 12)],
+  [17.4, C(17.5, 16.5, .55, 14, 0, 6)],
   [20.6, C(18.8, 16.0, .46, 7, 0, 3)],
   [tSumida - .2, C(24.3, 17.6, 1.6, 58, -12, 26)],
   [tSumida + .7, C(25.0, 18.2, 1.55, 60, -14, 26)],
@@ -169,9 +169,9 @@ function callout(c, K, id, x, y, color, date, zh, en, a, s = 1) {
   c.restore();
 }
 function annotations(c, t, view, k) {
-  callout(c, k, 'c1925', W(12.4), W(11.6), '#9ACD32', FX.loopDate, '山手線 環状運転開始', 'Yamanote Line: the loop is closed', seg(t, 4.6, 5.0) * (1 - seg(t, 7.2, 7.5)), 2.1);
-  callout(c, k, 'c1927', W(20.9), W(12.75), '#FF9500', FX.firstDate, `銀座線 上野–浅草 ${FX.firstKm} km`, `Ginza Line · Ueno–Asakusa · ${FX.firstKm} km`, seg(t, tAsakusa + .05, tAsakusa + .45) * (1 - seg(t, 14.2, 14.5)), .62);
-  callout(c, k, 'c2000', W(2.2), W(18.2), '#B6007A', FX.oedoDate, '大江戸線 環状部 全線開業', 'Ōedo Line: the second ring closes', seg(t, tClose + .5, tClose + .9) * (1 - seg(t, 40.2, 40.5)), 1.8);
+  callout(c, k, 'c1925', W(12.4), W(11.6), '#9ACD32', FX.loopDate, '山手線 環状運転開始', 'Yamanote Line: the loop is closed', seg(t, 4.6, 5.0) * (1 - seg(t, 8.7, 9.0)), 2.1);
+  callout(c, k, 'c1927', W(19.3), W(12.9), '#FF9500', FX.firstDate, `銀座線 上野–浅草 ${FX.firstKm} km`, `Ginza Line · Ueno–Asakusa · ${FX.firstKm} km`, seg(t, tAsakusa + .05, tAsakusa + .45) * (1 - seg(t, 17.9, 18.2)), .9);
+  callout(c, k, 'c2000', W(2.2), W(18.2), '#B6007A', FX.oedoDate, '大江戸線 環状部 全線開業', 'Ōedo Line: the second ring closes', seg(t, tClose + .5, tClose + .9) * (1 - seg(t, 41.6, 41.9)), 1.8);
 }
 function highlight(c, t, { PATHS, subPath }, top) {
   const g = seg(t, tClose + .6, tClose + 1.6) * (1 - seg(t, 40.0, 40.6)); if (g <= 0 || !top) return;
@@ -213,9 +213,9 @@ function drum(c, x, y, w, h, pos, F, dim, blur = 0) {
 // landings: [t, value]; the value holds until the next landing; in between (from 0.9 s after a landing that changes) the drums spin
 const tKm = at('v08', '304', 0, 2) + .1;
 const ROWS = [
-  { zh: '年', en: 'Year', n: 4, dec: 0, land: [[2.6, 1925], [tAsakusa, 1927], [15.9, 1939], [25.8, 1978, 17.8], [28.2, 1991], [31.7, 2000], [40.9, 2008, 40.4], [45.4, FX.nowYear, 44.6]] },
-  { zh: '地下鉄の路線', en: 'Subway lines', n: 2, dec: 0, land: [[2.6, 0], [tAsakusa, 1], [25.8, 10, 17.8], [28.2, 12], [40.9, 13, 40.4]] },
-  { zh: '地下鉄の営業キロ', en: 'Subway route km', n: 4, dec: 1, unit: ['km', 'km'], land: [[2.6, 0], [tAsakusa, FX.firstKm], [tKm, FX.nowKm, 15.9]] },
+  { zh: '年', en: 'Year', n: 4, dec: 0, land: [[2.6, 1925], [tAsakusa, 1927], [17.6, 1939], [25.8, 1978, 19.6], [28.2, 1991], [31.7, 2000], [40.9, 2008, 40.4], [45.4, FX.nowYear, 44.6]] },
+  { zh: '地下鉄の路線', en: 'Subway lines', n: 2, dec: 0, land: [[2.6, 0], [tAsakusa, 1], [25.8, 10, 19.6], [28.2, 12], [40.9, 13, 40.4]] },
+  { zh: '地下鉄の営業キロ', en: 'Subway route km', n: 4, dec: 1, unit: ['km', 'km'], land: [[2.6, 0], [tAsakusa, FX.firstKm], [tKm, FX.nowKm, 17.6]] },
 ];
 function rowState(R, t) {
   const L = R.land; let i = -1; for (let k = 0; k < L.length; k++) if (t >= L[k][0]) i = k;
@@ -291,7 +291,7 @@ const HUBS = ['IKB', 'SJK', 'SBY', 'TKY', 'UEN', 'SNG', 'OTM', 'GNZ'];
 export const DATA = {
   DUR, SHEET, PHASES, camera, furniture, waterLabels, annotations, overlay, trains, highlight, veil, stationDim,
   drops: { AKM: true, TCM: true },
-  labelOnly: t => t < 7.6 ? ['IKB', 'SJK', 'SBY', 'SNG', 'TKY', 'UEN'] : t < 14.3 ? ['UEN', 'AKS'] : t < 20.6 ? HUBS : t < 23.0 ? ['KYB', 'MNC', 'NHB'] : t < tClose - 6 ? HUBS : t < tClose + .4 ? ['TCM', 'HSJ', 'IDB', 'UOK', 'RYG', 'MNC', 'TSM', 'RPG', 'AOY'] : t < 40.4 ? [...HUBS, 'TCM'] : t < 44.8 ? [...HUBS, 'WKS'] : t < 52.6 ? ['SJK', 'SBY', 'TKY', 'GNZ', 'OTM', 'AKM', 'KSM', 'RPG', 'AOY', 'OMS', 'NGT', 'YTY', 'SJS'] : HUBS,
+  labelOnly: t => t < 7.6 ? ['IKB', 'SJK', 'SBY', 'SNG', 'TKY', 'UEN'] : t < 16.0 ? ['UEN', 'AKS'] : t < 20.6 ? HUBS : t < 23.0 ? ['KYB', 'MNC', 'NHB'] : t < tClose - 6 ? HUBS : t < tClose + .4 ? ['TCM', 'HSJ', 'IDB', 'UOK', 'RYG', 'MNC', 'TSM', 'RPG', 'AOY'] : t < 40.4 ? [...HUBS, 'TCM'] : t < 44.8 ? [...HUBS, 'WKS'] : t < 52.6 ? ['SJK', 'SBY', 'TKY', 'GNZ', 'OTM', 'AKM', 'KSM', 'RPG', 'AOY', 'OMS', 'NGT', 'YTY', 'SJS'] : HUBS,
   roundelPos: { JY: [9.6, 17.6], G: [26.0, 9.0], M: [3.4, 14.4], H: [25.6, 4.2], T: [5.0, 12.0], C: [7.4, 21.0], Y: [2.6, 3.4], Z: [28.4, 10.2], N: [12.8, 2.2], F: [9.4, 23.0], A: [12.0, 29.0], I: [6.8, 2.0], S: [34.6, 15.6], E: [1.4, 6.4] },
   noRoundel: ['E2'],
   roundelAlpha: (t, id) => clamp(1 - seg(t, 26.6, 27.2) * (t < 29 ? 1 : 0) - (t >= 29 && !['N', 'E', 'F'].includes(id) ? 1 : 0) - seg(t, 44.4, 45.0)),
