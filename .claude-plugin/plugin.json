@@ -1,0 +1,9 @@
+{
+  "name": "viral-clipper",
+  "displayName": "Viral Clipper",
+  "version": "1.0.0",
+  "description": "Turn a YouTube URL or local video into ready-to-post vertical clips (TikTok, Reels, Shorts) with speaker tracking, animated subtitles, sound effects and per-platform captions.",
+  "author": { "name": "viral-clipper contributors" },
+  "license": "MIT",
+  "keywords": ["video", "shorts", "tiktok", "reels", "clips", "subtitles", "ffmpeg", "whisper"]
+}

@@ -1,0 +1,8 @@
+PyYAML>=6.0
+numpy>=1.24
+yt-dlp>=2024.8.6
+faster-whisper>=1.0.3
+librosa>=0.10.2
+soundfile>=0.12
+scenedetect>=0.6.4
+opencv-python-headless>=4.8

@@ -1,0 +1,14 @@
+{
+  "name": "viral-clipper-marketplace",
+  "owner": { "name": "viral-clipper contributors" },
+  "description": "Local marketplace for the viral-clipper plugin",
+  "plugins": [
+    {
+      "name": "viral-clipper",
+      "source": "./",
+      "description": "Turn long videos into vertical short-form clips with subtitles and SFX.",
+      "version": "1.0.0",
+      "category": "media"
+    }
+  ]
+}
