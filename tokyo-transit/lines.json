@@ -1,0 +1,77 @@
+[
+ {
+  "id": "v01",
+  "text": "In nineteen twenty-five, Tokyo finished a ring.",
+  "sub": "In 1925, Tokyo finished a ring.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95,
+  "asr": "In 1925, Tokyo finished a ring."
+ },
+ {
+  "id": "v02",
+  "text": "Two years later, at its north-east edge, Asia's first subway opened. Two point two kilometres, from Ueno to Asakusa.",
+  "sub": "Two years later, at its north-east edge, Asia's first subway opened: 2.2 kilometres, from Ueno to Asakusa.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95,
+  "asr": "Two years later at its northeast edge, Asha's first subway opened. 2.2 km from UNO to Asakusa."
+ },
+ {
+  "id": "v03",
+  "text": "Then the city kept digging.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95
+ },
+ {
+  "id": "v04",
+  "text": "Line after line crossed the ring, and dived under the Sumida River.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95
+ },
+ {
+  "id": "v05",
+  "text": "By nineteen seventy-eight there were ten. In nineteen ninety-one, two more.",
+  "sub": "By 1978 there were ten. In 1991, two more.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95,
+  "asr": "By 1978 there were 10. In 1991 two more."
+ },
+ {
+  "id": "v06",
+  "text": "And in two thousand, seventy-five years after the first ring, the Oedo line closed a second one, underground.",
+  "sub": "And in 2000, seventy-five years after the first ring, the Ōedo line closed a second one, underground.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95,
+  "asr": "And in 2000, 75 years after the first ring, the Edo line closed a second one underground."
+ },
+ {
+  "id": "v07",
+  "text": "The last line arrived in two thousand and eight.",
+  "sub": "The last line arrived in 2008.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95,
+  "asr": "The last line arrived in 2008."
+ },
+ {
+  "id": "v08",
+  "text": "Today, thirteen subway lines, three hundred and four kilometres, run through and around the ring.",
+  "sub": "Today, thirteen subway lines, 304 kilometres, run through and around the ring.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95,
+  "asr": "Today, 13 subway lines, 304 km, run through and around the ring."
+ },
+ {
+  "id": "v09",
+  "text": "Two rings, and a city in between.",
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.95
+ }
+]

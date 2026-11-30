@@ -1,0 +1,9 @@
+Two Rings 二つの環 — Tokyo's train network (Transit Map style)
+Unofficial tribute; not affiliated with Tokyo Metro, Toei Subway or JR East. Line colours and station names are public facts;
+the schematic is our own drawing; no operator logos or branded line marks. Sources for every figure: FACTS.md.
+
+Picture: made in code (Lemo-Opuscar transit-map engine, adapted into film.js / gl.js; closed-loop support added).
+Narration: Kokoro TTS (kokoro-onnx, Apache-2.0), voice bf_emma.
+Fonts: Inter (SIL OFL 1.1, fonts/OFL-Inter.txt); Noto Sans JP, subset (SIL OFL 1.1, fonts/OFL-NotoSansJP.txt).
+Music: original score (audio.py), sampled instruments:
+Samples (CC0): FreePats project (freepats.zenvoid.org), VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
