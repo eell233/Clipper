@@ -261,13 +261,35 @@ _ref_cache = {}
 
 # ----------------------------------------------------------------------------- drawing
 PAL = {
-    "blue": dict(core=(0.16, 0.58, 1.0), light=(0.62, 0.86, 1.0), dark=(0.07, 0.27, 0.55),
-                 glove=(0.35, 0.75, 1.0), trunk=(0.9, 0.95, 1.0)),
-    "red": dict(core=(1.0, 0.25, 0.14), light=(1.0, 0.7, 0.5), dark=(0.52, 0.10, 0.06),
-                glove=(1.0, 0.45, 0.25), trunk=(1.0, 0.85, 0.3)),
-    "gray": dict(core=(0.50, 0.54, 0.62), light=(0.78, 0.82, 0.9), dark=(0.25, 0.27, 0.33),
-                 glove=(0.62, 0.66, 0.74), trunk=(0.7, 0.72, 0.78)),
+    # glazed porcelain: cobalt glaze, copper-red glaze, white porcelain
+    "blue": dict(core=(0.13, 0.38, 0.86), light=(0.70, 0.84, 1.0), dark=(0.04, 0.13, 0.38),
+                 glove=(0.20, 0.48, 0.95), trunk=(0.96, 0.80, 0.42)),
+    "red": dict(core=(0.80, 0.13, 0.10), light=(1.0, 0.78, 0.70), dark=(0.33, 0.04, 0.04),
+                glove=(0.90, 0.22, 0.16), trunk=(0.96, 0.80, 0.42)),
+    "gray": dict(core=(0.90, 0.90, 0.92), light=(1.0, 1.0, 1.0), dark=(0.50, 0.53, 0.62),
+                 glove=(0.94, 0.94, 0.96), trunk=(0.96, 0.80, 0.42)),
 }
+GOLD = (0.95, 0.76, 0.36)
+ENV = (0.62, 0.70, 0.88)     # cool environment colour reflected in the glaze
+
+
+def glaze(x0, y0, x1, y1, col, alpha=1.0):
+    """Gradient across a glazed porcelain form, from the lit edge (x0,y0) to the shadow edge (x1,y1):
+    thin-glaze edge, sharp white specular streak, deep glaze body, core shadow, cool reflected rim."""
+    g = cairo.LinearGradient(x0, y0, x1, y1)
+    lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]
+    sh = 0.42 if lum < 0.6 else 0.30
+    g.add_color_stop_rgba(0.00, *mix(col, (1, 1, 1), 0.30), alpha)
+    g.add_color_stop_rgba(0.10, *mix(col, (1, 1, 1), 0.55), alpha)
+    g.add_color_stop_rgba(0.17, *mix(col, (1, 1, 1), 0.96), alpha)
+    g.add_color_stop_rgba(0.22, 1, 1, 1, alpha)
+    g.add_color_stop_rgba(0.28, *mix(col, (1, 1, 1), 0.40), alpha)
+    g.add_color_stop_rgba(0.42, *mix(col, (1, 1, 1), 0.08), alpha)
+    g.add_color_stop_rgba(0.62, *col, alpha)
+    g.add_color_stop_rgba(0.84, *mix(col, (0, 0, 0), sh), alpha)
+    g.add_color_stop_rgba(0.95, *mix(mix(col, (0, 0, 0), sh * 0.6), ENV, 0.35), alpha)
+    g.add_color_stop_rgba(1.00, *mix(col, (0, 0, 0), sh * 0.8), alpha)
+    return g
 
 
 def _seg(ctx, a, b, w, col, alpha=1.0, flat=False):
@@ -279,12 +301,7 @@ def _seg(ctx, a, b, w, col, alpha=1.0, flat=False):
         nx, ny = -dy / n, dx / n
         if ny > 0 or (abs(ny) < 1e-3 and nx > 0): nx, ny = -nx, -ny   # normal toward light (up)
         mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        g = cairo.LinearGradient(mx + nx * w / 2, my + ny * w / 2, mx - nx * w / 2, my - ny * w / 2)
-        g.add_color_stop_rgba(0.0, *mix(col, (1, 1, 1), 0.10), alpha)
-        g.add_color_stop_rgba(0.22, *mix(col, (1, 1, 1), 0.42), alpha)
-        g.add_color_stop_rgba(0.50, *col, alpha)
-        g.add_color_stop_rgba(1.0, *mix(col, (0, 0, 0), 0.55), alpha)
-        ctx.set_source(g)
+        ctx.set_source(glaze(mx + nx * w / 2, my + ny * w / 2, mx - nx * w / 2, my - ny * w / 2, col, alpha))
     ctx.set_line_width(w)
     ctx.move_to(*a); ctx.line_to(*b); ctx.stroke()
 
@@ -301,11 +318,26 @@ def _poly(ctx, pts, w, col, alpha=1.0, flat=True):
 
 
 def _ball(ctx, c, r, col, alpha=1.0):
-    g = cairo.RadialGradient(c[0] - r * 0.35, c[1] - r * 0.4, r * 0.1, c[0], c[1], r)
-    g.add_color_stop_rgba(0, *mix(col, (1, 1, 1), 0.5), alpha)
-    g.add_color_stop_rgba(0.45, *col, alpha)
-    g.add_color_stop_rgba(1, *mix(col, (0, 0, 0), 0.5), alpha)
+    """Glossy porcelain sphere: body shading, cool reflected rim, sharp specular + soft sheen."""
+    lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]
+    sh = 0.45 if lum < 0.6 else 0.32
+    g = cairo.RadialGradient(c[0] - r * 0.3, c[1] - r * 0.35, r * 0.05, c[0], c[1], r)
+    g.add_color_stop_rgba(0, *mix(col, (1, 1, 1), 0.35), alpha)
+    g.add_color_stop_rgba(0.55, *col, alpha)
+    g.add_color_stop_rgba(0.86, *mix(col, (0, 0, 0), sh), alpha)
+    g.add_color_stop_rgba(0.96, *mix(mix(col, (0, 0, 0), sh * 0.5), ENV, 0.4), alpha)
+    g.add_color_stop_rgba(1, *mix(col, (0, 0, 0), sh * 0.8), alpha)
     ctx.set_source(g); ctx.arc(c[0], c[1], r, 0, 2 * math.pi); ctx.fill()
+    # soft sheen
+    sx, sy = c[0] - r * 0.38, c[1] - r * 0.42
+    g2 = cairo.RadialGradient(sx, sy, 0, sx, sy, r * 0.55)
+    g2.add_color_stop_rgba(0, 1, 1, 1, 0.55 * alpha); g2.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(g2); ctx.arc(c[0], c[1], r, 0, 2 * math.pi); ctx.fill()
+    # sharp specular glint
+    g3 = cairo.RadialGradient(sx, sy, 0, sx, sy, r * 0.2)
+    g3.add_color_stop_rgba(0, 1, 1, 1, 0.98 * alpha); g3.add_color_stop_rgba(0.6, 1, 1, 1, 0.85 * alpha)
+    g3.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(g3); ctx.arc(sx, sy, r * 0.2, 0, 2 * math.pi); ctx.fill()
 
 
 def mix(c1, c2, u):
@@ -321,8 +353,8 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
     core, light, dark = pal["core"], pal["light"], pal["dark"]
     back = mix(core, dark, 0.55)
     wt, ws, wa, wf = 0.25 * U, 0.19 * U, 0.165 * U, 0.12 * U
-    OL = mix(core, (0.0, 0.0, 0.02), 0.84)     # crisp dark ink outline
-    ow = max(3.0, 0.06 * U)
+    OL = mix(mix(core, (0.0, 0.0, 0.03), 0.72), ENV, 0.08)   # soft contact-edge outline (porcelain, not ink)
+    ow = max(2.5, 0.04 * U)
 
     parts = {
         "fleg": [J["hip"], J["fknee"], J["fank"], J["ftoe"]],
@@ -335,6 +367,7 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         if highlight and (name in highlight or (name + "_shin") in highlight or (name + "_foot") in highlight):
             hw = 0.16 * U
             sel = pts if name in highlight else (pts[1:3] if (name + "_shin") in highlight else pts[2:4])
+            _poly(ctx, sel, (wt if name in highlight else ws) + hw * 2.2, hl_col, hl_alpha * 0.25)
             _poly(ctx, sel, (wt if name in highlight else ws) + hw, hl_col, hl_alpha)
         tp = (pts[0][0] + (pts[1][0] - pts[0][0]) * 0.45, pts[0][1] + (pts[1][1] - pts[0][1]) * 0.45)
         for a_, b_, w_ in ((pts[0], pts[1], wt), (pts[1], pts[2], ws), (pts[2], pts[3], wf), (pts[0], tp, wt * 1.18)):
@@ -345,15 +378,24 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         # trunks on upper thigh
         _seg(ctx, pts[0], tp, wt * 1.18, mix(col, dark, 0.35), alpha)
         # sheen
-        _seg(ctx, pts[1], pts[2], ws * 0.16, mix(col, light, 0.7), alpha * 0.55, flat=True)
+        k0 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.86, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.86)
+        k1 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.94, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.94)
+        ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+        _seg(ctx, k0, k1, ws * 1.06, mix(GOLD, dark, 0.25) if col is not core else GOLD, alpha)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
 
     def arm(pts, col, name):
         if highlight and name in highlight:
+            _poly(ctx, pts, wa + 0.36 * U, hl_col, hl_alpha * 0.25)
             _poly(ctx, pts, wa + 0.16 * U, hl_col, hl_alpha)
         _poly(ctx, pts, wa + ow, OL, alpha)
         ctx.set_source_rgba(*OL, alpha); ctx.arc(pts[2][0], pts[2][1], 0.155 * U + ow / 2, 0, 2 * math.pi); ctx.fill()
         _poly(ctx, pts, wa, col, alpha, flat=False)
-        _seg(ctx, pts[0], pts[1], wa * 0.3, mix(col, light, 0.5), alpha * 0.35, flat=True)
+        c0 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.72, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.72)
+        c1 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.82, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.82)
+        ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+        _seg(ctx, c0, c1, wa * 1.08, mix(GOLD, dark, 0.25) if col is not core else GOLD, alpha)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         # glove
         gcol = pal["glove"] if col is core else mix(pal["glove"], dark, 0.5)
         _ball(ctx, pts[2], 0.155 * U, gcol, alpha)
@@ -369,17 +411,14 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         if highlight and "hips" in highlight:
             ctx.set_source_rgba(*hl_col, hl_alpha)
             ctx.arc(H[0], H[1], 0.36 * U, 0, 2 * math.pi); ctx.fill()
+            ctx.set_source_rgba(*hl_col, hl_alpha * 0.25); ctx.arc(H[0], H[1], 0.52 * U, 0, 2 * math.pi); ctx.fill()
         if highlight and "body" in highlight:
             ctx.set_source_rgba(*hl_col, hl_alpha * 0.8)
             ctx.move_to(*pts[0])
             for p in pts[1:]: ctx.line_to(*p)
             ctx.close_path(); ctx.set_line_width(0.3 * U); ctx.stroke()
-        sx = 1 if nx * 0 + (-ny) >= 0 else -1
-        g = cairo.LinearGradient(C[0] + nx * 0.3 * U * (1 if ny < 0 else -1), C[1] + ny * 0.3 * U * (1 if ny < 0 else -1),
-                                 C[0] - nx * 0.3 * U * (1 if ny < 0 else -1), C[1] - ny * 0.3 * U * (1 if ny < 0 else -1))
-        g.add_color_stop_rgba(0, *mix(core, (1, 1, 1), 0.35), alpha)
-        g.add_color_stop_rgba(0.45, *core, alpha)
-        g.add_color_stop_rgba(1, *mix(core, (0, 0, 0), 0.5), alpha)
+        ln, lny = (nx, ny) if ny < 0 else (-nx, -ny)
+        g = glaze(C[0] + ln * 0.32 * U, C[1] + lny * 0.32 * U, C[0] - ln * 0.32 * U, C[1] - lny * 0.32 * U, core, alpha)
         ctx.move_to(*pts[0])
         for p in pts[1:]: ctx.line_to(*p)
         ctx.close_path(); ctx.set_source_rgba(*OL, alpha); ctx.set_line_width(0.1 * U + ow); ctx.stroke()
@@ -390,11 +429,10 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         ctx.set_line_width(0.1 * U); ctx.stroke()
         # waistband
         wb = (H[0] + vx * 0.12, H[1] + vy * 0.12)
-        _seg(ctx, (wb[0] + nx * 0.17 * U, wb[1] + ny * 0.17 * U), (wb[0] - nx * 0.17 * U, wb[1] - ny * 0.17 * U),
-             0.07 * U, pal["trunk"], alpha * 0.9)
-        # chest sheen
-        _seg(ctx, (H[0] + vx * 0.35 + nx * 0.08 * U, H[1] + vy * 0.35 + ny * 0.08 * U),
-             (C[0] + nx * 0.12 * U, C[1] + ny * 0.12 * U), 0.05 * U, light, alpha * 0.35)
+        ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+        _seg(ctx, (wb[0] + nx * 0.165 * U, wb[1] + ny * 0.165 * U), (wb[0] - nx * 0.165 * U, wb[1] - ny * 0.165 * U),
+             0.08 * U, GOLD, alpha)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
 
     def head():
         Hd = J["head"]
@@ -407,8 +445,9 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         _ball(ctx, Hd, L["head"] * U, core, alpha)
         # face glint (shows facing direction)
         dirx = J.get("_face", 1)
-        ctx.set_source_rgba(*light, alpha * 0.8)
-        ctx.arc(Hd[0] + dirx * 0.11 * U, Hd[1] - 0.02 * U, 0.05 * U, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(*mix(dark, (0, 0, 0), 0.4), alpha * 0.85)
+        ctx.save(); ctx.translate(Hd[0] + dirx * 0.13 * U, Hd[1] + 0.0 * U); ctx.scale(1, 0.55)
+        ctx.arc(0, 0, 0.045 * U, 0, 2 * math.pi); ctx.restore(); ctx.fill()
 
     arm(parts["barm"], back, "barm")
     if kick_leg_front:

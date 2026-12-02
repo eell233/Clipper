@@ -739,38 +739,66 @@ def render(t, cover=False):
     frame = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_)
     ctx = cairo.Context(frame)
     ctx.set_source_surface(BG[S.tint], 0, 0); ctx.paint()
-    layer = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_)
-    lc = cairo.Context(layer)
     shake = shake_at(t, S.name)
     panels = ["full"] if S.mode == "full" else ["top", "bottom"]
-    tf_by_panel, J_by_actor = {}, {}
+    tf_by_panel, J_by_actor, actors_by_panel = {}, {}, {}
+
+    def enter(c, pn):
+        c.save()
+        x, y, w, h = PANELS[pn]["clip"]
+        if pn != "full":
+            rrect(c, 22, y + 4, W_ - 44, h - 8, 26); c.clip()
+        apply_tf(c, tf_by_panel[pn])
+
+    # pass 1: floor, polished-floor reflections, contact shadows
     for pn in panels:
         P = PANELS[pn]
-        tf = cam_tf(S, pn, lt, shake)
-        tf_by_panel[pn] = tf
+        tf_by_panel[pn] = cam_tf(S, pn, lt, shake)
         pcol = COL["blue"] if pn == "top" else COL["red"] if pn == "bottom" else \
             (COL[S.color] if S.color in ("red", "blue") else (0.6, 0.5, 1.0))
-        for c in (ctx, lc):
-            c.save()
-            x, y, w, h = P["clip"]
-            if pn != "full":
-                rrect(c, 22, y + 4, W_ - 44, h - 8, 26); c.clip()
-            apply_tf(c, tf)
+        enter(ctx, pn)
         draw_floor(ctx, P, pcol)
         actors = [A for A in S.actors if A.panel == pn and A.visible(lt)]
+        actors_by_panel[pn] = actors
         for A in actors:
             J = A.J(lt); J_by_actor[id(A)] = J
-            draw_shadow(ctx, J, A.U, A.ground)
+            ctx.push_group()
+            ctx.save(); ctx.translate(0, 2 * A.ground); ctx.scale(1, -1)
+            rig.draw_fighter(ctx, J, A.U, A.pal, kick_leg_front=kick_front(A, lt))
+            ctx.restore()
+            pat = ctx.pop_group()
+            mg = cairo.LinearGradient(0, A.ground, 0, A.ground + 1.4 * A.U)
+            mg.add_color_stop_rgba(0, 0, 0, 0, 0.30); mg.add_color_stop_rgba(1, 0, 0, 0, 0)
+            ctx.set_source(pat); ctx.mask(mg)
         for A in actors:
-            draw_trail(lc, A, lt)
-        for A in actors:
-            parts, ha = highlights_for(S, A, lt)
-            rig.draw_fighter(lc, J_by_actor[id(A)], A.U, A.pal, kick_leg_front=kick_front(A, lt),
-                             highlight=parts or None, hl_alpha=ha)
-        draw_impacts(lc, t, S, pn)
-        ctx.restore(); lc.restore()
+            draw_shadow(ctx, J_by_actor[id(A)], A.U, A.ground)
+        ctx.restore()
+    # pass 2: glowing motion trails (bloomed), behind the figures
+    layer = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_)
+    lc = cairo.Context(layer)
+    for pn in panels:
+        enter(lc, pn)
+        for A in actors_by_panel[pn]: draw_trail(lc, A, lt)
+        lc.restore()
     ctx.set_source_surface(layer, 0, 0); ctx.paint()
-    bloom(ctx, layer, 0.5)
+    bloom(ctx, layer, 0.55)
+    # pass 3: porcelain figures (no bloom: glazed ceramic, not neon)
+    for pn in panels:
+        enter(ctx, pn)
+        for A in actors_by_panel[pn]:
+            parts, ha = highlights_for(S, A, lt)
+            rig.draw_fighter(ctx, J_by_actor[id(A)], A.U, A.pal, kick_leg_front=kick_front(A, lt),
+                             highlight=parts or None, hl_alpha=ha)
+        ctx.restore()
+    # pass 4: impacts (bloomed) on top
+    layer2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_)
+    l2 = cairo.Context(layer2)
+    for pn in panels:
+        enter(l2, pn)
+        draw_impacts(l2, t, S, pn)
+        l2.restore()
+    ctx.set_source_surface(layer2, 0, 0); ctx.paint()
+    bloom(ctx, layer2, 0.6)
     # ---- UI
     if S.mode == "split":
         for o in S.ov:
