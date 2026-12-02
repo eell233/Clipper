@@ -17,13 +17,18 @@ D = NF / FPS
 SEG = TL["segs"]
 TAG = {s["tag"]: s for s in SEG if s["tag"]}
 T = {k: v["start"] for k, v in TAG.items()}
+def WT(tag, word, which="start"):
+    """Time of a word (first match) inside the line with this tag."""
+    for w in TAG[tag]["words"]:
+        if w["w"].strip('".,…?!').lower() == word.lower(): return w[which]
+    raise KeyError((tag, word))
 CHOICE_ON = TAG["choice"]["end"] + 0.05
 TAP = T["answer"] - 0.5
 SLOW_END = TAG["knocks"]["end"]
 KNOCKS = [SLOW_END + 0.15, SLOW_END + 0.95, SLOW_END + 1.75]
 BUZZ = T["text"] + 0.15
 FLIP = T["clock306"] + 0.12
-THUMB_TAP = TAG["thumb"]["end"] - 0.05
+THUMB_TAP = WT("thumb", "thumb", "end") + 0.05
 REVEAL = D - 0.25        # clock on the calling screen ticks to 3:07 -> becomes frame 0
 LW = 7.0
 
@@ -418,7 +423,7 @@ def messages_screen(ctx, x, y, w, h, t, mode="text"):
     else:
         text_c(ctx, "Today 3:07 AM", x + w / 2, y + h * 0.215, w * 0.035, (1, 1, 1, .45), bold=False, family="Inter")
         tt = t - T["text"]
-        appear = T["text"] + 1.5   # bubble pops on "One new text"
+        appear = WT("text", "One")   # bubble pops on "One new text"
         if t < appear:
             if tt > 0.25:
                 bx, by = x + w * 0.07, y + h * 0.25
@@ -601,11 +606,11 @@ def ots_phone(ctx, t, lt):
         night_window(ctx, -120, 260, 420, 760, t, open_frac=0.55)
         radial(ctx, 950, 1250, 500, WARM, 0.3)
     voice_on = any(s["start"] <= t <= s["end"] for s in SEG if s["kind"] == "p")
-    sur = 0.05 + 0.75 * ease((t - T["answer"] - 3.3) / 0.6) + 0.25 * ease((t - T["phone"]) / 2.5)
+    sur = 0.05 + 0.75 * ease((t - WT("voice", "voice")) / 0.6) + 0.25 * ease((t - T["phone"]) / 2.5)
     with cam.layer(1.0):
         draw_you(ctx, 520, 880, 300, dict(worry=0.55 + 0.4 * ease((t - T["phone"]) / 1.5), surprise=sur,
                                           blink=blink_at(lt, [1.0, 2.7]) if lt < 3.2 else 0, look=(-1.2, 0.2), face=-0.55,
-                                          mouth="o" if t > T["answer"] + 3.3 else "line", light=1), t)
+                                          mouth="o" if t > WT("voice", "voice") else "line", light=1), t)
         # phone pressed to the side of the head, held by mitten
         ctx.save(); ctx.translate(805, 820); ctx.rotate(0.18)
         rr(ctx, -55, -170, 110, 300, 26); fs(ctx, hx("#1c1a22"))

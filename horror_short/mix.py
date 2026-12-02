@@ -8,9 +8,14 @@ SR = 48000; FPS = 30
 TL = json.load(open(os.path.join(B, "timeline.json")))
 NF = int(round(TL["length"] * FPS)); D = NF / FPS; N = int(round(D * SR))
 TAG = {s["tag"]: s for s in TL["segs"] if s["tag"]}; T = {k: v["start"] for k, v in TAG.items()}
+def WT(tag, word, which="start"):
+    """Time of a word (first match) inside the line with this tag."""
+    for w in TAG[tag]["words"]:
+        if w["w"].strip('".,…?!').lower() == word.lower(): return w[which]
+    raise KeyError((tag, word))
 CHOICE_ON = TAG["choice"]["end"] + 0.05; TAP = T["answer"] - 0.5
 SLOW_END = TAG["knocks"]["end"]; KNOCKS = [SLOW_END + 0.15, SLOW_END + 0.95, SLOW_END + 1.75]
-BUZZ = T["text"] + 0.15; FLIP = T["clock306"] + 0.12; THUMB_TAP = TAG["thumb"]["end"] - 0.05
+BUZZ = T["text"] + 0.15; FLIP = T["clock306"] + 0.12; THUMB_TAP = WT("thumb", "thumb", "end") + 0.05
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
 
@@ -57,7 +62,11 @@ def rain_bed():
         p = rng.integers(0, L - 2000); f = rng.uniform(2500, 6500)
         k = np.arange(1200); drops[p:p + 1200] += np.sin(2 * np.pi * f * k / SR) * np.exp(-k / 180) * rng.uniform(0.2, 1)
     x += drops * 0.25
-    return seamless(norm(x))
+    x = seamless(x)
+    # flatten slow level drift (cyclic 1.5 s RMS) so every second of the bed, incl. both loop ends, sits at the same level
+    from scipy.ndimage import uniform_filter1d
+    e = np.sqrt(uniform_filter1d(x ** 2, int(1.5 * SR), mode="wrap"))
+    return norm(x / (e / e.mean()))
 
 def drone_bed():
     L = N + 3 * SR; tt = np.arange(L) / SR
@@ -158,18 +167,52 @@ def swell(t0, t1):
     x += filt(rng.normal(0, 1, n), "band", [400, 4000]) * 0.5 * u
     return x * u ** 1.6
 
+# ---------------------------------------------------------------- organic voice touches
+def breath(dur, seed):
+    """Soft nasal/mouth inhale: noise through two broad formants, rise-and-fall envelope."""
+    r = np.random.default_rng(seed); n = int(dur * SR); u = np.linspace(0, 1, n)
+    x = r.normal(0, 1, n)
+    x = filt(x, "band", [900, 2400], 2) * 0.35 + filt(x, "band", [2500, 6000], 2) * 0.6   # airy, no vowel-like low formant
+    e = np.sin(np.pi * u ** 0.6) ** 3
+    return x * e
+
+def close_room(x):
+    """Very small, dark room: a few early reflections at ~5-8% wet so the voice sits in a space."""
+    n = int(0.09 * SR); ir = np.zeros(n); r = np.random.default_rng(31)
+    for d, g in ((0.007, .5), (0.013, .35), (0.021, .3), (0.034, .22), (0.047, .15), (0.061, .1)):
+        ir[int(d * SR)] = g * r.choice([-1, 1])
+    ir = filt(ir, "low", 4000)
+    return x + fftconvolve(x, ir)[: len(x)] * 0.35
+
+def organic(voice):
+    voice = close_room(voice)
+    rms = np.sqrt(np.mean(voice[np.abs(voice) > 1e-4] ** 2))
+    segs = TL["segs"]
+    for i, s in enumerate(segs):
+        if s["kind"] != "n" or len(s["words"]) < 4: continue   # breathe before long phrases only
+        prev_end = segs[i - 1]["end"] - (D if i == 0 else 0)   # line 0: the breath sits in the loop gap at the end
+        gap = s["start"] - prev_end
+        if gap < 0.3: continue
+        dur = min(0.42, gap - 0.12)
+        b = breath(dur, i) ; b *= rms * 0.07 / (np.sqrt(np.mean(b ** 2)) + 1e-9)
+        t0 = s["start"] - dur - 0.06
+        idx = (int(round(t0 * SR)) + np.arange(len(b))) % N   # wraps into the end of the file for line 0
+        np.add.at(voice, idx, b)
+    return voice
+
 # ---------------------------------------------------------------- build
 def lufs_gain(x, target):
     m = pyln.Meter(SR); l = m.integrated_loudness(x); return 10 ** ((target - l) / 20), l
 
 def main():
-    # voice: slight pitch-down (formant-preserving) + warmth EQ via ffmpeg
+    # voice: no pitch shifting (artifacts read as robotic). Gentle warmth EQ, de-harsh, light 2:1 compression.
     vin, vout = os.path.join(B, "voice_wet_raw.wav"), os.path.join(B, "voice_proc.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vin, "-af",
-                    "rubberband=pitch=0.955:formant=preserved,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=6500:t=q:w=1.5:g=-2,"
-                    "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120", "-ar", str(SR), "-ac", "1", vout], check=True)
+                    "highpass=f=70,equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=2:g=-1.5,equalizer=f=7500:t=q:w=1.5:g=-3,"
+                    "acompressor=threshold=-22dB:ratio=2:attack=15:release=200:knee=6", "-ar", str(SR), "-ac", "1", vout], check=True)
     v, _ = sf.read(vout)
     voice = np.zeros(N); voice[: min(N, len(v))] = v[:N]
+    voice = organic(voice)
     g, l0 = lufs_gain(voice, -14.0); voice *= g
     print(f"voice loudness {l0:.1f} -> -14.0 LUFS")
 
@@ -186,7 +229,7 @@ def main():
     place(sfx, click(), TAG["dead"]["end"] + 0.05, 0.8)          # line dies
     place(sfx, busy_tone(), TAG["dead"]["end"] + 0.12, 0.5)
     for k in KNOCKS: place(sfx, knock(), k, 1.0)
-    hb = heartbeat_track(T["knockintro"] + 0.3, TAG["frozen"]["end"] + 2.4)
+    hb = heartbeat_track(T["knockintro"] + 0.3, WT("frozen", "stops", "end"))
     place(sfx, vibration(0.22), BUZZ, 0.8); place(sfx, vibration(0.22), BUZZ + 0.35, 0.8)
     place(sfx, flip_sound(), FLIP, 0.9)
     place(sfx, tap() * 0.6, THUMB_TAP, 0.6)

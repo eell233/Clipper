@@ -7,52 +7,36 @@ from kokoro_onnx import Kokoro
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build"); os.makedirs(B, exist_ok=True)
 MODELS = os.environ.get("KOKORO_DIR", "/home/user/models/kokoro")
-VOICE = os.environ.get("VOICE", "am_michael")
-SPEED = float(os.environ.get("SPEED", "1.07"))
+VOICE = os.environ.get("VOICE", "am_michael:0.65,am_fenrir:0.35")
+SPEED = float(os.environ.get("SPEED", "0.86"))
 SR = 48000
 
-# (caption text, tts text or None, kind, pause after in s, tag)
+# Whole breath-group lines (synthesized in one pass so intonation flows across the phrase).
+# (caption text, tts text or None, kind, pause after in s, tag, speed factor)
 SEGS = [
- ("Your phone rings at 3:07 AM…", "Your phone rings at three oh seven, A.M...", "n", .42, "hook"),
- ("and the caller ID…", None, "n", .36, ""),
- ("is your own number.", None, "n", .55, ""),
- ("You live alone.", None, "n", .28, "scene"),
- ("The apartment's dark.", None, "n", .28, ""),
- ("Rain is hitting the window.", None, "n", .34, ""),
- ("And it just…", None, "n", .30, "keeps"),
- ("keeps…", None, "n", .30, ""),
- ("ringing.", None, "n", .42, ""),
- ("So what do you do?", None, "n", .22, "question"),
- ("Do you answer it?", None, "n", 2.55, "choice"),
- ("You answer.", None, "n", .40, "answer"),
- ("Silence.", None, "n", .55, ""),
- ("Then…", None, "n", .28, ""),
- ("your voice.", None, "n", .18, ""),
- ("Out of breath.", None, "n", .34, ""),
- ("\"Don't open the door.", "Don't open the door.", "p", .26, "phone"),
- ("Whatever you hear…", None, "p", .26, ""),
- ("do NOT open it.\"", "do. not. open it.", "p", .32, ""),
- ("The line goes dead.", None, "n", .95, "dead"),
- ("Then…", None, "n", .26, "knockintro"),
- ("three knocks.", None, "n", .18, ""),
- ("Slow.", None, "n", 2.45, "knocks"),
- ("And from the hallway, someone says your name…", None, "n", .30, "hallway"),
- ("in your voice.", None, "n", .40, ""),
- ("\"It's me.", "It's me.", "d", .22, "door"),
- ("Please.", None, "d", .24, ""),
- ("Let me in.", None, "d", .22, ""),
- ("I can explain.\"", "I can explain.", "d", .50, ""),
- ("You don't move.", None, "n", .26, "frozen"),
- ("You don't breathe.", None, "n", .34, ""),
- ("The knocking stops.", None, "n", .55, ""),
- ("Your phone buzzes.", None, "n", .28, "text"),
- ("One new text.", None, "n", .26, ""),
- ("From you.", None, "n", .40, ""),
- ("\"Good. Now you know what to say.\"", "Good. Now you know what to say.", "n", .50, "textread"),
- ("You look at the clock.", None, "n", .26, "clock"),
- ("It's 3:06.", "It's three oh six.", "n", .55, "clock306"),
- ("And your thumb…", None, "n", .30, "thumb"),
- ("is already dialing your own number…", None, "n", .30, "end"),
+ ("Your phone rings at 3:07 AM… and the caller ID… is your own number.",
+  "Your phone rings at three oh seven A.M... and the caller I.D.... is your own number.", "n", .6, "hook", 1.0),
+ ("You live alone. The apartment's dark. Rain is hitting the window.", None, "n", .5, "scene", 1.0),
+ ("And it just… keeps… ringing.", "And it just... keeps... ringing.", "n", .55, "keeps", 0.92),
+ ("So what do you do? Do you answer it?", None, "n", 2.55, "choice", 1.02),
+ ("You answer.", None, "n", .5, "answer", 0.98),
+ ("Silence.", None, "n", .75, "silence", 0.9),
+ ("Then… your voice. Out of breath.", "Then... your voice. Out of breath.", "n", .36, "voice", 0.97),
+ ("\"Don't open the door. Whatever you hear… do NOT open it.\"",
+  "Don't open the door! Whatever you hear... do not. open it.", "p", .35, "phone", 1.06),
+ ("The line goes dead.", None, "n", .95, "dead", 0.96),
+ ("Then… three knocks.", "Then... three knocks.", "n", .14, "knockintro", 0.96),
+ ("Slow.", None, "n", 2.45, "knocks", 0.85),
+ ("And from the hallway, someone says your name… in your voice.",
+  "And from the hallway, someone says your name... in your voice.", "n", .5, "hallway", 1.0),
+ ("\"It's me. Please. Let me in. I can explain.\"", "It's me. Please... Let me in. I can explain.", "d", .45, "door", 0.97),
+ ("You don't move. You don't breathe. The knocking stops.", None, "n", .65, "frozen", 0.95),
+ ("Your phone buzzes. One new text. From you.", None, "n", .5, "text", 1.0),
+ ("\"Good. Now you know what to say.\"", "Good. Now you know what to say.", "n", .48, "textread", 0.9),
+ ("You look at the clock.", None, "n", .24, "clock", 1.0),
+ ("It's 3:06.", "It's three oh six.", "n", .5, "clock306", 0.95),
+ ("And your thumb… is already dialing your own number…",
+  "And your thumb... is already dialing your own number...", "n", .32, "thumb", 0.95),
 ]
 
 def bp(x, lo, hi, order=4):
@@ -82,12 +66,19 @@ def door_fx(x):
     y = fftconvolve(y, ir)[: len(y) + n // 2]
     return y
 
+def blended_voice():
+    """Blend two male style vectors for a warmer, less 'preset' timbre."""
+    v = np.load(os.path.join(MODELS, "voices.npz"))
+    mix = {k: float(w) for k, w in (p.split(":") for p in VOICE.split(","))}
+    return sum(v[k] * w for k, w in mix.items()) / sum(mix.values())
+
 def main():
     k = Kokoro(os.path.join(MODELS, "model.onnx"), os.path.join(MODELS, "voices.npz"))
     dry, wet, segs = [], [], []
     t = 0.0
-    for cap, tts, kind, pause, tag in SEGS:
-        a, sr, _ = k.create_timed(tts or cap.replace("…", "...").replace('"', ""), voice=VOICE, speed=SPEED * (0.97 if kind == "d" else 1.0))
+    vox = blended_voice()
+    for cap, tts, kind, pause, tag, sp in SEGS:
+        a, sr, _ = k.create_timed(tts or cap.replace("…", "...").replace('"', ""), voice=vox, speed=SPEED * sp)
         a = resample_poly(a, 2, 1).astype(np.float64)  # 24k -> 48k
         a = trim(a)
         w = phone_fx(a) if kind == "p" else door_fx(a) if kind == "d" else a

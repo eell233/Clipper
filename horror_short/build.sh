@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Rebuild output/final.mp4 + output/captions.srt from scratch.
 # Needs: ffmpeg, python3 with numpy scipy pycairo soundfile pyloudnorm kokoro-onnx faster-whisper,
-# Kokoro ONNX model + voices.npz in $KOKORO_DIR (default /home/user/models/kokoro), Montserrat Black in ~/.fonts.
+# Kokoro ONNX model + voices.npz (needs am_michael + am_fenrir) in $KOKORO_DIR (default /home/user/models/kokoro),
+# Montserrat Black in ~/.fonts. Voice blend/speed: VOICE="am_michael:0.65,am_fenrir:0.35" SPEED=0.86.
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 voice.py      # narration (Kokoro am_michael) + phone/door filters
