@@ -161,7 +161,7 @@ RING = {"thud": (1.0, 0.45), "thud_big": (1.5, 0.6), "clash": (1.4, 1.2), "crack
 def shake_at(t, scene):
     sx = sy = 0.0
     for e in TL.EVENTS:
-        if e.get("scene") != scene or e["type"] not in SHAKE: continue
+        if e.get("scene") != scene or e["type"] not in SHAKE or t >= e.get("until", 1e9): continue
         age = t - e["t"]
         if age < 0 or age > 0.8: continue
         amp = SHAKE[e["type"]] * (0.5 if e.get("slow") else 1.0)
@@ -252,6 +252,7 @@ def draw_trail(ctx, A, t):
 def draw_impacts(ctx, t, S, panel):
     for e in TL.EVENTS:
         if e.get("scene") != S.name or e.get("panel") != panel or e["type"] not in RING: continue
+        if t >= e.get("until", 1e9): continue
         age = t - e["t"]
         k, life = RING[e["type"]]
         rate = 0.45 if e.get("slow") else 1.0

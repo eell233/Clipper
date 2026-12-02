@@ -184,8 +184,8 @@ def caught_fall():
     """Kicker: leg caught at body height, then swept and falls on the back."""
     caught = dict(bha=88, bka=96, bfa=110, tor=200, ffa=60, fha=6, fka=-2, bsa=-40, bea=-20,
                   fsa=80, fea=140, pf=1, pb=0, hd=-10)
-    flail = dict(caught, tor=212, fsa=150, fea=120, bsa=-110, bea=-80, hd=-20)
-    down = dict(caught, rot=-78, tor=195, fha=30, fka=40, bha=100, bka=60, fsa=170, fea=200,
+    flail = dict(caught, tor=212, fsa=150, fea=120, bsa=-110, bea=-80, hd=-20, pf=0, pb=0, dx=0.35)
+    down = dict(caught, dx=0.9, rot=-78, tor=195, fha=30, fka=40, bha=100, bka=60, fsa=170, fea=200,
                 bsa=-130, bea=-120, pf=0, pb=0, hd=-5)
     k1 = mt_kick(0.0, through=False)
     keys = [(0.18, k1.pose(0.30), "io"), (0.30, caught, "out"), (0.62, caught, "io"),

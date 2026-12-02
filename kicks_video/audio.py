@@ -363,7 +363,7 @@ def finish(x, path, target=-14.0):
     li, _ = loudness(tmp)
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.5 * 10 ** ((target - li) / 20)
     # soft limiter at about -1 dBFS (keeps loop continuity: memoryless)
-    k, c = 0.55, 0.84
+    k, c = 0.42, 0.60    # ceiling ~ -4.4 dBFS leaves headroom for AAC overshoot on sharp SFX
     P = 2048
     xp = np.concatenate([x[-P:], x, x[:P]])               # circular padding keeps the loop seamless
     up = signal.resample_poly(xp, 4, 1, axis=0)          # 4x oversampled soft limiter (true-peak safe)

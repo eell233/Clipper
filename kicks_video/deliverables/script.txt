@@ -4,22 +4,22 @@ Voiceover script with timestamps (mm:ss.s)
 [00:00.1] 1. HOOK
     K-1 or Muay Thai? Same kick... totally different weapon.
 
-[00:04.4] 2. THE MUAY THAI KICK
+[00:04.0] 2. THE MUAY THAI KICK
     The Muay Thai roundhouse swings through like a baseball bat. The fighter rises up on the ball of the foot, turns the hips all the way over, and swings the arm down for power. It hits with the shin, not the foot, and it doesn't stop at the target. It cuts right through it.
 
-[00:19.1] 3. THE K-1 KICK
+[00:17.0] 3. THE K-1 KICK
     The K-1 kick is built for speed. It usually comes at the end of a punch combination, fast and snappy, so the opponent is still busy covering up from the punches. Less windup, quicker recovery, back to guard.
 
-[00:31.7] 4. WHY THEY'RE DIFFERENT
+[00:30.2] 4. WHY THEY'RE DIFFERENT
     Why the difference? Rules. In K-1, clinching is limited and the fights reward constant pressure and combinations. In Muay Thai, fighters can clinch, knee, and elbow, so every strike is chosen carefully and built for damage.
 
-[00:45.8] 5. STRENGTHS
+[00:44.1] 5. STRENGTHS
     Muay Thai's kick: massive power. It hurts the arms, the ribs, and the legs, even through a block. K-1's kick: speed and surprise. It's hard to see coming when it's hidden in a combination.
 
 [00:56.9] 6. WEAKNESSES
     But every weapon has a cost. The big Muay Thai kick commits the whole body. If it's read, it can be caught, countered, or the kicker can get swept. The faster K-1 kick carries less power per strike, and a well-timed shin check can stop it cold.
 
-[01:11.0] 7. LOOP ENDING
+[01:10.5] 7. LOOP ENDING
     So next time you see a fighter throw a kick, ask yourself...
 
 (The video loops: "...ask yourself..." flows straight back into "K-1 or Muay Thai?")

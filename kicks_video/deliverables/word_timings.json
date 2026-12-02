@@ -1,1152 +1,1152 @@
 [
 {
 "word": "K-1",
-"start": 0.123,
-"end": 0.727
+"start": 0.142,
+"end": 0.444
 },
 {
 "word": "or",
-"start": 0.855,
-"end": 1.006
+"start": 0.467,
+"end": 0.548
 },
 {
 "word": "Muay",
-"start": 1.04,
-"end": 1.296
+"start": 0.583,
+"end": 0.827
 },
 {
 "word": "Thai?",
-"start": 1.354,
-"end": 1.598
+"start": 0.885,
+"end": 1.292
 },
 {
 "word": "Same",
-"start": 1.92,
-"end": 2.222
+"start": 1.5,
+"end": 1.837
 },
 {
 "word": "kick...",
-"start": 2.28,
-"end": 2.547
+"start": 1.895,
+"end": 2.135
 },
 {
 "word": "totally",
-"start": 2.802,
-"end": 3.174
+"start": 2.393,
+"end": 2.683
 },
 {
 "word": "different",
-"start": 3.22,
-"end": 3.51
+"start": 2.73,
+"end": 3.113
 },
 {
 "word": "weapon.",
-"start": 3.533,
-"end": 3.824
+"start": 3.148,
+"end": 3.484
 },
 {
 "word": "The",
-"start": 4.471,
-"end": 4.541
+"start": 4.068,
+"end": 4.126
 },
 {
 "word": "Muay",
-"start": 4.588,
-"end": 4.831
+"start": 4.161,
+"end": 4.475
 },
 {
 "word": "Thai",
-"start": 4.866,
-"end": 5.145
+"start": 4.51,
+"end": 4.718
 },
 {
 "word": "roundhouse",
-"start": 5.203,
-"end": 5.772
+"start": 4.753,
+"end": 5.241
 },
 {
 "word": "swings",
-"start": 5.853,
-"end": 6.294
+"start": 5.299,
+"end": 5.589
 },
 {
 "word": "through",
-"start": 6.352,
-"end": 6.538
+"start": 5.647,
+"end": 5.775
 },
 {
 "word": "like",
-"start": 6.584,
-"end": 6.805
+"start": 5.798,
+"end": 5.961
 },
 {
 "word": "a",
-"start": 6.805,
-"end": 6.851
+"start": 5.961,
+"end": 5.995
 },
 {
 "word": "baseball",
-"start": 6.851,
-"end": 7.293
+"start": 5.995,
+"end": 6.355
 },
 {
 "word": "bat.",
-"start": 7.351,
-"end": 7.641
+"start": 6.402,
+"end": 6.666
 },
 {
 "word": "The",
-"start": 7.88,
-"end": 7.985
+"start": 6.792,
+"end": 6.85
 },
 {
 "word": "fighter",
-"start": 8.008,
-"end": 8.24
+"start": 6.931,
+"end": 7.187
 },
 {
 "word": "rises",
-"start": 8.321,
-"end": 8.797
+"start": 7.222,
+"end": 7.628
 },
 {
 "word": "up",
-"start": 8.797,
-"end": 8.879
+"start": 7.628,
+"end": 7.698
 },
 {
 "word": "on",
-"start": 8.925,
-"end": 9.03
+"start": 7.744,
+"end": 7.814
 },
 {
 "word": "the",
-"start": 9.03,
-"end": 9.122
+"start": 7.814,
+"end": 7.872
 },
 {
 "word": "ball",
-"start": 9.157,
-"end": 9.424
+"start": 7.907,
+"end": 8.069
 },
 {
 "word": "of",
-"start": 9.459,
-"end": 9.54
+"start": 8.104,
+"end": 8.185
 },
 {
 "word": "the",
-"start": 9.54,
-"end": 9.633
+"start": 8.185,
+"end": 8.255
 },
 {
 "word": "foot,",
-"start": 9.691,
-"end": 9.97
+"start": 8.278,
+"end": 8.534
 },
 {
 "word": "turns",
-"start": 10.144,
-"end": 10.469
+"start": 8.65,
+"end": 8.87
 },
 {
 "word": "the",
-"start": 10.492,
-"end": 10.562
+"start": 8.917,
+"end": 8.975
 },
 {
 "word": "hips",
-"start": 10.585,
-"end": 10.829
+"start": 9.01,
+"end": 9.219
 },
 {
 "word": "all",
-"start": 10.876,
-"end": 11.038
+"start": 9.254,
+"end": 9.381
 },
 {
 "word": "the",
-"start": 11.073,
-"end": 11.131
+"start": 9.404,
+"end": 9.486
 },
 {
 "word": "way",
-"start": 11.166,
-"end": 11.328
+"start": 9.544,
+"end": 9.683
 },
 {
 "word": "over,",
-"start": 11.363,
-"end": 11.665
+"start": 9.73,
+"end": 10.066
 },
 {
 "word": "and",
-"start": 11.839,
-"end": 11.99
+"start": 10.217,
+"end": 10.31
 },
 {
 "word": "swings",
-"start": 12.06,
-"end": 12.489
+"start": 10.38,
+"end": 10.693
 },
 {
 "word": "the",
-"start": 12.524,
-"end": 12.64
+"start": 10.751,
+"end": 10.867
 },
 {
 "word": "arm",
-"start": 12.687,
-"end": 12.873
+"start": 10.914,
+"end": 11.146
 },
 {
 "word": "down",
-"start": 12.931,
-"end": 13.163
+"start": 11.192,
+"end": 11.355
 },
 {
 "word": "for",
-"start": 13.221,
-"end": 13.325
+"start": 11.378,
+"end": 11.483
 },
 {
 "word": "power.",
-"start": 13.36,
-"end": 13.581
+"start": 11.517,
+"end": 11.854
 },
 {
 "word": "It",
-"start": 13.797,
-"end": 13.867
+"start": 12.029,
+"end": 12.122
 },
 {
 "word": "hits",
-"start": 13.925,
-"end": 14.087
+"start": 12.145,
+"end": 12.319
 },
 {
 "word": "with",
-"start": 14.157,
-"end": 14.261
+"start": 12.366,
+"end": 12.505
 },
 {
 "word": "the",
-"start": 14.261,
-"end": 14.342
+"start": 12.505,
+"end": 12.586
 },
 {
 "word": "shin,",
-"start": 14.389,
-"end": 14.749
+"start": 12.644,
+"end": 12.911
 },
 {
 "word": "not",
-"start": 14.981,
-"end": 15.178
+"start": 13.12,
+"end": 13.26
 },
 {
 "word": "the",
-"start": 15.213,
-"end": 15.294
+"start": 13.318,
+"end": 13.376
 },
 {
 "word": "foot,",
-"start": 15.329,
-"end": 15.654
+"start": 13.399,
+"end": 13.689
 },
 {
 "word": "and",
-"start": 15.898,
-"end": 16.014
+"start": 13.759,
+"end": 13.863
 },
 {
 "word": "it",
-"start": 16.049,
-"end": 16.096
+"start": 13.91,
+"end": 13.956
 },
 {
 "word": "doesn't",
-"start": 16.119,
-"end": 16.374
+"start": 13.98,
+"end": 14.235
 },
 {
 "word": "stop",
-"start": 16.421,
-"end": 16.723
+"start": 14.293,
+"end": 14.525
 },
 {
 "word": "at",
-"start": 16.757,
-"end": 16.815
+"start": 14.548,
+"end": 14.595
 },
 {
 "word": "the",
-"start": 16.839,
-"end": 16.897
+"start": 14.653,
+"end": 14.711
 },
 {
 "word": "target.",
-"start": 16.92,
-"end": 17.222
+"start": 14.781,
+"end": 15.171
 },
 {
 "word": "It",
-"start": 17.438,
-"end": 17.484
+"start": 15.304,
+"end": 15.42
 },
 {
 "word": "cuts",
-"start": 17.531,
-"end": 17.786
+"start": 15.489,
+"end": 15.675
 },
 {
 "word": "right",
-"start": 17.856,
-"end": 18.053
+"start": 15.722,
+"end": 15.919
 },
 {
 "word": "through",
-"start": 18.111,
-"end": 18.309
+"start": 15.989,
+"end": 16.198
 },
 {
 "word": "it.",
-"start": 18.367,
-"end": 18.459
+"start": 16.267,
+"end": 16.441
 },
 {
 "word": "The",
-"start": 19.097,
-"end": 19.178
+"start": 17.086,
+"end": 17.179
 },
 {
 "word": "K-1",
-"start": 19.213,
-"end": 19.724
+"start": 17.26,
+"end": 17.864
 },
 {
 "word": "kick",
-"start": 19.759,
-"end": 20.014
+"start": 17.91,
+"end": 18.177
 },
 {
 "word": "is",
-"start": 20.072,
-"end": 20.2
+"start": 18.282,
+"end": 18.433
 },
 {
 "word": "built",
-"start": 20.269,
-"end": 20.467
+"start": 18.537,
+"end": 18.862
 },
 {
 "word": "for",
-"start": 20.513,
-"end": 20.652
+"start": 18.92,
+"end": 19.071
 },
 {
 "word": "speed.",
-"start": 20.687,
-"end": 21.001
+"start": 19.129,
+"end": 19.559
 },
 {
 "word": "It",
-"start": 21.229,
-"end": 21.287
+"start": 19.754,
+"end": 19.858
 },
 {
 "word": "usually",
-"start": 21.321,
-"end": 21.693
+"start": 19.905,
+"end": 20.299
 },
 {
 "word": "comes",
-"start": 21.739,
-"end": 22.018
+"start": 20.357,
+"end": 20.59
 },
 {
 "word": "at",
-"start": 22.111,
-"end": 22.181
+"start": 20.613,
+"end": 20.683
 },
 {
 "word": "the",
-"start": 22.215,
-"end": 22.343
+"start": 20.741,
+"end": 20.868
 },
 {
 "word": "end",
-"start": 22.401,
-"end": 22.61
+"start": 20.915,
+"end": 21.182
 },
 {
 "word": "of",
-"start": 22.61,
-"end": 22.715
+"start": 21.182,
+"end": 21.298
 },
 {
 "word": "a",
-"start": 22.715,
-"end": 22.749
+"start": 21.298,
+"end": 21.367
 },
 {
 "word": "punch",
-"start": 22.749,
-"end": 22.97
+"start": 21.367,
+"end": 21.577
 },
 {
 "word": "combination,",
-"start": 23.005,
-"end": 23.783
+"start": 21.623,
+"end": 22.262
 },
 {
 "word": "fast",
-"start": 23.934,
-"end": 24.305
+"start": 22.412,
+"end": 22.749
 },
 {
 "word": "and",
-"start": 24.363,
-"end": 24.514
+"start": 22.796,
+"end": 22.865
 },
 {
 "word": "snappy,",
-"start": 24.584,
-"end": 25.083
+"start": 22.923,
+"end": 23.388
 },
 {
 "word": "so",
-"start": 25.397,
-"end": 25.629
+"start": 23.643,
+"end": 23.806
 },
 {
 "word": "the",
-"start": 25.652,
-"end": 25.78
+"start": 23.84,
+"end": 23.945
 },
 {
 "word": "opponent",
-"start": 25.803,
-"end": 26.256
+"start": 23.98,
+"end": 24.433
 },
 {
 "word": "is",
-"start": 26.29,
-"end": 26.36
+"start": 24.491,
+"end": 24.584
 },
 {
 "word": "still",
-"start": 26.418,
-"end": 26.662
+"start": 24.63,
+"end": 24.909
 },
 {
 "word": "busy",
-"start": 26.708,
-"end": 26.964
+"start": 24.955,
+"end": 25.222
 },
 {
 "word": "covering",
-"start": 27.045,
-"end": 27.405
+"start": 25.28,
+"end": 25.675
 },
 {
 "word": "up",
-"start": 27.405,
-"end": 27.486
+"start": 25.675,
+"end": 25.733
 },
 {
 "word": "from",
-"start": 27.533,
-"end": 27.684
+"start": 25.756,
+"end": 25.884
 },
 {
 "word": "the",
-"start": 27.684,
-"end": 27.742
+"start": 25.884,
+"end": 25.942
 },
 {
 "word": "punches.",
-"start": 27.811,
-"end": 28.206
+"start": 26.035,
+"end": 26.569
 },
 {
 "word": "Less",
-"start": 28.434,
-"end": 28.666
+"start": 26.735,
+"end": 27.048
 },
 {
 "word": "windup,",
-"start": 28.724,
-"end": 29.142
+"start": 27.072,
+"end": 27.524
 },
 {
 "word": "quicker",
-"start": 29.351,
-"end": 29.641
+"start": 27.768,
+"end": 28.093
 },
 {
 "word": "recovery,",
-"start": 29.676,
-"end": 30.152
+"start": 28.163,
+"end": 28.651
 },
 {
 "word": "back",
-"start": 30.396,
-"end": 30.617
+"start": 28.918,
+"end": 29.08
 },
 {
 "word": "to",
-"start": 30.675,
-"end": 30.744
+"start": 29.138,
+"end": 29.208
 },
 {
 "word": "guard.",
-"start": 30.802,
-"end": 31.081
+"start": 29.254,
+"end": 29.636
 },
 {
 "word": "Why",
-"start": 31.759,
-"end": 31.898
+"start": 30.199,
+"end": 30.338
 },
 {
 "word": "the",
-"start": 31.933,
-"end": 31.991
+"start": 30.408,
+"end": 30.454
 },
 {
 "word": "difference?",
-"start": 32.026,
-"end": 32.409
+"start": 30.489,
+"end": 31.081
 },
 {
 "word": "Rules.",
-"start": 32.708,
-"end": 33.022
+"start": 31.317,
+"end": 31.827
 },
 {
 "word": "In",
-"start": 33.261,
-"end": 33.365
+"start": 32.024,
+"end": 32.14
 },
 {
 "word": "K-1,",
-"start": 33.4,
-"end": 34.027
+"start": 32.163,
+"end": 32.72
 },
 {
 "word": "clinching",
-"start": 34.364,
-"end": 34.84
+"start": 32.895,
+"end": 33.254
 },
 {
 "word": "is",
-"start": 34.898,
-"end": 35.06
+"start": 33.301,
+"end": 33.394
 },
 {
 "word": "limited",
-"start": 35.118,
-"end": 35.525
+"start": 33.463,
+"end": 33.893
 },
 {
 "word": "and",
-"start": 35.56,
-"end": 35.687
+"start": 33.916,
+"end": 34.021
 },
 {
 "word": "the",
-"start": 35.711,
-"end": 35.803
+"start": 34.044,
+"end": 34.137
 },
 {
 "word": "fights",
-"start": 35.838,
-"end": 36.082
+"start": 34.16,
+"end": 34.52
 },
 {
 "word": "reward",
-"start": 36.129,
-"end": 36.523
+"start": 34.555,
+"end": 34.984
 },
 {
 "word": "constant",
-"start": 36.57,
-"end": 37.046
+"start": 35.042,
+"end": 35.391
 },
 {
 "word": "pressure",
-"start": 37.081,
-"end": 37.452
+"start": 35.437,
+"end": 35.785
 },
 {
 "word": "and",
-"start": 37.498,
-"end": 37.626
+"start": 35.867,
+"end": 35.994
 },
 {
 "word": "combinations.",
-"start": 37.661,
-"end": 38.404
+"start": 36.029,
+"end": 36.853
 },
 {
 "word": "In",
-"start": 38.585,
-"end": 38.643
+"start": 37.015,
+"end": 37.119
 },
 {
 "word": "Muay",
-"start": 38.678,
-"end": 38.934
+"start": 37.142,
+"end": 37.467
 },
 {
 "word": "Thai,",
-"start": 38.992,
-"end": 39.34
+"start": 37.537,
+"end": 37.909
 },
 {
 "word": "fighters",
-"start": 39.619,
-"end": 40.037
+"start": 38.129,
+"end": 38.57
 },
 {
 "word": "can",
-"start": 40.095,
-"end": 40.211
+"start": 38.605,
+"end": 38.71
 },
 {
 "word": "clinch,",
-"start": 40.257,
-"end": 40.547
+"start": 38.744,
+"end": 39.116
 },
 {
 "word": "knee,",
-"start": 40.663,
-"end": 40.931
+"start": 39.209,
+"end": 39.511
 },
 {
 "word": "and",
-"start": 41.116,
-"end": 41.302
+"start": 39.569,
+"end": 39.72
 },
 {
 "word": "elbow,",
-"start": 41.349,
-"end": 41.767
+"start": 39.743,
+"end": 40.149
 },
 {
 "word": "so",
-"start": 41.987,
-"end": 42.173
+"start": 40.3,
+"end": 40.474
 },
 {
 "word": "every",
-"start": 42.243,
-"end": 42.44
+"start": 40.567,
+"end": 40.811
 },
 {
 "word": "strike",
-"start": 42.486,
-"end": 42.8
+"start": 40.846,
+"end": 41.229
 },
 {
 "word": "is",
-"start": 42.835,
-"end": 42.939
+"start": 41.275,
+"end": 41.403
 },
 {
 "word": "chosen",
-"start": 42.974,
-"end": 43.392
+"start": 41.461,
+"end": 41.844
 },
 {
 "word": "carefully",
-"start": 43.438,
-"end": 44.019
+"start": 41.879,
+"end": 42.297
 },
 {
 "word": "and",
-"start": 44.112,
-"end": 44.239
+"start": 42.32,
+"end": 42.46
 },
 {
 "word": "built",
-"start": 44.321,
-"end": 44.506
+"start": 42.506,
+"end": 42.703
 },
 {
 "word": "for",
-"start": 44.541,
-"end": 44.681
+"start": 42.738,
+"end": 42.889
 },
 {
 "word": "damage.",
-"start": 44.704,
-"end": 45.11
+"start": 42.912,
+"end": 43.481
 },
 {
 "word": "Muay",
-"start": 45.776,
-"end": 46.055
+"start": 44.111,
+"end": 44.47
 },
 {
 "word": "Thai's",
-"start": 46.101,
-"end": 46.438
+"start": 44.505,
+"end": 44.9
 },
 {
 "word": "kick:",
-"start": 46.508,
-"end": 46.833
+"start": 44.981,
+"end": 45.272
 },
 {
 "word": "massive",
-"start": 47.077,
-"end": 47.436
+"start": 45.585,
+"end": 45.968
 },
 {
 "word": "power.",
-"start": 47.46,
-"end": 47.75
+"start": 46.061,
+"end": 46.502
 },
 {
 "word": "It",
-"start": 47.978,
-"end": 48.059
+"start": 46.66,
+"end": 46.753
 },
 {
 "word": "hurts",
-"start": 48.094,
-"end": 48.372
+"start": 46.823,
+"end": 47.09
 },
 {
 "word": "the",
-"start": 48.419,
-"end": 48.535
+"start": 47.125,
+"end": 47.264
 },
 {
 "word": "arms,",
-"start": 48.581,
-"end": 48.837
+"start": 47.322,
+"end": 47.821
 },
 {
 "word": "the",
-"start": 49.069,
-"end": 49.139
+"start": 47.961,
+"end": 48.019
 },
 {
 "word": "ribs,",
-"start": 49.197,
-"end": 49.498
+"start": 48.1,
+"end": 48.471
 },
 {
 "word": "and",
-"start": 49.638,
-"end": 49.731
+"start": 48.645,
+"end": 48.75
 },
 {
 "word": "the",
-"start": 49.766,
-"end": 49.835
+"start": 48.785,
+"end": 48.878
 },
 {
 "word": "legs,",
-"start": 49.905,
-"end": 50.218
+"start": 48.924,
+"end": 49.307
 },
 {
 "word": "even",
-"start": 50.392,
-"end": 50.66
+"start": 49.516,
+"end": 49.818
 },
 {
 "word": "through",
-"start": 50.729,
-"end": 50.95
+"start": 49.876,
+"end": 50.097
 },
 {
 "word": "a",
-"start": 50.95,
-"end": 51.008
+"start": 50.097,
+"end": 50.143
 },
 {
 "word": "block.",
-"start": 51.008,
-"end": 51.333
+"start": 50.143,
+"end": 50.596
 },
 {
 "word": "K-1's",
-"start": 51.537,
-"end": 52.025
+"start": 50.767,
+"end": 51.406
 },
 {
 "word": "kick:",
-"start": 52.095,
-"end": 52.327
+"start": 51.522,
+"end": 51.882
 },
 {
 "word": "speed",
-"start": 52.489,
-"end": 53.023
+"start": 52.254,
+"end": 52.741
 },
 {
 "word": "and",
-"start": 53.058,
-"end": 53.163
+"start": 52.799,
+"end": 52.915
 },
 {
 "word": "surprise.",
-"start": 53.209,
-"end": 53.813
+"start": 52.973,
+"end": 53.693
 },
 {
 "word": "It's",
-"start": 54.052,
-"end": 54.157
+"start": 53.861,
+"end": 53.977
 },
 {
 "word": "hard",
-"start": 54.192,
-"end": 54.354
+"start": 54.012,
+"end": 54.198
 },
 {
 "word": "to",
-"start": 54.401,
-"end": 54.482
+"start": 54.221,
+"end": 54.302
 },
 {
 "word": "see",
-"start": 54.54,
-"end": 54.679
+"start": 54.325,
+"end": 54.534
 },
 {
 "word": "coming",
-"start": 54.737,
-"end": 54.946
+"start": 54.569,
+"end": 54.836
 },
 {
 "word": "when",
-"start": 54.981,
-"end": 55.074
+"start": 54.883,
+"end": 54.975
 },
 {
 "word": "it's",
-"start": 55.097,
-"end": 55.202
+"start": 55.01,
+"end": 55.138
 },
 {
 "word": "hidden",
-"start": 55.271,
-"end": 55.48
+"start": 55.161,
+"end": 55.405
 },
 {
 "word": "in",
-"start": 55.515,
-"end": 55.666
+"start": 55.44,
+"end": 55.568
 },
 {
 "word": "a",
-"start": 55.666,
-"end": 55.701
+"start": 55.568,
+"end": 55.591
 },
 {
 "word": "combination.",
-"start": 55.701,
-"end": 56.316
+"start": 55.591,
+"end": 56.264
 },
 {
 "word": "But",
-"start": 56.959,
-"end": 57.064
+"start": 56.873,
+"end": 57.151
 },
 {
 "word": "every",
-"start": 57.098,
-"end": 57.284
+"start": 57.186,
+"end": 57.407
 },
 {
 "word": "weapon",
-"start": 57.354,
-"end": 57.621
+"start": 57.465,
+"end": 57.767
 },
 {
 "word": "has",
-"start": 57.691,
-"end": 57.9
+"start": 57.848,
+"end": 58.034
 },
 {
 "word": "a",
-"start": 57.9,
-"end": 57.969
+"start": 58.034,
+"end": 58.069
 },
 {
 "word": "cost.",
-"start": 57.969,
-"end": 58.329
+"start": 58.069,
+"end": 58.493
 },
 {
 "word": "The",
-"start": 58.487,
-"end": 58.568
+"start": 58.655,
+"end": 58.736
 },
 {
 "word": "big",
-"start": 58.603,
-"end": 58.789
+"start": 58.794,
+"end": 58.992
 },
 {
 "word": "Muay",
-"start": 58.835,
-"end": 59.091
+"start": 59.027,
+"end": 59.317
 },
 {
 "word": "Thai",
-"start": 59.149,
-"end": 59.346
+"start": 59.398,
+"end": 59.642
 },
 {
 "word": "kick",
-"start": 59.439,
-"end": 59.671
+"start": 59.7,
+"end": 59.886
 },
 {
 "word": "commits",
-"start": 59.695,
-"end": 60.089
+"start": 59.944,
+"end": 60.281
 },
 {
 "word": "the",
-"start": 60.124,
-"end": 60.194
+"start": 60.35,
+"end": 60.42
 },
 {
 "word": "whole",
-"start": 60.229,
-"end": 60.403
+"start": 60.455,
+"end": 60.664
 },
 {
 "word": "body.",
-"start": 60.449,
-"end": 60.693
+"start": 60.745,
+"end": 61.163
 },
 {
 "word": "If",
-"start": 60.898,
-"end": 60.979
+"start": 61.335,
+"end": 61.416
 },
 {
 "word": "it's",
-"start": 61.014,
-"end": 61.118
+"start": 61.462,
+"end": 61.625
 },
 {
 "word": "read,",
-"start": 61.176,
-"end": 61.455
+"start": 61.66,
+"end": 61.95
 },
 {
 "word": "it",
-"start": 61.71,
-"end": 61.768
+"start": 62.136,
+"end": 62.229
 },
 {
 "word": "can",
-"start": 61.815,
-"end": 61.942
+"start": 62.287,
+"end": 62.379
 },
 {
 "word": "be",
-"start": 61.989,
-"end": 62.105
+"start": 62.414,
+"end": 62.507
 },
 {
 "word": "caught,",
-"start": 62.151,
-"end": 62.477
+"start": 62.588,
+"end": 62.879
 },
 {
 "word": "countered,",
-"start": 62.709,
-"end": 63.127
+"start": 63.157,
+"end": 63.622
 },
 {
 "word": "or",
-"start": 63.289,
-"end": 63.429
+"start": 63.773,
+"end": 63.889
 },
 {
 "word": "the",
-"start": 63.463,
-"end": 63.545
+"start": 63.935,
+"end": 63.982
 },
 {
 "word": "kicker",
-"start": 63.603,
-"end": 63.881
+"start": 64.051,
+"end": 64.283
 },
 {
 "word": "can",
-"start": 63.916,
-"end": 64.09
+"start": 64.353,
+"end": 64.469
 },
 {
 "word": "get",
-"start": 64.114,
-"end": 64.264
+"start": 64.504,
+"end": 64.667
 },
 {
 "word": "swept.",
-"start": 64.299,
-"end": 64.578
+"start": 64.725,
+"end": 65.131
 },
 {
 "word": "The",
-"start": 64.771,
-"end": 64.875
+"start": 65.312,
+"end": 65.37
 },
 {
 "word": "faster",
-"start": 64.898,
-"end": 65.224
+"start": 65.405,
+"end": 65.776
 },
 {
 "word": "K-1",
-"start": 65.282,
-"end": 66.013
+"start": 65.823,
+"end": 66.217
 },
 {
 "word": "kick",
-"start": 66.048,
-"end": 66.303
+"start": 66.287,
+"end": 66.415
 },
 {
 "word": "carries",
-"start": 66.373,
-"end": 66.733
+"start": 66.473,
+"end": 66.821
 },
 {
 "word": "less",
-"start": 66.791,
-"end": 66.988
+"start": 66.844,
+"end": 67.007
 },
 {
 "word": "power",
-"start": 67.035,
-"end": 67.348
+"start": 67.065,
+"end": 67.297
 },
 {
 "word": "per",
-"start": 67.406,
-"end": 67.58
+"start": 67.32,
+"end": 67.39
 },
 {
 "word": "strike,",
-"start": 67.627,
-"end": 68.01
+"start": 67.425,
+"end": 67.75
 },
 {
 "word": "and",
-"start": 68.231,
-"end": 68.428
+"start": 67.854,
+"end": 68.029
 },
 {
 "word": "a",
-"start": 68.428,
-"end": 68.451
+"start": 68.029,
+"end": 68.075
 },
 {
 "word": "well-timed",
-"start": 68.451,
-"end": 68.985
+"start": 68.075,
+"end": 68.493
 },
 {
 "word": "shin",
-"start": 69.043,
-"end": 69.217
+"start": 68.539,
+"end": 68.737
 },
 {
 "word": "check",
-"start": 69.275,
-"end": 69.519
+"start": 68.772,
+"end": 68.957
 },
 {
 "word": "can",
-"start": 69.566,
-"end": 69.67
+"start": 68.992,
+"end": 69.097
 },
 {
 "word": "stop",
-"start": 69.74,
-"end": 70.019
+"start": 69.12,
+"end": 69.41
 },
 {
 "word": "it",
-"start": 70.065,
-"end": 70.135
+"start": 69.433,
+"end": 69.48
 },
 {
 "word": "cold.",
-"start": 70.181,
-"end": 70.436
+"start": 69.538,
+"end": 69.909
 },
 {
 "word": "So",
-"start": 71.064,
-"end": 71.238
+"start": 70.515,
+"end": 70.736
 },
 {
 "word": "next",
-"start": 71.273,
-"end": 71.517
+"start": 70.759,
+"end": 70.91
 },
 {
 "word": "time",
-"start": 71.633,
-"end": 71.854
+"start": 70.945,
+"end": 71.072
 },
 {
 "word": "you",
-"start": 71.9,
-"end": 72.005
+"start": 71.095,
+"end": 71.165
 },
 {
 "word": "see",
-"start": 72.039,
-"end": 72.26
+"start": 71.235,
+"end": 71.49
 },
 {
 "word": "a",
-"start": 72.26,
-"end": 72.341
+"start": 71.49,
+"end": 71.513
 },
 {
 "word": "fighter",
-"start": 72.341,
-"end": 72.678
+"start": 71.513,
+"end": 71.815
 },
 {
 "word": "throw",
-"start": 72.701,
-"end": 73.026
+"start": 71.897,
+"end": 72.152
 },
 {
 "word": "a",
-"start": 73.026,
-"end": 73.096
+"start": 72.152,
+"end": 72.233
 },
 {
 "word": "kick,",
-"start": 73.096,
-"end": 73.375
+"start": 72.233,
+"end": 72.407
 },
 {
 "word": "ask",
-"start": 73.549,
-"end": 73.781
+"start": 72.582,
+"end": 72.802
 },
 {
 "word": "yourself...",
-"start": 73.816,
-"end": 74.222
+"start": 72.837,
+"end": 73.204
 }
 ]

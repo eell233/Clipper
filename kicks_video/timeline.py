@@ -502,7 +502,7 @@ def actor_events(S):
                     other = [o for o in S.actors if o is not A][0]
                     p2 = joint(other.J(te), "shin_b"); pos = ((pos[0] + p2[0]) / 2, (pos[1] + p2[1]) / 2)
                 out.append(dict(t=S.t0 + te, type=typ, slow=slow, pan=pan, pos=pos, panel=A.panel, scene=S.name,
-                                pal=A.pal))
+                                pal=A.pal, until=S.t0 + min(A.t_out, S.dur)))
             for k in WHOOSH.get(name, []):
                 if k >= len(imps): continue
                 ip = imps[k]
