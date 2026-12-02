@@ -26,8 +26,8 @@ PANELS = {
     "top": dict(clip=(0, 330, 1080, 515), ground=806, U=110, cx=540, cy=587),
     "bottom": dict(clip=(0, 852, 1080, 500), ground=1318, U=110, cx=540, cy=1102),
 }
-COL = dict(blue=(0.25, 0.65, 1.0), red=(1.0, 0.27, 0.18), gold=(1.0, 0.84, 0.25), white=(1, 1, 1),
-           ice=(0.6, 0.9, 1.0), green=(0.3, 1.0, 0.5))
+COL = dict(blue=(0.16, 0.55, 1.0), red=(1.0, 0.24, 0.14), gold=(1.0, 0.80, 0.16), white=(1, 1, 1),
+           ice=(0.62, 0.90, 1.0), green=(0.35, 0.95, 0.4))
 
 
 def norm(w):
@@ -444,6 +444,9 @@ def scene_weak():
     blue.play(rig.kick_checked(), sb, blend=0.0, rt=0.75, fx=["crack"])
     gb.play(rig.shin_check(), [(R, 0.12), (tI, 0.30), (tI + 0.4, 0.40)], blend=0.0, rt=0.9)
     S.speed_windows(sb, 0.75)
+    # porcelain cracks on the checked shins (gone while the replay rewinds, crack again on replay impact)
+    S.add("crack", C, S.dur + 1, actor=blue, part="bleg", wins=[(C, R), (tI, S.dur + 1)], seed=11, amount=1.0)
+    S.add("crack", C, S.dur + 1, actor=gb, part="fleg", wins=[(C, R), (tI, S.dur + 1)], seed=5, amount=0.55)
     S.add("replay", R, S.dur)
     S.ev(R, "bassdrop"); S.add("flash", R, R + 0.2, color=COL["ice"], a=0.35)
     S.add("pop", W("weak", "stop") - 0.05, S.dur - 0.02, text="STOPPED COLD", color=COL["ice"], y=515, size=92)

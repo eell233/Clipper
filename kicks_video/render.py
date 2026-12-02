@@ -4,6 +4,7 @@ import numpy as np
 import cairo
 from scipy.ndimage import uniform_filter
 import rig
+import desert
 import timeline as TL
 from timeline import COL, PANELS, W_, H_, FPS
 
@@ -63,10 +64,22 @@ def make_bg(kind):
 
 
 BG = {}
+WORLD = {}
+WORLD_RECT = {"full": (-160, -120, 1400, 2160, 1.5), "top": (-60, 270, 1200, 635, 1.0),
+              "bottom": (-60, 792, 1200, 620, 1.0)}
 
 
 def init_worker():
-    for k in ("neutral", "red", "blue", "split"): BG[k] = make_bg(k)
+    for pn, (x0, y0, w, h, sc) in WORLD_RECT.items():
+        P = PANELS[pn]
+        WORLD[pn] = desert.build(x0, y0, w, h, sc, P["ground"], P["U"], P["cx"])
+
+
+def draw_world(ctx, pn):
+    x0, y0, w, h, sc = WORLD_RECT[pn]
+    ctx.save(); ctx.translate(x0, y0); ctx.scale(1 / sc, 1 / sc)
+    ctx.set_source_surface(WORLD[pn], 0, 0); ctx.get_source().set_filter(cairo.FILTER_GOOD)
+    ctx.paint(); ctx.restore()
 
 
 # ----------------------------------------------------------------------------- text helpers
@@ -79,27 +92,35 @@ def text_w(ctx, s, size, face=HEAD):
     font(ctx, size, face); return ctx.text_extents(s).x_advance
 
 
+INK = (0.16, 0.08, 0.04)
+
+
 def text(ctx, s, x, y, size, col, align="c", outline=0.0, alpha=1.0, scale=1.0, face=HEAD, glow=0.0,
-         ocol=(0, 0, 0), shadow=True):
+         ocol=INK, shadow=True):
+    """Cartoon game-UI text: gradient fill, optional white inner rim (glow>0), dark outline, drop shadow."""
     if alpha <= 0.003 or scale <= 0: return
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale)
     font(ctx, size, face)
     adv = ctx.text_extents(s).x_advance
     x0 = -adv / 2 if align == "c" else (0 if align == "l" else -adv)
     yb = size * 0.36
+    inner = max(2.5, size * 0.05) if glow > 0 else 0.0
+    ow = outline + inner
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     if shadow:
-        ctx.move_to(x0 + size * 0.04, yb + size * 0.06); ctx.text_path(s)
-        ctx.set_source_rgba(0, 0, 0, 0.45 * alpha); ctx.set_line_width(outline * 2 + 4)
-        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve(); ctx.fill()
-    if glow > 0:
-        for wdt, a in ((glow * 2.2, 0.10), (glow * 1.3, 0.18)):
-            ctx.move_to(x0, yb); ctx.text_path(s)
-            ctx.set_source_rgba(*col, a * alpha); ctx.set_line_width(wdt); ctx.stroke()
+        ctx.move_to(x0, yb + size * 0.07); ctx.text_path(s)
+        ctx.set_source_rgba(*INK, 0.55 * alpha); ctx.set_line_width(ow * 2 + 2); ctx.stroke_preserve(); ctx.fill()
     ctx.move_to(x0, yb); ctx.text_path(s)
-    if outline > 0:
-        ctx.set_source_rgba(*ocol, alpha); ctx.set_line_width(outline * 2)
-        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve()
-    ctx.set_source_rgba(*col, alpha); ctx.fill()
+    if ow > 0:
+        ctx.set_source_rgba(*ocol, alpha); ctx.set_line_width(ow * 2); ctx.stroke_preserve()
+    if inner > 0:
+        ctx.set_source_rgba(1, 1, 1, alpha); ctx.set_line_width(inner * 2); ctx.stroke_preserve()
+    lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]
+    g = cairo.LinearGradient(0, -size * 0.38, 0, size * 0.38)
+    g.add_color_stop_rgba(0, *tuple(c + (1 - c) * (0.45 if lum < 0.9 else 0) for c in col), alpha)
+    g.add_color_stop_rgba(0.55, *col, alpha)
+    g.add_color_stop_rgba(1, *tuple(c * (0.82 if lum < 0.9 else 0.92) for c in col), alpha)
+    ctx.set_source(g); ctx.fill()
     ctx.restore()
 
 
@@ -110,17 +131,20 @@ def rrect(ctx, x, y, w, h, r):
     ctx.close_path()
 
 
-def pill(ctx, s, x, y, size, col, alpha=1.0, align="c", face=HEAD, fill_a=0.85, scale=1.0, textcol=None):
+def pill(ctx, s, x, y, size, col, alpha=1.0, align="c", face=HEAD, fill_a=0.95, scale=1.0, textcol=None):
+    """Cream game badge with team-colour rim and dark outline."""
     if alpha <= 0.003: return
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale)
-    w = text_w(ctx, s, size, face) + size * 1.0; h = size * 1.55
+    w = text_w(ctx, s, size, face) + size * 1.1; h = size * 1.6
     x0 = -w / 2 if align == "c" else (0 if align == "l" else -w)
-    for gw, ga in ((14, 0.10), (7, 0.18)):
-        rrect(ctx, x0, -h / 2, w, h, h / 2); ctx.set_source_rgba(*col, ga * alpha); ctx.set_line_width(gw); ctx.stroke()
+    rrect(ctx, x0 + 3, -h / 2 + 6, w, h, h / 2); ctx.set_source_rgba(*INK, 0.35 * alpha); ctx.fill()
     rrect(ctx, x0, -h / 2, w, h, h / 2)
-    ctx.set_source_rgba(0.02, 0.03, 0.06, fill_a * alpha); ctx.fill_preserve()
-    ctx.set_source_rgba(*col, alpha); ctx.set_line_width(3); ctx.stroke()
-    text(ctx, s, x0 + w / 2, 0, size, textcol or (1, 1, 1), alpha=alpha, face=face, shadow=False)
+    ctx.set_source_rgba(*INK, alpha); ctx.set_line_width(9); ctx.stroke_preserve()
+    ctx.set_source_rgba(*col, alpha); ctx.set_line_width(5); ctx.stroke_preserve()
+    g = cairo.LinearGradient(0, -h / 2, 0, h / 2)
+    g.add_color_stop_rgba(0, 1, 0.99, 0.95, fill_a * alpha); g.add_color_stop_rgba(1, 0.97, 0.90, 0.78, fill_a * alpha)
+    ctx.set_source(g); ctx.fill()
+    text(ctx, s, x0 + w / 2, 0, size, textcol or INK, alpha=alpha, face=face, shadow=False)
     ctx.restore()
 
 
@@ -131,8 +155,8 @@ def arrowhead(ctx, tip, ang, size, col, alpha):
 
 
 def glow_stroke(ctx, col, alpha, w):
-    for gw, ga in ((w * 4, 0.08), (w * 2.2, 0.18)):
-        ctx.set_source_rgba(*col, ga * alpha); ctx.set_line_width(gw); ctx.stroke_preserve()
+    """Cartoon stroke: dark outline under a coloured line (reads on bright daylight scenes)."""
+    ctx.set_source_rgba(*INK, 0.85 * alpha); ctx.set_line_width(w + 5); ctx.stroke_preserve()
     ctx.set_source_rgba(*col, alpha); ctx.set_line_width(w); ctx.stroke()
 
 
@@ -238,15 +262,31 @@ def draw_trail(ctx, A, t):
     age_fade = sm((hi + 0.2 - p) / 0.2) if p > hi else 1.0
     pal = rig.PAL[A.pal]
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    # ribbon between shin and toe paths
     for i in range(n):
         u = (i + 1) / n
         ctx.move_to(*mids[i]); ctx.line_to(*mids[i + 1]); ctx.line_to(*toes[i + 1]); ctx.line_to(*toes[i]); ctx.close_path()
-        ctx.set_source_rgba(*pal["core"], 0.28 * u * u * age_fade); ctx.fill()
-    for i in range(n):
-        u = (i + 1) / n
-        ctx.move_to(*toes[i]); ctx.line_to(*toes[i + 1])
-        ctx.set_source_rgba(*pal["light"], 0.9 * u * age_fade); ctx.set_line_width(2 + 0.12 * A.U * u); ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, 0.42 * u * u * age_fade); ctx.fill()
+    for off, wmul, col, al in ((0.0, 1.0, pal["core"], 0.75), (0.0, 0.55, (1, 1, 1), 1.0)):
+        for i in range(n):
+            u = (i + 1) / n
+            ctx.move_to(*toes[i]); ctx.line_to(*toes[i + 1])
+            ctx.set_source_rgba(*col, al * u * age_fade); ctx.set_line_width((3 + 0.13 * A.U * u) * wmul); ctx.stroke()
+    # streak lines (speed lines) trailing the shin
+    for k, f in enumerate((0.35, 0.7)):
+        pts = [(m[0] + (t_[0] - m[0]) * f, m[1] + (t_[1] - m[1]) * f) for m, t_ in zip(mids, toes)]
+        for i in range(n // 3, n):
+            u = (i + 1) / n
+            ctx.move_to(*pts[i]); ctx.line_to(*pts[i + 1])
+            ctx.set_source_rgba(1, 1, 1, 0.8 * u * age_fade); ctx.set_line_width(2.5); ctx.stroke()
+
+
+def star_path(ctx, x, y, r0, r1, n, rot):
+    ctx.new_path()
+    for i in range(2 * n):
+        rr = r1 if i % 2 == 0 else r0
+        a = rot + i * math.pi / n
+        ctx.line_to(x + math.cos(a) * rr, y + math.sin(a) * rr)
+    ctx.close_path()
 
 
 def draw_impacts(ctx, t, S, panel):
@@ -257,39 +297,63 @@ def draw_impacts(ctx, t, S, panel):
         k, life = RING[e["type"]]
         rate = 0.45 if e.get("slow") else 1.0
         ae = age * rate
-        if ae < 0 or ae > life: continue
+        if ae < 0 or ae > life * 1.6: continue
         x, y = e["pos"]; U = PANELS[panel]["U"]
-        col = COL["ice"] if e["type"] == "crack" else (COL["gold"] if e["type"] in ("clash", "thud_big") else
-                                                        rig.PAL[e.get("pal", "gray")]["light"])
-        u = ae / life
-        # flash core
-        rg = cairo.RadialGradient(x, y, 0, x, y, 0.9 * U * k)
-        rg.add_color_stop_rgba(0, 1, 1, 1, 0.9 * (1 - u) ** 2); rg.add_color_stop_rgba(0.4, *col, 0.5 * (1 - u) ** 2)
-        rg.add_color_stop_rgba(1, *col, 0); ctx.set_source(rg); ctx.arc(x, y, 0.9 * U * k, 0, 2 * math.pi); ctx.fill()
-        # rings
-        for j in range(3):
-            uj = u * 1.15 - j * 0.14
-            if uj <= 0 or uj >= 1: continue
-            r = U * k * (0.25 + 1.6 * (1 - (1 - uj) ** 2))
-            ctx.arc(x, y, r, 0, 2 * math.pi)
-            ctx.set_source_rgba(*col, 0.85 * (1 - uj)); ctx.set_line_width(max(1.5, 0.09 * U * k * (1 - uj))); ctx.stroke()
-        # sparks
-        if e["type"] != "punch":
-            for j in range(12):
-                ang = j * 2.399 + e["t"] * 3
-                r0 = U * k * (0.2 + 1.2 * u); r1 = r0 + U * k * 0.45 * (1 - u)
-                ctx.move_to(x + math.cos(ang) * r0, y + math.sin(ang) * r0)
-                ctx.line_to(x + math.cos(ang) * r1, y + math.sin(ang) * r1)
-            ctx.set_source_rgba(*mix(col, (1, 1, 1), 0.5), 0.9 * (1 - u)); ctx.set_line_width(3); ctx.stroke()
+        u = min(1.0, ae / life)
+        team = rig.PAL[e.get("pal", "gray")]["core"]
+        accent = (0.65, 0.88, 1.0) if e["type"] == "crack" else ((1.0, 0.80, 0.15) if e["type"] in ("clash", "thud_big", "thud") else (1, 0.95, 0.7))
+        if u < 1:
+            # comic starburst (pops then shrinks)
+            sc = (0.6 + 0.6 * math.sin(min(1, u * 3) * math.pi / 2)) * (1 - u) ** 0.6
+            if e["type"] == "crack": sc *= 0.55 * (1 - u)      # keep the cracked shin visible
+            if e["type"] != "punch" or u < 0.6:
+                star_path(ctx, x, y, U * k * 0.28 * sc, U * k * 0.62 * sc, 10, e["t"] * 5)
+                ctx.set_source_rgba(*INK, 0.9 * (1 - u)); ctx.set_line_width(6); ctx.stroke_preserve()
+                ctx.set_source_rgba(*accent, (1 - u) ** 0.8); ctx.fill()
+                star_path(ctx, x, y, U * k * 0.14 * sc, U * k * 0.38 * sc, 10, e["t"] * 5 + 0.3)
+                ctx.set_source_rgba(1, 1, 1, (1 - u) ** 0.8); ctx.fill()
+            # white shock rings
+            for j in range(2):
+                uj = u * 1.1 - j * 0.18
+                if uj <= 0 or uj >= 1: continue
+                r = U * k * (0.3 + 1.5 * (1 - (1 - uj) ** 2))
+                ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.75); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore()
+                ctx.set_source_rgba(1, 1, 1, 0.9 * (1 - uj)); ctx.set_line_width(max(2, 0.08 * U * k * (1 - uj))); ctx.stroke()
+            # speed streaks
+            if e["type"] != "punch":
+                for j in range(10):
+                    ang = j * 2.399 + e["t"] * 3
+                    r0 = U * k * (0.35 + 1.1 * u); r1 = r0 + U * k * 0.5 * (1 - u)
+                    ctx.move_to(x + math.cos(ang) * r0, y + math.sin(ang) * r0)
+                    ctx.line_to(x + math.cos(ang) * r1, y + math.sin(ang) * r1)
+                glow_stroke(ctx, (1, 1, 1), 0.9 * (1 - u), 4)
+        # sand dust puffs for heavy hits / falls
+        if e["type"] in ("thud_big", "clash", "catch") or (e["type"] == "thud" and e.get("slow")):
+            g = PANELS[panel]["ground"]
+            ud = min(1.0, ae / (life * 1.6))
+            for j in range(7):
+                dx = (j - 3) * 0.32 * U * (0.6 + ud)
+                rr = 0.18 * U * (0.6 + 1.6 * ud) * (1.2 - abs(j - 3) * 0.12)
+                ctx.arc(x * 0.3 + (x if e["type"] != "thud_big" else x) * 0.7 + dx, g - rr * 0.5 - ud * 0.25 * U, rr, 0, 2 * math.pi)
+                ctx.set_source_rgba(0.96, 0.86, 0.66, 0.55 * (1 - ud)); ctx.fill()
+        # porcelain shards on the checked kick
         if e["type"] == "crack":
-            ctx.set_source_rgba(1, 1, 1, 0.95 * (1 - u)); ctx.set_line_width(4)
-            for j in range(5):
-                ang = j * 1.256 + 0.4
-                ctx.move_to(x, y); px, py = x, y
-                for s in range(4):
-                    px += math.cos(ang + (s % 2 - 0.5) * 0.9) * U * 0.22; py += math.sin(ang + (s % 2 - 0.5) * 0.9) * U * 0.22
-                    ctx.line_to(px, py)
-                ctx.stroke()
+            ud = min(1.0, ae / (life * 1.6))
+            import random as _r
+            rnd = _r.Random(int(e["t"] * 1000))
+            for j in range(16):
+                ang = rnd.uniform(-math.pi, math.pi * 0.1)
+                sp = rnd.uniform(1.2, 3.2) * U
+                px = x + math.cos(ang) * sp * ud
+                py = y + math.sin(ang) * sp * ud + 2.5 * U * ud * ud
+                sz = rnd.uniform(0.04, 0.09) * U
+                rot = rnd.uniform(0, 6) + ud * rnd.uniform(-12, 12)
+                ctx.save(); ctx.translate(px, py); ctx.rotate(rot)
+                ctx.move_to(-sz, -sz * 0.4); ctx.line_to(sz * 0.8, -sz * 0.7); ctx.line_to(sz * 0.5, sz * 0.8); ctx.close_path()
+                ctx.restore()
+                col = rig.PAL["blue"]["core"] if j % 2 else (0.98, 0.97, 0.95)
+                ctx.set_source_rgba(*INK, 0.8 * (1 - ud)); ctx.set_line_width(2); ctx.stroke_preserve()
+                ctx.set_source_rgba(*col, 1 - ud); ctx.fill()
 
 
 def mix(c1, c2, u):
@@ -304,6 +368,16 @@ def kick_front(A, t):
     if e["move"].name == "k1_combo": return 0.36 < p < 0.97
     if e["move"].name in ("clinch_knee", "elbow"): return 0.1 < p < 0.95
     return False
+
+
+def cracks_for(S, A, t):
+    out = {}
+    for o in S.ov:
+        if o["kind"] == "crack" and o["actor"] is A:
+            for (a, b) in o["wins"]:
+                if a <= t < b:
+                    out[o["part"]] = (min(1.0, (t - a) / o.get("grow", 0.12)) * o.get("amount", 1.0), o["seed"])
+    return out
 
 
 def highlights_for(S, A, t):
@@ -376,7 +450,8 @@ def draw_meter(ctx, o, t, S):
         v = val * u * (1 + 0.04 * math.sin(max(0, lt - o["tf"]) * 9) * (1 - u))
         text(ctx, lab, x0, y, 26, (0.85, 0.88, 0.95), align="l", face=BODY, alpha=a, outline=2)
         bx = x0 + 120
-        rrect(ctx, bx, y - 11, bw, 22, 11); ctx.set_source_rgba(1, 1, 1, 0.12 * a); ctx.fill()
+        rrect(ctx, bx, y - 11, bw, 22, 11); ctx.set_source_rgba(*INK, 0.9 * a); ctx.set_line_width(5); ctx.stroke_preserve()
+        ctx.set_source_rgba(0.12, 0.08, 0.06, 0.45 * a); ctx.fill()
         if v > 0.01:
             g = cairo.LinearGradient(bx, 0, bx + bw, 0)
             g.add_color_stop_rgba(0, *mix(col, (0, 0, 0), 0.3), a); g.add_color_stop_rgba(1, *mix(col, (1, 1, 1), 0.35), a)
@@ -397,7 +472,7 @@ def draw_speed(ctx, o, t, S, panel):
     x, y = 1010, (350 if panel == "full" else P["clip"][1] + 40)
     s = o["text"]
     if s == "FREEZE":
-        pill(ctx, "FREEZE", x, y, 34, COL["ice"], a, align="r", textcol=(1, 1, 1))
+        pill(ctx, "FREEZE", x, y, 34, COL["ice"], a, align="r")
     else:
         pill(ctx, "SLOW-MO  " + s, x, y, 34, COL["gold"], a, align="r")
 
@@ -738,7 +813,11 @@ def render(t, cover=False):
     lt = t - S.t0
     frame = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_)
     ctx = cairo.Context(frame)
-    ctx.set_source_surface(BG[S.tint], 0, 0); ctx.paint()
+    if S.mode == "full":
+        ctx.set_source_rgb(*desert.SKY_MID); ctx.paint()
+    else:
+        draw_world(ctx, "full")
+        ctx.set_source_rgba(0.10, 0.05, 0.02, 0.30); ctx.paint()
     shake = shake_at(t, S.name)
     panels = ["full"] if S.mode == "full" else ["top", "bottom"]
     tf_by_panel, J_by_actor, actors_by_panel = {}, {}, {}
@@ -757,19 +836,20 @@ def render(t, cover=False):
         pcol = COL["blue"] if pn == "top" else COL["red"] if pn == "bottom" else \
             (COL[S.color] if S.color in ("red", "blue") else (0.6, 0.5, 1.0))
         enter(ctx, pn)
-        draw_floor(ctx, P, pcol)
+        draw_world(ctx, pn)
         actors = [A for A in S.actors if A.panel == pn and A.visible(lt)]
         actors_by_panel[pn] = actors
         for A in actors:
             J = A.J(lt); J_by_actor[id(A)] = J
+            # sun cast shadow: the figure's silhouette projected onto the sand (down-right)
             ctx.push_group()
-            ctx.save(); ctx.translate(0, 2 * A.ground); ctx.scale(1, -1)
+            ctx.save()
+            g_, k_, s_ = A.ground, 0.55, 0.26
+            ctx.transform(cairo.Matrix(1, 0, -k_, -s_, k_ * g_, g_ * (1 + s_)))
             rig.draw_fighter(ctx, J, A.U, A.pal, kick_leg_front=kick_front(A, lt))
             ctx.restore()
             pat = ctx.pop_group()
-            mg = cairo.LinearGradient(0, A.ground, 0, A.ground + 1.4 * A.U)
-            mg.add_color_stop_rgba(0, 0, 0, 0, 0.30); mg.add_color_stop_rgba(1, 0, 0, 0, 0)
-            ctx.set_source(pat); ctx.mask(mg)
+            ctx.set_source_rgba(0.42, 0.30, 0.32, 0.30); ctx.mask(pat)
         for A in actors:
             draw_shadow(ctx, J_by_actor[id(A)], A.U, A.ground)
         ctx.restore()
@@ -781,14 +861,14 @@ def render(t, cover=False):
         for A in actors_by_panel[pn]: draw_trail(lc, A, lt)
         lc.restore()
     ctx.set_source_surface(layer, 0, 0); ctx.paint()
-    bloom(ctx, layer, 0.55)
+    bloom(ctx, layer, 0.25)
     # pass 3: porcelain figures (no bloom: glazed ceramic, not neon)
     for pn in panels:
         enter(ctx, pn)
         for A in actors_by_panel[pn]:
             parts, ha = highlights_for(S, A, lt)
             rig.draw_fighter(ctx, J_by_actor[id(A)], A.U, A.pal, kick_leg_front=kick_front(A, lt),
-                             highlight=parts or None, hl_alpha=ha)
+                             highlight=parts or None, hl_alpha=ha, cracks=cracks_for(S, A, lt))
         ctx.restore()
     # pass 4: impacts (bloomed) on top
     layer2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W_, H_)
@@ -798,7 +878,7 @@ def render(t, cover=False):
         draw_impacts(l2, t, S, pn)
         l2.restore()
     ctx.set_source_surface(layer2, 0, 0); ctx.paint()
-    bloom(ctx, layer2, 0.6)
+    bloom(ctx, layer2, 0.3)
     # ---- UI
     if S.mode == "split":
         for o in S.ov:

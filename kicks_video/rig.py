@@ -261,16 +261,16 @@ _ref_cache = {}
 
 # ----------------------------------------------------------------------------- drawing
 PAL = {
-    # glazed porcelain: cobalt glaze, copper-red glaze, white porcelain
-    "blue": dict(core=(0.13, 0.38, 0.86), light=(0.70, 0.84, 1.0), dark=(0.04, 0.13, 0.38),
-                 glove=(0.20, 0.48, 0.95), trunk=(0.96, 0.80, 0.42)),
-    "red": dict(core=(0.80, 0.13, 0.10), light=(1.0, 0.78, 0.70), dark=(0.33, 0.04, 0.04),
-                glove=(0.90, 0.22, 0.16), trunk=(0.96, 0.80, 0.42)),
-    "gray": dict(core=(0.90, 0.90, 0.92), light=(1.0, 1.0, 1.0), dark=(0.50, 0.53, 0.62),
-                 glove=(0.94, 0.94, 0.96), trunk=(0.96, 0.80, 0.42)),
+    # glazed porcelain in sunlight: cobalt glaze, copper-red glaze, white porcelain
+    "blue": dict(core=(0.10, 0.42, 0.92), light=(0.75, 0.88, 1.0), dark=(0.03, 0.14, 0.42),
+                 glove=(0.16, 0.52, 1.0), trunk=(0.97, 0.80, 0.40)),
+    "red": dict(core=(0.88, 0.16, 0.10), light=(1.0, 0.80, 0.70), dark=(0.38, 0.04, 0.03),
+                glove=(0.96, 0.26, 0.15), trunk=(0.97, 0.80, 0.40)),
+    "gray": dict(core=(0.93, 0.92, 0.90), light=(1.0, 1.0, 1.0), dark=(0.55, 0.57, 0.66),
+                 glove=(0.96, 0.95, 0.93), trunk=(0.97, 0.80, 0.40)),
 }
-GOLD = (0.95, 0.76, 0.36)
-ENV = (0.62, 0.70, 0.88)     # cool environment colour reflected in the glaze
+GOLD = (0.98, 0.76, 0.30)
+ENV = (0.55, 0.76, 1.0)      # blue sky reflected in the glaze
 
 
 def glaze(x0, y0, x1, y1, col, alpha=1.0):
@@ -282,7 +282,7 @@ def glaze(x0, y0, x1, y1, col, alpha=1.0):
     g.add_color_stop_rgba(0.00, *mix(col, (1, 1, 1), 0.30), alpha)
     g.add_color_stop_rgba(0.10, *mix(col, (1, 1, 1), 0.55), alpha)
     g.add_color_stop_rgba(0.17, *mix(col, (1, 1, 1), 0.96), alpha)
-    g.add_color_stop_rgba(0.22, 1, 1, 1, alpha)
+    g.add_color_stop_rgba(0.22, 1, 0.99, 0.95, alpha)
     g.add_color_stop_rgba(0.28, *mix(col, (1, 1, 1), 0.40), alpha)
     g.add_color_stop_rgba(0.42, *mix(col, (1, 1, 1), 0.08), alpha)
     g.add_color_stop_rgba(0.62, *col, alpha)
@@ -344,119 +344,197 @@ def mix(c1, c2, u):
     return tuple(a + (b - a) * u for a, b in zip(c1, c2))
 
 
+def _taper(ctx, a, b, wa, wb, col, alpha=1.0, flat=False, path_only=False):
+    """Tapered capsule (muscular limb) from a (width wa) to b (width wb), glaze-shaded."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy) or 1e-6
+    ux, uy = dx / n, dy / n
+    nx, ny = -uy, ux
+    ra, rb = wa / 2, wb / 2
+    ang = math.atan2(uy, ux)
+    ctx.new_path()
+    ctx.arc(b[0], b[1], rb, ang - math.pi / 2, ang + math.pi / 2)
+    ctx.arc(a[0], a[1], ra, ang + math.pi / 2, ang + 3 * math.pi / 2)
+    ctx.close_path()
+    if path_only: return
+    if flat:
+        ctx.set_source_rgba(*col, alpha)
+    else:
+        lx, ly = (nx, ny) if ny < 0 or (abs(ny) < 1e-3 and nx < 0) else (-nx, -ny)
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        w = max(wa, wb)
+        ctx.set_source(glaze(mx + lx * w / 2, my + ly * w / 2, mx - lx * w / 2, my - ly * w / 2, col, alpha))
+    ctx.fill()
+
+
+def _lerp(p, q, u):
+    return (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u)
+
+
+def _crack(ctx, a, b, w, amount, seed, col):
+    """Porcelain crack across/along a limb segment a->b of width w (amount 0..1 grows it)."""
+    import random
+    rnd = random.Random(seed)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy) or 1e-6
+    ux, uy = dx / n, dy / n
+    nx, ny = -uy, ux
+
+    def P(u, v):  # u along (0..1), v across (-0.5..0.5 of width)
+        return (a[0] + ux * n * u + nx * w * v, a[1] + uy * n * u + ny * w * v)
+    lines = []
+    # main crack: zig-zag across the shin from the impact side
+    u0 = 0.55 + rnd.uniform(-0.05, 0.05)
+    pts, v = [], -0.48
+    u = u0
+    while v < 0.48:
+        pts.append((u, v)); v += rnd.uniform(0.12, 0.2); u += rnd.uniform(-0.07, 0.07)
+    pts.append((u, 0.48)); lines.append(pts)
+    # branches running along the bone
+    for k in range(6):
+        i = rnd.randrange(0, len(pts))
+        u, v = pts[i]; br = [(u, v)]; d = -1 if k % 2 == 0 else 1
+        for s in range(rnd.randint(3, 5)):
+            u += d * rnd.uniform(0.07, 0.13); v += rnd.uniform(-0.18, 0.18); v = max(-0.47, min(0.47, v))
+            if not (0.08 < u < 0.97): break
+            br.append((u, v))
+            if rnd.random() < 0.35:   # small fork
+                lines.append([(u, v), (u + d * 0.06, max(-0.47, min(0.47, v + rnd.uniform(-0.2, 0.2))))])
+        lines.append(br)
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for li, L_ in enumerate(lines):
+        frac = amount if li == 0 else max(0.0, (amount - 0.3) / 0.7)
+        if frac <= 0: continue
+        m = max(2, int(round(len(L_) * frac + 0.5)))
+        seg = [P(u, v) for u, v in L_[:m]]
+        for wdt, c, al in ((max(3.0, w * 0.13), (1, 1, 1), 0.7), (max(2.4, w * 0.085), col, 1.0)):
+            ctx.move_to(*seg[0])
+            for p in seg[1:]: ctx.line_to(p[0] + (0.8 if c == (1, 1, 1) else 0), p[1] + (0.8 if c == (1, 1, 1) else 0))
+            ctx.set_source_rgba(*c, al); ctx.set_line_width(wdt); ctx.stroke()
+    ctx.restore()
+
+
 def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=None, hl_alpha=0.0,
-                 hl_col=(1.0, 0.86, 0.25)):
-    """Draw a sleek silhouette.  highlight: list of part names to outline in glowing gold."""
+                 hl_col=(1.0, 0.80, 0.18), cracks=None):
+    """Chunky cartoon porcelain figure.  highlight: parts outlined in gold.  cracks: {part: (amount, seed)}."""
     pal = PAL[palname]
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     core, light, dark = pal["core"], pal["light"], pal["dark"]
-    back = mix(core, dark, 0.55)
-    wt, ws, wa, wf = 0.25 * U, 0.19 * U, 0.165 * U, 0.12 * U
-    OL = mix(mix(core, (0.0, 0.0, 0.03), 0.72), ENV, 0.08)   # soft contact-edge outline (porcelain, not ink)
-    ow = max(2.5, 0.04 * U)
+    back = mix(core, dark, 0.45)
+    OL = mix(mix(core, (0.05, 0.02, 0.0), 0.78), (0.2, 0.1, 0.05), 0.15)   # warm dark contact edge
+    ow = max(2.5, 0.045 * U)
+    cracks = cracks or {}
+    # chunky muscular widths (joint positions/animation unchanged)
+    TH0, TH1, SH0, SH1, FT = 0.32 * U, 0.23 * U, 0.235 * U, 0.165 * U, 0.15 * U
+    UA0, UA1, FA0, FA1 = 0.235 * U, 0.18 * U, 0.19 * U, 0.15 * U
+    GL = 0.205 * U
 
-    parts = {
-        "fleg": [J["hip"], J["fknee"], J["fank"], J["ftoe"]],
-        "bleg": [J["hip"], J["bknee"], J["bank"], J["btoe"]],
-        "farm": [J["sho"], J["felb"], J["fhand"]],
-        "barm": [J["sho"], J["belb"], J["bhand"]],
-    }
-
-    def leg(pts, col, name):
-        if highlight and (name in highlight or (name + "_shin") in highlight or (name + "_foot") in highlight):
-            hw = 0.16 * U
-            sel = pts if name in highlight else (pts[1:3] if (name + "_shin") in highlight else pts[2:4])
-            _poly(ctx, sel, (wt if name in highlight else ws) + hw * 2.2, hl_col, hl_alpha * 0.25)
-            _poly(ctx, sel, (wt if name in highlight else ws) + hw, hl_col, hl_alpha)
-        tp = (pts[0][0] + (pts[1][0] - pts[0][0]) * 0.45, pts[0][1] + (pts[1][1] - pts[0][1]) * 0.45)
-        for a_, b_, w_ in ((pts[0], pts[1], wt), (pts[1], pts[2], ws), (pts[2], pts[3], wf), (pts[0], tp, wt * 1.18)):
-            _seg(ctx, a_, b_, w_ + ow, OL, alpha, flat=True)
-        _seg(ctx, pts[0], pts[1], wt, col, alpha)
-        _seg(ctx, pts[1], pts[2], ws, col, alpha)
-        _seg(ctx, pts[2], pts[3], wf, col, alpha)
-        # trunks on upper thigh
-        _seg(ctx, pts[0], tp, wt * 1.18, mix(col, dark, 0.35), alpha)
-        # sheen
-        k0 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.86, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.86)
-        k1 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.94, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.94)
+    def leg(name, col):
+        H, K, A, T = J["hip"], J[name[0] + "knee"], J[name[0] + "ank"], J[name[0] + "toe"]
+        sel = []
+        if highlight and (name in highlight or name + "_shin" in highlight or name + "_foot" in highlight):
+            if name in highlight: sel = [(H, K, TH0, TH1), (K, A, SH0, SH1), (A, T, FT, FT)]
+            elif name + "_shin" in highlight: sel = [(K, A, SH0, SH1)]
+            else: sel = [(A, T, FT, FT)]
+            for p, q, w0, w1 in sel:
+                _taper(ctx, p, q, w0 + 0.36 * U, w1 + 0.36 * U, hl_col, hl_alpha * 0.3, flat=True)
+                _taper(ctx, p, q, w0 + 0.16 * U, w1 + 0.16 * U, hl_col, hl_alpha, flat=True)
+        tp = _lerp(H, K, 0.5)
+        for p, q, w0, w1 in ((H, K, TH0, TH1), (K, A, SH0, SH1), (A, T, FT, FT * 0.9), (H, tp, TH0 * 1.12, TH0 * 1.05)):
+            _taper(ctx, p, q, w0 + ow, w1 + ow, OL, alpha, flat=True)
+        _taper(ctx, H, K, TH0, TH1, col, alpha)
+        _taper(ctx, K, A, SH0, SH1, col, alpha)
+        _taper(ctx, A, T, FT, FT * 0.9, col, alpha)
+        # shorts on upper thigh (darker glaze) + gold hem
+        _taper(ctx, H, tp, TH0 * 1.12, TH0 * 1.05, mix(col, dark, 0.45), alpha)
         ctx.set_line_cap(cairo.LINE_CAP_BUTT)
-        _seg(ctx, k0, k1, ws * 1.06, mix(GOLD, dark, 0.25) if col is not core else GOLD, alpha)
+        _seg(ctx, _lerp(H, K, 0.47), _lerp(H, K, 0.53), TH0 * 1.06, GOLD if col is core else mix(GOLD, dark, 0.3), alpha)
+        # gold ankle band
+        _seg(ctx, _lerp(K, A, 0.86), _lerp(K, A, 0.94), SH1 * 1.08, GOLD if col is core else mix(GOLD, dark, 0.3), alpha)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        if name in cracks:
+            amt, seed = cracks[name]
+            _crack(ctx, K, A, (SH0 + SH1) / 2, amt, seed, mix(col, (0, 0, 0), 0.75))
 
-    def arm(pts, col, name):
+    def arm(name, col):
+        S_, E, Hn = J["sho"], J[name[0] + "elb"], J[name[0] + "hand"]
         if highlight and name in highlight:
-            _poly(ctx, pts, wa + 0.36 * U, hl_col, hl_alpha * 0.25)
-            _poly(ctx, pts, wa + 0.16 * U, hl_col, hl_alpha)
-        _poly(ctx, pts, wa + ow, OL, alpha)
-        ctx.set_source_rgba(*OL, alpha); ctx.arc(pts[2][0], pts[2][1], 0.155 * U + ow / 2, 0, 2 * math.pi); ctx.fill()
-        _poly(ctx, pts, wa, col, alpha, flat=False)
-        c0 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.72, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.72)
-        c1 = (pts[1][0] + (pts[2][0] - pts[1][0]) * 0.82, pts[1][1] + (pts[2][1] - pts[1][1]) * 0.82)
+            for extra, a_ in ((0.36, 0.3), (0.16, 1.0)):
+                _taper(ctx, S_, E, UA0 + extra * U, UA1 + extra * U, hl_col, hl_alpha * a_, flat=True)
+                _taper(ctx, E, Hn, FA0 + extra * U, FA1 + extra * U, hl_col, hl_alpha * a_, flat=True)
+                ctx.set_source_rgba(*hl_col, hl_alpha * a_); ctx.arc(Hn[0], Hn[1], GL + extra * U / 2, 0, 2 * math.pi); ctx.fill()
+        _taper(ctx, S_, E, UA0 + ow, UA1 + ow, OL, alpha, flat=True)
+        _taper(ctx, E, Hn, FA0 + ow, FA1 + ow, OL, alpha, flat=True)
+        ctx.set_source_rgba(*OL, alpha); ctx.arc(Hn[0], Hn[1], GL + ow / 2, 0, 2 * math.pi); ctx.fill()
+        _taper(ctx, S_, E, UA0, UA1, col, alpha)
+        _taper(ctx, E, Hn, FA0, FA1, col, alpha)
         ctx.set_line_cap(cairo.LINE_CAP_BUTT)
-        _seg(ctx, c0, c1, wa * 1.08, mix(GOLD, dark, 0.25) if col is not core else GOLD, alpha)
+        _seg(ctx, _lerp(E, Hn, 0.66), _lerp(E, Hn, 0.78), FA1 * 1.12, GOLD if col is core else mix(GOLD, dark, 0.3), alpha)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        # glove
-        gcol = pal["glove"] if col is core else mix(pal["glove"], dark, 0.5)
-        _ball(ctx, pts[2], 0.155 * U, gcol, alpha)
+        gcol = pal["glove"] if col is core else mix(pal["glove"], dark, 0.45)
+        _ball(ctx, Hn, GL, gcol, alpha)
 
     def torso():
         H, C, N = J["hip"], J["chest"], J["neck"]
         vx, vy = C[0] - H[0], C[1] - H[1]
         n = math.hypot(vx, vy) or 1
         nx, ny = -vy / n, vx / n
-        pts = [(H[0] + nx * 0.15 * U, H[1] + ny * 0.15 * U), (C[0] + nx * 0.23 * U, C[1] + ny * 0.23 * U),
-               (N[0] + nx * 0.10 * U, N[1] + ny * 0.10 * U), (N[0] - nx * 0.10 * U, N[1] - ny * 0.10 * U),
-               (C[0] - nx * 0.23 * U, C[1] - ny * 0.23 * U), (H[0] - nx * 0.15 * U, H[1] - ny * 0.15 * U)]
-        if highlight and "hips" in highlight:
-            ctx.set_source_rgba(*hl_col, hl_alpha)
-            ctx.arc(H[0], H[1], 0.36 * U, 0, 2 * math.pi); ctx.fill()
-            ctx.set_source_rgba(*hl_col, hl_alpha * 0.25); ctx.arc(H[0], H[1], 0.52 * U, 0, 2 * math.pi); ctx.fill()
-        if highlight and "body" in highlight:
-            ctx.set_source_rgba(*hl_col, hl_alpha * 0.8)
-            ctx.move_to(*pts[0])
+        pts = [(H[0] + nx * 0.17 * U, H[1] + ny * 0.17 * U), (C[0] + nx * 0.30 * U, C[1] + ny * 0.30 * U),
+               (N[0] + nx * 0.17 * U, N[1] + ny * 0.17 * U), (N[0] - nx * 0.17 * U, N[1] - ny * 0.17 * U),
+               (C[0] - nx * 0.30 * U, C[1] - ny * 0.30 * U), (H[0] - nx * 0.17 * U, H[1] - ny * 0.17 * U)]
+
+        def path():
+            ctx.new_path(); ctx.move_to(*pts[0])
             for p in pts[1:]: ctx.line_to(*p)
-            ctx.close_path(); ctx.set_line_width(0.3 * U); ctx.stroke()
+            ctx.close_path()
+        if highlight and "hips" in highlight:
+            for r_, a_ in ((0.55, 0.3), (0.38, 1.0)):
+                ctx.set_source_rgba(*hl_col, hl_alpha * a_); ctx.arc(H[0], H[1], r_ * U, 0, 2 * math.pi); ctx.fill()
+        if highlight and "body" in highlight:
+            path(); ctx.set_source_rgba(*hl_col, hl_alpha * 0.8); ctx.set_line_width(0.34 * U); ctx.stroke()
+        path(); ctx.set_source_rgba(*OL, alpha); ctx.set_line_width(0.12 * U + ow); ctx.stroke()
         ln, lny = (nx, ny) if ny < 0 else (-nx, -ny)
-        g = glaze(C[0] + ln * 0.32 * U, C[1] + lny * 0.32 * U, C[0] - ln * 0.32 * U, C[1] - lny * 0.32 * U, core, alpha)
-        ctx.move_to(*pts[0])
-        for p in pts[1:]: ctx.line_to(*p)
-        ctx.close_path(); ctx.set_source_rgba(*OL, alpha); ctx.set_line_width(0.1 * U + ow); ctx.stroke()
-        ctx.set_source(g)
-        ctx.move_to(*pts[0])
-        for p in pts[1:]: ctx.line_to(*p)
-        ctx.close_path(); ctx.fill_preserve()
-        ctx.set_line_width(0.1 * U); ctx.stroke()
-        # waistband
-        wb = (H[0] + vx * 0.12, H[1] + vy * 0.12)
+        g = glaze(C[0] + ln * 0.36 * U, C[1] + lny * 0.36 * U, C[0] - ln * 0.36 * U, C[1] - lny * 0.36 * U, core, alpha)
+        path(); ctx.set_source(g); ctx.fill_preserve(); ctx.set_line_width(0.12 * U); ctx.stroke()
+        # pec / ab definition (painted glaze lines)
+        ctx.set_source_rgba(*mix(core, dark, 0.6), alpha * 0.45); ctx.set_line_width(max(1.5, 0.025 * U))
+        mid0, mid1 = _lerp(H, C, 0.35), _lerp(H, N, 0.88)
+        ctx.move_to(*mid0); ctx.line_to(*mid1); ctx.stroke()
+        pc = _lerp(H, N, 0.68)
+        ctx.move_to(pc[0] + nx * 0.22 * U, pc[1] + ny * 0.22 * U)
+        ctx.curve_to(pc[0] + nx * 0.1 * U, pc[1] + ny * 0.1 * U + 0.06 * U, pc[0], pc[1] + 0.04 * U, pc[0] - nx * 0.22 * U, pc[1] - ny * 0.22 * U)
+        ctx.stroke()
+        # gold waistband
+        wb = _lerp(H, C, 0.14)
         ctx.set_line_cap(cairo.LINE_CAP_BUTT)
-        _seg(ctx, (wb[0] + nx * 0.165 * U, wb[1] + ny * 0.165 * U), (wb[0] - nx * 0.165 * U, wb[1] - ny * 0.165 * U),
-             0.08 * U, GOLD, alpha)
+        _seg(ctx, (wb[0] + nx * 0.19 * U, wb[1] + ny * 0.19 * U), (wb[0] - nx * 0.19 * U, wb[1] - ny * 0.19 * U),
+             0.1 * U, GOLD, alpha)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
 
     def head():
         Hd = J["head"]
+        R = L["head"] * U * 1.1
         if highlight and "head" in highlight:
-            ctx.set_source_rgba(*hl_col, hl_alpha)
-            ctx.arc(Hd[0], Hd[1], L["head"] * U + 0.1 * U, 0, 2 * math.pi); ctx.fill()
-        _seg(ctx, J["neck"], Hd, 0.17 * U + ow, OL, alpha, flat=True)
-        ctx.set_source_rgba(*OL, alpha); ctx.arc(Hd[0], Hd[1], L["head"] * U + ow / 2, 0, 2 * math.pi); ctx.fill()
-        _seg(ctx, J["neck"], Hd, 0.17 * U, core, alpha)
-        _ball(ctx, Hd, L["head"] * U, core, alpha)
-        # face glint (shows facing direction)
+            ctx.set_source_rgba(*hl_col, hl_alpha); ctx.arc(Hd[0], Hd[1], R + 0.1 * U, 0, 2 * math.pi); ctx.fill()
+        _taper(ctx, J["neck"], Hd, 0.22 * U + ow, 0.2 * U + ow, OL, alpha, flat=True)
+        ctx.set_source_rgba(*OL, alpha); ctx.arc(Hd[0], Hd[1], R + ow / 2, 0, 2 * math.pi); ctx.fill()
+        _taper(ctx, J["neck"], Hd, 0.22 * U, 0.2 * U, core, alpha)
+        _ball(ctx, Hd, R, core, alpha)
         dirx = J.get("_face", 1)
-        ctx.set_source_rgba(*mix(dark, (0, 0, 0), 0.4), alpha * 0.85)
-        ctx.save(); ctx.translate(Hd[0] + dirx * 0.13 * U, Hd[1] + 0.0 * U); ctx.scale(1, 0.55)
-        ctx.arc(0, 0, 0.045 * U, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        # painted brow + eye (porcelain figurine detail), facing direction
+        ctx.set_source_rgba(*mix(dark, (0, 0, 0), 0.5), alpha * 0.9)
+        ctx.save(); ctx.translate(Hd[0] + dirx * 0.14 * U, Hd[1] + 0.01 * U); ctx.scale(1, 0.6)
+        ctx.arc(0, 0, 0.05 * U, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        ctx.set_line_width(max(2, 0.035 * U))
+        ctx.move_to(Hd[0] + dirx * 0.05 * U, Hd[1] - 0.09 * U); ctx.line_to(Hd[0] + dirx * 0.22 * U, Hd[1] - 0.05 * U)
+        ctx.stroke()
 
-    arm(parts["barm"], back, "barm")
+    arm("barm", back)
     if kick_leg_front:
-        leg(parts["fleg"], back, "fleg")
-        torso()
-        leg(parts["bleg"], core, "bleg")
+        leg("fleg", back); torso(); leg("bleg", core)
     else:
-        leg(parts["bleg"], back, "bleg")
-        torso()
-        leg(parts["fleg"], core, "fleg")
+        leg("bleg", back); torso(); leg("fleg", core)
     head()
-    arm(parts["farm"], core, "farm")
+    arm("farm", core)
