@@ -169,11 +169,16 @@ def endcard(t, layer, draw):
         s = sizes[li] * (0.7 + 0.3 * pop)
         ws = [w for w in words if any(w["text"].startswith(x) for x in ln)]
         txts = [w["text"].upper() for w in ws]
-        widths = [font(s).getlength(x) for x in txts]
-        sp = 0.28 * s
-        lw = sum(widths) + sp * (len(txts) - 1)
+        curs = [w["start"] - 0.03 <= t < w["end"] + 0.05 for w in ws]
+        while True:   # fit the line (including the popped, highlighted word) inside 920 px
+            widths = [font(s * (1.12 if c else 1.0)).getlength(x) for x, c in zip(txts, curs)]
+            sp = 0.28 * s
+            lw = sum(widths) + sp * (len(txts) - 1) + (180 if li == 2 else 0)
+            if lw <= 920: break
+            s -= 3
+        lw -= (180 if li == 2 else 0)
         x = W / 2 - lw / 2
-        if li == 2: x -= 70
+        if li == 2: x -= 80
         for w, tx, wd in zip(ws, txts, widths):
             active = t >= w["start"] - 0.03
             cur = w["start"] - 0.03 <= t < w["end"] + 0.05
