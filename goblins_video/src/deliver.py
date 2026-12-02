@@ -35,12 +35,12 @@ def outlined(d, xy, text, font, fill, stroke=12):
     d.text(xy, text, font=font, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
 
 
-def thumbnail(frame_png):
+def thumbnail(frame_png, y0=290):
     img = Image.open(frame_png).convert('RGB').resize((1080, 1920), Image.LANCZOS).convert('RGBA')
     # darken the top a little so the title pops
     grad = Image.new('L', (1, 1920))
     for y in range(1920):
-        grad.putpixel((0, y), int(150 * max(0, 1 - y / 900)))
+        grad.putpixel((0, y), int(150 * max(0, 1 - abs(y - y0 - 220) / 520)))
     shade = Image.new('RGBA', (1080, 1920), (0, 0, 0, 255))
     shade.putalpha(grad.resize((1080, 1920)))
     img.alpha_composite(shade)
@@ -49,7 +49,7 @@ def thumbnail(frame_png):
     rows = [([('IF ', (255, 255, 255)), ('GOBLINS', CP.YELLOW)], 150),
             ([('ATTACK...', (255, 255, 255))], 150),
             ([('DO ', (255, 255, 255)), ('NOT', CP.YELLOW), (' RUN!', (255, 255, 255))], 165)]
-    y = 290
+    y = y0
     for parts, size in rows:
         font = ImageFont.truetype(CP.FONT, size)
         while sum(d.textlength(p, font=font) for p, _ in parts) > 840:
@@ -124,7 +124,7 @@ if __name__ == '__main__':
     os.makedirs(FINAL, exist_ok=True)
     print('srt', write_srt())
     if len(sys.argv) > 1:
-        print('thumb', thumbnail(sys.argv[1]))
+        print('thumb', thumbnail(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 290))
     if os.path.exists(mp4):
         print(probe(mp4))
         print('sheet', contact_sheet(mp4, os.path.join(BUILD, 'contact_sheet.png')))
