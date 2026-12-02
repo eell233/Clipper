@@ -3,3 +3,4 @@ __pycache__/
 .viral-clipper/
 output/
 .venv/
+kicks_video/build/
