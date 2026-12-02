@@ -245,7 +245,6 @@ def fk(pose, x, ground, U, face=1):
     J = build(pose)
     ref = _ref_cache.get("j") or _ref_cache.setdefault("j", build(STANCE))
     # vertical: lowest point on the ground
-    pts = list(J.values())
     low = max(p[1] + (L["head"] if k == "head" else 0.0) for k, p in J.items())
     oy = -low - pose["lift"] + pose["dy"]
     # horizontal: pin feet (weighted)
@@ -253,7 +252,9 @@ def fk(pose, x, ground, U, face=1):
     ox = pose["dx"]
     if wsum > 1e-3:
         ox += (pose["pf"] * (ref["fank"][0] - J["fank"][0]) + pose["pb"] * (ref["bank"][0] - J["bank"][0])) / wsum
-    return {k: (x + face * (v[0] + ox) * U, ground + (v[1] + oy) * U) for k, v in J.items()}
+    out = {k: (x + face * (v[0] + ox) * U, ground + (v[1] + oy) * U) for k, v in J.items()}
+    out["_face"] = face
+    return out
 
 
 _ref_cache = {}
@@ -269,18 +270,42 @@ PAL = {
 }
 
 
-def _seg(ctx, a, b, w, col, alpha=1.0):
-    ctx.set_source_rgba(*col, alpha)
+def _seg(ctx, a, b, w, col, alpha=1.0, flat=False):
+    if flat or w < 6:
+        ctx.set_source_rgba(*col, alpha)
+    else:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / n, dx / n
+        if ny > 0 or (abs(ny) < 1e-3 and nx > 0): nx, ny = -nx, -ny   # normal toward light (up)
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        g = cairo.LinearGradient(mx + nx * w / 2, my + ny * w / 2, mx - nx * w / 2, my - ny * w / 2)
+        g.add_color_stop_rgba(0.0, *mix(col, (1, 1, 1), 0.10), alpha)
+        g.add_color_stop_rgba(0.22, *mix(col, (1, 1, 1), 0.42), alpha)
+        g.add_color_stop_rgba(0.50, *col, alpha)
+        g.add_color_stop_rgba(1.0, *mix(col, (0, 0, 0), 0.55), alpha)
+        ctx.set_source(g)
     ctx.set_line_width(w)
     ctx.move_to(*a); ctx.line_to(*b); ctx.stroke()
 
 
-def _poly(ctx, pts, w, col, alpha=1.0):
+def _poly(ctx, pts, w, col, alpha=1.0, flat=True):
+    if not flat:
+        for a, b in zip(pts, pts[1:]): _seg(ctx, a, b, w, col, alpha)
+        return
     ctx.set_source_rgba(*col, alpha)
     ctx.set_line_width(w)
     ctx.move_to(*pts[0])
     for p in pts[1:]: ctx.line_to(*p)
     ctx.stroke()
+
+
+def _ball(ctx, c, r, col, alpha=1.0):
+    g = cairo.RadialGradient(c[0] - r * 0.35, c[1] - r * 0.4, r * 0.1, c[0], c[1], r)
+    g.add_color_stop_rgba(0, *mix(col, (1, 1, 1), 0.5), alpha)
+    g.add_color_stop_rgba(0.45, *col, alpha)
+    g.add_color_stop_rgba(1, *mix(col, (0, 0, 0), 0.5), alpha)
+    ctx.set_source(g); ctx.arc(c[0], c[1], r, 0, 2 * math.pi); ctx.fill()
 
 
 def mix(c1, c2, u):
@@ -316,17 +341,16 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         tp = (pts[0][0] + (pts[1][0] - pts[0][0]) * 0.45, pts[0][1] + (pts[1][1] - pts[0][1]) * 0.45)
         _seg(ctx, pts[0], tp, wt * 1.18, mix(col, dark, 0.35), alpha)
         # sheen
-        _seg(ctx, pts[1], pts[2], ws * 0.28, mix(col, light, 0.6), alpha * 0.55)
+        _seg(ctx, pts[1], pts[2], ws * 0.22, mix(col, light, 0.6), alpha * 0.35, flat=True)
 
     def arm(pts, col, name):
         if highlight and name in highlight:
             _poly(ctx, pts, wa + 0.16 * U, hl_col, hl_alpha)
-        _poly(ctx, pts, wa, col, alpha)
-        _seg(ctx, pts[0], pts[1], wa * 0.3, mix(col, light, 0.5), alpha * 0.45)
+        _poly(ctx, pts, wa, col, alpha, flat=False)
+        _seg(ctx, pts[0], pts[1], wa * 0.3, mix(col, light, 0.5), alpha * 0.35, flat=True)
         # glove
         gcol = pal["glove"] if col is core else mix(pal["glove"], dark, 0.5)
-        ctx.set_source_rgba(*gcol, alpha)
-        ctx.arc(pts[2][0], pts[2][1], 0.155 * U, 0, 2 * math.pi); ctx.fill()
+        _ball(ctx, pts[2], 0.155 * U, gcol, alpha)
 
     def torso():
         H, C, N = J["hip"], J["chest"], J["neck"]
@@ -344,7 +368,13 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
             ctx.move_to(*pts[0])
             for p in pts[1:]: ctx.line_to(*p)
             ctx.close_path(); ctx.set_line_width(0.3 * U); ctx.stroke()
-        ctx.set_source_rgba(*core, alpha)
+        sx = 1 if nx * 0 + (-ny) >= 0 else -1
+        g = cairo.LinearGradient(C[0] + nx * 0.3 * U * (1 if ny < 0 else -1), C[1] + ny * 0.3 * U * (1 if ny < 0 else -1),
+                                 C[0] - nx * 0.3 * U * (1 if ny < 0 else -1), C[1] - ny * 0.3 * U * (1 if ny < 0 else -1))
+        g.add_color_stop_rgba(0, *mix(core, (1, 1, 1), 0.35), alpha)
+        g.add_color_stop_rgba(0.45, *core, alpha)
+        g.add_color_stop_rgba(1, *mix(core, (0, 0, 0), 0.5), alpha)
+        ctx.set_source(g)
         ctx.move_to(*pts[0])
         for p in pts[1:]: ctx.line_to(*p)
         ctx.close_path(); ctx.fill_preserve()
@@ -363,11 +393,9 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
             ctx.set_source_rgba(*hl_col, hl_alpha)
             ctx.arc(Hd[0], Hd[1], L["head"] * U + 0.1 * U, 0, 2 * math.pi); ctx.fill()
         _seg(ctx, J["neck"], Hd, 0.17 * U, core, alpha)
-        ctx.set_source_rgba(*core, alpha)
-        ctx.arc(Hd[0], Hd[1], L["head"] * U, 0, 2 * math.pi); ctx.fill()
+        _ball(ctx, Hd, L["head"] * U, core, alpha)
         # face glint (shows facing direction)
-        fx = 1 if J["fknee"][0] >= J["hip"][0] - 1e9 else 1
-        dirx = 1 if (J["chest"][0] - J["hip"][0]) * 0 + (J["ftoe"][0] - J["fank"][0]) >= 0 else -1
+        dirx = J.get("_face", 1)
         ctx.set_source_rgba(*light, alpha * 0.8)
         ctx.arc(Hd[0] + dirx * 0.11 * U, Hd[1] - 0.02 * U, 0.05 * U, 0, 2 * math.pi); ctx.fill()
 
