@@ -7,7 +7,7 @@ from tts import SCRIPT, ORDER
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WJ = json.load(open(os.path.join(HERE, "build", "words.json")))
-FPS = 30
+FPS = 60
 W_, H_ = 1080, 1920
 
 VO = dict(hook=0.10, muay=0.30, k1=0.30, why=0.30, strength=0.30, weak=0.30, loop=0.25)
@@ -426,6 +426,7 @@ def scene_weak():
     S.add("pop", ts - 0.03, tB - 0.05, text="SWEPT!", color=COL["red"], y=515, size=110)
     S.add("meter", 0.2, tB, actor=red, power=0.95, speed=0.55, tf=0.25, panel="full")
     # --- K-1 side
+    S.add("flash", tB, tB + 0.22, color=COL["blue"], a=0.45); S.ev(tB - 0.08, "swoosh")
     S.add("meter", tB, S.dur + 1, actor=blue, power=0.6, speed=0.95, tf=tB + 0.1, panel="full")
     tpw = W("weak", "power")
     blue.play(rig.k1_kick(0.1), lin(tpw - 0.30, 0.75)); gb.play(rig.hit_react(0.35), lin(tpw, 0.45))
@@ -590,9 +591,23 @@ def _chunks():
 
 
 CHUNKS = _chunks()
-for _c in CHUNKS:
-    EVENTS.append(dict(t=_c["t_show"], type="pop"))
+CAPTIONS = False   # bottom-of-screen subtitles removed; pops now mark on-screen text appearing
+for _S in SCENES:
+    for _o in _S.ov:
+        if _o["kind"] in ("pop", "pop2", "ppop", "chip", "callout", "mark") and _o["t0"] >= 0:
+            EVENTS.append(dict(t=_S.t0 + _o["t0"], type="pop"))
 EVENTS.sort(key=lambda e: e["t"])
+
+
+def validate():
+    bad = []
+    for S in SCENES:
+        for A in S.actors:
+            for e in A.track:
+                ts = [t for t, _ in e["sched"]]
+                if any(b < a for a, b in zip(ts, ts[1:])): bad.append((S.name, e["move"].name, e["sched"]))
+                if ts[0] < -0.01 or ts[-1] > S.dur + 0.6: bad.append((S.name, e["move"].name, "out of scene", ts))
+    return bad
 
 
 def scene_at(t):
@@ -606,5 +621,6 @@ if __name__ == "__main__":
     for S in SCENES: print(f"{S.name:9s} {S.t0:6.2f} - {S.t1:6.2f}")
     from collections import Counter
     print(Counter(e["type"] for e in EVENTS))
+    print("schedule problems:", validate())
     print(len(CHUNKS), "chunks; sizes", Counter(len(c["words"]) for c in CHUNKS))
     print([" ".join(w["w"] for w in c["words"]) for c in CHUNKS][:40])

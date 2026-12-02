@@ -53,7 +53,7 @@ def make_bg(kind):
     v = np.sqrt((x - 0.5) ** 2 * 1.6 + (y - 0.5) ** 2)
     base *= (1 - 0.65 * np.clip(v - 0.25, 0, 1))[..., None]
     rng = np.random.default_rng(7)
-    base += rng.normal(0, 0.006, (h, w, 1))  # grain to prevent banding
+    base += rng.normal(0, 0.0035, (h, w, 1))  # fine dither to prevent banding
     img = np.clip(base * 255, 0, 255).astype(np.uint8)
     bgra = np.dstack([img[..., 2], img[..., 1], img[..., 0], np.full((h, w), 255, np.uint8)])
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
@@ -323,9 +323,9 @@ def bloom(frame_ctx, layer, strength=0.95):
     st = small.get_stride()
     arr = np.ndarray((H_ // 4, st // 4, 4), np.uint8, buffer=small.get_data())
     a = arr[:, :W_ // 4].astype(np.float32)
-    b1 = uniform_filter(uniform_filter(a, (7, 7, 1)), (7, 7, 1))
+    b1 = uniform_filter(uniform_filter(a, (5, 5, 1)), (5, 5, 1))
     b2 = uniform_filter(uniform_filter(b1, (21, 21, 1)), (21, 21, 1))
-    out = np.clip(b1 * 0.55 + b2 * 0.75, 0, 255)
+    out = np.clip(b1 * 0.45 + b2 * 0.35, 0, 255)
     arr[:, :W_ // 4] = out.astype(np.uint8)
     small.mark_dirty()
     frame_ctx.save(); frame_ctx.scale(4, 4)
@@ -769,7 +769,7 @@ def render(t, cover=False):
         draw_impacts(lc, t, S, pn)
         ctx.restore(); lc.restore()
     ctx.set_source_surface(layer, 0, 0); ctx.paint()
-    bloom(ctx, layer, 0.6)
+    bloom(ctx, layer, 0.5)
     # ---- UI
     if S.mode == "split":
         for o in S.ov:
@@ -800,7 +800,7 @@ def render(t, cover=False):
         elif k == "ppop": draw_ppop(ctx, o, t, S)
         elif k == "chip": draw_chip(ctx, o, t, S)
         elif k == "stamp": draw_stamp(ctx, o, t, S)
-    if not cover:
+    if not cover and TL.CAPTIONS:
         draw_captions(ctx, t)
     for o in S.ov:
         if o["kind"] == "flash" and not cover: draw_flash(ctx, o, t, S)
@@ -824,13 +824,15 @@ def main(out, start=0, end=None, workers=4):
     import multiprocessing as mp
     end = end or TL.NFRAMES
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W_}x{H_}",
-           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high",
-           "-pix_fmt", "yuv420p", "-x264-params", "keyint=60:min-keyint=30", out]
+           "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int",
+           "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "15", "-profile:v", "high",
+           "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+           "-x264-params", f"keyint={2 * FPS}:min-keyint={FPS}", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with mp.Pool(workers, initializer=init_worker) as pool:
         for k, b in enumerate(pool.imap(frame_bytes, range(start, end), chunksize=4)):
             p.stdin.write(b)
-            if k % 150 == 0: print(f"  frame {start + k}/{end}", flush=True)
+            if k % 600 == 0: print(f"  frame {start + k}/{end}", flush=True)
     p.stdin.close(); p.wait()
 
 

@@ -321,6 +321,8 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
     core, light, dark = pal["core"], pal["light"], pal["dark"]
     back = mix(core, dark, 0.55)
     wt, ws, wa, wf = 0.25 * U, 0.19 * U, 0.165 * U, 0.12 * U
+    OL = mix(core, (0.0, 0.0, 0.02), 0.84)     # crisp dark ink outline
+    ow = max(3.0, 0.06 * U)
 
     parts = {
         "fleg": [J["hip"], J["fknee"], J["fank"], J["ftoe"]],
@@ -334,18 +336,22 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
             hw = 0.16 * U
             sel = pts if name in highlight else (pts[1:3] if (name + "_shin") in highlight else pts[2:4])
             _poly(ctx, sel, (wt if name in highlight else ws) + hw, hl_col, hl_alpha)
+        tp = (pts[0][0] + (pts[1][0] - pts[0][0]) * 0.45, pts[0][1] + (pts[1][1] - pts[0][1]) * 0.45)
+        for a_, b_, w_ in ((pts[0], pts[1], wt), (pts[1], pts[2], ws), (pts[2], pts[3], wf), (pts[0], tp, wt * 1.18)):
+            _seg(ctx, a_, b_, w_ + ow, OL, alpha, flat=True)
         _seg(ctx, pts[0], pts[1], wt, col, alpha)
         _seg(ctx, pts[1], pts[2], ws, col, alpha)
         _seg(ctx, pts[2], pts[3], wf, col, alpha)
         # trunks on upper thigh
-        tp = (pts[0][0] + (pts[1][0] - pts[0][0]) * 0.45, pts[0][1] + (pts[1][1] - pts[0][1]) * 0.45)
         _seg(ctx, pts[0], tp, wt * 1.18, mix(col, dark, 0.35), alpha)
         # sheen
-        _seg(ctx, pts[1], pts[2], ws * 0.22, mix(col, light, 0.6), alpha * 0.35, flat=True)
+        _seg(ctx, pts[1], pts[2], ws * 0.16, mix(col, light, 0.7), alpha * 0.55, flat=True)
 
     def arm(pts, col, name):
         if highlight and name in highlight:
             _poly(ctx, pts, wa + 0.16 * U, hl_col, hl_alpha)
+        _poly(ctx, pts, wa + ow, OL, alpha)
+        ctx.set_source_rgba(*OL, alpha); ctx.arc(pts[2][0], pts[2][1], 0.155 * U + ow / 2, 0, 2 * math.pi); ctx.fill()
         _poly(ctx, pts, wa, col, alpha, flat=False)
         _seg(ctx, pts[0], pts[1], wa * 0.3, mix(col, light, 0.5), alpha * 0.35, flat=True)
         # glove
@@ -374,6 +380,9 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         g.add_color_stop_rgba(0, *mix(core, (1, 1, 1), 0.35), alpha)
         g.add_color_stop_rgba(0.45, *core, alpha)
         g.add_color_stop_rgba(1, *mix(core, (0, 0, 0), 0.5), alpha)
+        ctx.move_to(*pts[0])
+        for p in pts[1:]: ctx.line_to(*p)
+        ctx.close_path(); ctx.set_source_rgba(*OL, alpha); ctx.set_line_width(0.1 * U + ow); ctx.stroke()
         ctx.set_source(g)
         ctx.move_to(*pts[0])
         for p in pts[1:]: ctx.line_to(*p)
@@ -392,6 +401,8 @@ def draw_fighter(ctx, J, U, palname, alpha=1.0, kick_leg_front=False, highlight=
         if highlight and "head" in highlight:
             ctx.set_source_rgba(*hl_col, hl_alpha)
             ctx.arc(Hd[0], Hd[1], L["head"] * U + 0.1 * U, 0, 2 * math.pi); ctx.fill()
+        _seg(ctx, J["neck"], Hd, 0.17 * U + ow, OL, alpha, flat=True)
+        ctx.set_source_rgba(*OL, alpha); ctx.arc(Hd[0], Hd[1], L["head"] * U + ow / 2, 0, 2 * math.pi); ctx.fill()
         _seg(ctx, J["neck"], Hd, 0.17 * U, core, alpha)
         _ball(ctx, Hd, L["head"] * U, core, alpha)
         # face glint (shows facing direction)

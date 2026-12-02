@@ -9,9 +9,9 @@ from piper import PiperVoice, SynthesisConfig
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build")
-VOICE = os.environ.get("KV_VOICE", "/home/user/voices/en_US-ryan-high.onnx")
-PITCH = float(os.environ.get("KV_PITCH", "0.866"))   # ~ -2.5 semitones, deeper coach tone
-LENGTH_SCALE = float(os.environ.get("KV_LEN", "1.0"))
+VOICE = os.environ.get("KV_VOICE", "/home/user/voices/en_US-kusal-medium.onnx")
+PITCH = float(os.environ.get("KV_PITCH", "1.0"))     # 1.0 = natural pitch (no shifting artifacts)
+LENGTH_SCALE = float(os.environ.get("KV_LEN", "1.08"))  # slightly unhurried, smoother delivery
 SR_OUT = 48000
 
 # Scene scripts (verbatim from the brief). Each entry: list of sentences.
@@ -136,8 +136,10 @@ def main():
         out = os.path.join(BUILD, f"voice_{scene}.wav")
         # deeper voice: rubberband pitch shift w/ preserved formants (duration unchanged),
         # gentle low-shelf warmth and de-harsh
-        af = (f"aresample={SR_OUT},rubberband=pitch={PITCH}:formant=preserved:pitchq=quality,"
-              "bass=g=3:f=140,equalizer=f=3500:t=q:w=1.2:g=-1.5,highpass=f=60")
+        # smooth narrator chain: warmth, gentle presence dip, de-ess, soft compression
+        shift = f"rubberband=pitch={PITCH}:formant=preserved:pitchq=quality," if abs(PITCH - 1) > 1e-3 else ""
+        af = (f"aresample={SR_OUT},{shift}highpass=f=70,bass=g=2.5:f=160,equalizer=f=3200:t=q:w=1.4:g=-1.5,"
+              "deesser=i=0.35,acompressor=threshold=0.125:ratio=2.5:attack=8:release=140:makeup=1.6")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", af,
                         "-ar", str(SR_OUT), "-ac", "1", out], check=True)
         dur = len(audio) / sr
