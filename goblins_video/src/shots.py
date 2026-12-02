@@ -169,8 +169,8 @@ def reset_all():
     for h in W['gate']:
         h.rotation_euler = (0, 0, 0)
     W['bell'].rotation_euler = (0, 0, 0)
-    for p in W['ghill_halves']:
-        p.rotation_euler = (0, 0, 0)
+    for s_, p in zip((1, -1), W['ghill_halves']):
+        p.rotation_euler = (0, 0, 0); p.location = (s_ * 7.0, 0, 0)
     W['party'].location = (0, -600, 0)
     for p, b in zip(W['pickets'], W['picket_base']):
         p.location = b[:3]; p.rotation_euler = b[3:]
@@ -360,7 +360,7 @@ def shot_heads_pop(t, T, S):
         g.set('armR', rot=(-120, 0, 10)); g.set('armL', rot=(-20, 0, -30))
         g.look(0, -0.3)
     cz = zground(0, 22.4) + 0.75
-    cam((0.15, 22.4 + 0.25 * t, cz), (0.0, 26.6, 3.3), 24, shake=0.02, t=t)
+    cam((0.15, 22.4 + 0.25 * t, cz), (0.0, 26.6, 2.95), 24, shake=0.02, t=t)
 
 
 def shot_tower_bell(t, T, S):
@@ -558,8 +558,10 @@ def shot_climb_deadpan(t, T, S):
             g.expr('cheer')
         else:
             v = u - 0.55
-            y = 8.6 - 5.0 * v
-            g.place(x1, y, 0, 0)
+            y = max(5.8, 8.6 - 5.0 * v)
+            side = -1 if x1 < 0.6 else 1
+            xr = x1 + side * max(0.0, (8.6 - 5.0 * v) - 5.8) * -1.6
+            g.place(xr, y, 0, 0 if y > 5.8 else -90 * side)
             g.run(t + i * 0.1, 3.3, 1.0)
             g.expr('shout', mouth_mul=0.8 + 0.3 * math.sin(t * 25 + i))
     f = C['farmer']
@@ -660,7 +662,7 @@ def shot_tv_wide(t, T, S):
 
 def shot_tv_close(t, T, S):
     tv_room(t)
-    cam((OX - 0.45 - 0.03 * t, -0.55 + 0.18 * t, 1.78), (OX - 0.6, 1.51, 1.74), 32, t=t)
+    cam((OX - 0.5 - 0.03 * t, -1.45 + 0.15 * t, 1.78), (OX - 0.6, 1.51, 1.74), 32, t=t)
 
 
 def shot_tvfeed(t, T, S):
@@ -728,7 +730,8 @@ def shot_stomp(t, T, S):
 def ghill_open(amount, t):
     for s, p in zip((1, -1), W['ghill_halves']):
         jitter = 1.5 * math.sin(t * 40 + s) * (1 if 0 < amount < 1 else 0)
-        p.rotation_euler = (0, R(s * (40 * amount + jitter)), 0)
+        p.location = (s * (7.0 + 6.0 * amount), 0, 0)
+        p.rotation_euler = (0, R(s * (12 * amount + jitter)), 0)
 
 
 def shot_hill_opens(t, T, S):
@@ -827,8 +830,8 @@ def shot_kick(t, T, S):
         motion_lines(Vector((gx + 3, gy - 3, 2.5)), (0.6, 1, 0.6), t, n=6, length=3.0, spread=1.6, thick=0.12)
     tilt = smooth(seg(t, tk, tk + 0.9))
     sh = impact_shake(t, (tk,), 0.25, 6)
-    cam((9.0 - 2 * tilt, 7.5, 3.0 + 2 * tilt), Vector((-6.0, 20.0, 5.5)).lerp(Vector((-2.0, 32.0, 15.0)), tilt),
-        lerp(22, 26, tilt), shake=sh, t=t)
+    cam((11.0 - 1 * tilt, 4.5, 3.5 + 1.5 * tilt), Vector((-6.0, 20.0, 6.0)).lerp(Vector((-4.0, 26.0, 11.0)), tilt),
+        20, shake=sh, t=t)
 
 
 def whip_window():
@@ -896,7 +899,7 @@ def shot_king_attitude(t, T, S):
     if t < tH:
         k.expr('smug')
         k.look(0, 0.7)
-        cam((0.25, ky - 1.25, head_top + 0.12), (0.05, ky, head_top + 0.05), 48, t=t, dof=True, fstop=2.8)
+        cam((0.3, ky - 2.1, head_top + 0.05), (0.05, ky, head_top - 0.15), 40, t=t, dof=True, fstop=3.5)
     else:
         u = t - tH
         puff = ease_out_back(seg(u, 0, 0.25), 2.5)
@@ -932,7 +935,7 @@ def shot_grandma(t, T, S):
     if abs(t - tT) < 0.3 and t > tT:
         burst_stars((gx - 0.12, gy - 0.9, 0.95), t, tT, n=4, r=0.25, size=0.08, kind='spark', seed=2)
     k = smooth(seg(t, tG + 0.3, tT - 0.15))
-    p0, t0 = Vector((gx - 0.05, gy - 0.92, 1.36)), Vector((gx, gy, 1.33))
+    p0, t0 = Vector((gx - 0.05, gy - 1.55, 1.36)), Vector((gx, gy, 1.3))
     p1, t1 = Vector((gx + 0.55, gy - 2.85, 1.25)), Vector((gx, gy - 0.4, 1.0))
     cam(p0.lerp(p1, k) + Vector((0, 0.04 * t, 0)), t0.lerp(t1, k), lerp(44, 32, k), dof=True, fstop=lerp(2.0, 4.0, k))
 
@@ -1082,7 +1085,7 @@ def shot_party_night(t, T, S):
            (0.6 + 0.3 * math.sin(t * 5 + i)) * rnd.uniform(0.8, 1.6), spin=0.3)
     a = R(-18 + 18 * t / T)
     ctr = Vector((0, -3.0, 1.6))
-    pos = ctr + Vector((math.sin(a) * 7.0, -math.cos(a) * 7.0, 3.4))
+    pos = ctr + Vector((math.sin(a) * 7.5, -math.cos(a) * 7.5, 4.6))
     cam(pos, ctr + Vector((0, 1.0, 0.6)), 22, t=t)
 
 
@@ -1121,12 +1124,14 @@ def shot_drums_forest(t, T, S):
         on = seg(t, 0.15 + j * 0.16, 0.25 + j * 0.16)
         x = -9 + j * 2.6 + (0.6 if j % 2 else 0)
         z = 0.9 + 0.5 * ((j * 7) % 3) / 2
-        y = 33.2
+        x = x * 0.55
+        y = 31.0
+        z = z + 0.4
         blink = 0.2 if (t * 3 + j * 0.37) % 1.0 < 0.06 else 1.0
-        for s in (-0.17, 0.17):
-            fx('eye', (x + s, y, z), 1.0, face=False, aspect=(0.17 * on, 0.05, 0.09 * on * blink), rot=(0, 0, 0))
+        for s in (-0.26, 0.26):
+            fx('eye', (x + s, y, z), 1.0, face=False, aspect=(0.3 * on, 0.05, 0.16 * on * blink), rot=(0, R(-12 * s / 0.26), 0))
     sh = impact_shake(t, beats, 0.04, 10)
-    cam((0.4, 24.0 + 0.6 * t, zground(0.4, 24) + 1.5), (0.0, 32.0, 1.8), 28, shake=sh, t=t)
+    cam((0.4, 24.0 + 0.6 * t, zground(0.4, 24) + 1.2), (0.0, 31.0, 1.4), 32, shake=sh, t=t)
 
 
 SHOT_FUNCS = {n[len('shot_'):]: f for n, f in globals().items() if n.startswith('shot_')}

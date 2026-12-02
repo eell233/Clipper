@@ -114,6 +114,8 @@ def build_world():
     for i, x in enumerate((-15, -11, -7, 7, 11, 15)):
         t = tree(x + rnd.uniform(-0.6, 0.6), 30.5 + rnd.uniform(-1, 1), i % 2, 1.5, rnd)
         W['drum_trees'].append(t)
+    for i in range(9):  # dense dark undergrowth where the goblin eyes glow
+        obj('ico1', (3.2, 2.0, 2.6), (-8 + i * 2.0, 31.8 + (i % 2) * 0.5, 0.9), m=mat('#14401c', 0.95))
     # ---------------------------------------------------------------- fence + gate (north side y=10)
     wood = mat('#b07a3e')
     wood2 = mat('#9a6631')

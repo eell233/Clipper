@@ -22,7 +22,7 @@ CAP_MAXW = 840
 
 # ============================================================================ captions
 @functools.lru_cache(maxsize=None)
-def caption_image(words, hi, size=108):
+def caption_image(words, hi, size=118):
     """RGBA image of one caption chunk (white, thick black outline, soft shadow, yellow emphasis)."""
     words = list(words)
     while True:
