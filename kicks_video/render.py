@@ -766,7 +766,7 @@ def render(t, cover=False):
             parts, ha = highlights_for(S, A, lt)
             rig.draw_fighter(lc, J_by_actor[id(A)], A.U, A.pal, kick_leg_front=kick_front(A, lt),
                              highlight=parts or None, hl_alpha=ha)
-        draw_impacts(lc, lt, S, pn)
+        draw_impacts(lc, t, S, pn)
         ctx.restore(); lc.restore()
     ctx.set_source_surface(layer, 0, 0); ctx.paint()
     bloom(ctx, layer, 0.6)
