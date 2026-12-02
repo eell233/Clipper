@@ -38,6 +38,29 @@ SUGAR = E.mesh(*geo.merge(*[geo.box(c, (s, s, s)) for c, s in [((0.0, 0.0, 0.0),
                                                                ((-0.18, -0.05, 0.06), 0.13), ((0.08, 0.1, -0.08), 0.1)]]))
 BLADE = E.mesh(*geo.box((0, 0, 0), (4.9, 2.3, 0.012)))
 N_NEU = NEU["n"]
+# ---- blocky / voxel assets
+E.sky = 1.0
+V_BRAIN = E.voxels(*geo.brain_voxels(NEU))
+V_CT1 = E.voxels(*geo.ct1_voxels(CT))
+_gv, _av = geo.globe_voxels()
+V_GLOBE = E.voxels(*_gv); V_ARCS = E.voxels(*_av)
+V_HUMAN = E.voxels(*geo.human_voxels())
+V_SEED = E.voxels(*geo.seed_voxels())
+V_CONF = E.voxels(*geo.confetti(1, 420, (16, 14, 16)))
+V_CONF_NEAR = E.voxels(*geo.confetti(2, 60, (4.5, 3.5, 4.5)))
+FLYB = {k: E.mesh(*v) for k, v in geo.fly_blocky_parts().items()}
+_pb, _ = geo.proboscis_blocky(0.0)
+PROBB = E.mesh(*_pb)
+BASE = E.mesh(*geo.box((0, -0.05, 0), (16, 0.1, 16)))
+_sb = geo.voxelize_lines(geo.np.array(_cube_edges_np := [((x0, y0, z0), (x1, y1, z1)) for (x0, y0, z0, x1, y1, z1) in [
+    (-2.4, -1.1, -0.8, 2.4, -1.1, -0.8), (-2.4, 1.1, -0.8, 2.4, 1.1, -0.8), (-2.4, -1.1, 0.8, 2.4, -1.1, 0.8), (-2.4, 1.1, 0.8, 2.4, 1.1, 0.8),
+    (-2.4, -1.1, -0.8, -2.4, 1.1, -0.8), (2.4, -1.1, -0.8, 2.4, 1.1, -0.8), (-2.4, -1.1, 0.8, -2.4, 1.1, 0.8), (2.4, -1.1, 0.8, 2.4, 1.1, 0.8),
+    (-2.4, -1.1, -0.8, -2.4, -1.1, 0.8), (2.4, -1.1, -0.8, 2.4, -1.1, 0.8), (-2.4, 1.1, -0.8, -2.4, 1.1, 0.8), (2.4, 1.1, -0.8, 2.4, 1.1, 0.8)]],
+    np.float32), np.tile([0.2, 0.85, 1.0], (12, 1)).astype(np.float32),
+    np.tile(np.array([[0, 0, -1, 0], [0, 1, -1, 0]], np.float32), (12, 1, 1)), 0.1, emit=0.8)
+V_SIMBOX = E.voxels(*_sb)
+_z = np.zeros((40, 3), np.float32)
+V_PULSE = E.voxels(_z, np.ones((40, 3), np.float32), np.zeros((40, 4), np.float32), np.zeros((40, 4), np.float32))
 
 
 def _grid(n=13, ext=6.0, y=0.0):
@@ -71,8 +94,9 @@ cube = _cube_edges((-2.4, -1.1, -0.8), (2.4, 1.1, 0.8))
 catt = np.zeros((12, 2, 4), np.float32); catt[..., 3] = 0.5; catt[:, 1, 1] = 1
 L_SIMBOX = E.lines(cube, np.tile(geo.CYAN * 0.5, (12, 1)).astype(np.float32), catt)
 
-BODY = dict(base=(0.16, 0.095, 0.045), spec=0.35, rough=0.45, rim=(0.05, 0.28, 0.6))
-EYE = dict(base=(0.62, 0.04, 0.03), spec=1.3, rough=0.05, rim=(1.0, 0.3, 0.25), mode=1)
+BODY = dict(base=(0.78, 0.5, 0.2), spec=0.35, rough=0.5, rim=(0.1, 0.12, 0.18))
+DARK = dict(base=(0.32, 0.2, 0.12), spec=0.3, rough=0.5, rim=(0.08, 0.1, 0.15))
+EYE = dict(base=(0.95, 0.12, 0.1), spec=0.6, rough=0.25, rim=(0.5, 0.1, 0.05), mode=6)
 BRAIN_IN_HEAD = translate(*(geo.HEAD_C + np.array([0, 0.0, -0.03]))) @ scale(0.2)
 
 
@@ -107,51 +131,49 @@ def waves_at(t):
 def draw_brain(model=None, grow=10.0, stagger=0.0, gain=1.0, syn=1.0, shell=0.35, t=0.0, waves=None,
                pulse=(0, 0, 0, 0), dim=1.0, wscale=1.0, idrange=(-1e9, 1e9), syn_grow=None):
     m = np.eye(4, dtype=np.float32) if model is None else model
-    if shell > 0:
-        for s in SHELL:
-            E.draw_mesh(s, model=m, base=(0, 0, 0), rim=tuple(np.array([0.25, 0.3, 0.9]) * shell), xray=1.0,
-                        alpha=1.0, additive=True, spec=0.0)
-    E.draw_lines(L_BRAIN, model=m, grow=grow, stagger=stagger, gain=gain * 0.32, wscale=wscale, pulse=pulse, dim=dim,
-                 idrange=idrange)
-    if syn > 0:
-        E.draw_points(P_SYN, model=m, gain=syn * 0.45, waves=waves if waves is not None else waves_at(t), wavespeed=2.2,
-                      grow=grow if syn_grow is None else syn_grow, pulse=pulse, dim=dim, twinkle=0.5)
+    E.draw_voxels(V_BRAIN, model=m, grow=grow, stagger=stagger, gain=min(1.6, 0.4 + 0.5 * gain), pulse=pulse,
+                  waves=waves if waves is not None else waves_at(t), dim=dim, idrange=idrange)
 
 
 def draw_fly(model, xray=0.0, prob=0.0, brain_gain=0.0, t=0.0, eye_xray=None, brain_kw=None, wings=True, legs=True):
-    pm, tip = geo.proboscis(prob)
-    E.update_mesh(PROB, *pm)
-    for k in ("thorax", "legs", "antennae"):
-        if k == "legs" and not legs: continue
-        E.draw_mesh(FLY[k], model=model, **BODY)
-    E.draw_mesh(FLY["abdomen"], model=model, mode=2, **BODY)
-    E.draw_mesh(PROB, model=model, base=(0.12, 0.07, 0.04), spec=0.6, rough=0.3, rim=(1.0, 0.4, 0.8))
+    pm, tip = geo.proboscis_blocky(prob)
+    E.update_mesh(PROBB, *pm)
+    E.draw_mesh(FLYB["thorax"], model=model, **BODY)
+    E.draw_mesh(FLYB["abd_light"], model=model, **BODY)
+    E.draw_mesh(FLYB["abd_dark"], model=model, **DARK)
+    if legs: E.draw_mesh(FLYB["legs"], model=model, **DARK)
+    E.draw_mesh(FLYB["antennae"], model=model, **DARK)
+    E.draw_mesh(PROBB, model=model, **DARK)
     if brain_gain > 0:
-        kw = dict(gain=brain_gain, syn=brain_gain * 1.2, shell=0.0, t=t, wscale=0.35)
-        if brain_kw: kw.update(brain_kw)
+        kw = dict(gain=brain_gain * 1.5, t=t)
+        if brain_kw: kw.update({k: v for k, v in brain_kw.items() if k in ("pulse", "waves", "dim")})
         draw_brain(model=model @ BRAIN_IN_HEAD, **kw)
-    ex = xray * 0.75 if eye_xray is None else eye_xray
-    E.draw_mesh(FLY["eyes"], model=model, xray=ex, **EYE)
-    E.draw_mesh(FLY["head"], model=model, xray=xray, **BODY)
+    ex = xray * 0.8 if eye_xray is None else eye_xray
+    E.draw_mesh(FLYB["eyes"], model=model, xray=ex, **EYE)
+    E.draw_mesh(FLYB["head"], model=model, xray=xray, **BODY)
     if wings:
-        E.draw_mesh(FLY["wings"], model=model, mode=3, rim=(0.4, 0.8, 1.0), alpha=0.9)
+        E.draw_mesh(FLYB["wings"], model=model, base=(0.75, 0.9, 1.0), emit=(0.05, 0.08, 0.1), alpha=0.45, spec=0.8, rough=0.2)
     return tip
 
 
 def sparkles(gain=0.6, near=True):
-    E.draw_points(SPARK, gain=gain, twinkle=1.0)
-    if near: E.draw_points(SPARK_NEAR, gain=gain * 0.8, twinkle=1.0)
+    E.draw_voxels(V_CONF, gain=1.0)
+    if near: E.draw_voxels(V_CONF_NEAR, gain=1.0)
+
+
+def baseplate(y=0.0, color=(0.36, 0.7, 0.32)):
+    E.draw_mesh(BASE, model=translate(0, y, 0), base=color, mode=7, spec=0.2, rough=0.6, rim=(0.05, 0.08, 0.05))
 
 
 BG = {
-    "hook": ((0.06, 0.02, 0.10), (0.0, 0.05, 0.09)),
-    "scale": ((0.03, 0.03, 0.10), (0.08, 0.0, 0.08)),
-    "slicing": ((0.0, 0.05, 0.09), (0.06, 0.0, 0.09)),
-    "tracing": ((0.04, 0.02, 0.11), (0.0, 0.06, 0.07)),
-    "connectome": ((0.07, 0.02, 0.10), (0.0, 0.04, 0.10)),
-    "compare": ((0.02, 0.03, 0.09), (0.07, 0.03, 0.0)),
-    "simulation": ((0.05, 0.02, 0.09), (0.0, 0.06, 0.06)),
-    "outro": ((0.06, 0.01, 0.09), (0.0, 0.03, 0.10)),
+    "hook": ((0.12, 0.42, 0.92), (0.55, 0.8, 1.0)),
+    "scale": ((0.14, 0.35, 0.88), (0.55, 0.75, 1.0)),
+    "slicing": ((0.1, 0.42, 0.8), (0.5, 0.82, 0.95)),
+    "tracing": ((0.18, 0.3, 0.85), (0.6, 0.72, 1.0)),
+    "connectome": ((0.2, 0.22, 0.75), (0.7, 0.6, 0.98)),
+    "compare": ((0.12, 0.42, 0.92), (0.55, 0.8, 1.0)),
+    "simulation": ((0.1, 0.45, 0.85), (0.5, 0.85, 1.0)),
+    "outro": ((0.25, 0.18, 0.68), (0.98, 0.6, 0.62)),
 }
 
 
@@ -163,6 +185,7 @@ def s_hook(t, si, lt, sd, st):
         eye = orbit(tgt, lerp(10.5, 3.0, k), lerp(0.55, 0.5, k), lerp(0.5, 0.22, k))
         E.begin(eye, tgt, fov=40, aperture=0.7, time=t, bg=BG["hook"])
         sparkles()
+        baseplate(-1.42)
         draw_fly(np.eye(4, dtype=np.float32), t=t)
         return [], 1.0
     k = ease_out(lt / sd)
@@ -186,7 +209,7 @@ def s_scale(t, si, lt, sd, st):
         bm = translate(0.0, 1.45, 0.25) @ rot_y(0.5 * t) @ scale(0.27)
         draw_brain(model=bm, gain=1.6, syn=1.8, shell=0.7, t=t, wscale=0.5)
         sm = translate(0.05, 0.05, -0.3) @ rot_y(-0.4 + 0.25 * t) @ rot_z(0.3) @ scale(0.85)
-        E.draw_mesh(SEED, model=sm, base=(0.10, 0.11, 0.16), spec=0.5, rough=0.4, rim=(0.3, 0.4, 0.9), mode=4)
+        E.draw_voxels(V_SEED, model=sm)
         a = ease(win(lt, 0.3, 0.7))
         pb, ps = project((0.0, 1.85, 0.25)), project((0.05, -0.75, -0.3))
         labels = [lambda d, l, pb=pb, a=a: ov.label(d, W / 2, max(330, pb[1] - 10), "FLY BRAIN", 58, ov.CYAN, a),
@@ -292,12 +315,12 @@ def s_tracing(t, si, lt, sd, st):
         return [], 1.0
     if si == 1:
         k = lt / sd
-        eye = orbit((0, 0, 0), lerp(9.5, 12.5, ease(k)), lerp(0.4, 1.0, k), lerp(0.35, 0.25, k))
+        eye = orbit((0, 0, 0), lerp(12.0, 15.5, ease(k)), lerp(0.4, 1.0, k), lerp(0.35, 0.25, k))
         E.begin(eye, (0, 0, 0), fov=40, aperture=0.4, time=t, bg=BG["tracing"])
         sparkles(near=False)
-        gm = rot_y(0.25 * t)
-        E.draw_points(P_GLOBE, model=gm, gain=1.0, twinkle=0.3)
-        E.draw_lines(L_ARCS, model=gm, grow=float(lerp(0.0, 1.05, ease(win(lt, 0.0, sd * 0.85)))), stagger=0.5, gain=1.4)
+        gm = rot_y(0.25 * t) @ scale(0.72)
+        E.draw_voxels(V_GLOBE, model=gm)
+        E.draw_voxels(V_ARCS, model=gm, grow=float(lerp(0.0, 1.05, ease(win(lt, 0.0, sd * 0.85)))), stagger=0.5, pop=40)
         draw_brain(model=scale((1, 1, 1.25)), grow=1.0, gain=1.2, syn=1.4, shell=0.3, t=t)
         return [], 1.0
     k = lt / sd
@@ -327,8 +350,8 @@ def s_connectome(t, si, lt, sd, st):
         return labels, 1.0
     if si == 1:  # fly-through
         k = lt / sd
-        eye = lerp((-3.0, 0.25, 1.1), (1.2, -0.05, 0.25), ease(k))
-        tgt = eye + np.array([1.0, -0.08, -0.35])
+        eye = lerp((-3.2, 0.6, 2.5), (2.6, 0.1, 2.3), ease(k))
+        tgt = np.array([eye[0] * 0.55, 0.0, 0.0])
         E.begin(eye, tgt, fov=50, aperture=1.3, focus=0.9, time=t, bg=BG["connectome"])
         sparkles(near=False)
         draw_brain(gain=0.9, syn=0.8, shell=0.2, t=t)
@@ -362,23 +385,23 @@ def s_compare(t, si, lt, sd, st):
         tgt = (0.2, 2.9, 0); eye = orbit(tgt, lerp(13.5, 12.0, ease(k)), lerp(-0.85, -0.45, k), lerp(0.16, 0.24, k))
     E.begin(eye, tgt, fov=42, aperture=0.5, time=t, bg=BG["compare"])
     sparkles()
-    E.draw_lines(GRID, gain=0.6)
+    baseplate(0.0)
     segs, cols, atts = [], [], []
     for i in range(3):
         if hs[i] <= 0.001: continue
         x, h, c = BAR_X[i], hs[i], BAR_C[i]
-        E.draw_mesh(BOX, model=translate(x, 0, 0) @ scale((1.1, h, 1.1)), base=tuple(c * 0.2), emit=tuple(c * 0.12),
-                    rim=tuple(c * 0.6), spec=0.6, rough=0.25)
+        E.draw_mesh(BOX, model=translate(x, 0, 0) @ scale((1.1, h, 1.1)), base=tuple(np.clip(c * 0.9, 0, 1)),
+                    emit=tuple(c * 0.05), rim=(0.05, 0.05, 0.08), spec=0.4, rough=0.35, mode=7)
         e = _cube_edges((x - 0.56, 0, -0.56), (x + 0.56, h, 0.56))
         segs.append(e); cols.append(np.tile(c * 1.6, (12, 1)))
         a = np.zeros((12, 2, 4)); a[..., 3] = 1.2; a[:, 1, 1] = 1; atts.append(a)
     if segs:
         E.update_lines(L_BAR, np.vstack(segs).astype(np.float32), np.vstack(cols).astype(np.float32), np.vstack(atts).astype(np.float32))
-        E.draw_lines(L_BAR, gain=1.0)
+        pass
     # icons on top of bars
     if hs[0] > 0:
         E.draw_mesh(WORM, model=translate(BAR_X[0], hs[0] + 0.25, 0) @ rot_y(t * 1.5) @ rot_x(0.3 * np.sin(t * 4)),
-                    base=(0.6, 0.3, 0.4), emit=(0.5, 0.15, 0.3), rim=(1.0, 0.4, 0.8))
+                    base=(1.0, 0.55, 0.65), emit=(0.1, 0.03, 0.05), rim=(0.1, 0.05, 0.05))
     if hs[1] > 0:
         draw_brain(model=translate(BAR_X[1], hs[1] + 0.45, 0) @ rot_y(t * 0.6) @ scale(0.32), gain=1.4, syn=1.5,
                    shell=0.0, t=t, idrange=(0, N_NEU * 0.18), wscale=0.6)
@@ -421,8 +444,8 @@ def s_simulation(t, si, lt, sd, st):
         eye = orbit((0, 0, 0), lerp(7.0, 6.0, k), lerp(-0.8, -0.2, k), lerp(0.42, 0.3, k))
         E.begin(eye, (0, -0.2, 0), fov=40, aperture=0.6, time=t, bg=BG["simulation"])
         sparkles()
-        E.draw_lines(GRID_SIM, gain=0.7)
-        E.draw_lines(L_SIMBOX, gain=0.6 + 0.2 * np.sin(t * 6))
+        baseplate(-1.25, (0.45, 0.47, 0.55))
+        E.draw_voxels(V_SIMBOX, gain=0.8 + 0.4 * np.sin(t * 6))
         draw_brain(gain=1.3, syn=2.4, shell=0.4, t=t)
         return [], 1.0
     prob = ease_out(win(t, *PROBOSCIS))
@@ -440,7 +463,7 @@ def s_simulation(t, si, lt, sd, st):
     fm = np.eye(4, dtype=np.float32)
     # sugar crystals in front of the mouth
     E.draw_mesh(SUGAR, model=translate(*(geo.HEAD_C + np.array([0, -1.0, 0.75]))) @ rot_y(0.4),
-                base=(0.32, 0.33, 0.38), emit=(0.02, 0.02, 0.03), rim=(0.3, 0.5, 0.9), spec=0.8, rough=0.1, mode=5)
+                base=(0.95, 0.95, 1.0), emit=(0.05, 0.05, 0.06), rim=(0.1, 0.1, 0.15), spec=0.8, rough=0.15, mode=5)
     tip = draw_fly(fm, xray=0.85, prob=prob, brain_gain=0.55, t=t,
                    brain_kw=dict(pulse=(*pb, on), waves=[], syn=0.3), wings=True, legs=False, eye_xray=0.9)
     # pulse sprite + trail (world coords)
@@ -450,10 +473,11 @@ def s_simulation(t, si, lt, sd, st):
         pw.append((BRAIN_IN_HEAD @ np.array([*q, 1.0]))[:3])
     pw = np.array(pw, np.float32)
     cols = np.tile(np.array([1.0, 0.9, 0.5], np.float32), (40, 1))
-    att = np.stack([np.linspace(12, 2, 40), np.zeros(40), np.zeros(40), np.zeros(40)], 1).astype(np.float32)
+    A = np.zeros((40, 4), np.float32); A[:, 3] = np.linspace(0.07, 0.02, 40)
+    B = np.zeros((40, 4), np.float32); B[:, 2] = 2.5
     if on > 0:
-        E.update_points(P_PULSE, pw, cols, att)
-        E.draw_points(P_PULSE, gain=2.5, twinkle=0.0)
+        E.update_voxels(V_PULSE, pw, cols, A, B)
+        E.draw_voxels(V_PULSE)
     flash = 0.0
     if t > PROBOSCIS[0]:
         flash = 0.0
@@ -469,20 +493,18 @@ def s_outro(t, si, lt, sd, st):
         E.begin(eye, tgt, fov=40, aperture=0.5, time=t, bg=BG["outro"])
         sparkles()
         hm = scale(1 / 0.2) @ translate(*(-(geo.HEAD_C + np.array([0, 0.0, -0.03]))))
-        draw_brain(gain=0.3, syn=0.15, shell=0.2, t=t, dim=0.5)
-        E.draw_lines(L_CT1, grow=g, gain=1.0, hl=1.0)
-        E.draw_points(P_CT1, gain=0.7, grow=10, hl=g, twinkle=1.0)
-        E.draw_mesh(FLY["eyes"], model=hm, xray=1.0, **dict(EYE, rim=(0.5, 0.1, 0.08), base=(0.25, 0.02, 0.02)))
-        E.draw_mesh(FLY["head"], model=hm, xray=1.0, **dict(BODY, rim=(0.1, 0.5, 1.0)))
+        draw_brain(gain=0.3, syn=0.15, shell=0.2, t=t, dim=0.22)
+        E.draw_voxels(V_CT1, grow=g, stagger=0.0, gain=1.0, pop=40)
+        E.draw_mesh(FLYB["eyes"], model=hm, xray=1.0, **dict(EYE, base=(0.95, 0.15, 0.12)))
+        E.draw_mesh(FLYB["head"], model=hm, xray=1.0, **BODY)
         return [], 1.0
     if si == 1:  # orbit the two giant neurons
         tgt = (0, 0, 0)
         eye = orbit(tgt, lerp(9.0, 7.5, k), lerp(-0.6, 0.6, k), lerp(0.35, 0.2, k))
         E.begin(eye, tgt, fov=40, aperture=0.7, time=t, bg=BG["outro"])
         sparkles()
-        draw_brain(gain=0.3, syn=0.15, shell=0.3, t=t, dim=0.4)
-        E.draw_lines(L_CT1, grow=10, gain=1.0, hl=1.0)
-        E.draw_points(P_CT1, gain=0.5 + 0.8 * np.exp(-max(0, t - wt("outro", "140,000")) * 2), hl=1.0, twinkle=1.0)
+        draw_brain(gain=0.3, syn=0.15, shell=0.3, t=t, dim=0.2)
+        E.draw_voxels(V_CT1, gain=0.9 + 0.8 * np.exp(-max(0, t - wt("outro", "140,000")) * 2))
         return [], 1.0
     # bigger brains: pull back, human-scale brain appears
     hb_a = ease(win(t, SHOTS["outro"][2] + 0.3, SHOTS["outro"][2] + 1.6))
@@ -502,9 +524,9 @@ def s_outro(t, si, lt, sd, st):
     fb = scale(lerp(1.0, 0.45, ease(win(t, SHOTS["outro"][2], SHOTS["outro"][3]))))
     fb = translate(0, lerp(0.0, -0.2, ease(win(t, SHOTS["outro"][2], SHOTS["outro"][3]))), 3.4 * ease(win(t, SHOTS["outro"][2], SHOTS["outro"][3]))) @ fb
     draw_brain(model=fb @ rot_y(0.4 * t), gain=1.3, syn=1.6, shell=0.4, t=t)
-    E.draw_lines(L_CT1, model=fb @ rot_y(0.4 * t), grow=10, gain=0.3, hl=1.0)
+    E.draw_voxels(V_CT1, model=fb @ rot_y(0.4 * t), gain=0.6)
     if hb_a > 0:
-        E.draw_points(P_HUMAN, model=translate(0, 1.4, -2.0) @ rot_y(-0.35 + 0.12 * np.sin(t * 0.6)) @ scale(1.45), gain=1.0 * hb_a, twinkle=0.4)
+        E.draw_voxels(V_HUMAN, model=translate(0, 1.4, -2.0) @ rot_y(-0.35 + 0.12 * np.sin(t * 0.6)) @ scale(1.45 * (0.3 + 0.7 * ease(hb_a))))
     return [], 1.0
 
 
@@ -521,7 +543,7 @@ def render(t):
         if 0 <= t - c < 0.25 and c > 0.1:
             flash = max(flash, 0.35 * np.exp(-(t - c) / 0.06))
     fade = clamp(t / 0.12, 0.35, 1.0)
-    img = E.finish(bloom=0.9, exposure=1.0, fade=fade, flash=flash, seed=t * 7.3)
+    img = E.finish(bloom=0.5, exposure=0.9, fade=fade, flash=flash * 0.6, seed=t * 7.3, thresh=1.4, ca=0.0015, sat=1.25)
     return ov.compose(img, t, labels)
 
 

@@ -369,3 +369,148 @@ def worm(n=60):
     t = np.linspace(0, 1, n)
     pts = np.stack([np.sin(t * 7) * 0.12, t * 0.05, (t - 0.5) * 1.0], 1)
     return tube(pts, 0.05 * np.sin(np.pi * np.clip(t * 1.05, 0, 1)) + 0.02, 10)
+
+
+# ================================================================ blocky / voxel style
+def voxelize_lines(p, col, attr, G, emit=0.5, size=0.92, kind=0.0, seed=0):
+    """Line segments (N,2,3) -> unique grid voxels carrying growth attrs. Returns instance arrays."""
+    rng = np.random.default_rng(seed)
+    p = np.asarray(p, np.float64)
+    L = np.linalg.norm(p[:, 1] - p[:, 0], axis=1)
+    k = np.maximum(2, np.ceil(L / G * 1.5).astype(int) + 1)
+    seg = np.repeat(np.arange(len(p)), k)
+    u = np.concatenate([np.linspace(0, 1, n) for n in k])
+    pts = p[seg, 0] * (1 - u[:, None]) + p[seg, 1] * u[:, None]
+    a = attr[seg, 0] * (1 - u[:, None]) + attr[seg, 1] * u[:, None]
+    key = np.round(pts / G).astype(np.int64)
+    _, idx = np.unique(key, axis=0, return_index=True)
+    idx = np.sort(idx)
+    pos = (key[idx] * G).astype(np.float32)
+    A = np.zeros((len(idx), 4), np.float32)
+    A[:, 0] = a[idx, 0]; A[:, 1] = a[idx, 1]; A[:, 2] = attr[seg[idx], 0, 2]; A[:, 3] = G * size
+    B = np.zeros((len(idx), 4), np.float32)
+    B[:, 0] = kind; B[:, 1] = rng.random(len(idx)); B[:, 2] = emit
+    return pos, col[seg[idx]].astype(np.float32), A, B
+
+
+def voxelize_points(p, col, G, emit=0.0, size=0.92, kind=0.0, ids=None, delay=None, seed=0):
+    rng = np.random.default_rng(seed)
+    key = np.round(np.asarray(p) / G).astype(np.int64)
+    _, idx = np.unique(key, axis=0, return_index=True)
+    pos = (key[idx] * G).astype(np.float32)
+    n = len(idx)
+    A = np.zeros((n, 4), np.float32); A[:, 3] = G * size
+    if ids is not None: A[:, 2] = np.asarray(ids)[idx]
+    if delay is not None: A[:, 0] = np.asarray(delay)[idx]
+    B = np.zeros((n, 4), np.float32); B[:, 0] = kind; B[:, 1] = rng.random(n); B[:, 2] = emit
+    return pos, np.asarray(col, np.float32)[idx], A, B
+
+
+def brain_voxels(N, G=0.07):
+    """Neuron tendrils + synapse blocks for the brain (brain coords)."""
+    col = np.clip(N["c"], 0, 1)
+    vp, vc, va, vb = voxelize_lines(N["p"], col, N["a"], G, emit=0.22)
+    sp, sc, sa, sb = voxelize_points(N["sp"], np.ones((len(N["sp"]), 3)) * [1.0, 0.92, 0.35], G * 1.0, emit=0.6,
+                                     size=1.25, kind=1.0, delay=N["sa"][:, 3])
+    sa[:, 1] = 0.0   # gate synapses by delay only
+    return (np.vstack([vp, sp]), np.vstack([vc, sc]), np.vstack([va, sa]), np.vstack([vb, sb]))
+
+
+def ct1_voxels(C, G=0.06):
+    col = C["c"]
+    return voxelize_lines(C["p"], col, C["a"], G, emit=0.9)
+
+
+def confetti(seed, n, extent):
+    rng = np.random.default_rng(seed)
+    p = (rng.uniform(-1, 1, (n, 3)) * np.asarray(extent)).astype(np.float32)
+    pal = np.array([[1.0, 0.25, 0.25], [1.0, 0.8, 0.15], [0.2, 0.75, 1.0], [0.35, 0.9, 0.35], [1.0, 0.45, 0.85], [0.6, 0.4, 1.0]])
+    c = pal[rng.integers(0, len(pal), n)].astype(np.float32)
+    A = np.zeros((n, 4), np.float32); A[:, 3] = rng.uniform(0.04, 0.11, n) * (np.max(extent) / 16) ** 0.5
+    B = np.zeros((n, 4), np.float32); B[:, 1] = rng.random(n); B[:, 2] = 0.25; B[:, 3] = rng.uniform(0.5, 1.5, n)
+    return p, c, A, B
+
+
+def globe_voxels(seed=3, R=3.4):
+    gp, gc, ga, gseg, gsc, gsa, sites = globe(seed, R, 9000)
+    land = voxelize_points(gp, np.tile([0.3, 0.8, 0.35], (len(gp), 1)), 0.2, emit=0.05, size=0.95)
+    # ocean shell: sparse blue voxels on the sphere
+    rng = np.random.default_rng(seed + 1)
+    d = rng.normal(size=(14000, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True)
+    ocean = voxelize_points(d * (R - 0.12), np.tile([0.15, 0.45, 0.95], (len(d), 1)), 0.2, emit=0.05, size=0.95)
+    gpos, gcol, ga_, gb_ = land
+    arcs = voxelize_lines(gseg, gsc * 0.8 + 0.2, gsa, 0.11, emit=1.0)
+    return (gpos, gcol, ga_, gb_), arcs
+
+
+def human_voxels(G=0.055):
+    p, c, a = human_brain()
+    bright = c.sum(1) > np.median(c.sum(1))
+    col = np.where(bright[:, None], [1.0, 0.62, 0.72], [0.82, 0.38, 0.52]).astype(np.float32)
+    return voxelize_points(p, col, G, emit=0.12, size=0.95)
+
+
+def seed_voxels(G=0.09):
+    rng = np.random.default_rng(9)
+    g = np.mgrid[-1.1:1.1:G, -0.9:0.9:G, -0.8:0.8:G].reshape(3, -1).T
+    v = (g[:, 0] / 1.0) ** 2 + (g[:, 1] / 0.82) ** 2 + (g[:, 2] / 0.7) ** 2
+    dent = 0.25 * np.exp(-(g[:, 0] ** 2) / 0.12) * (g[:, 1] > 0)
+    inside = (v < 1) & (g[:, 1] < 0.82 * np.sqrt(np.clip(1 - (g[:, 0] / 1.0) ** 2 - (g[:, 2] / 0.7) ** 2, 0, 1)) - dent)
+    shell = inside & (v > 0.7)
+    p = g[shell]
+    shade = 0.75 + 0.35 * rng.random(len(p))
+    col = (np.array([0.28, 0.3, 0.42])[None] * shade[:, None]).astype(np.float32)
+    return voxelize_points(p, col, G, emit=0.0, size=0.97)
+
+
+def obox(p0, p1, w, h=None):
+    """box mesh spanning p0->p1 with cross-section w x h."""
+    h = w if h is None else h
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    d = p1 - p0; L = np.linalg.norm(d); z = d / L
+    x = np.cross([0, 1, 0], z); x = x / np.linalg.norm(x) if np.linalg.norm(x) > 1e-6 else np.array([1, 0, 0])
+    y = np.cross(z, x)
+    R = np.stack([x, y, z], 1)
+    pos, nrm, uv, idx = box((0, 0, 0), (w, h, L))
+    return pos @ R.T + (p0 + p1) / 2, nrm @ R.T, uv, idx
+
+
+def fly_blocky_parts():
+    P = {}
+    P["head"] = box(HEAD_C, (1.02, 0.84, 0.72))
+    P["eyes"] = merge(box(HEAD_C + [0.5, 0.06, 0.04], (0.4, 0.72, 0.62)), box(HEAD_C + [-0.5, 0.06, 0.04], (0.4, 0.72, 0.62)))
+    P["thorax"] = merge(box((0, 0.2, 0.25), (1.12, 1.0, 1.3)), box((0, 0.74, 0.2), (0.8, 0.12, 0.9)))
+    light, dark = [], []
+    for i, (z, s) in enumerate([(-0.62, 1.0), (-1.02, 0.98), (-1.42, 0.9), (-1.8, 0.75), (-2.12, 0.5)]):
+        (light if i % 2 == 0 else dark).append(box((0, 0.02 - 0.04 * i, z), (1.0 * s, 0.9 * s, 0.4)))
+    P["abd_light"] = merge(*light); P["abd_dark"] = merge(*dark)
+    legs = []
+    for side in (-1, 1):
+        for k, z in enumerate((0.65, 0.25, -0.15)):
+            hip = np.array([0.45 * side, -0.25, z])
+            knee = hip + [0.7 * side, 0.3, 0.25 * (1 - k) - 0.15 * k]
+            ankle = knee + [0.3 * side, -0.95, 0.2 * (1 - k) - 0.3 * k]
+            foot = ankle + [0.25 * side, -0.12, 0.15 * (1 - k) - 0.2 * k]
+            legs += [obox(hip, knee, 0.13), obox(knee, ankle, 0.1), obox(ankle, foot, 0.08)]
+    P["legs"] = merge(*legs)
+    ant = []
+    for side in (-1, 1):
+        b0 = HEAD_C + [0.16 * side, 0.3, 0.36]
+        ant += [obox(b0, b0 + [0.06 * side, 0.2, 0.1], 0.07), obox(b0 + [0.06 * side, 0.2, 0.1], b0 + [0.12 * side, 0.22, 0.28], 0.05)]
+    P["antennae"] = merge(*ant)
+    wings = []
+    for side in (-1, 1):
+        rot = rotm(0, side * 0.42, 0) @ rotm(-np.pi / 2 + 0.15, 0, 0)
+        pos, nrm, uv, idx = box((0, 0, 0), (1.0, 2.6, 0.04))
+        wings.append((pos @ rot.T + [0.58 * side, 0.82, -0.9], nrm @ rot.T, uv, idx))
+    P["wings"] = merge(*wings)
+    return P
+
+
+def proboscis_blocky(ext):
+    base = HEAD_C + [0, -0.4, 0.2]
+    L = 0.14 + 0.42 * ext
+    ang = 0.25 + 0.5 * ext
+    tip = base + np.array([0, -np.cos(ang), np.sin(ang)]) * L
+    m = merge(obox(base, tip, 0.13), box(tip + [0, -0.03, 0.02], (0.22, 0.09, 0.18)))
+    return m, tip
