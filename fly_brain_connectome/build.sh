@@ -4,7 +4,7 @@
 #           Mesa EGL (llvmpipe works, no GPU needed), Inter + Noto Color Emoji fonts.
 set -euo pipefail
 cd "$(dirname "$0")"
-VOICE=${VOICE:-voices/en_US-ryan-high.onnx}   # python3 -m piper.download_voices en_US-ryan-high
+VOICE=${VOICE:-voices/en_US-lessac-high.onnx}   # python3 -m piper.download_voices en_US-lessac-high
 mkdir -p build/seg
 python3 src/tts_align.py "$VOICE" 0.97          # -> build/vo.wav, build/timeline.json (word timings)
 python3 src/audio.py                            # -> build/mix.wav  (-14 LUFS, -1 dBTP)

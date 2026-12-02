@@ -16,7 +16,7 @@ A 70-second, 1080×1920 / 30 fps educational short about the FlyWire whole-brain
   lit meshes (Blinn-Phong + fresnel rim, procedural compound-eye facets), neurons as geometry-shader ribbons
   with growth animation, depth-of-field point sprites (synapses, sparkles, bokeh), procedural electron-microscope
   slices, 4× MSAA, HDR, 5-level bloom and ACES tonemapping. Scenes and camera moves are in `src/render.py`.
-- **Voice**: Piper neural TTS (`en_US-ryan-high`). **Word timings**: forced alignment of each sentence with
+- **Voice**: Piper neural TTS (`en_US-lessac-high`, US female). **Word timings**: forced alignment of each sentence with
   faster-whisper word timestamps, matched to the known script (`src/tts_align.py`).
 - **Captions**: `src/overlay.py`. 2–4 words per group, current word in yellow with a pop, big numbers on their own line.
 - **Audio**: `src/audio.py`. Original 124 BPM synthwave bed (A minor), ducked under the voice. Synthesized whooshes,

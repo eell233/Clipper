@@ -16,7 +16,7 @@ SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "..", "build")
 os.makedirs(BUILD, exist_ok=True)
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/-home-user-Clipper/158382ec-7675-5614-a532-95ec049ec250/scratchpad/voices/en_US-ryan-high.onnx"
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/-home-user-Clipper/158382ec-7675-5614-a532-95ec049ec250/scratchpad/voices/en_US-lessac-high.onnx"
 LENGTH_SCALE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.97
 
 voice = PiperVoice.load(VOICE)
