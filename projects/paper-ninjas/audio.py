@@ -1,5 +1,5 @@
 """Procedural score + SFX for the loop. Everything wraps modulo 60 s so the audio loops seamlessly.
-Usage: python3 audio.py build/sfx.json build/audio.wav
+Usage: python3 audio.py build/sfx.json build/audio.wav [build/narration/segments.json]
 """
 import json, sys, wave
 import numpy as np
@@ -185,10 +185,39 @@ def music():
         add(pluck(note([0, 2, 4, 5, 7, 5, 4, 2][j % 8], 0), 1.0, 0.6, 3), bt, 0.12, 0.3 * np.sin(j))
 
 
-def main(evfile, outfile):
+def load_narration(segfile):
+    """storybook narrator: mono voice, lightly warmed with a small-room echo; returns (voice bus, duck envelope)"""
+    voice = np.zeros(N); act = np.zeros(N)
+    for s in json.load(open(segfile)):
+        with wave.open(s['file']) as r:
+            sr = r.getframerate(); v = np.frombuffer(r.readframes(r.getnframes()), np.int16).astype(float) / 32768
+        v = np.interp(np.arange(0, len(v), sr / SR), np.arange(len(v)), v)  # resample to 44.1k
+        v = v / (np.sqrt(np.mean(v ** 2)) + 1e-9) * 0.16
+        room = v.copy()
+        for d, g in ((0.031, 0.18), (0.047, 0.12), (0.073, 0.08), (0.11, 0.05)):
+            k = int(d * SR); room[k:] += v[:-k] * g
+        i0 = int(s['start'] * SR); idx = (np.arange(len(room)) + i0) % N
+        np.add.at(voice, idx, room); act[idx] = 1
+    # smooth duck envelope (attack/release ~120 ms)
+    k = int(0.12 * SR); ker = np.ones(k) / k
+    env = np.convolve(np.concatenate([act[-k:], act, act[:k]]), ker, 'same')[k:-k]
+    return voice, np.clip(env, 0, 1)
+
+
+def main(evfile, outfile, segfile=None):
+    global out
     music()
+    mus = out.copy(); out[:] = 0
     for t, kind in json.load(open(evfile)):
         add(sfx(kind), t, 0.9, float(rng.uniform(-0.25, 0.25)))
+    fx = out.copy()
+    if segfile:
+        voice, duck = load_narration(segfile)
+        mus *= (1 - 0.55 * duck)[:, None]
+        fx *= (1 - 0.3 * duck)[:, None]
+        out = mus * 0.8 + fx * 0.75 + voice[:, None] * 1.0
+    else:
+        out = mus + fx
     # gentle limiter
     peak = np.max(np.abs(out))
     y = np.tanh(out / peak * 1.4) / np.tanh(1.4) * 0.89
@@ -199,4 +228,4 @@ def main(evfile, outfile):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)

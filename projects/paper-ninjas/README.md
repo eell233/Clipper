@@ -11,3 +11,12 @@ Vertical 1080×1920, 30 fps, 60.0 s, made entirely in code (HTML canvas → head
 
 Loop rule: everything periodic is driven by `t` with periods that divide 60 s; the sneak path, camera and
 flying crane use "story time" `tau = t < 30 ? t : t - 60`, so they run continuously across the cut.
+
+## Narrated version
+
+`output/paper-ninjas-vs-samurai-narrated.mp4`: a storybook narrator reads the scene and every speech bubble
+("The samurai boss sniffed, “…”"). Local TTS with [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`,
+voice `en_US-ryan-high` from huggingface.co/rhasspy/piper-voices):
+
+    python3 narration.py path/to/en_US-ryan-high.onnx build/narration    # script + timing live in narration.py
+    python3 audio.py build/sfx.json build/audio_v.wav build/narration/segments.json   # music ducks under the voice

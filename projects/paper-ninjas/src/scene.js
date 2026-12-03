@@ -18,27 +18,27 @@ const SB = [{ x: 610, y: 1400, s: 1 }, { x: 700, y: 1340, s: .9 }, { x: 790, y: 
 const SNEAK_V = 80, CRANE_X = 590;
 
 const LINES = [
-  [7.5, 10.0, 'S0', 'Nice outfit. Get dressed in the dark?'],
-  [10.1, 12.0, 'N0', '…That\'s literally the point.'],
-  [12.1, 14.4, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
-  [14.5, 16.4, 'S2', 'At least people can SEE us.'],
-  [16.6, 19.0, 'N3', 'Can they? I\'ve been here the whole time.'],
-  [19.3, 22.0, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
-  [22.1, 24.2, 'N0', 'Big talk for someone who\'s paper-thin.'],
-  [24.3, 26.0, 'S0', 'WE\'RE ALL paper-thin.'],
-  [26.1, 28.6, 'N0', 'Then this\'ll be a FOLD-ing match.'],
-  [28.7, 29.7, 'S0', 'CHARGE!!', 'shout'],
-  [52.4, 54.0, 'N2', '…Was the crane necessary?', 'whisper'],
-  [54.05, 55.4, 'N0', 'Style points. ✨'],
+  [7.25, 10.31, 'S0', 'Nice outfit. Get dressed in the dark?'],
+  [10.26, 12.36, 'N0', '…That\'s literally the point.'],
+  [12.31, 15.19, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
+  [15.14, 17.1, 'S2', 'At least people can SEE us.'],
+  [17.05, 20.04, 'N3', 'Can they? I\'ve been here the whole time.'],
+  [19.99, 22.81, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
+  [22.76, 25.15, 'N0', 'Big talk for someone who\'s paper-thin.'],
+  [25.1, 26.37, 'S0', 'WE\'RE ALL paper-thin.'],
+  [26.32, 28.98, 'N0', 'Then this\'ll be a FOLD-ing match.'],
+  [28.93, 29.75, 'S0', 'CHARGE!!', 'shout'],
+  [52.42, 54.29, 'N2', '…Was the crane necessary?', 'whisper'],
+  [54.24, 55.62, 'N0', 'Style points. ✨'],
 ];
 
 // comic SFX words: [t, text, x, y, size, color, rot]
 const FXT = [
   [3.0, 'BUMP!', 540, 1175, 96, '#ffd23f', -0.12],
-  [13.3, 'clink clank', 800, 1070, 46, '#dfe7f0', 0.1],
-  [17.95, '!?', 790, 1020, 100, '#ff5d5d', 0.1],
-  [25.2, 'fwip', 540, 1020, 56, '#dfe7f0', -0.08],
-  [27.7, '*smack*', 395, 1045, 48, '#ffb3c7', -0.1],
+  [14.5, 'clink clank', 800, 1070, 46, '#dfe7f0', 0.1],
+  [18.45, '!?', 790, 1020, 100, '#ff5d5d', 0.1],
+  [25.6, 'fwip', 540, 1020, 56, '#dfe7f0', -0.08],
+  [28.05, '*smack*', 395, 1045, 48, '#ffb3c7', -0.1],
   [30.95, 'FWIP!', 420, 1130, 74, '#9be7ff', -0.1],
   [31.4, 'BONK!', 560, 1000, 96, '#ffd23f', 0.12],
   [31.6, '?', 470, 1020, 90, '#ffffff', 0.1],
@@ -68,7 +68,7 @@ const FX_SND = { 'BUMP!': 'bump', 'clink clank': 'clank', '!?': 'alert2', 'fwip'
 
 // smoke poofs: [t, x, y, s]
 const POOFS = [
-  [16.4, 215, 1340, .9], [16.5, 835, 1340, .9], [19.0, 835, 1340, .9], [19.1, 215, 1340, .9],
+  [16.9, 215, 1340, .9], [17.0, 835, 1340, .9], [19.5, 835, 1340, .9], [19.6, 215, 1340, .9],
   [30.95, 385, 1340, .9], [31.45, 385, 1340, .9],
   [33.2, 300, 1400, 1],
   [38.0, 520, 1340, .9], [38.1, 215, 1340, .9],
@@ -82,7 +82,7 @@ const SHAKES = [[3.0, 16, .5], [4.15, 6, .3], [29.55, 12, .4], [31.4, 8, .3], [3
 // ---------------------------------------------------------------------------
 const plateau = (t, a, b, r = 0.35) => smooth(seg(t, a - r, a)) * (1 - smooth(seg(t, b, b + r)));
 function speaking(id, t) { for (const L of LINES) if (L[2] === id && t >= L[0] && t < L[1]) return true; return false; }
-function thinGag(t) { const u = smooth(seg(t, 25.15, 25.35)) * (1 - smooth(seg(t, 25.65, 25.85))); return lerp(1, 0.035, u); }
+function thinGag(t) { const u = smooth(seg(t, 25.55, 25.75)) * (1 - smooth(seg(t, 26.05, 26.25))); return lerp(1, 0.035, u); }
 function flipTo(t, a, b, from, to) { // paper flip between facings
   const u = seg(t, a, b); return lerp(from, to, smooth(u));
 }
@@ -156,7 +156,7 @@ function ninjaPose(i, t) {
     }
   }
   if (i === 1) {
-    if (t >= 27.6 && t < 28.6) { P.armF = 167; P.eyes = 'c'; P.headTilt = 0.12; P.lean = 0.1; }
+    if (t >= 27.95 && t < 28.95) { P.armF = 167; P.eyes = 'c'; P.headTilt = 0.12; P.lean = 0.1; }
     if (t >= 30.95 && t < 31.5) return null;
     if (t >= 31.5 && t < 32.3) { P.armF = 100; P.armB = 100; P.eyes = 'c'; P.lean = -0.05; }
     if (t >= 39.1 && t < 39.8) { const u = arc01(seg(t, 39.1, 39.8)); P.lean = 0.35 * u; P.legF = 22 + 75 * u; P.legB = -40; P.lift = 0; P.armB = 70; }
@@ -169,9 +169,9 @@ function ninjaPose(i, t) {
     if (t >= 54.0) { P.eyes = 'flat'; P.lean = 0.02; }
   }
   if (i === 3) {
-    if (t >= 16.4 && t < 16.5) return null;
-    if (t >= 16.5 && t < 19.0) { P.x = 835; P.fx = -1; P.lean = 0.12; P.eyes = speaking('N3', t) ? 'c' : 'n'; P.lift = 4 + 30 * easeOut(seg(t, 16.5, 16.8)); }
-    if (t >= 19.0 && t < 19.1) return null;
+    if (t >= 16.9 && t < 17.0) return null;
+    if (t >= 17.0 && t < 19.5) { P.x = 835; P.fx = -1; P.lean = 0.12; P.eyes = speaking('N3', t) ? 'c' : 'n'; P.lift = 4 + 30 * easeOut(seg(t, 17.0, 17.3)); }
+    if (t >= 19.5 && t < 19.6) return null;
     if (t >= 35.6 && t < 38.0) {
       const sx = s3x(t);
       P.x = t < 36.0 ? lerp(215, 470, ease(seg(t, 35.6, 36.0))) : 470 + (sx - 540) * 0.25;
@@ -276,10 +276,10 @@ function samuraiPose(i, t) {
     }
   }
   if (i === 2) {
-    if (t >= 13.2 && t < 13.9) { P.x += Math.sin(t * 60) * 3; P.lift += 6 * Math.abs(Math.sin(t * 30)); P.eyes = 'flat'; }
-    if (t >= 17.9 && t < 19.7) {
-      P.fx = t < 19.4 ? flipTo(t, 17.9, 18.15, -1, 1) : flipTo(t, 19.4, 19.65, 1, -1);
-      if (t < 19.4) { P.eyes = 'w'; P.mouth = 'o'; P.lift = 40 * arc01(seg(t, 17.9, 18.3)); P.armF = 150; P.armB = 160; }
+    if (t >= 14.4 && t < 15.1) { P.x += Math.sin(t * 60) * 3; P.lift += 6 * Math.abs(Math.sin(t * 30)); P.eyes = 'flat'; }
+    if (t >= 18.4 && t < 20.2) {
+      P.fx = t < 19.9 ? flipTo(t, 18.4, 18.65, -1, 1) : flipTo(t, 19.9, 20.15, 1, -1);
+      if (t < 19.9) { P.eyes = 'w'; P.mouth = 'o'; P.lift = 40 * arc01(seg(t, 18.4, 18.8)); P.armF = 150; P.armB = 160; }
     }
     if (t >= 32.0 && t < 33.0) { P.x = lerp(790, 400, ease(seg(t, 32, 33))); runPose(P, t); P.armF = 165; P.swordA = 10; P.mouth = 'o'; }
     if (t >= 33.0 && t < 33.2) { P.x = 400; P.armF = lerp(165, 45, easeIn(seg(t, 33.0, 33.1))); P.swordA = 95; P.lean = 0.3; }
@@ -301,8 +301,8 @@ function samuraiPose(i, t) {
     }
   }
   if (i === 3) {
-    if (t >= 16.5 && t < 19.4) { P.x = lerp(880, 935, smooth(seg(t, 16.5, 16.8))); P.eyes = 'w'; P.lean = -0.1; }
-    if (t >= 19.4 && t < 19.8) P.x = lerp(935, 880, smooth(seg(t, 19.4, 19.8)));
+    if (t >= 17.0 && t < 19.9) { P.x = lerp(880, 935, smooth(seg(t, 17.0, 17.3))); P.eyes = 'w'; P.lean = -0.1; }
+    if (t >= 19.9 && t < 20.3) P.x = lerp(935, 880, smooth(seg(t, 19.9, 20.3)));
     if (t >= 30.4 && t < 31.4) { P.x = lerp(880, 540, ease(seg(t, 30.4, 31.3))); runPose(P, t); P.armF = 165; P.swordA = 10; P.mouth = 'o'; }
     if (t >= 31.4 && t < 36.0) {
       P.x = 540; P.sword = false; P.eyes = 'x'; P.dizzy = true; P.rot = 0.12 * Math.sin(t * 5); P.pivot = 0;
