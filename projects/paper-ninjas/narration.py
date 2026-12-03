@@ -95,6 +95,6 @@ def main(model, outdir):
 
 if __name__ == '__main__':
     if '--old' in sys.argv:
-        PITCH, WOBBLE = 1.20, 0.005
+        PITCH, WOBBLE = 1.12, 0.005
         sys.argv.remove('--old')
     main(sys.argv[1], sys.argv[2])
