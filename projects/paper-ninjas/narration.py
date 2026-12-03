@@ -37,7 +37,7 @@ SCRIPT = [
 import io, re
 
 # voice character (overridden by flags)
-PITCH, WOBBLE = 1.34, 0.004
+PITCH, WOBBLE = 1.27, 0.004
 BASE_LS = 0.84                      # brisk pace
 PAUSE = {'…': 0.42, ',': 0.17, '.': 0.30, '!': 0.28, '?': 0.30, ':': 0.2}
 MIN_PAUSE_SCALE = 0.45
@@ -81,8 +81,10 @@ def age(a, sr, contour):
     pos = np.clip(np.cumsum(rate) - rate[0], 0, len(a) - 1)
     b = np.interp(pos, np.arange(len(a)), a)
     F = np.fft.rfft(b); f = np.fft.rfftfreq(len(b), 1 / sr)
-    F *= 1 / np.sqrt(1 + (f / 9000) ** 4)
-    F *= 1 + 0.35 * np.exp(-((f - 3000) / 1200) ** 2)  # presence boost: brighter, more energetic
+    F *= 1 / np.sqrt(1 + (f / 12000) ** 6)
+    F *= 1 + 0.6 * np.exp(-((f - 3500) / 1300) ** 2)   # presence: crisp, forward articulation
+    F *= 1 + 0.45 / (1 + np.exp(-(f - 5500) / 700))     # high shelf: sharper consonants
+    F *= 1 - 0.25 * np.exp(-((f - 350) / 200) ** 2)     # trim low-mid boxiness
     return np.fft.irfft(F, len(b))
 
 
