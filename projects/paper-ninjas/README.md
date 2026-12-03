@@ -16,7 +16,7 @@ flying crane use "story time" `tau = t < 30 ? t : t - 60`, so they run continuou
 
 `output/paper-ninjas-vs-samurai-narrated.mp4`: a storybook narrator reads the scene and every speech bubble
 ("The samurai boss sniffed, “…”"). Local TTS with [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`,
-voice `en_GB-alan-medium`, aged with `--old` (pitch -7%, gentle tremble, softened highs) from huggingface.co/rhasspy/piper-voices):
+voice `en_GB-alan-medium`, aged with `--old` (pitch -3%, gentle tremble, softened highs) from huggingface.co/rhasspy/piper-voices):
 
     python3 narration.py path/to/en_GB-alan-medium.onnx build/narr_old --old    # script + timing live in narration.py
     python3 audio.py build/sfx.json build/audio_v.wav build/narr_old/segments.json   # music ducks under the voice
