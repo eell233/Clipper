@@ -76,6 +76,11 @@ def sfx(kind):
         a = pluck(988, 0.4, .6, 6); b = pluck(1480, 0.5, .6, 6)
         s = np.zeros(int(0.65 * SR)); s[:len(a)] += a; s[int(.12 * SR):int(.12 * SR) + len(b)] += b
         return s * 0.6
+    if kind in ('tickN', 'tickS', 'tickB'):  # dialogue typewriter blips
+        f = {'tickN': 880, 'tickS': 520, 'tickB': 390}[kind] * (1 + 0.08 * rng.standard_normal())
+        x = tt(0.035); return np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 60) * 0.10
+    if kind == 'rate':
+        return mix(*(np.pad(pluck(f, 0.6, 0.6, 5) * 0.3, (int(i * 0.06 * SR), 0)) for i, f in enumerate((1047, 1319, 1568))))
     if kind == 'blip':
         return sweep(500, 1100, 0.07) * env(0.07, 0.002, 25) * 0.35
     if kind == 'shout':
@@ -144,45 +149,125 @@ def taiko(g=1.0):
     return mix(np.sin(2 * np.pi * np.cumsum(90 * np.exp(-x * 3) + 55) / SR) * np.exp(-x * 5), norm(band(noise(0.8), 60, 600)) * np.exp(-x * 25) * 0.4) * g
 
 
-# ---------------- music ----------------
-# D minor pentatonic (yo/in flavour), 120 bpm => beat 0.5 s
-SC = [146.83, 174.61, 196.0, 220.0, 261.63]
-def note(deg, octv=0):
-    return SC[deg % 5] * 2 ** (octv + deg // 5)
+# ---------------- music: original whimsical jazz-swing score ----------------
+BPM = 120; B = 60 / BPM          # beat = 0.5 s, bar = 2 s
+SW = 2 / 3                        # swing: off-beat eighth lands 2/3 through the beat
+NOTE = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}
+def hz(name):                     # 'A4' -> 440
+    n, o = name[:-1], int(name[-1]); return 440 * 2 ** ((NOTE[n] + 12 * o - 57) / 12)
+def mid(m): return 440 * 2 ** ((m - 69) / 12)
 
-B = 0.5
+def bass(f, dur=0.45):            # plucked upright bass
+    x = tt(dur + 0.2); e = np.exp(-x * 5) * np.minimum(1, x / 0.004)
+    s = sum(a * np.sin(2 * np.pi * f * h * x) for h, a in ((1, 1), (2, .5), (3, .22), (4, .1)))
+    thump = np.sin(2 * np.pi * 60 * x) * np.exp(-x * 40) * .5
+    return (s * e + thump) * np.minimum(1, (dur + 0.2 - x) / 0.05)
+def piano(fs, dur=0.6):           # chord stab, slightly inharmonic partials
+    x = tt(dur + 0.3); out_ = np.zeros(len(x))
+    for f in fs:
+        for h, a in ((1, 1), (2, .45), (3, .2), (4, .12), (5, .06)):
+            out_ += a * np.sin(2 * np.pi * f * h * (1 + 0.0004 * h * h) * x) * np.exp(-x * (2.2 + h * 1.2))
+    return out_ * np.minimum(1, x / 0.003) * np.minimum(1, (dur + 0.3 - x) / 0.08) / len(fs)
+def marimba(f, dur=0.5):
+    x = tt(dur); return (np.sin(2 * np.pi * f * x) * np.exp(-x * 7) + .35 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 30)) * np.minimum(1, x / 0.002)
+def clarinet(f, dur=0.4, vib=1.0):  # woody odd harmonics with delayed vibrato
+    x = tt(dur); v = 1 + 0.006 * vib * np.sin(2 * np.pi * 5.5 * x) * np.minimum(1, x / 0.25)
+    ph = 2 * np.pi * f * np.cumsum(v) / SR
+    s = sum(a * np.sin(h * ph) for h, a in ((1, 1), (3, .45), (5, .22), (7, .1), (9, .05)))
+    return s * np.minimum(1, x / 0.03) * np.minimum(1, (dur - x) / 0.06)
+def brass(f, dur=0.3, bright=1.0):  # muted-trumpet-ish stab: brightness swells with the attack
+    x = tt(dur); env = np.minimum(1, x / 0.02) * np.minimum(1, (dur - x) / 0.05)
+    br = np.minimum(1, x / 0.06) * bright
+    s = sum((br ** (h / 3)) / h * np.sin(2 * np.pi * f * h * x * (1 + 0.003 * np.sin(2 * np.pi * 6 * x))) for h in range(1, 9))
+    return s * env
+def ride(): x = tt(0.5); return norm(band(noise(0.5), 5000, 12000)) * np.exp(-x * 9) * .5 + np.sin(2 * np.pi * 3300 * x) * np.exp(-x * 12) * .08
+def brush(): x = tt(0.18); return norm(band(noise(0.18), 1500, 7000)) * np.sin(np.pi * x / 0.18) ** 2 * .35
+def snare(): x = tt(0.2); return norm(band(noise(0.2), 900, 6000)) * np.exp(-x * 22) * .7 + np.sin(2 * np.pi * 190 * x) * np.exp(-x * 30) * .4
+def kick(): x = tt(0.3); return np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-x * 30)) / SR) * np.exp(-x * 10)
+def snap(): x = tt(0.06); return norm(band(noise(0.06), 1800, 6000)) * np.exp(-x * 90)
+
+def sw(bar, beat):  # time of a swung position inside a 2-s bar; beat may be k or k+0.5
+    k = int(beat); return bar * 4 * B + (k + (SW if beat - k else 0)) * B
+
+# chord tables (MIDI)
+CH = {'F6': [53, 57, 60, 62], 'Dm7': [50, 53, 57, 60], 'Gm7': [55, 58, 62, 65], 'C7': [48, 52, 55, 58],
+      'Bb6': [46, 50, 53, 55], 'Dm': [50, 53, 57], 'Bb7': [46, 50, 53, 56], 'A7': [45, 49, 52, 55], 'Gm': [55, 58, 62]}
+BASS_WALK = {'F6': [41, 45, 48, 50], 'Dm7': [38, 41, 45, 44], 'Gm7': [43, 46, 50, 49], 'C7': [36, 40, 43, 42],
+             'Bb6': [34, 38, 41, 40], 'Dm': [38, 41, 45, 44], 'Bb7': [34, 38, 41, 44], 'A7': [33, 37, 40, 39], 'Gm': [43, 46, 50, 49]}
+
 def music():
-    R = np.random.default_rng(11)
-    # sneak: tiptoe pizzicato (t in [-4, 3] -> wraps)
-    motif = [0, None, 2, None, 3, None, 2, 4]  # eighths
-    for bt in np.arange(-4.0, 3.0, B / 2):
-        k = int(round(bt / (B / 2))) % 8
-        if motif[k] is not None:
-            add(pluck(note(motif[k], 1), 0.25, 0.4, 14), bt, 0.22, -0.2)
-        if k % 2 == 0:
-            add(pluck(note(0 if k < 4 else 3, -1), 0.3, 0.3, 12), bt, 0.3, 0.1)
-    # insults groove 7.5 .. 29.5
-    for bt in np.arange(7.5, 29.5, B / 2):
-        k = int(round((bt - 7.5) / (B / 2))) % 16
-        if k % 4 == 0:
-            add(pluck(note([0, 3, 2, 4][(k // 4)], -1), 0.5, 0.3, 6), bt, 0.28)
-        if k in (2, 6, 7, 11, 14):
-            add(pluck(note(int(R.integers(0, 7)), 1), 0.6, 0.6, 5), bt, 0.12, float(R.uniform(-.5, .5)))
-        add(norm(band(noise(0.03), 5000, 10000)) * env(0.03, 0.001, 70), bt, 0.05 if k % 2 else 0.08, 0.3)
-    # fight 29.5 .. 50
-    for bt in np.arange(30.0, 50.0, B / 4):
-        k = int(round((bt - 30.0) / (B / 4))) % 16
-        if k in (0, 6, 8, 12):
-            add(taiko(), bt, 0.55 if k == 0 else 0.4)
-        if k % 2 == 0:
-            add(pluck(note(int(R.integers(0, 10)), 1), 0.3, 0.7, 9), bt, 0.11, float(R.uniform(-.6, .6)))
-        if k % 4 == 0:
-            add(pluck(note([0, 0, 3, 4][(k // 4)], -1), 0.4, 0.4, 7), bt, 0.3)
-        if k % 4 == 2:
-            add(norm(band(noise(0.05), 2000, 8000)) * env(0.05, 0.001, 50), bt, 0.08)
-    # victory 50.5 .. 55.5: gentle arpeggios
-    for j, bt in enumerate(np.arange(50.5, 55.5, B / 2)):
-        add(pluck(note([0, 2, 4, 5, 7, 5, 4, 2][j % 8], 0), 1.0, 0.6, 3), bt, 0.12, 0.3 * np.sin(j))
+    # --- sneak (story time -4 .. 3, wraps across the loop): tiptoe staccato bass + finger snaps, D minor
+    sneak_bass = [38, None, 41, None, 42, None, 43, None]  # D . F . F# . G .  (chromatic creep)
+    sneak_mel = [74, None, None, 77, None, 76, 74, None]
+    for j, bt in enumerate(np.arange(-4.0, 3.0, B / 2)):
+        k = j % 8; bar_k = (j // 8) % 2
+        if sneak_bass[k] is not None: add(bass(mid(sneak_bass[k] + (2 if bar_k else 0)), 0.18), bt, 0.55)
+        if k in (2, 6): add(snap(), bt, 0.35, 0.4)
+        if sneak_mel[k] is not None and bar_k == 1: add(clarinet(mid(sneak_mel[k] - 12), 0.16, 0.2), bt + 0.02, 0.13, -0.3)
+        if k == 0: add(piano([mid(m) for m in CH['Dm']], 0.12), bt + 0.01, 0.12, 0.2)
+    # bump stinger at 3.0: piano cluster + crash
+    add(piano([mid(m) for m in (50, 56, 62, 63, 68)], 0.9), 3.0, 0.5)
+    add(norm(band(noise(1.5), 3000, 11000)) * np.exp(-tt(1.5) * 3), 3.0, 0.25)
+    # tiny suspense: low tremolo bass note while the leaf falls (4.4 - 7.0)
+    x = tt(2.6); add(np.sin(2 * np.pi * mid(38) * x) * (0.5 + 0.5 * np.sin(2 * np.pi * 8 * x)) * np.sin(np.pi * x / 2.6), 4.4, 0.1)
+
+    # --- banter swing 7.2 .. 29.5 (bars start 7.5): F6 Dm7 Gm7 C7 ; walking bass, piano comp, brushes, melody
+    prog = ['F6', 'Dm7', 'Gm7', 'C7']
+    melA = [(0, 72, .4), (0.5, 74, .2), (1, 77, .45), (2.5, 76, .2), (3, 74, .4),  # bar 1
+            (0, 72, .25), (0.5, 69, .25), (1, 65, .6), (3, 67, .3), (3.5, 69, .2),  # bar 2
+            (0, 70, .4), (1, 74, .25), (1.5, 72, .25), (2, 70, .45), (3, 67, .4),   # bar 3
+            (0, 72, .7), (2, 64, .25), (2.5, 65, .25), (3, 67, .25), (3.5, 69, .25)]  # bar 4
+    bar_of = [0] * 5 + [1] * 5 + [2] * 5 + [3] * 5
+    t0 = 7.5
+    nb = int((29.4 - t0) / (4 * B))
+    for b_ in range(nb):
+        c = prog[b_ % 4]; base = t0 + b_ * 4 * B
+        for k, m in enumerate(BASS_WALK[c]): add(bass(mid(m)), base + k * B, 0.5)
+        for beat in (1.5, 3):  # Charleston-ish comp
+            add(piano([mid(m + 12) for m in CH[c]], 0.25), base + (sw(0, beat)), 0.22, 0.25)
+        for beat in (0, 1, 1.5, 2, 3, 3.5):
+            add(ride() if beat in (0, 1, 2, 3) else brush(), base + sw(0, beat), 0.12 if beat in (1, 3) else 0.08, -0.3)
+        for k in (1, 3): add(brush(), base + k * B, 0.18, 0.3)
+        phrase = b_ // 4
+        inst = marimba if phrase % 2 == 0 else (lambda f, d: clarinet(f, d + 0.1))
+        for (beat, m, d), bi in zip(melA, bar_of):
+            if bi != b_ % 4: continue
+            if phrase == 2 and bi == 3: m += 5 if m < 70 else 0  # small variation
+            add(inst(mid(m), d + 0.05), base + sw(0, beat), 0.2 if inst is marimba else 0.11, 0.15)
+
+    # --- battle swing 30 .. 49 : Dm Bb7 Gm A7, driving bass in eighths, snare backbeat, brass riff
+    prog = ['Dm', 'Bb7', 'Gm', 'A7']
+    riff = [(0, 62, .15), (0.5, 65, .15), (1, 69, .3), (2, 67, .15), (2.5, 65, .15), (3, 62, .3), (3.5, 61, .12)]
+    t0 = 29.5
+    add(snare(), 29.5, 0.6); add(kick(), 29.5, 0.8)
+    for b_ in range(int((49.0 - t0) / (4 * B))):
+        c = prog[b_ % 4]; base = t0 + b_ * 4 * B
+        walk = BASS_WALK[c]
+        for k in range(8): add(bass(mid(walk[k // 2] + (12 if k % 2 else 0)), 0.2), base + sw(0, k / 2), 0.45)
+        for k in (0, 2): add(kick(), base + k * B, 0.55)
+        for k in (1, 3): add(snare(), base + k * B, 0.4, 0.1)
+        for beat in (0, 1, 1.5, 2, 3, 3.5): add(ride(), base + sw(0, beat), 0.13, -0.3)
+        add(piano([mid(m + 12) for m in CH[c]], 0.18), base + sw(0, 1.5), 0.2, 0.25)
+        tr = 0 if b_ % 4 != 1 else -4
+        if b_ % 2 == 0:
+            for beat, m, d in riff: add(brass(mid(m + tr), d + 0.05), base + sw(0, beat), 0.16, -0.15)
+        else:
+            for beat in (0.5, 1.5, 3): add(brass(mid(CH[c][-1] + 12), 0.14), base + sw(0, beat), 0.12, -0.15)
+    # --- victory fanfare at 48.75 then gentle outro until 55.4
+    fan = [(0, 65, .14), (0.17, 69, .14), (0.34, 72, .14), (0.51, 77, .7)]
+    for dt, m, d in fan: add(brass(mid(m), d, 1.2), 48.75 + dt, 0.25); add(brass(mid(m - 12), d, 0.8), 48.75 + dt, 0.12)
+    add(norm(band(noise(1.2), 3000, 11000)) * np.exp(-tt(1.2) * 3), 49.26, 0.2)
+    for k in range(10): add(snare(), 48.3 + k * 0.045, 0.12 + k * 0.02)
+    prog = ['F6', 'Bb6', 'F6', 'C7', 'F6']
+    for b_, c in enumerate(prog[:3]):
+        base = 50.0 + b_ * 4 * B
+        for k, m in enumerate(BASS_WALK[c]): add(bass(mid(m)), base + k * B, 0.4)
+        add(piano([mid(m + 12) for m in CH[c]], 0.5), base, 0.2, 0.25)
+        for k, m in enumerate([72, 77, 81, 77, 74, 72, 69, 72]):
+            add(marimba(mid(m + (5 if c == 'Bb6' else 0) - (12 if k > 5 else 0)), 0.3), base + sw(0, k / 2), 0.14, 0.2)
+        for beat in (1, 3): add(brush(), base + beat * B, 0.15)
+    # final tag at 55.4: little "ba-dum" then silence into the sneak
+    add(piano([mid(m) for m in (53, 57, 60, 65)], 0.4), 55.25, 0.35); add(bass(mid(41), 0.3), 55.25, 0.5)
 
 
 def load_narration(segfile):
@@ -219,8 +304,8 @@ def main(evfile, outfile, segfile=None):
     else:
         out = mus + fx
     # gentle limiter
-    peak = np.max(np.abs(out))
-    y = np.tanh(out / peak * 1.4) / np.tanh(1.4) * 0.89
+    peak = np.percentile(np.abs(out), 99.97)
+    y = np.tanh(out / peak * 1.4) * 0.93  # soft-clip, never exceeds full scale
     pcm = (y * 32767).astype(np.int16)
     with wave.open(outfile, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

@@ -141,6 +141,8 @@ function drawNinja(o, P) {
     });
     if (m === 'f') {
       eyes(o, P, 14, 48, -228);
+      ninjaMouth(o, P);
+      emotes(o, P, 0, -228, 74, [[16, -206], [60, -206]]);
       if (P.blush) { o.fillStyle = 'rgba(255,120,140,0.5)'; o.beginPath(); o.ellipse(66, -212, 9, 5, 0, 0, TAU); o.fill(); }
     }
     o.restore();
@@ -204,10 +206,8 @@ function drawSamurai(o, P) {
       o.moveTo(56, -190); o.quadraticCurveTo(34, -196 + mw, 20, -180); o.quadraticCurveTo(36, -186, 56, -184);
       o.moveTo(62, -190); o.quadraticCurveTo(80, -196 - mw, 90, -182); o.quadraticCurveTo(78, -186, 62, -184);
       o.fill();
-      const mo = P.mouth || 'n';
-      if (mo === 'o' || (P.talk && Math.sin(t * 22) > 0)) { o.beginPath(); o.ellipse(52, -170, 9, 8, 0, 0, TAU); o.fill(); }
-      else if (mo === 'g') { o.fillStyle = '#fff'; o.fillRect(36, -177, 30, 12); o.strokeStyle = INK; o.lineWidth = 3; o.strokeRect(36, -177, 30, 12); o.beginPath(); o.moveTo(46, -177); o.lineTo(46, -165); o.moveTo(56, -177); o.lineTo(56, -165); o.stroke(); }
-      else { o.strokeStyle = INK; o.lineWidth = 4; o.lineCap = 'round'; o.beginPath(); o.moveTo(42, -170); o.lineTo(60, -171); o.stroke(); }
+      samuraiMouth(o, P);
+      emotes(o, P, 4, -218, 64, [[18, -194], [70, -194]]);
     }
     o.restore();
     // sword + front arm

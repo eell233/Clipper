@@ -58,13 +58,16 @@ const FXT = [
   [47.35, 'FOLD!', 470, 1060, 88, '#ff8f9b', -0.15],
   [48.05, 'FOLD!', 720, 1010, 96, '#ff8f9b', 0.12],
   [48.55, 'FOLD!', 470, 970, 104, '#ff8f9b', -0.08],
-  [48.8, 'TA-DA!', 600, 1130, 92, '#ffd23f', 0],
+  [48.8, 'EXCELLENT!', 600, 1120, 96, '#ffd23f', 0],
+  [31.55, 'NICE!', 385, 1000, 80, '#ffd23f', -0.08],
+  [33.3, 'GOOD!', 200, 1030, 80, '#9bd43a', 0.08],
+  [40.3, 'GREAT!', 385, 1010, 86, '#ff8fc0', -0.06],
   [49.6, 'POP!', 660, 1270, 66, '#ffffff', -0.1],
   [49.67, 'POP!', 760, 1330, 66, '#ffffff', 0.1],
   [49.74, 'POP!', 860, 1270, 66, '#ffffff', -0.05],
   [55.85, 'fwump', 900, 990, 60, '#efe6d2', 0.06],
 ];
-const FX_SND = { 'BUMP!': 'bump', 'clink clank': 'clank', '!?': 'alert2', 'fwip': 'fwip', '*smack*': 'smack', 'FWIP!': 'fwip', 'BONK!': 'bonk', '?': 'boing', 'FAKE-OUT!': 'fwip', 'CRUMPLE!': 'crumple', 'WHIRRR!': 'whirr', 'FLIP!': 'whoosh', 'FLOP!': 'flop', 'FWAP!': 'fan', 'FWOOOSH!': 'gust', 'HI-YAAA!': 'whoosh', 'psst.': 'tap', 'FOLD!': 'fold', 'TA-DA!': 'tada', 'POP!': 'pop2', 'fwump': 'fwump' };
+const FX_SND = { 'BUMP!': 'bump', 'clink clank': 'clank', '!?': 'alert2', 'fwip': 'fwip', '*smack*': 'smack', 'FWIP!': 'fwip', 'BONK!': 'bonk', '?': 'boing', 'FAKE-OUT!': 'fwip', 'CRUMPLE!': 'crumple', 'WHIRRR!': 'whirr', 'FLIP!': 'whoosh', 'FLOP!': 'flop', 'FWAP!': 'fan', 'FWOOOSH!': 'gust', 'HI-YAAA!': 'whoosh', 'psst.': 'tap', 'FOLD!': 'fold', 'EXCELLENT!': 'tada', 'NICE!': 'rate', 'GOOD!': 'rate', 'GREAT!': 'rate', 'POP!': 'pop2', 'fwump': 'fwump' };
 
 // smoke poofs: [t, x, y, s]
 const POOFS = [
@@ -121,8 +124,110 @@ function freezePose(P, t, i) {
   P.lookX = 1; P.lookY = t > 4.5 ? lerp(-1, 1, seg(t, 4.6, 7.0)) : 0;
 }
 
+
+// ---- emotions: [from, to, who, props]; props.force overrides choreography-specific faces ----
+const EMO = [
+  [0, 3.0, 'N*', { mouth: 'smirk' }], [55.85, 60, 'N*', { mouth: 'smirk' }],
+  [0, 3.0, 'N1', { emotes: ['sweat'] }], [55.85, 60, 'N1', { emotes: ['sweat'] }],
+  [0, 3.0, 'S0', { eyes: 'smug', mouth: 'smile', force: 1 }],
+  [3.0, 7.2, 'N* S*', { eyes: 'shock', mouth: 'gasp', force: 1 }],
+  [3.3, 5.4, 'N0 S0', { emotes: ['gloom'] }],
+  [4.6, 7.2, 'N* S*', { emotes: ['sweat'] }],
+  [7.2, 10.2, 'S0', { eyes: 'smug', browRaise: 7, mouth: 'smirk', force: 1 }],
+  [7.2, 10.2, 'N0', { eyes: 'flat', mouth: 'flat', force: 1 }],
+  [7.2, 10.2, 'N2', { eyes: 'mad', mouth: 'frown', brow: 1.3, force: 1 }],
+  [7.2, 12.1, 'N1 N3', { mouth: 'flat' }],
+  [10.1, 12.1, 'N0', { eyes: 'smug', mouth: 'flat', browRaise: 6, force: 1 }],
+  [10.1, 11.0, 'S0', { eyes: 'shock', mouth: 'gasp', force: 1 }],
+  [11.0, 12.1, 'S0', { eyes: 'mad', mouth: 'g', emotes: ['vein'], force: 1 }],
+  [12.1, 14.6, 'N2', { eyes: 'c', mouth: 'grin', force: 1 }],
+  [13.3, 14.6, 'N1 N3', { eyes: 'c', mouth: 'grin', force: 1 }],
+  [12.1, 14.6, 'S2', { eyes: 'sad', brow: -1, mouth: 'wobble', emotes: ['blush', 'sweat'], force: 1 }],
+  [14.6, 16.6, 'S2', { eyes: 'mad', mouth: 'scream', emotes: ['vein'], shout: 1, force: 1 }],
+  [14.6, 16.6, 'N2', { eyes: 'smug', mouth: 'smirk', force: 1 }],
+  [14.6, 17.0, 'N0 N1', { mouth: 'flat' }],
+  [16.9, 19.6, 'N3', { eyes: 'c', mouth: 'grin', emotes: ['sparkle'], force: 1 }],
+  [17.0, 18.4, 'S2', { eyes: 'smug', mouth: 'smirk', force: 1 }],
+  [18.4, 19.9, 'S2', { eyes: 'shock', mouth: 'gasp', emotes: ['gloom', 'sweat'], force: 1 }],
+  [17.0, 19.9, 'S3', { eyes: 'shock', mouth: 'gasp', emotes: ['sweat'], force: 1 }],
+  [17.2, 19.6, 'N0 N1 N2', { eyes: 'c', mouth: 'grin', force: 1 }],
+  [19.3, 22.0, 'S1', { eyes: 'c', mouth: 'grin', force: 1 }],
+  [19.3, 22.0, 'S0 S3', { eyes: 'c', mouth: 'smile', force: 1 }],
+  [19.3, 22.0, 'N2', { eyes: 'mad', mouth: 'frown', emotes: ['steam'], force: 1 }],
+  [19.3, 22.0, 'N0', { eyes: 'smug', mouth: 'flat', force: 1 }],
+  [19.3, 22.0, 'N1 N3', { eyes: 'mad', mouth: 'frown', force: 1 }],
+  [22.0, 24.3, 'N0', { eyes: 'smug', browRaise: 8, mouth: 'smirk', force: 1 }],
+  [22.0, 24.3, 'N1 N2 N3', { eyes: 'c', mouth: 'smile', force: 1 }],
+  [22.0, 24.3, 'S0', { eyes: 'mad', mouth: 'g', emotes: ['vein'], force: 1 }],
+  [22.0, 24.3, 'S1 S2 S3', { eyes: 'shock', mouth: 'o', force: 1 }],
+  [24.3, 25.15, 'S0', { eyes: 'mad', mouth: 'scream', emotes: ['vein', 'steam'], shout: 1, force: 1 }],
+  [24.3, 25.15, 'N*', { eyes: 'w', mouth: 'o', force: 1 }],
+  [25.15, 26.0, 'N* S*', { eyes: 'shock', mouth: 'gasp', emotes: ['sweat'], force: 1 }],
+  [26.0, 28.2, 'N0', { eyes: 'wink', mouth: 'grin', emotes: ['sparkle'], force: 1 }],
+  [26.0, 28.9, 'S*', { eyes: 'flat', mouth: 'wobble', force: 1 }],
+  [26.0, 28.9, 'S3', { emotes: ['gloom'] }],
+  [26.0, 27.95, 'N2 N3', { eyes: 'c', mouth: 'smile', force: 1 }],
+  [27.95, 28.95, 'N1', { emotes: ['gloom'], mouth: 'flat' }],
+  [28.9, 30.0, 'S*', { eyes: 'mad', mouth: 'scream', emotes: ['steam'], force: 1 }],
+  [28.9, 30.0, 'N*', { eyes: 'mad', mouth: 'grin', force: 1 }],
+  [30.0, 49.0, 'N*', { mouth: 'grin' }],
+  [30.0, 30.9, 'S1', { mouth: 'scream', force: 1 }], [30.4, 31.35, 'S3', { mouth: 'scream', force: 1 }],
+  [31.5, 32.4, 'N1', { eyes: 'wink', mouth: 'smirk', force: 1 }],
+  [31.5, 32.2, 'S1', { emotes: ['sweat'] }],
+  [31.4, 36.0, 'S3', { mouth: 'wobble', force: 1 }],
+  [32.0, 33.0, 'S2', { eyes: 'mad', mouth: 'scream', emotes: ['steam'], force: 1 }],
+  [32.6, 33.4, 'N2', { eyes: 'c', emotes: ['note'], force: 1 }],
+  [35.4, 42.6, 'S2', { mouth: 'wobble', emotes: ['tears'], force: 1 }],
+  [36.0, 37.8, 'S3', { mouth: 'scream', force: 1 }],
+  [36.0, 38.0, 'N3', { eyes: 'c', emotes: ['sparkle'], force: 1 }],
+  [37.8, 42.7, 'S3', { mouth: 'wobble', force: 1 }],
+  [38.6, 39.3, 'S1', { eyes: 'mad', mouth: 'scream', force: 1 }],
+  [39.3, 40.2, 'S1', { mouth: 'gasp', force: 1 }],
+  [40.2, 49.6, 'S1', { mouth: 'wobble', force: 1 }],
+  [42.0, 44.4, 'N0', { eyes: 'mad', mouth: 'grin', force: 1 }],
+  [42.4, 44.4, 'S0', { emotes: ['sweat'] }],
+  [42.6, 49.6, 'S2 S3', { mouth: 'wobble', force: 1 }],
+  [44.4, 45.5, 'S0', { eyes: 'mad', mouth: 'scream', emotes: ['vein', 'steam'], force: 1 }],
+  [46.0, 46.6, 'S0', { mouth: 'wobble', force: 1 }],
+  [46.6, 48.0, 'S0', { eyes: 'shock', mouth: 'gasp', emotes: ['gloom', 'sweat'], force: 1 }],
+  [46.3, 47.0, 'N0', { eyes: 'wink', mouth: 'smirk', force: 1 }],
+  [47.0, 49.0, 'N0', { eyes: 'mad', mouth: 'grin', force: 1 }],
+  [47.0, 49.0, 'N1 N2 N3', { eyes: 'w', mouth: 'o', force: 1 }],
+  [49.0, 52.4, 'N*', { eyes: 'c', mouth: 'grin', force: 1 }],
+  [49.0, 52.4, 'N0', { emotes: ['sparkle'] }], [49.0, 52.4, 'N1', { emotes: ['note'] }],
+  [49.6, 51.8, 'S1 S2 S3', { eyes: 'shock', mouth: 'gasp', force: 1 }],
+  [52.4, 54.0, 'N2', { eyes: 'sad', brow: -1, mouth: 'wobble', emotes: ['sweat'], force: 1 }],
+  [52.4, 54.0, 'N0', { eyes: 'n', mouth: 'smile', force: 1 }],
+  [52.4, 54.0, 'N1 N3', { eyes: 'n', mouth: 'flat', force: 1 }],
+  [54.0, 55.5, 'N0', { eyes: 'wink', mouth: 'grin', emotes: ['sparkle', 'blush'], force: 1 }],
+  [54.0, 55.5, 'N2', { eyes: 'flat', mouth: 'flat', emotes: ['gloom'], force: 1 }],
+  [54.0, 55.5, 'N1 N3', { eyes: 'c', mouth: 'smile', force: 1 }],
+];
+const BLINK_OFF = { N0: .3, N1: 1.1, N2: 2.0, N3: 2.6, S0: .7, S1: 1.6, S2: 2.3, S3: .1 };
+function whoMatch(spec, id) { return spec.split(' ').some(w => w === id || (w.endsWith('*') && id[0] === w[0])); }
+function applyEmo(P, t) {
+  if (!P || (P.kind !== 'ninja' && P.kind !== 'samurai')) return P;
+  const special = ['x', 'w', 'c', 'flat'].includes(P.eyes) && !(P.kind === 'ninja' && P.eyes === 'c' && false);
+  P.emotes = P.emotes ? [...P.emotes] : [];
+  if (P.kind === 'ninja' && !P.mouth) P.mouth = 'flat';
+  for (const [a, b, who, pr] of EMO) {
+    if (t < a || t >= b || !whoMatch(who, P.id)) continue;
+    for (const k in pr) {
+      if (k === 'force') continue;
+      if (k === 'emotes') { P.emotes.push(...pr.emotes); continue; }
+      if (k === 'eyes' && P.eyes === 'x') continue;            // dizzy always wins
+      if (!pr.force && (k === 'eyes' || k === 'mouth') && (special || (P.mouth && P.mouth !== 'n' && P.mouth !== 'flat' && k === 'mouth'))) continue;
+      P[k] = pr[k];
+    }
+  }
+  if (P.eyes === 'x') P.emotes = P.emotes.filter(e => e !== 'sparkle');
+  P.blink = ((t + (BLINK_OFF[P.id] || 0)) % 3.0) < 0.13;
+  return P;
+}
+
 // --- ninjas -------------------------------------------------------------------
-function ninjaPose(i, t) {
+function ninjaPose(i, t) { return applyEmo(ninjaPose0(i, t), t); }
+function ninjaPose0(i, t) {
   const b = NB[i], tau = tauOf(t), I = NINJA_INFO[i];
   const P = { kind: 'ninja', id: 'N' + i, acc: I.acc, accD: I.accD, x: b.x, y: b.y, s: b.s, fx: 1, lift: 0, rot: 0, pivot: 150, sx: 1, sy: 1, alpha: 1, time: t, seed: i * 1.7, eyes: 'n', brow: 0 };
   if (t >= 55.5 && t < 55.85) return null;
@@ -194,7 +299,8 @@ function blowAway(P, t, t0, k) {
 }
 function lying(P, sx) { P.rot = Math.PI / 2; P.pivot = 0; P.lift = 40 * P.s; P.sx = sx; P.eyes = 'x'; P.lean = 0; P.legF = 0; P.legB = 0; P.armF = 160; P.armB = 160; }
 
-function samuraiPose(i, t) {
+function samuraiPose(i, t) { return applyEmo(samuraiPose0(i, t), t); }
+function samuraiPose0(i, t) {
   const b = SB[i], I = SAM_INFO[i];
   const P = { kind: 'samurai', id: 'S' + i, armor: I.armor, armorD: I.armorD, crest: I.crest, x: b.x, y: b.y, s: b.s, fx: -1, lift: 0, rot: 0, pivot: 150, sx: 1, sy: 1, alpha: 1, time: t, eyes: 'n', brow: 1 };
   if (t >= 51.8 || t < 0) return null;
@@ -402,6 +508,15 @@ function comic(ctx, text, x, y, size, rot, sc, fill, font = 'Bangers') {
   ctx.restore();
 }
 
+const RATE = new Set(['NICE!', 'GOOD!', 'GREAT!', 'EXCELLENT!']);
+function ratingBurst(ctx, X, Y, size, sc, age, col) { // spinning paper star burst behind action ratings
+  ctx.save(); ctx.translate(X, Y); ctx.rotate(age * 2); ctx.scale(sc, sc);
+  const R1 = size * 1.5, R2 = size * 0.95;
+  cut(ctx, c => { for (let k = 0; k < 20; k++) { const a = k * Math.PI / 10, r = k % 2 ? R2 : R1; k ? c.lineTo(Math.cos(a) * r, Math.sin(a) * r) : c.moveTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); }, '#fff4c2', { b: 8, detail: c => { c.fillStyle = col; c.globalAlpha = 0.35; c.beginPath(); c.arc(0, 0, R2 * 0.8, 0, TAU); c.fill(); } });
+  for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + age * 3, r = R1 * 1.15; ctx.fillStyle = PAPER; star4(ctx, Math.cos(a) * r, Math.sin(a) * r, 18); ctx.fillStyle = '#ffd23f'; star4(ctx, Math.cos(a) * r, Math.sin(a) * r, 13); }
+  ctx.restore();
+}
+
 function drawPoof(ctx, X, Y, k, u) {
   const R = rng(Math.round(X * 7 + Y));
   const g = easeOut(clamp(u * 1.6)), fade = 1 - smooth(seg(u, 0.55, 1));
@@ -419,6 +534,7 @@ function wrapText(ctx, text, maxW) {
   lines.push(cur); return lines;
 }
 
+const TYPE_CPS = 38;
 function drawBubble(ctx, L, t, anchor) {
   const [a, b, who, text, style] = L;
   const sIn = backOut(seg(t, a, a + 0.22)), sOut = 1 - easeIn(seg(t, b - 0.12, b));
@@ -451,7 +567,14 @@ function drawBubble(ctx, L, t, anchor) {
   ctx.fillStyle = style === 'shout' ? '#ffe066' : PAPER;
   if (style !== 'shout') { const tx = clamp(ax, bx - bw / 2 + 50, bx + bw / 2 - 50); ctx.fillRect(tx - 20, by - 14, 40, 12); }
   ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  lines.forEach((l, i) => ctx.fillText(l, bx, by - bh + 20 + lh * (i + 0.5) + fs * 0.06));
+  let shown = Math.max(0, Math.floor((t - a - 0.12) * TYPE_CPS));
+  ctx.textAlign = 'left';
+  lines.forEach((l, i) => {
+    const full = ctx.measureText(l).width, part = l.slice(0, Math.max(0, shown));
+    shown -= l.length + 1;
+    if (part) ctx.fillText(part, bx - full / 2, by - bh + 20 + lh * (i + 0.5) + fs * 0.06);
+  });
+  ctx.textAlign = 'center';
   // speaker name tab
   const info = who[0] === 'N' ? NINJA_INFO[+who[1]] : SAM_INFO[+who[1]];
   const tag = info.name, col = who[0] === 'N' ? info.accD : info.armorD;
@@ -523,6 +646,30 @@ function lanternLayer(ctx, t) {
   }
 }
 
+function drawStage(ctx, t) { // theatre frame: scalloped valance, side drapes, footlights
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const sway = 4 * Math.sin(TAU * t / 4);
+  for (const side of [0, 1]) {
+    const x0 = side ? W - 58 + sway : -sway;
+    cut(ctx, c => { c.moveTo(side ? W : 0, 0); c.lineTo(x0 + (side ? 0 : 58), 0); c.quadraticCurveTo(x0 + (side ? -14 : 72), H * 0.5, x0 + (side ? 6 : 52), H); c.lineTo(side ? W : 0, H); c.closePath(); }, '#b8202f', { b: 10, sx: side ? -8 : 8, detail: c => {
+      for (let k = 0; k < 3; k++) { c.fillStyle = k % 2 ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.12)'; c.fillRect(side ? W - 50 + k * 16 : 4 + k * 16, 0, 8, H); }
+    } });
+  }
+  cut(ctx, c => { c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 70); for (let k = 8; k >= 0; k--) { const x = k * W / 8; c.quadraticCurveTo(x + W / 16, 118 + sway * 0.5, x, 70); } c.closePath(); }, '#c82535', { b: 10, detail: c => {
+    c.fillStyle = '#e8b339'; c.fillRect(0, 0, W, 14); c.fillStyle = 'rgba(0,0,0,0.15)';
+    for (let k = 0; k < 8; k++) c.fillRect(k * W / 8 + W / 16 - 4, 14, 8, 100);
+  } });
+  ctx.fillStyle = '#e8b339'; for (let k = 0; k <= 8; k++) { ctx.beginPath(); ctx.arc(k * W / 8, 76, 9, 0, TAU); ctx.fill(); }
+  // footlights
+  cut(ctx, c => rr(c, -20, H - 70, W + 40, 120, 10), '#3a2418', { b: 8, sy: -6 });
+  for (let k = 0; k < 9; k++) {
+    const x = 60 + k * (W - 120) / 8, y = H - 50, fl = 0.85 + 0.15 * Math.sin(TAU * t * 2 + k);
+    const g = ctx.createRadialGradient(x, y, 4, x, y, 90); g.addColorStop(0, `rgba(255,220,140,${0.55 * fl})`); g.addColorStop(1, 'rgba(255,200,120,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 90, 0, TAU); ctx.fill();
+    cut(ctx, c => c.ellipse(x, y, 20, 13, 0, 0, TAU), '#ffe9a8', { b: 6, sx: 3, sy: 4 });
+  }
+}
+
 function moonLayer(ctx, t) {
   layerXf(ctx, 0.05);
   const g = ctx.createRadialGradient(720, 560, 150, 720, 560, 330);
@@ -533,6 +680,19 @@ function moonLayer(ctx, t) {
     [[670, 510, 34], [780, 600, 24], [700, 640, 16], [790, 500, 12]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); });
     c.strokeStyle = 'rgba(0,0,0,0.06)'; c.lineWidth = 3; c.beginPath(); c.moveTo(560, 600); c.lineTo(880, 520); c.stroke();
   } });
+  // sleepy paper-moon face (wakes up in shock at the bump)
+  ctx.save(); ctx.strokeStyle = '#7a5a30'; ctx.fillStyle = '#7a5a30'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  const awake = t >= 3.05 && t < 7.0;
+  for (const ex of [680, 760]) {
+    ctx.beginPath();
+    if (awake) { ctx.fillStyle = '#fff'; ctx.ellipse(ex, 540, 15, 19, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a2a18'; ctx.beginPath(); ctx.arc(ex, 545, 5, 0, TAU); ctx.fill(); }
+    else { ctx.arc(ex, 536, 15, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+  }
+  ctx.fillStyle = 'rgba(255,140,140,0.45)'; for (const ex of [650, 790]) { ctx.beginPath(); ctx.ellipse(ex, 580, 16, 9, 0, 0, TAU); ctx.fill(); }
+  ctx.beginPath();
+  if (awake) { ctx.fillStyle = '#7a5a30'; ctx.ellipse(720, 605, 11, 14, 0, 0, TAU); ctx.fill(); }
+  else { ctx.arc(720, 585, 22, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke(); }
+  ctx.restore();
   const clouds = [[0, 470, 1], [600, 760, 0.8], [1100, 330, 0.9], [1500, 900, 0.7]];
   for (const [x0, y, s] of clouds) {
     const x = ((x0 + 30 * t) % 1800 + 1800) % 1800 - 420;
@@ -617,6 +777,15 @@ function draw(t) {
     if (t >= 33.0) { const g = ninjaPose(2, 32.999); g.x = 300; g.alpha = 0.55; g.y -= 0.1; ents.push(g); }
   }
   ents.sort((a, b) => a.y - b.y || (a.kind === 'samurai') - (b.kind === 'samurai'));
+  // soft blob shadows on the walkway
+  for (const P of ents) {
+    if (P.alpha < 0.5) continue;
+    const lying = P.pivot === 0 && Math.abs((P.rot || 0) - Math.PI / 2) < 0.3;
+    const [X, Y] = w2s(P.x + (lying ? 150 * P.s : 0), P.y + 2); const k = cam.z * P.s;
+    const f = 1 / (1 + Math.max(0, P.lift || 0) / 160);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(30,12,30,${0.28 * f * (P.alpha ?? 1)})`;
+    ctx.beginPath(); ctx.ellipse(X, Y, (lying ? 170 : P.kind === 'crane' ? 70 : 62) * k * f, 15 * k * f, 0, 0, TAU); ctx.fill(); ctx.restore();
+  }
   for (const P of ents) drawEntity(ctx, P);
 
   // leaf
@@ -676,11 +845,13 @@ function draw(t) {
   for (const [tp, text, x, y, size, col, rot] of FXT) {
     if (t < tp || t > tp + 1.0) continue;
     const sc = backOut(seg(t, tp, tp + 0.18)) * (1 - easeIn(seg(t, tp + 0.8, tp + 1.0)));
-    const [X, Y] = w2s(x, y); comic(ctx, text, X, Y - 20 * seg(t, tp, tp + 1), size * Math.min(1.25, cam.z), rot, sc, col);
+    const [X, Y] = w2s(x, y);
+    if (RATE.has(text)) ratingBurst(ctx, X, Y - 20 * seg(t, tp, tp + 1), size * Math.min(1.25, cam.z), sc, t - tp, col); comic(ctx, text, X, Y - 20 * seg(t, tp, tp + 1), size * Math.min(1.25, cam.z), rot, sc, col);
   }
   foreground(ctx, t);
   if (fc && fc.near) renderCutout(ctx, drawCrane, fc.X, fc.Y, fc.k, fc);
 
+  drawStage(ctx, t);
   // speech bubbles
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (const L of LINES) {
@@ -702,7 +873,11 @@ function i_hash(x) { return (x * 12.9898) % 6.28; }
 // sound cue list for the audio builder
 function sfxEvents() {
   const ev = [];
-  for (const L of LINES) ev.push([L[0], L[4] === 'shout' ? 'shout' : 'blip']);
+  for (const L of LINES) {
+    ev.push([L[0], L[4] === 'shout' ? 'shout' : 'blip']);
+    const kind = L[2][0] === 'N' ? 'tickN' : (L[2] === 'S0' ? 'tickB' : 'tickS');
+    for (let k = 0; k < L[3].length; k += 2) { const tt = L[0] + 0.12 + k / TYPE_CPS; if (tt < L[1] - 0.1 && L[3][k] !== ' ') ev.push([tt, kind]); }
+  }
   for (const f of FXT) ev.push([f[0], FX_SND[f[1]] || 'pop2']);
   for (const p of POOFS) ev.push([p[0], 'poof']);
   ev.push([3.02, 'alert'], [4.05, 'paper'], [4.4, 'leaf'], [28.8, 'shing'], [29.5, 'taiko'], [51.0, 'flap'], [51.5, 'flap'], [52.0, 'flap'], [55.8, 'paper'], [29.55, 'leaf']);

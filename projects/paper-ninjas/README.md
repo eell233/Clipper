@@ -12,11 +12,11 @@ Vertical 1080×1920, 30 fps, 60.0 s, made entirely in code (HTML canvas → head
 Loop rule: everything periodic is driven by `t` with periods that divide 60 s; the sneak path, camera and
 flying crane use "story time" `tau = t < 30 ? t : t - 60`, so they run continuously across the cut.
 
-## Narrated version
-
-`output/paper-ninjas-vs-samurai-narrated.mp4`: a storybook narrator reads the scene and every speech bubble
-("The samurai boss sniffed, “…”"). Local TTS with [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`,
-voice `en_US-joe-medium` from huggingface.co/rhasspy/piper-voices; natural pitch, crisp EQ + broadcast compression, brisk pace, phrase-by-phrase pauses and excited intonation, all set at the top of the synthesis code in narration.py):
-
-    python3 narration.py path/to/en_US-joe-medium.onnx build/narr_joe    # script + timing live in narration.py
-    python3 audio.py build/sfx.json build/audio_v.wav build/narr_joe/segments.json   # music ducks under the voice
+## Look & sound
+- Papercraft "sticker" characters: ink outline + thick white paper border + soft drop shadow, blob shadows on the floor,
+  paper-flip turns, a theatre-stage frame (valance, drapes, footlights) and a sleepy paper moon.
+- Expressions: `src/expressions.js` (eyes, mask/samurai mouths, emotes); per-moment emotions live in the `EMO` table in `src/scene.js`.
+- Dialogue types out letter by letter with pitched blips (ninjas high, samurai low).
+- Score: original jazz-swing written in code in `audio.py` (walking bass, piano comping, marimba/clarinet tunes, brushed drums,
+  sneaky finger-snap theme, brassy battle swing, victory fanfare).
+- `narration.py` (optional storybook narrator) is kept but not used in the current cut.

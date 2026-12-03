@@ -47,6 +47,7 @@ function shp(o, m, fill, path, detail, bw) {
   } else {
     o.fillStyle = fill; o.fill();
     if (detail) { o.save(); o.clip(); detail(o); o.restore(); }
+    o.lineJoin = 'round'; o.lineWidth = 3.4; o.strokeStyle = 'rgba(28,18,40,0.9)'; o.stroke(); // ink outline
   }
 }
 
