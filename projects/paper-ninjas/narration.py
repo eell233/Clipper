@@ -9,12 +9,12 @@ from piper import PiperVoice, SynthesisConfig
 # start, text, latest end
 SCRIPT = [
     (0.15, "Four paper ninjas tiptoed through the night…", 3.0),
-    (3.45, "…right into four paper samurai. Nobody moved. A leaf fell.", 7.3),
+    (3.45, "…right into four paper samurai. Nobody moved.", 7.3),
     (7.25, "The boss sniffed, “Nice outfit. Get dressed in the dark?”", 10.15),
     (10.2, "“That's literally the point.”", 12.15),
-    (12.2, "A ninja jeered, “Your armor's louder than a drawer of forks!”", 14.6),
+    (12.2, "“Your armor's louder than a drawer of forks!”", 14.6),
     (14.6, "“At least people can SEE us!”", 16.45),
-    (16.5, "“Can they?” said a ninja. “I've been here the whole time.”", 19.4),
+    (16.5, "“Can they? I've been here the whole time.”", 19.4),
     (19.4, "“Your sneaking is so bad, I heard you two scenes ago!”", 22.05),
     (22.1, "“Big talk, for someone paper-thin.”", 24.3),
     (24.3, "“We're ALL paper-thin!”", 26.1),
@@ -25,10 +25,10 @@ SCRIPT = [
     (35.8, "One spun like a pinwheel.", 38.4),
     (38.7, "One got swept clean off his feet.", 41.6),
     (41.8, "Then the ninja boss opened his fan… whoosh!", 44.3),
-    (44.5, "The samurai boss charged, and bonked his own helmet.", 47.2),
+    (44.5, "The boss charged… and bonked his own helmet.", 47.2),
     (47.3, "Fold, fold, fold… into a paper crane!", 49.65),
     (49.7, "The others blew away. The crane flew off.", 52.4),
-    (52.45, "“Was the crane necessary?” one whispered.", 54.05),
+    (52.45, "“Was the crane necessary?”", 54.05),
     (54.1, "“Style points.”", 55.45),
     (56.0, "And so, the ninjas went back to sneaking.", 59.6),
 ]
@@ -48,6 +48,29 @@ def synth(voice, text, ls):
     return a, sr
 
 
+PITCH, WOBBLE = 1.0, 0.0  # set via --old: deeper + slight tremble of an elderly voice
+
+
+def age(a, sr):
+    """time-varying resample: pitch * PITCH with a gentle ~5 Hz tremble; duration kept"""
+    if PITCH == 1.0 and WOBBLE == 0.0:
+        return a
+    n_out = int(len(a) / PITCH)
+    tt = np.arange(n_out) / sr
+    rate = PITCH * (1 + WOBBLE * np.sin(2 * np.pi * 5.2 * tt) + 0.5 * WOBBLE * np.sin(2 * np.pi * 2.3 * tt + 1))
+    pos = np.clip(np.cumsum(rate) - rate[0], 0, len(a) - 1)
+    b = np.interp(pos, np.arange(len(a)), a)
+    # warm it: gentle high roll-off (old-radio softness without muffling)
+    F = np.fft.rfft(b); f = np.fft.rfftfreq(len(b), 1 / sr)
+    F *= 1 / np.sqrt(1 + (f / 5500) ** 4)
+    return np.fft.irfft(F, len(b))
+
+
+def synth_aged(voice, text, ls):
+    a, sr = synth(voice, text, ls * PITCH)  # synthesize faster, resampling slows it back
+    return age(a, sr), sr
+
+
 def main(model, outdir):
     os.makedirs(outdir, exist_ok=True)
     voice = PiperVoice.load(model)
@@ -55,11 +78,11 @@ def main(model, outdir):
     for i, (t0, text, t1) in enumerate(SCRIPT):
         room = t1 - t0
         ls = 1.0
-        a, sr = synth(voice, text, ls)
+        a, sr = synth_aged(voice, text, ls)
         nat = len(a) / sr
         if nat > room:  # speed up to fit, but never past a natural-ish storytelling pace
-            ls = max(0.8, room / nat * 0.98)
-            a, sr = synth(voice, text, ls)
+            ls = max(0.75, room / nat * 0.98)
+            a, sr = synth_aged(voice, text, ls)
         dur = len(a) / sr
         path = os.path.join(outdir, f'seg{i:02d}.wav')
         with wave.open(path, 'wb') as w:
@@ -71,4 +94,7 @@ def main(model, outdir):
 
 
 if __name__ == '__main__':
+    if '--old' in sys.argv:
+        PITCH, WOBBLE = 0.93, 0.012
+        sys.argv.remove('--old')
     main(sys.argv[1], sys.argv[2])

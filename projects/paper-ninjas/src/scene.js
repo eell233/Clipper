@@ -18,18 +18,18 @@ const SB = [{ x: 610, y: 1400, s: 1 }, { x: 700, y: 1340, s: .9 }, { x: 790, y: 
 const SNEAK_V = 80, CRANE_X = 590;
 
 const LINES = [
-  [7.78, 10.82, 'S0', 'Nice outfit. Get dressed in the dark?'],
-  [10.77, 12.16, 'N0', '…That\'s literally the point.'],
-  [12.11, 14.76, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
-  [14.71, 16.73, 'S2', 'At least people can SEE us.'],
-  [17.02, 19.7, 'N3', 'Can they? I\'ve been here the whole time.'],
-  [19.65, 22.34, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
-  [22.29, 24.35, 'N0', 'Big talk for someone who\'s paper-thin.'],
-  [24.3, 25.76, 'S0', 'WE\'RE ALL paper-thin.'],
-  [26.0, 27.92, 'N0', 'Then this\'ll be a FOLD-ing match.'],
+  [7.15, 10.29, 'S0', 'Nice outfit. Get dressed in the dark?'],
+  [10.29, 12.1, 'N0', '…That\'s literally the point.'],
+  [12.1, 14.66, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
+  [14.66, 16.63, 'S2', 'At least people can SEE us.'],
+  [17.02, 19.6, 'N3', 'Can they? I\'ve been here the whole time.'],
+  [19.6, 22.53, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
+  [22.53, 24.74, 'N0', 'Big talk for someone who\'s paper-thin.'],
+  [24.74, 26.06, 'S0', 'WE\'RE ALL paper-thin.'],
+  [26.06, 28.47, 'N0', 'Then this\'ll be a FOLD-ing match.'],
   [29.2, 30.2, 'S0', 'CHARGE!!', 'shout'],
-  [52.35, 54.53, 'N2', '…Was the crane necessary?', 'whisper'],
-  [54.48, 55.5, 'N0', 'Style points. ✨'],
+  [52.58, 54.04, 'N2', '…Was the crane necessary?', 'whisper'],
+  [54.04, 55.5, 'N0', 'Style points. ✨'],
 ];
 
 // comic SFX words: [t, text, x, y, size, color, rot]
