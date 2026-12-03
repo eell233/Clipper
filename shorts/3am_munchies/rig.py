@@ -358,7 +358,7 @@ def smears(cv, track, f, n="g", thresh=26.0, color=None):
         a, b = J0[k], J1[k]
         d = b - a
         L = math.hypot(*d)
-        if L * z < thresh:
+        if L * z < thresh or L > 450 * p1["s"]:      # ignore cuts / teleports
             continue
         nrm = np.array([-d[1], d[0]]) / (L + 1e-6)
         r = rr * p1["s"] * (0.9 if k != "head" else 0.8)

@@ -300,7 +300,7 @@ def film_grain(f):
     r = rng(f * 3 + 1)
     g = np.roll(g, (int(r.integers(0, H // 2)), int(r.integers(0, W // 2))), (0, 1))
     g = np.repeat(np.repeat(g, 2, 0), 2, 1)
-    return g[..., None] * 5.0
+    return g[..., None] * 3.5
 
 
 def light_map(cam, ambient, lights):

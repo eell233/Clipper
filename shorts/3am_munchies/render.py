@@ -35,8 +35,8 @@ def stills(outdir, frames):
 def video(out, audio):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920",
            "-r", str(FPS), "-i", "-", "-i", audio,
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high",
-           "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-t", "60", "-movflags", "+faststart", out]
+           "-c:v", "libx264", "-preset", "veryfast", "-b:v", "5600k", "-maxrate", "6400k", "-bufsize", "12800k", "-pix_fmt", "yuv420p", "-profile:v", "high",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-t", "60", "-movflags", "+faststart", out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
     with Pool(min(4, os.cpu_count() or 1)) as pool:
