@@ -37,7 +37,7 @@ SCRIPT = [
 import io, re
 
 # voice character (overridden by flags)
-PITCH, WOBBLE = 1.27, 0.004
+PITCH, WOBBLE = 1.0, 0.0
 BASE_LS = 0.84                      # brisk pace
 PAUSE = {'…': 0.42, ',': 0.17, '.': 0.30, '!': 0.28, '?': 0.30, ':': 0.2}
 MIN_PAUSE_SCALE = 0.45

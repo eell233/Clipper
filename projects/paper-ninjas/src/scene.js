@@ -19,16 +19,16 @@ const SNEAK_V = 80, CRANE_X = 590;
 
 const LINES = [
   [7.15, 10.1, 'S0', 'Nice outfit. Get dressed in the dark?'],
-  [10.1, 11.97, 'N0', '…That\'s literally the point.'],
-  [12.1, 14.49, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
+  [10.1, 11.78, 'N0', '…That\'s literally the point.'],
+  [12.1, 14.45, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
   [14.5, 16.4, 'S2', 'At least people can SEE us.'],
-  [17.02, 19.11, 'N3', 'Can they? I\'ve been here the whole time.'],
-  [19.3, 22.01, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
-  [22.01, 24.24, 'N0', 'Big talk for someone who\'s paper-thin.'],
-  [24.24, 25.84, 'S0', 'WE\'RE ALL paper-thin.'],
-  [26.0, 28.1, 'N0', 'Then this\'ll be a FOLD-ing match.'],
+  [17.02, 18.91, 'N3', 'Can they? I\'ve been here the whole time.'],
+  [19.3, 22.0, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
+  [22.0, 24.2, 'N0', 'Big talk for someone who\'s paper-thin.'],
+  [24.2, 25.8, 'S0', 'WE\'RE ALL paper-thin.'],
+  [26.0, 28.0, 'N0', 'Then this\'ll be a FOLD-ing match.'],
   [29.2, 30.2, 'S0', 'CHARGE!!', 'shout'],
-  [52.35, 53.95, 'N2', '…Was the crane necessary?', 'whisper'],
+  [52.35, 54.0, 'N2', '…Was the crane necessary?', 'whisper'],
   [54.0, 55.5, 'N0', 'Style points. ✨'],
 ];
 
