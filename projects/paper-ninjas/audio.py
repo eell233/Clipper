@@ -192,7 +192,7 @@ def load_narration(segfile):
         with wave.open(s['file']) as r:
             sr = r.getframerate(); v = np.frombuffer(r.readframes(r.getnframes()), np.int16).astype(float) / 32768
         v = np.interp(np.arange(0, len(v), sr / SR), np.arange(len(v)), v)  # resample to 44.1k
-        v = v / (np.sqrt(np.mean(v ** 2)) + 1e-9) * 0.16
+        v = v / (np.sqrt(np.mean(v ** 2)) + 1e-9) * 0.2
         room = v.copy()
         for d, g in ((0.031, 0.18), (0.047, 0.12), (0.073, 0.08), (0.11, 0.05)):
             k = int(d * SR); room[k:] += v[:-k] * g
@@ -213,8 +213,8 @@ def main(evfile, outfile, segfile=None):
     fx = out.copy()
     if segfile:
         voice, duck = load_narration(segfile)
-        mus *= (1 - 0.55 * duck)[:, None]
-        fx *= (1 - 0.3 * duck)[:, None]
+        mus *= (1 - 0.68 * duck)[:, None]
+        fx *= (1 - 0.4 * duck)[:, None]
         out = mus * 0.8 + fx * 0.75 + voice[:, None] * 1.0
     else:
         out = mus + fx

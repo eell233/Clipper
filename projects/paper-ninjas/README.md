@@ -7,7 +7,7 @@ Vertical 1080×1920, 30 fps, 60.0 s, made entirely in code (HTML canvas → head
 - `node render.js frames build/stills 0 3.3 48.2` – PNG stills
 - `node render.js video build/silent.mp4 4` – full render (4 parallel workers)
 - `node render.js sfx build/sfx.json && python3 audio.py build/sfx.json build/audio.wav` – procedural music + SFX
-- `ffmpeg -i build/silent.mp4 -i build/audio.wav -c:v libx264 -crf 20 -c:a aac -b:a 192k -movflags +faststart output/paper-ninjas-vs-samurai.mp4`
+- `ffmpeg -i build/silent.mp4 -i build/audio.wav -c:v libx264 -crf 20 -af volume=-2.5dB -c:a aac -b:a 192k -movflags +faststart output/paper-ninjas-vs-samurai.mp4`
 
 Loop rule: everything periodic is driven by `t` with periods that divide 60 s; the sneak path, camera and
 flying crane use "story time" `tau = t < 30 ? t : t - 60`, so they run continuously across the cut.
@@ -16,7 +16,7 @@ flying crane use "story time" `tau = t < 30 ? t : t - 60`, so they run continuou
 
 `output/paper-ninjas-vs-samurai-narrated.mp4`: a storybook narrator reads the scene and every speech bubble
 ("The samurai boss sniffed, “…”"). Local TTS with [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`,
-voice `en_GB-alan-medium` from huggingface.co/rhasspy/piper-voices; pitch +27%, crisp EQ, brisk pace, phrase-by-phrase pauses and excited intonation, all set at the top of the synthesis code in narration.py):
+voice `en_GB-alan-medium` from huggingface.co/rhasspy/piper-voices; pitch +27%, crisp EQ + broadcast compression, brisk pace, phrase-by-phrase pauses and excited intonation, all set at the top of the synthesis code in narration.py):
 
-    python3 narration.py path/to/en_GB-alan-medium.onnx build/narr_sharp    # script + timing live in narration.py
-    python3 audio.py build/sfx.json build/audio_v.wav build/narr_sharp/segments.json   # music ducks under the voice
+    python3 narration.py path/to/en_GB-alan-medium.onnx build/narr_punch    # script + timing live in narration.py
+    python3 audio.py build/sfx.json build/audio_v.wav build/narr_punch/segments.json   # music ducks under the voice

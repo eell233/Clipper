@@ -57,17 +57,33 @@ def synth(voice, text, ls):
 
 
 def contour_for(phrase):
-    """excitement: per-phrase pitch shape as a function of u in [0,1]"""
+    """excitement: per-phrase pitch shape as a function of u in [0,1], plus gain"""
     end = phrase.rstrip('”"\' ')[-1:] if phrase.strip() else ''
-    loud = phrase.isupper() or 'WHOOSH' in phrase or 'SEE' in phrase or 'ALL' in phrase
+    loud = any(w.isupper() and len(w) > 1 for w in re.findall(r"[A-Za-z']+", phrase))
     if end == '!':
-        lift = 1.06 + (0.03 if loud else 0)
-        return (lambda u: lift * (1 + 0.05 * u)), 1.3
+        lift = 1.10 + (0.05 if loud else 0)
+        return (lambda u: lift * (1 + 0.09 * u - 0.05 * np.clip((u - 0.85) / 0.15, 0, 1))), 1.4
     if end == '?':
-        return (lambda u: 1.0 + 0.09 * np.clip((u - 0.6) / 0.4, 0, 1)), 1.1
+        return (lambda u: 1.02 + 0.15 * np.clip((u - 0.55) / 0.45, 0, 1) ** 1.5), 1.15
     if end == '…':
-        return (lambda u: 1.02 - 0.05 * u), 0.9
-    return (lambda u: 1.0 + 0.03 * np.sin(np.pi * u)), 1.0
+        return (lambda u: 1.04 - 0.09 * u), 0.85
+    return (lambda u: 1.0 + 0.06 * np.sin(np.pi * u)), 1.05
+
+
+def punch(a, sr):
+    """broadcast-style voice: fast compressor + gentle saturation for density and presence"""
+    k = max(1, int(0.008 * sr))
+    env = np.sqrt(np.convolve(a ** 2, np.ones(k) / k, 'same') + 1e-9)
+    # smooth release (~80 ms)
+    rel = np.exp(-1 / (0.08 * sr)); e = env.copy()
+    for i in range(1, len(e)):
+        e[i] = max(env[i], rel * e[i - 1])
+    thr = 0.25 * np.max(e)
+    gain = np.where(e > thr, (thr / e) ** (1 - 1 / 4.0), 1.0)  # 4:1 above threshold
+    y = a * gain
+    y = y / (np.max(np.abs(y)) + 1e-9)
+    sat = np.tanh(2.2 * y) / np.tanh(2.2)
+    return 0.6 * y + 0.4 * sat
 
 
 def age(a, sr, contour):
@@ -104,7 +120,7 @@ def synth_line(voice, text, ls, pause_scale):
         if i < len(ps) - 1:
             end = p.rstrip('”"\' ')[-1:]
             chunks.append(np.zeros(int(PAUSE.get(end, 0.12) * pause_scale * sr)))
-    return np.concatenate(chunks), sr
+    return punch(np.concatenate(chunks), sr), sr
 
 
 def main(model, outdir):
