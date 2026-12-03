@@ -1,0 +1,13 @@
+# Paper Ninjas vs. Paper Samurai (60 s seamless-loop short)
+
+Vertical 1080×1920, 30 fps, 60.0 s, made entirely in code (HTML canvas → headless Chromium → ffmpeg).
+
+- `src/` – drawing (characters, pop-up backgrounds) and the timeline (`scene.js`: lines, SFX words, camera, choreography)
+- `index.html?t=12.3` – open in a browser to preview any moment
+- `node render.js frames build/stills 0 3.3 48.2` – PNG stills
+- `node render.js video build/silent.mp4 4` – full render (4 parallel workers)
+- `node render.js sfx build/sfx.json && python3 audio.py build/sfx.json build/audio.wav` – procedural music + SFX
+- `ffmpeg -i build/silent.mp4 -i build/audio.wav -c:v libx264 -crf 20 -c:a aac -b:a 192k -movflags +faststart output/paper-ninjas-vs-samurai.mp4`
+
+Loop rule: everything periodic is driven by `t` with periods that divide 60 s; the sneak path, camera and
+flying crane use "story time" `tau = t < 30 ? t : t - 60`, so they run continuously across the cut.
