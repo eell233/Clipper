@@ -18,18 +18,18 @@ const SB = [{ x: 610, y: 1400, s: 1 }, { x: 700, y: 1340, s: .9 }, { x: 790, y: 
 const SNEAK_V = 80, CRANE_X = 590;
 
 const LINES = [
-  [7.25, 10.31, 'S0', 'Nice outfit. Get dressed in the dark?'],
-  [10.26, 12.36, 'N0', '…That\'s literally the point.'],
-  [12.31, 15.19, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
-  [15.14, 17.1, 'S2', 'At least people can SEE us.'],
-  [17.05, 20.04, 'N3', 'Can they? I\'ve been here the whole time.'],
-  [19.99, 22.81, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
-  [22.76, 25.15, 'N0', 'Big talk for someone who\'s paper-thin.'],
-  [25.1, 26.37, 'S0', 'WE\'RE ALL paper-thin.'],
-  [26.32, 28.98, 'N0', 'Then this\'ll be a FOLD-ing match.'],
-  [28.93, 29.75, 'S0', 'CHARGE!!', 'shout'],
-  [52.42, 54.29, 'N2', '…Was the crane necessary?', 'whisper'],
-  [54.24, 55.62, 'N0', 'Style points. ✨'],
+  [7.78, 10.82, 'S0', 'Nice outfit. Get dressed in the dark?'],
+  [10.77, 12.16, 'N0', '…That\'s literally the point.'],
+  [12.11, 14.76, 'N2', 'Your armor\'s louder than a drawer full of forks.'],
+  [14.71, 16.73, 'S2', 'At least people can SEE us.'],
+  [17.02, 19.7, 'N3', 'Can they? I\'ve been here the whole time.'],
+  [19.65, 22.34, 'S1', 'Your sneaking is so bad, I heard you two scenes ago.'],
+  [22.29, 24.35, 'N0', 'Big talk for someone who\'s paper-thin.'],
+  [24.3, 25.76, 'S0', 'WE\'RE ALL paper-thin.'],
+  [26.0, 27.92, 'N0', 'Then this\'ll be a FOLD-ing match.'],
+  [29.2, 30.2, 'S0', 'CHARGE!!', 'shout'],
+  [52.35, 54.53, 'N2', '…Was the crane necessary?', 'whisper'],
+  [54.48, 55.5, 'N0', 'Style points. ✨'],
 ];
 
 // comic SFX words: [t, text, x, y, size, color, rot]
@@ -37,7 +37,7 @@ const FXT = [
   [3.0, 'BUMP!', 540, 1175, 96, '#ffd23f', -0.12],
   [14.5, 'clink clank', 800, 1070, 46, '#dfe7f0', 0.1],
   [18.45, '!?', 790, 1020, 100, '#ff5d5d', 0.1],
-  [25.6, 'fwip', 540, 1020, 56, '#dfe7f0', -0.08],
+  [25.2, 'fwip', 540, 1020, 56, '#dfe7f0', -0.08],
   [28.05, '*smack*', 395, 1045, 48, '#ffb3c7', -0.1],
   [30.95, 'FWIP!', 420, 1130, 74, '#9be7ff', -0.1],
   [31.4, 'BONK!', 560, 1000, 96, '#ffd23f', 0.12],
@@ -82,7 +82,7 @@ const SHAKES = [[3.0, 16, .5], [4.15, 6, .3], [29.55, 12, .4], [31.4, 8, .3], [3
 // ---------------------------------------------------------------------------
 const plateau = (t, a, b, r = 0.35) => smooth(seg(t, a - r, a)) * (1 - smooth(seg(t, b, b + r)));
 function speaking(id, t) { for (const L of LINES) if (L[2] === id && t >= L[0] && t < L[1]) return true; return false; }
-function thinGag(t) { const u = smooth(seg(t, 25.55, 25.75)) * (1 - smooth(seg(t, 26.05, 26.25))); return lerp(1, 0.035, u); }
+function thinGag(t) { const u = smooth(seg(t, 25.15, 25.35)) * (1 - smooth(seg(t, 25.65, 25.85))); return lerp(1, 0.035, u); }
 function flipTo(t, a, b, from, to) { // paper flip between facings
   const u = seg(t, a, b); return lerp(from, to, smooth(u));
 }

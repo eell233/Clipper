@@ -9,28 +9,27 @@ from piper import PiperVoice, SynthesisConfig
 # start, text, latest end
 SCRIPT = [
     (0.15, "Four paper ninjas tiptoed through the night…", 3.0),
-    (3.45, "…right into four paper samurai. Nobody moved. A single leaf fell.", 7.3),
-    (7.25, "The samurai boss sniffed, “Nice outfit. Get dressed in the dark?”", 10.15),
-    (10.2, "“That's literally the point,” said the ninja.", 12.15),
+    (3.45, "…right into four paper samurai. Nobody moved. A leaf fell.", 7.3),
+    (7.25, "The boss sniffed, “Nice outfit. Get dressed in the dark?”", 10.15),
+    (10.2, "“That's literally the point.”", 12.15),
     (12.2, "A ninja jeered, “Your armor's louder than a drawer of forks!”", 14.6),
     (14.6, "“At least people can SEE us!”", 16.45),
-    (16.5, "“Can they?” said a ninja behind him. “I've been here the whole time.”", 19.4),
+    (16.5, "“Can they?” said a ninja. “I've been here the whole time.”", 19.4),
     (19.4, "“Your sneaking is so bad, I heard you two scenes ago!”", 22.05),
-    (22.1, "“Big talk for someone paper-thin,” said the boss.", 24.3),
+    (22.1, "“Big talk, for someone paper-thin.”", 24.3),
     (24.3, "“We're ALL paper-thin!”", 26.1),
-    (26.1, "“Then this'll be a folding match.” One ninja facepalmed.", 28.65),
-    (28.7, "“CHARGE!”", 29.45),
+    (26.1, "“Then this'll be a folding match.”", 28.65),
+    (28.7, "The boss cried, “Charge!”", 30.3),
     (30.0, "Swords swung, and bonked the wrong samurai.", 32.4),
     (32.5, "One tripped, flipped, and crumpled.", 35.3),
     (35.8, "One spun like a pinwheel.", 38.4),
     (38.7, "One got swept clean off his feet.", 41.6),
     (41.8, "Then the ninja boss opened his fan… whoosh!", 44.3),
     (44.5, "The samurai boss charged, and bonked his own helmet.", 47.2),
-    (47.3, "Fold. Fold. Fold.", 48.75),
-    (48.8, "A crane!", 49.6),
-    (49.7, "The others blew away like loose paper. The crane flew off.", 52.4),
+    (47.3, "Fold, fold, fold… into a paper crane!", 49.65),
+    (49.7, "The others blew away. The crane flew off.", 52.4),
     (52.45, "“Was the crane necessary?” one whispered.", 54.05),
-    (54.1, "“Style points.”", 55.5),
+    (54.1, "“Style points.”", 55.45),
     (56.0, "And so, the ninjas went back to sneaking.", 59.6),
 ]
 
@@ -39,7 +38,7 @@ def synth(voice, text, ls):
     import io
     buf = io.BytesIO()
     with wave.open(buf, 'wb') as w:
-        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls, noise_scale=0.6, noise_w_scale=0.7))
+        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls, noise_scale=0.45, noise_w_scale=0.55))
     buf.seek(0)
     with wave.open(buf) as r:
         sr = r.getframerate(); a = np.frombuffer(r.readframes(r.getnframes()), np.int16).astype(float) / 32768
