@@ -8,7 +8,7 @@ from piper import PiperVoice, SynthesisConfig
 
 # start, text, latest end
 SCRIPT = [
-    (0.15, "Four paper ninjas tiptoed through the night…", 3.0),
+    (0.15, "Four paper ninjas… tiptoed through the night…", 3.0),
     (3.45, "…right into four paper samurai! Nobody moved.", 7.3),
     (7.25, "The boss sniffed, “Nice outfit. Get dressed in the dark?”", 10.15),
     (10.2, "“That's literally the point.”", 12.15),
@@ -24,51 +24,85 @@ SCRIPT = [
     (32.5, "One tripped, flipped, and crumpled!", 35.3),
     (35.8, "One spun like a pinwheel!", 38.4),
     (38.7, "One got swept clean off his feet!", 41.6),
-    (41.8, "Then the ninja boss opened his fan… WHOOSH!", 44.3),
+    (41.8, "Then… the ninja boss opened his fan… WHOOSH!", 44.3),
     (44.5, "The boss charged… and bonked his own helmet!", 47.2),
     (47.3, "Fold, fold, fold… into a paper crane!", 49.65),
     (49.7, "The others blew away! The crane flew off!", 52.4),
     (52.45, "“Was the crane necessary?”", 54.05),
     (54.1, "“Style points.”", 55.45),
-    (56.0, "And so, the ninjas went back to sneaking.", 59.6),
+    (56.0, "And so… the ninjas went back to sneaking.", 59.6),
 ]
 
 
+import io, re
+
+# voice character (overridden by flags)
+PITCH, WOBBLE = 1.34, 0.004
+BASE_LS = 0.84                      # brisk pace
+PAUSE = {'…': 0.42, ',': 0.17, '.': 0.30, '!': 0.28, '?': 0.30, ':': 0.2}
+MIN_PAUSE_SCALE = 0.45
+
+
 def synth(voice, text, ls):
-    import io
     buf = io.BytesIO()
     with wave.open(buf, 'wb') as w:
-        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls, noise_scale=0.8, noise_w_scale=0.85))
+        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls, noise_scale=0.9, noise_w_scale=0.9))
     buf.seek(0)
     with wave.open(buf) as r:
         sr = r.getframerate(); a = np.frombuffer(r.readframes(r.getnframes()), np.int16).astype(float) / 32768
-    # trim leading/trailing silence
     nz = np.where(np.abs(a) > 0.01)[0]
-    a = a[max(0, nz[0] - int(0.02 * sr)): nz[-1] + int(0.06 * sr)]
-    return a, sr
+    if len(nz) == 0:
+        return np.zeros(int(0.05 * sr)), sr
+    return a[max(0, nz[0] - int(0.015 * sr)): nz[-1] + int(0.04 * sr)], sr
 
 
-PITCH, WOBBLE = 1.0, 0.0  # set via --old: deeper + slight tremble of an elderly voice
+def contour_for(phrase):
+    """excitement: per-phrase pitch shape as a function of u in [0,1]"""
+    end = phrase.rstrip('”"\' ')[-1:] if phrase.strip() else ''
+    loud = phrase.isupper() or 'WHOOSH' in phrase or 'SEE' in phrase or 'ALL' in phrase
+    if end == '!':
+        lift = 1.06 + (0.03 if loud else 0)
+        return (lambda u: lift * (1 + 0.05 * u)), 1.3
+    if end == '?':
+        return (lambda u: 1.0 + 0.09 * np.clip((u - 0.6) / 0.4, 0, 1)), 1.1
+    if end == '…':
+        return (lambda u: 1.02 - 0.05 * u), 0.9
+    return (lambda u: 1.0 + 0.03 * np.sin(np.pi * u)), 1.0
 
 
-def age(a, sr):
-    """time-varying resample: pitch * PITCH with a gentle ~5 Hz tremble; duration kept"""
-    if PITCH == 1.0 and WOBBLE == 0.0:
-        return a
-    n_out = int(len(a) / PITCH)
+def age(a, sr, contour):
+    """time-varying resample: base PITCH x phrase contour x slight tremble, duration kept"""
+    u_est = np.linspace(0, 1, 64)
+    mean_c = float(np.mean(contour(u_est)))
+    n_out = int(len(a) / (PITCH * mean_c))
     tt = np.arange(n_out) / sr
-    rate = PITCH * (1 + WOBBLE * np.sin(2 * np.pi * 5.2 * tt) + 0.5 * WOBBLE * np.sin(2 * np.pi * 2.3 * tt + 1))
+    u = np.arange(n_out) / max(1, n_out - 1)
+    rate = PITCH * contour(u) * (1 + WOBBLE * np.sin(2 * np.pi * 5.2 * tt) + 0.5 * WOBBLE * np.sin(2 * np.pi * 2.3 * tt + 1))
     pos = np.clip(np.cumsum(rate) - rate[0], 0, len(a) - 1)
     b = np.interp(pos, np.arange(len(a)), a)
-    # warm it: gentle high roll-off (old-radio softness without muffling)
     F = np.fft.rfft(b); f = np.fft.rfftfreq(len(b), 1 / sr)
-    F *= 1 / np.sqrt(1 + (f / 8500) ** 4)
+    F *= 1 / np.sqrt(1 + (f / 9000) ** 4)
+    F *= 1 + 0.35 * np.exp(-((f - 3000) / 1200) ** 2)  # presence boost: brighter, more energetic
     return np.fft.irfft(F, len(b))
 
 
-def synth_aged(voice, text, ls):
-    a, sr = synth(voice, text, ls * PITCH)  # synthesize faster, resampling slows it back
-    return age(a, sr), sr
+def phrases(text):
+    parts = [p for p in re.split(r'(?<=[…,.!?:])\s+', text) if p.strip()]
+    return parts
+
+
+def synth_line(voice, text, ls, pause_scale):
+    sr = 22050; chunks = []
+    ps = phrases(text)
+    for i, p in enumerate(ps):
+        a, sr = synth(voice, p, ls * PITCH)  # synthesize faster; the pitch resample slows it back
+        c, gain = contour_for(p)
+        a = age(a, sr, c) * gain
+        chunks.append(a)
+        if i < len(ps) - 1:
+            end = p.rstrip('”"\' ')[-1:]
+            chunks.append(np.zeros(int(PAUSE.get(end, 0.12) * pause_scale * sr)))
+    return np.concatenate(chunks), sr
 
 
 def main(model, outdir):
@@ -77,24 +111,24 @@ def main(model, outdir):
     segs = []
     for i, (t0, text, t1) in enumerate(SCRIPT):
         room = t1 - t0
-        ls = 0.92  # brisk, excited storytelling pace
-        a, sr = synth_aged(voice, text, ls)
+        ls, psc = BASE_LS, 1.0
+        a, sr = synth_line(voice, text, ls, psc)
         nat = len(a) / sr
-        if nat > room:  # speed up to fit, but never past a natural-ish storytelling pace
-            ls = max(0.75, room / nat * 0.98)
-            a, sr = synth_aged(voice, text, ls)
+        # fit: shrink pauses first, then speed up (never past a still-clear pace)
+        while len(a) / sr > room and psc > MIN_PAUSE_SCALE:
+            psc = max(MIN_PAUSE_SCALE, psc - 0.15); a, sr = synth_line(voice, text, ls, psc)
+        if len(a) / sr > room:
+            ls = max(0.7, ls * room / (len(a) / sr) * 0.98); a, sr = synth_line(voice, text, ls, psc)
+        a = a / (np.max(np.abs(a)) + 1e-9) * 0.95
         dur = len(a) / sr
         path = os.path.join(outdir, f'seg{i:02d}.wav')
         with wave.open(path, 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
-        segs.append({'t': t0, 'file': path, 'dur': round(dur, 3), 'room': round(room, 3), 'natural': round(nat, 3), 'ls': round(ls, 3), 'text': text, 'sr': sr})
+        segs.append({'t': t0, 'file': path, 'dur': round(dur, 3), 'room': round(room, 3), 'natural': round(nat, 3), 'ls': round(ls, 3), 'pause': round(psc, 2), 'text': text, 'sr': sr})
         flag = '  OVER' if dur > room + 0.05 else ''
-        print(f'{t0:6.2f}  nat {nat:4.2f}  fit {dur:4.2f} / {room:4.2f}  ls {ls:.2f}{flag}  {text}')
+        print(f'{t0:6.2f}  nat {nat:4.2f}  fit {dur:4.2f} / {room:4.2f}  ls {ls:.2f} pauses x{psc:.2f}{flag}  {text}')
     json.dump(segs, open(os.path.join(outdir, 'segments.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
-    if '--old' in sys.argv:
-        PITCH, WOBBLE = 1.12, 0.005
-        sys.argv.remove('--old')
     main(sys.argv[1], sys.argv[2])
