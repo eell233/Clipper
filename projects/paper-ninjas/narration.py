@@ -9,7 +9,7 @@ from piper import PiperVoice, SynthesisConfig
 # start, text, latest end
 SCRIPT = [
     (0.15, "Four paper ninjas tiptoed through the night…", 3.0),
-    (3.45, "…right into four paper samurai. Nobody moved.", 7.3),
+    (3.45, "…right into four paper samurai! Nobody moved.", 7.3),
     (7.25, "The boss sniffed, “Nice outfit. Get dressed in the dark?”", 10.15),
     (10.2, "“That's literally the point.”", 12.15),
     (12.2, "“Your armor's louder than a drawer of forks!”", 14.6),
@@ -20,14 +20,14 @@ SCRIPT = [
     (24.3, "“We're ALL paper-thin!”", 26.1),
     (26.1, "“Then this'll be a folding match.”", 28.65),
     (28.7, "The boss cried, “Charge!”", 30.3),
-    (30.0, "Swords swung, and bonked the wrong samurai.", 32.4),
-    (32.5, "One tripped, flipped, and crumpled.", 35.3),
-    (35.8, "One spun like a pinwheel.", 38.4),
-    (38.7, "One got swept clean off his feet.", 41.6),
-    (41.8, "Then the ninja boss opened his fan… whoosh!", 44.3),
-    (44.5, "The boss charged… and bonked his own helmet.", 47.2),
+    (30.0, "Swords swung… and bonked the wrong samurai!", 32.4),
+    (32.5, "One tripped, flipped, and crumpled!", 35.3),
+    (35.8, "One spun like a pinwheel!", 38.4),
+    (38.7, "One got swept clean off his feet!", 41.6),
+    (41.8, "Then the ninja boss opened his fan… WHOOSH!", 44.3),
+    (44.5, "The boss charged… and bonked his own helmet!", 47.2),
     (47.3, "Fold, fold, fold… into a paper crane!", 49.65),
-    (49.7, "The others blew away. The crane flew off.", 52.4),
+    (49.7, "The others blew away! The crane flew off!", 52.4),
     (52.45, "“Was the crane necessary?”", 54.05),
     (54.1, "“Style points.”", 55.45),
     (56.0, "And so, the ninjas went back to sneaking.", 59.6),
@@ -38,7 +38,7 @@ def synth(voice, text, ls):
     import io
     buf = io.BytesIO()
     with wave.open(buf, 'wb') as w:
-        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls, noise_scale=0.45, noise_w_scale=0.55))
+        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=ls, noise_scale=0.8, noise_w_scale=0.85))
     buf.seek(0)
     with wave.open(buf) as r:
         sr = r.getframerate(); a = np.frombuffer(r.readframes(r.getnframes()), np.int16).astype(float) / 32768
@@ -62,7 +62,7 @@ def age(a, sr):
     b = np.interp(pos, np.arange(len(a)), a)
     # warm it: gentle high roll-off (old-radio softness without muffling)
     F = np.fft.rfft(b); f = np.fft.rfftfreq(len(b), 1 / sr)
-    F *= 1 / np.sqrt(1 + (f / 5500) ** 4)
+    F *= 1 / np.sqrt(1 + (f / 8500) ** 4)
     return np.fft.irfft(F, len(b))
 
 
@@ -77,7 +77,7 @@ def main(model, outdir):
     segs = []
     for i, (t0, text, t1) in enumerate(SCRIPT):
         room = t1 - t0
-        ls = 1.0
+        ls = 0.92  # brisk, excited storytelling pace
         a, sr = synth_aged(voice, text, ls)
         nat = len(a) / sr
         if nat > room:  # speed up to fit, but never past a natural-ish storytelling pace
@@ -95,6 +95,6 @@ def main(model, outdir):
 
 if __name__ == '__main__':
     if '--old' in sys.argv:
-        PITCH, WOBBLE = 1.01, 0.010
+        PITCH, WOBBLE = 1.05, 0.005
         sys.argv.remove('--old')
     main(sys.argv[1], sys.argv[2])
