@@ -18,6 +18,7 @@ from timeline import BUILD, DUR, FACE_BACK, SCENES, SCRIPT, Timeline, scene_text
 SR = 44100
 N = int(DUR * SR)
 EL_VOICE_NAME_PREFS = ["Liam", "Will", "Chris", "Charlie", "Eric"]
+MUSIC = "phonk"  # "phonk" (trending meme style) or "lofi"
 EDGE_VOICE = "en-US-AndrewMultilingualNeural"
 # per-sentence delivery for edge-tts: energetic by default, extra lift on punchlines,
 # hushed in the silent test so "rizz" lands
@@ -134,6 +135,17 @@ def edge_scene(sc, out_prefix):
         rate, pitch = EDGE_PUNCH if sid in PUNCH else EDGE_HUSH if sid in HUSH else EDGE_BASE
         mp3 = f"{out_prefix}_{sid}.mp3"
         import time
+        cache = mp3 + ".json"
+        key = f"{EDGE_VOICE}|{rate}|{pitch}|{text}"
+        if os.path.exists(cache) and os.path.exists(mp3):
+            with open(cache) as f:
+                c = json.load(f)
+            if c.get("key") == key:
+                a = read_wav_any(mp3)
+                words += [{"w": w["w"], "s": w["s"] + cur, "e": w["e"] + cur} for w in align_tokens(c["words"], text)]
+                parts += [a, np.zeros(int(0.3 * SR), np.float32)]
+                cur += len(a) / SR + 0.3
+                continue
         for attempt in range(6):
             try:
                 ws = asyncio.run(_edge_sentence(text, rate, pitch, mp3))
@@ -144,6 +156,8 @@ def edge_scene(sc, out_prefix):
         else:
             raise RuntimeError(f"edge-tts failed for {sid}")
         time.sleep(0.8)
+        with open(cache, "w") as f:
+            json.dump({"key": key, "words": ws}, f)
         a = read_wav_any(mp3)
         ws = align_tokens(ws, text)
         words += [{"w": w["w"], "s": w["s"] + cur, "e": w["e"] + cur} for w in ws]
@@ -368,6 +382,83 @@ def lofi_loop():
     return (m / np.abs(m).max() * 0.9).astype(np.float32)
 
 
+
+def cowbell(semi, dur=0.32, vel=1.0):
+    """TR-808-style cowbell: two detuned square waves through a band-pass, pitched by `semi`."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    r = 2 ** (semi / 12)
+    sq = np.sign(np.sin(2 * np.pi * 587 * r * t)) + np.sign(np.sin(2 * np.pi * 845 * r * t))
+    x = onepole_lp(hp(sq, 500 * r), 2600 * r)
+    e = 0.65 * np.exp(-t / 0.025) + 0.35 * np.exp(-t / 0.16)
+    return (x * e * 0.22 * vel).astype(np.float32)
+
+
+def bass808(f_from, f_to, dur, vel=1.0):
+    """Long distorted 808 with a pitch glide (the phonk 'slide')."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    glide = np.clip(t / 0.09, 0, 1)
+    f = f_from + (f_to - f_from) * glide
+    f = f + 70 * np.exp(-t / 0.018)  # click/punch at the start
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    e = np.minimum(1, t / 0.003) * np.exp(-t / (dur * 0.9)) * np.minimum(1, (dur - t) / 0.03)
+    return (np.tanh(x * e * 3.2) * 0.55 * vel).astype(np.float32)
+
+
+def clap():
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    nz = hp(rng.standard_normal(n), 1200)
+    e = np.zeros(n)
+    for k, off in enumerate((0.0, 0.011, 0.022)):  # the classic multi-hit clap
+        i = int(off * SR)
+        e[i:] += np.exp(-(t[:n - i]) / (0.012 if k < 2 else 0.12)) * (0.7 if k < 2 else 1.0)
+    return onepole_lp(nz * e * 0.32, 6000).astype(np.float32)
+
+
+def phonk_loop():
+    """Original drift-phonk beat: 128 BPM, 32 bars = exactly 60 s, so it loops seamlessly."""
+    bpm = 128
+    beat = 60 / bpm
+    st = beat / 4
+    bar = 4 * beat
+    m = np.zeros(N, np.float32)
+    # F minor; 808 roots per 2-bar phrase: F, Db, Eb, C
+    roots = [43.65, 34.65, 38.89, 32.70]
+    root_semi = [0, -4, -2, -5]
+    # cowbell riff (16th steps -> semitone), two alternating bars; original melody
+    riffA = {0: 0, 3: 0, 6: 3, 8: 5, 10: 3, 11: 0, 14: -2}
+    riffB = {0: 0, 3: 0, 6: 3, 8: 7, 10: 5, 12: 3, 14: 5, 15: 3}
+    C = clap()
+    for b in range(32):
+        t0 = b * bar
+        ph = (b // 2) % 4
+        riff = riffA if b % 2 == 0 else riffB
+        for k, semi in riff.items():
+            sm = semi + (root_semi[ph] if semi in (0, 3) else 0) * 0  # keep the hook constant
+            add_circ(m, cowbell(sm, vel=1.0 if k in (0, 8) else 0.8), t0 + k * st)
+        # 808 pattern with slides
+        f = roots[ph]
+        kicks = [(0, 6, f, f), (10, 4, f * 1.5, f), (14, 2, f, f * 1.19)] if b % 2 == 0 else \
+                [(0, 7, f, f), (7, 3, f, f), (10, 6, f * 1.19, f)]
+        for step, length, fa, fb in kicks:
+            add_circ(m, bass808(fa, fb, length * st, 1.0), t0 + step * st)
+        # half-time clap on beat 3
+        add_circ(m, C * 0.5, t0 + 8 * st)
+        # trap hats: 8ths, with 16th/32nd rolls at the end of every second bar
+        for h in range(16):
+            if h % 2 == 0:
+                add_circ(m, hat() * (1.0 if h % 4 == 0 else 0.7), t0 + h * st)
+        if b % 2 == 1:
+            for r in range(8):
+                add_circ(m, hat() * (0.45 + 0.07 * r), t0 + 12 * st + r * st / 2)
+        if b % 8 == 7:
+            add_circ(m, hat(open_=True) * 1.2, t0 + 15 * st)
+    hiss = onepole_lp(rng.standard_normal(N), 4000) * 0.004
+    m = np.tanh((m + hiss) * 1.4)
+    return (m / np.abs(m).max() * 0.9).astype(np.float32)
+
 def whoosh(d=0.38):
     n = int(d * SR)
     t = np.arange(n) / SR
@@ -471,12 +562,12 @@ def music_gain(tl):
 
 
 def mix(voice, tl):
-    music = lofi_loop()
+    music = phonk_loop() if MUSIC == "phonk" else lofi_loop()
     sfx = sfx_track(tl)
     g = music_gain(tl)
     # light ducking under the voice: a fixed amount so the bed level stays steady
     venv = np.convolve(np.abs(voice), np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
-    duck = 1 - 0.25 * np.clip(venv / 0.05, 0, 1)
+    duck = 1 - 0.35 * np.clip(venv / 0.05, 0, 1)
     duck = np.convolve(np.concatenate([duck[-4410:], duck, duck[:4410]]), np.ones(4410) / 4410, "same")[4410:-4410]
     np.save(os.path.join(BUILD, "music_gain.npy"), (g * duck).astype(np.float32))
     out = voice * 1.0 + music * g * duck + sfx * 0.7
