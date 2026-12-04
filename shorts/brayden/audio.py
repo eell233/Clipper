@@ -18,13 +18,14 @@ from timeline import BUILD, DUR, FACE_BACK, SCENES, SCRIPT, Timeline, scene_text
 SR = 44100
 N = int(DUR * SR)
 EL_VOICE_NAME_PREFS = ["Liam", "Will", "Chris", "Charlie", "Eric"]
+VOICE_PITCH_SEMI = 3.0  # extra pitch lift after TTS (duration and formants preserved)
 MUSIC = "phonk"  # "phonk" (trending meme style) or "lofi"
 EDGE_VOICE = "en-US-AndrewMultilingualNeural"
 # per-sentence delivery for edge-tts: energetic by default, extra lift on punchlines,
 # hushed in the silent test so "rizz" lands
-EDGE_BASE = ("+15%", "+8Hz")
-EDGE_PUNCH = ("+18%", "+14Hz")
-EDGE_HUSH = ("+4%", "+0Hz")
+EDGE_BASE = ("+22%", "+20Hz")
+EDGE_PUNCH = ("+26%", "+30Hz")
+EDGE_HUSH = ("+8%", "+8Hz")
 PUNCH = {"s1", "s2c", "s2e", "s2f", "s3d", "s3f", "s4b", "s4c", "s4d", "s5d", "s5e", "s6b"}
 HUSH = {"s5b", "s5c"}
 
@@ -40,6 +41,18 @@ def write_wav(path, x, ch=1):
     data = np.clip(x, -1, 1).astype(np.float32)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ac", str(ch), "-ar", str(SR), "-i", "-",
                     "-c:a", "pcm_s16le", path], input=data.tobytes(), check=True)
+
+
+def pitch_up(x, semis):
+    if not semis:
+        return x
+    r = 2 ** (semis / 12)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-i", "-",
+                          "-filter:a", f"rubberband=pitch={r:.5f}:formant=preserved:transients=crisp",
+                          "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True,
+                         check=True).stdout
+    y = np.frombuffer(raw, dtype=np.float32).copy()
+    return y[:len(x)] if len(y) >= len(x) else np.pad(y, (0, len(x) - len(y)))
 
 
 def atempo(x, factor):
@@ -201,7 +214,7 @@ def tts_all(engine):
             words = el_scene(text, prev, nxt, vid, mp3)
         else:
             audio, words = edge_scene(sc, os.path.join(BUILD, f"vo_scene{sc}"))
-            res[sc] = {"audio": audio, "words": words}
+            res[sc] = {"audio": pitch_up(audio, VOICE_PITCH_SEMI), "words": words}
             print(f"scene {sc}: {len(audio) / SR:.2f}s, {len(words)} words", flush=True)
             continue
         res[sc] = {"audio": read_wav_any(mp3), "words": align_tokens(words, text)}
@@ -257,7 +270,8 @@ def layout(res):
                 c[2] = atempo(c[2], factor)
                 c[3] = [{"w": w["w"], "s": w["s"] / factor, "e": w["e"] / factor} for w in c[3]]
             speech = sum(len(c[2]) for c in clips) / SR
-        gap = max(min_gap, min(1.1, (avail - speech) / max(1, len(clips) - 1)))
+        max_gap = 1.1 if sc == 5 else 0.7  # long pauses only for the silent-test gag
+        gap = max(min_gap, min(max_gap, (avail - speech) / max(1, len(clips) - 1)))
         total = speech + gap * (len(clips) - 1)
         if sc == 6:
             cur = b - 0.02 - total          # last line ends right at the loop point
