@@ -287,11 +287,11 @@ def scene_hook(ctx, t):
     c = cam_hook(t)
     if t >= 1.72:
         k = back_out(seg(t, 1.72, 1.84), 1.4)
-        c = (lerp(c[0], 560, k), lerp(c[1], 790, k), lerp(c[2], 2.2, k))
+        c = (lerp(c[0], 560, k), lerp(c[1], 760, k), lerp(c[2], 1.9, k))
         p['brow'] = -.35; p['brow_angle'] = 10
     if t >= 2.80:
         k = back_out(seg(t, 2.80, 2.92), 1.6)
-        c = (c[0], lerp(c[1], 760, k), lerp(c[2], 2.6, k), math.radians(-4) * k)
+        c = (c[0], lerp(c[1], 730, k), lerp(c[2], 2.2, k), math.radians(-4) * k)
         p['twitch'] = 1.0; p['eye'] = 1.0 + .1 * k
     apartment_couch(ctx, t, p, c, sh=shake(t))
     a = pulse(t, 1.72, 3.5, .05, .3)
@@ -472,7 +472,8 @@ def head_world(who, base, p=None):
 
 def mole_world(who, base, turn=0.0):
     hx, hy = head_world(who, base)
-    return (hx + (66 * (1 - .1 * abs(turn)) + turn * 46) * base[2], hy + 42 * base[2])
+    k, oy = (1.32, -34) if STYLE == 'avatar' else (1.0, 0)
+    return (hx + (66 * (1 - .1 * abs(turn)) + turn * 46) * k * base[2], hy + (42 * k + oy) * base[2])
 
 
 def scene_hallway(ctx, t):
@@ -540,7 +541,7 @@ def scene_hallway(ctx, t):
         a = pulse(t, 11.2, 13.2)
         if a > 0:
             for k2 in range(3):
-                onomatopoeia(ctx, '?', hm[0] - 120 + k2 * 120, hm[1] - 230 - 20 * wave(t, .6, k2 / 3), 110, a, rot=(k2 - 1) * .2, col=hexc('#7ef2ff'))
+                onomatopoeia(ctx, '?', hm[0] - 120 + k2 * 120, hm[1] - (300 if STYLE == 'avatar' else 230) - 20 * wave(t, .6, k2 / 3), 110, a, rot=(k2 - 1) * .2, col=hexc('#7ef2ff'))
         a = pulse(t, 13.9, 15.0, .08, .2)
         if a > 0:
             ctx.save(); ctx.translate(h2[0], h2[1] - 300); ctx.scale(back_out(seg(t, 13.9, 14.05)), back_out(seg(t, 13.9, 14.05)))
@@ -1158,7 +1159,7 @@ def draw_stamp(ctx, t):
             k = seg(t, t0, t0 + .12)
             s = lerp(3.2, 1.0, ease_in(k)) if k < 1 else 1 + .05 * (1 - seg(t, t0 + .12, t0 + .3))
             a = (1 - seg(t, t0 + .8, t0 + 1.0)) * min(1, k * 3 + .2)
-            y = 930 if n == 0 else 700
+            y = 1090 if n == 0 else 700
             ctx.save(); ctx.translate(490, y); ctx.rotate(math.radians(-11)); ctx.scale(s, s)
             def st():
                 shape(ctx, lambda: rrect(ctx, -330, -96, 660, 192, 22), hexc('#e8303a'), hexc('#b81e28'), hexc('#ff8a8a', .8), lw=12)

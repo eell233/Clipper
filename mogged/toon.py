@@ -5,7 +5,7 @@ import math, cairo
 W, H = 1080, 1920
 TAU = math.tau
 LW = 6.0                        # outline width in model units
-STYLE = 'lowpoly'               # 'lowpoly' | 'storybook'
+STYLE = 'avatar'                # 'avatar' | 'lowpoly' | 'storybook'
 
 
 # ----------------------------------------------------------------------------- math / easing
@@ -64,7 +64,7 @@ def hexc(h, a=1.0, raw=False):
 def mix(c1, c2, k): return tuple(lerp(a, b, k) for a, b in zip(c1, c2))
 def alpha(c, a): return (c[0], c[1], c[2], c[3] * a)
 
-INK = hexc('#241a33', raw=True)
+INK = hexc('#2b2a35', raw=True) if STYLE == 'avatar' else hexc('#241a33', raw=True)
 WHITE = hexc('#ffffff', raw=True)
 
 
@@ -212,6 +212,30 @@ def pencil_stroke(ctx, lw, col):
 
 def shape(ctx, path, fill, shadow=None, light=None, lw=LW, sd=(16, 12), ld=(10, 9), outline=True):
     """Soft fill + colored-pencil shading crescent (bottom-right) + soft light (top-left) + pencil outline."""
+    if STYLE == 'avatar':
+        ctx.new_path(); path()
+        if fill[3] < .99:
+            src(ctx, fill); ctx.fill(); return
+        x0, y0, x1, y1 = ctx.fill_extents(); w, h = x1 - x0, y1 - y0
+        if w <= 0 or h <= 0: ctx.new_path(); return
+        dark = shadow if shadow else mix(fill, INK, .3)
+        lite = mix(fill, WHITE, .32)
+        r = max(w, h) * .9
+        g = cairo.RadialGradient(x0 + w * .36, y0 + h * .3, r * .05, x0 + w * .45, y0 + h * .42, r)
+        g.add_color_stop_rgb(0, *lite[:3]); g.add_color_stop_rgb(.45, *fill[:3]); g.add_color_stop_rgb(1, *mix(fill, dark, .85)[:3])
+        ctx.set_source(g); ctx.fill_preserve()
+        if w > 40 and h > 40 and w < 1400:     # soft specular sheen, like a smooth plastic toy
+            ctx.save(); ctx.clip()
+            ctx.translate(x0 + w * .34, y0 + h * .24); ctx.scale(w * .26, h * .14)
+            sg = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+            sg.add_color_stop_rgba(0, 1, 1, 1, .38); sg.add_color_stop_rgba(1, 1, 1, 1, 0)
+            ctx.set_source(sg); ctx.arc(0, 0, 1, 0, TAU); ctx.fill(); ctx.restore()
+        else:
+            ctx.new_path()
+        if outline:   # whisper-thin edge in a darker tint, only to separate overlapping parts
+            ctx.new_path(); path(); ctx.set_line_width(2.2); src(ctx, alpha(mix(fill, INK, .55), .35))
+            ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke()
+        return
     if STYLE == 'lowpoly':
         if fill[3] < .99:
             ctx.new_path(); path(); src(ctx, fill); ctx.fill()
@@ -248,6 +272,9 @@ def shape(ctx, path, fill, shadow=None, light=None, lw=LW, sd=(16, 12), ld=(10, 
         path(); pencil_stroke(ctx, lw, INK)
 
 def outline_only(ctx, path, lw=LW, col=INK):
+    if STYLE == 'avatar':
+        ctx.new_path(); path(); ctx.set_line_width(lw * .75); src(ctx, col)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke(); return
     if STYLE == 'lowpoly':
         ctx.new_path(); path()
         # open strokes (mouth lines, notes...) keep their open shape: re-trace as polylines
@@ -284,6 +311,14 @@ def limb(ctx, pts, width, col, light=None, lw=LW, smooth_curve=True):
         else:
             for q in pts[1:]: ctx.line_to(*q)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    if STYLE == 'avatar':      # smooth rounded tube: darker rim, body, soft highlight streak
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.new_path(); p(); ctx.set_line_width(width); src(ctx, mix(col, INK, .25)); ctx.stroke()
+        ctx.save(); ctx.translate(-width * .08, -width * .06)
+        ctx.new_path(); p(); ctx.set_line_width(width * .8); src(ctx, col); ctx.stroke(); ctx.restore()
+        ctx.save(); ctx.translate(-width * .2, -width * .16)
+        ctx.new_path(); p(); ctx.set_line_width(width * .22); src(ctx, alpha(mix(col, WHITE, .5), .6)); ctx.stroke(); ctx.restore()
+        return
     if STYLE == 'lowpoly':
         ctx.set_line_join(cairo.LINE_JOIN_BEVEL); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         q = [pts[0]] + (_bez(pts[0], pts[1], pts[1], pts[2], 2) if len(pts) == 3 and smooth_curve else list(pts[1:]))
@@ -502,13 +537,19 @@ def draw_eye(ctx, ex, ey, p, side, cfg, t):
     ctx.save(); ctx.new_path(); eye(); ctx.clip()
     pr = 14 * p.get('pupil', 1.0) * (sc ** .5)
     px, py = ex + look[0] * rx * .45, ey + look[1] * ry * .4
-    ir = pr * 1.4                                         # storybook eye: warm brown iris, dark pupil, two catchlights
-    g = cairo.RadialGradient(px, py - ir * .3, ir * .1, px, py, ir)
-    g.add_color_stop_rgb(0, .62, .40, .22); g.add_color_stop_rgb(1, .36, .21, .11)
-    ctx.new_path(); ellipse(ctx, px, py, ir, ir); ctx.set_source(g); ctx.fill()
-    ctx.new_path(); ellipse(ctx, px, py, pr * .72, pr * .72); src(ctx, hexc('#24140c', raw=True)); ctx.fill()
-    ctx.new_path(); ellipse(ctx, px - ir * .38, py - ir * .42, ir * .32, ir * .32); src(ctx, WHITE); ctx.fill()
-    ctx.new_path(); ctx.arc(px + ir * .38, py + ir * .36, ir * .14, 0, TAU); src(ctx, alpha(WHITE, .85)); ctx.fill()
+    if STYLE == 'avatar':
+        ir = pr * 1.3
+        ctx.new_path(); ctx.arc(px, py, ir, 0, TAU); src(ctx, hexc('#1f1b24', raw=True)); ctx.fill()
+        ctx.new_path(); ctx.arc(px - ir * .32, py - ir * .36, ir * .36, 0, TAU); src(ctx, WHITE); ctx.fill()
+        ctx.new_path(); ctx.arc(px + ir * .34, py + ir * .3, ir * .13, 0, TAU); src(ctx, alpha(WHITE, .8)); ctx.fill()
+    else:
+        ir = pr * 1.4                                         # storybook eye: warm brown iris, dark pupil, two catchlights
+        g = cairo.RadialGradient(px, py - ir * .3, ir * .1, px, py, ir)
+        g.add_color_stop_rgb(0, .62, .40, .22); g.add_color_stop_rgb(1, .36, .21, .11)
+        ctx.new_path(); ellipse(ctx, px, py, ir, ir); ctx.set_source(g); ctx.fill()
+        ctx.new_path(); ellipse(ctx, px, py, pr * .72, pr * .72); src(ctx, hexc('#24140c', raw=True)); ctx.fill()
+        ctx.new_path(); ellipse(ctx, px - ir * .38, py - ir * .42, ir * .32, ir * .32); src(ctx, WHITE); ctx.fill()
+        ctx.new_path(); ctx.arc(px + ir * .38, py + ir * .36, ir * .14, 0, TAU); src(ctx, alpha(WHITE, .85)); ctx.fill()
     if p.get('eye_sparkle', 0):
         sparkle(ctx, px + pr * .4, py + pr * .3, pr * .9, p['eye_sparkle'])
     if lids > 0.01:
@@ -606,7 +647,7 @@ def draw_head(ctx, cfg, p, t):
         ctx.save(); ctx.new_path(); head_path(ctx, cfg['jaw'], sx); ctx.clip()
         ctx.new_path(); ctx.move_to(70 * sx + fx * .3, 112); ctx.line_to(26, 150)
         ctx.set_line_width(5); src(ctx, alpha(cfg['skin_sh'], .8)); ctx.stroke(); ctx.restore()
-    p = dict(p); p['blush'] = max(p.get('blush', 0), .32)    # storybook rosy cheeks, always
+    if STYLE == 'storybook': p = dict(p); p['blush'] = max(p.get('blush', 0), .32)    # storybook rosy cheeks, always
     if p.get('blush', 0) > 0:
         for side in (-1, 1):
             ctx.save(); ctx.translate(side * 82 * sx + fx, 54); ctx.scale(1, .6)
@@ -887,6 +928,8 @@ def draw_guy(ctx, who, x, y, s, p, t):
     # ---- head
     hy = cfg['head_y'] + breathe * 5 + p.get('head_dy', 0)
     ctx.save(); ctx.translate(p.get('head_dx', 0), hy); ctx.rotate(math.radians(p.get('tilt', 0)))
+    if STYLE == 'avatar':      # chunky big-head avatar proportions
+        ctx.translate(0, -34); ctx.scale(1.32, 1.32)
     draw_head(ctx, cfg, p, t)
     ctx.restore()
     # hoodie strings (secondary motion, in front of chest)
