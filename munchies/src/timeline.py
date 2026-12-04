@@ -28,9 +28,9 @@ VOICE_CUES = [
     ("dom_05_mercy", 40.10),
     ("dwiz_01_mom", 45.60),
     ("dom_06_chud", 47.30),
-    ("dom_07_motherlode", 50.60),
+    ("dom_07_motherlode", 50.40),
     ("kev_08_core", 57.40),
-    ("dom_08_canon", 58.95),
+    ("dom_08_canon", 58.85),
 ]
 
 # (clip, start, gain_dB, max_len or None)
