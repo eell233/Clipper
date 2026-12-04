@@ -4,7 +4,8 @@ import math, cairo
 
 W, H = 1080, 1920
 TAU = math.tau
-LW = 9.0                        # outline width in model units
+LW = 6.0                        # outline width in model units
+STYLE = 'lowpoly'               # 'lowpoly' | 'storybook'
 
 
 # ----------------------------------------------------------------------------- math / easing
@@ -47,39 +48,232 @@ def keys(t, ks):
     return ks[-1][1]
 
 
-def hexc(h, a=1.0):
+def _grade(r, g, b):
+    """Storybook grade: soften saturation a touch, warm everything, lift the darks toward warm brown."""
+    L = .3 * r + .59 * g + .11 * b
+    r, g, b = (min(1.0, max(0.0, L + (c - L) * 1.06)) for c in (r, g, b))
+    r, g, b = r * .95 + .05 * 1.0, g * .95 + .05 * .92, b * .95 + .05 * .78
+    k = .07 * (1 - L)
+    return (r * (1 - k) + k * .32, g * (1 - k) + k * .2, b * (1 - k) + k * .14)
+
+def hexc(h, a=1.0, raw=False):
     h = h.lstrip('#')
-    return (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, a)
+    c = (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255)
+    if not raw and STYLE == 'storybook': c = _grade(*c)
+    return (c[0], c[1], c[2], a)
 def mix(c1, c2, k): return tuple(lerp(a, b, k) for a, b in zip(c1, c2))
 def alpha(c, a): return (c[0], c[1], c[2], c[3] * a)
 
-INK = hexc('#1c1430')
-WHITE = hexc('#ffffff')
+INK = hexc('#241a33', raw=True)
+WHITE = hexc('#ffffff', raw=True)
 
 
 # ----------------------------------------------------------------------------- shading primitives
 def src(ctx, c): ctx.set_source_rgba(*c)
 
+
+# ----------------------------------------------------------------------------- low-poly renderer
+def _bez(p0, p1, p2, p3, n):
+    out = []
+    for i in range(1, n + 1):
+        u = i / n; v = 1 - u
+        out.append((v**3 * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u**3 * p3[0],
+                    v**3 * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u**3 * p3[1]))
+    return out
+
+def poly_subpaths(ctx, seg_len=52.0):
+    """Current path -> list of polygons, curves cut into straight facets in USER space (stable under zoom)."""
+    polys, cur, start = [], [], None
+    for kind, pts in ctx.copy_path():
+        if kind == cairo.PATH_MOVE_TO:
+            if len(cur) > 2: polys.append(cur)
+            cur = [pts]; start = pts
+        elif kind == cairo.PATH_LINE_TO:
+            if not cur: cur = [pts]
+            else: cur.append(pts)
+        elif kind == cairo.PATH_CURVE_TO:
+            if not cur: continue
+            p0 = cur[-1]; p1, p2, p3 = pts[0:2], pts[2:4], pts[4:6]
+            L = math.dist(p0, p1) + math.dist(p1, p2) + math.dist(p2, p3)
+            cur.extend(_bez(p0, p1, p2, p3, max(1, min(5, int(L / seg_len + .5)))))
+        elif kind == cairo.PATH_CLOSE_PATH:
+            if len(cur) > 2: polys.append(cur)
+            cur = [start] if start else []
+    if len(cur) > 2: polys.append(cur)
+    return polys
+
+LIGHT = (-.62, -.78)          # light from the top-left
+def _facet_col(fill, dark, light, shade):
+    if shade < 0: return mix(fill, dark, min(1.0, -shade))
+    return mix(fill, light, min(1.0, shade))
+
+def lowpoly_fill(ctx, path, fill, shadow=None, light=None, amp=1.0):
+    ctx.new_path(); path()
+    polys = poly_subpaths(ctx)
+    dark = shadow if shadow else mix(fill, INK, .35)
+    lite = (min(1, fill[0] * .55 + .45), min(1, fill[1] * .55 + .45), min(1, fill[2] * .55 + .42), fill[3])
+    ctx.save(); ctx.clip()
+    src(ctx, fill); ctx.paint()
+    for pi, P in enumerate(polys):
+        n = len(P)
+        cx = sum(p[0] for p in P) / n; cy = sum(p[1] for p in P) / n
+        inner = [(cx + (x - cx) * .5, cy + (y - cy) * .5) for x, y in P]
+        tris = []
+        for i in range(n):
+            j = (i + 1) % n
+            for tri, ring in (((P[i], P[j], inner[j]), 1.0), ((P[i], inner[j], inner[i]), .8), (((cx, cy), inner[i], inner[j]), .35)):
+                tris.append((tri, ring, i))
+        for tri, ring, i in tris:
+            mx = sum(p[0] for p in tri) / 3 - cx; my = sum(p[1] for p in tri) / 3 - cy
+            d = math.hypot(mx, my) + 1e-6
+            facing = (mx * LIGHT[0] + my * LIGHT[1]) / d          # +1 lit side, -1 shadow side
+            jit = (hsh('lp', round(tri[0][0]), round(tri[0][1]), i) - .5) * .5
+            shade = amp * ring * (.62 * facing + jit)
+            c = _facet_col(fill, dark, lite, shade * (1.0 if shade < 0 else .55))
+            ctx.new_path(); poly(ctx, tri); src(ctx, c); ctx.fill_preserve()
+            ctx.set_line_width(1.2); ctx.stroke()                 # seal hairline gaps between facets
+    ctx.restore()
+    return polys
+
+def facets(ctx, x0, y0, x1, y1, cell=150.0, amp=.085, seed='bg'):
+    """World-space low-poly mesh over flat backgrounds: jittered grid, each triangle lightened/darkened.
+    Depends only on world coordinates, so it is stable while the camera moves."""
+    if STYLE != 'lowpoly': return
+    i0, i1 = int(math.floor(x0 / cell)), int(math.ceil(x1 / cell))
+    j0, j1 = int(math.floor(y0 / cell)), int(math.ceil(y1 / cell))
+    def P(i, j):
+        return (i * cell + (hsh(seed, 'x', i, j) - .5) * cell * .7, j * cell + (hsh(seed, 'y', i, j) - .5) * cell * .7)
+    ctx.save(); ctx.new_path(); ctx.rectangle(x0, y0, x1 - x0, y1 - y0); ctx.clip()
+    ctx.set_line_width(1.0)
+    for i in range(i0, i1):
+        for j in range(j0, j1):
+            a, b, c, d = P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)
+            flip = hsh(seed, 'f', i, j) > .5
+            for k, tri in enumerate(((a, b, c), (a, c, d)) if flip else ((a, b, d), (b, c, d))):
+                cx = sum(p[0] for p in tri) / 3; cy = sum(p[1] for p in tri) / 3
+                v = (hsh(seed, 'v', i, j, k) - .5) * 2 + .35 * math.sin(cx * .002 - cy * .0015)
+                col = (1, 1, 1, amp * v) if v > 0 else (0, 0, 0, -amp * v)
+                ctx.new_path(); poly(ctx, tri); src(ctx, col); ctx.fill()
+    ctx.restore()
+
+def lowpoly_outline(ctx, polys, lw, col):
+    ctx.new_path()
+    for P in polys:
+        poly(ctx, P)
+    ctx.set_line_join(cairo.LINE_JOIN_MITER); ctx.set_miter_limit(3); ctx.set_line_width(lw); src(ctx, col); ctx.stroke()
+
+def _make_hatch(n=160):
+    """Tileable colored-pencil hatching (alpha mask): diagonal strokes of varying pressure."""
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, n, n)
+    c = cairo.Context(surf); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(-14, 30):
+        for k in (-n, 0, n):
+            x0 = i * 7.5 + 3 * hsh('hx', i)
+            a = .25 + .55 * hsh('ha', i)
+            c.set_source_rgba(1, 1, 1, a); c.set_line_width(1.6 + 1.6 * hsh('hw', i))
+            c.move_to(x0 + k, n + 4); c.line_to(x0 + k + n * .85, -4); c.stroke()
+    pat = cairo.SurfacePattern(surf); pat.set_extend(cairo.EXTEND_REPEAT); pat.set_filter(cairo.FILTER_GOOD)
+    return pat
+_HATCH = None
+def hatch():
+    global _HATCH
+    if _HATCH is None: _HATCH = _make_hatch()
+    return _HATCH
+
+def _wobble(ctx, amp, phase=0.0, step=14.0):
+    """Replace the current path with a hand-drawn version: subdivided and displaced by smooth, position-based noise
+    (stable from frame to frame because it depends only on the path's own coordinates)."""
+    path = ctx.copy_path_flat(); ctx.new_path()
+    def d(x, y):
+        return (amp * (math.sin(x * .043 + y * .021 + phase) + .5 * math.sin(y * .11 - x * .07 + 2 * phase)),
+                amp * (math.sin(y * .039 - x * .027 + phase * 1.7) + .5 * math.sin(x * .09 + y * .06 + phase)))
+    cur = start = None
+    for kind, pts in path:
+        if kind == cairo.PATH_MOVE_TO:
+            cur = start = pts; dx, dy = d(*pts); ctx.move_to(pts[0] + dx, pts[1] + dy)
+        elif kind in (cairo.PATH_LINE_TO, cairo.PATH_CLOSE_PATH):
+            tgt = pts if kind == cairo.PATH_LINE_TO else start
+            if cur is None or tgt is None: continue
+            L = math.hypot(tgt[0] - cur[0], tgt[1] - cur[1]); n = max(1, int(L / step))
+            for i in range(1, n + 1):
+                x = cur[0] + (tgt[0] - cur[0]) * i / n; y = cur[1] + (tgt[1] - cur[1]) * i / n
+                dx, dy = d(x, y); ctx.line_to(x + dx, y + dy)
+            cur = tgt
+            if kind == cairo.PATH_CLOSE_PATH: ctx.close_path()
+
+def pencil_stroke(ctx, lw, col):
+    """Current path -> sketchy pencil line: a wobbly main stroke plus a fainter, offset second pass."""
+    path = ctx.copy_path()
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    amp = min(2.2, .2 + lw * .22)
+    _wobble(ctx, amp, 0.0); ctx.set_line_width(lw); src(ctx, alpha(col, .92)); ctx.stroke()
+    ctx.new_path(); ctx.append_path(path)
+    _wobble(ctx, amp * 1.6, 2.1); ctx.set_line_width(lw * .42); src(ctx, alpha(col, .45)); ctx.stroke()
+
 def shape(ctx, path, fill, shadow=None, light=None, lw=LW, sd=(16, 12), ld=(10, 9), outline=True):
-    """Flat fill + one cel-shadow crescent (bottom-right) + soft rim light (top-left) + outline."""
+    """Soft fill + colored-pencil shading crescent (bottom-right) + soft light (top-left) + pencil outline."""
+    if STYLE == 'lowpoly':
+        if fill[3] < .99:
+            ctx.new_path(); path(); src(ctx, fill); ctx.fill()
+            return
+        polys = lowpoly_fill(ctx, path, fill, shadow, light)
+        if outline: lowpoly_outline(ctx, polys, max(1.6, lw * .42), mix(INK, fill, .25))
+        return
+    lw = lw * .68
     ctx.new_path(); path(); src(ctx, fill); ctx.fill_preserve()
+    x0, y0, x1, y1 = ctx.fill_extents()
+    if x1 > x0 and fill[3] > .5:          # soft painted volume: warm light top-left, gentle falloff bottom-right
+        g = cairo.LinearGradient(x0, y0, x0 + (x1 - x0) * .8, y1)
+        g.add_color_stop_rgba(0, 1, .97, .86, .20); g.add_color_stop_rgba(.5, 1, .97, .86, 0)
+        g.add_color_stop_rgba(1, .45, .25, .15, .14)
+        ctx.save(); ctx.clip_preserve(); ctx.set_source(g); ctx.paint(); ctx.restore()
     if shadow or light:
         ctx.save(); ctx.clip()
-        for col, d in ((shadow, (-sd[0], -sd[1])), (light, (ld[0], ld[1]))):
+        for col, d, is_sh in ((shadow, (-sd[0], -sd[1]), True), (light, (ld[0], ld[1]), False)):
             if not col: continue
             ctx.new_path(); ctx.rectangle(-20000, -20000, 40000, 40000)
             ctx.save(); ctx.translate(*d); path(); ctx.restore()
-            ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); src(ctx, col); ctx.fill()
+            ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+            if is_sh:
+                ctx.save(); ctx.clip()
+                src(ctx, alpha(col, .7)); ctx.paint()
+                src(ctx, alpha(mix(col, INK, .25), 1.0)); ctx.mask(hatch())
+                ctx.restore()
+            else:
+                src(ctx, alpha(col, .55 * col[3])); ctx.fill()
             ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
         ctx.restore()
     ctx.new_path()
     if outline:
-        path(); ctx.set_line_width(lw); src(ctx, INK)
-        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+        path(); pencil_stroke(ctx, lw, INK)
 
 def outline_only(ctx, path, lw=LW, col=INK):
-    ctx.new_path(); path(); ctx.set_line_width(lw); src(ctx, col)
-    ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    if STYLE == 'lowpoly':
+        ctx.new_path(); path()
+        # open strokes (mouth lines, notes...) keep their open shape: re-trace as polylines
+        _polyline(ctx, lw * .8, col)
+        return
+    ctx.new_path(); path(); pencil_stroke(ctx, lw * .68, col)
+
+def _polyline(ctx, lw, col):
+    """Current path re-traced with straight segments (curves -> 2-4 facets), bevel joins."""
+    out = []; cur = None; start = None
+    for kind, pts in ctx.copy_path():
+        if kind == cairo.PATH_MOVE_TO: out.append(('m', pts)); cur = start = pts
+        elif kind == cairo.PATH_LINE_TO: out.append(('l', pts)); cur = pts
+        elif kind == cairo.PATH_CURVE_TO and cur:
+            p1, p2, p3 = pts[0:2], pts[2:4], pts[4:6]
+            L = math.dist(cur, p1) + math.dist(p1, p2) + math.dist(p2, p3)
+            for q in _bez(cur, p1, p2, p3, max(1, min(4, int(L / 34 + .5)))): out.append(('l', q))
+            cur = p3
+        elif kind == cairo.PATH_CLOSE_PATH: out.append(('z', None)); cur = start
+    ctx.new_path()
+    for k, q in out:
+        if k == 'm': ctx.move_to(*q)
+        elif k == 'l': ctx.line_to(*q)
+        else: ctx.close_path()
+    ctx.set_line_join(cairo.LINE_JOIN_BEVEL); ctx.set_line_cap(cairo.LINE_CAP_SQUARE)
+    ctx.set_line_width(lw); src(ctx, col); ctx.stroke()
 
 def limb(ctx, pts, width, col, light=None, lw=LW, smooth_curve=True):
     def p():
@@ -90,13 +284,37 @@ def limb(ctx, pts, width, col, light=None, lw=LW, smooth_curve=True):
         else:
             for q in pts[1:]: ctx.line_to(*q)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-    ctx.new_path(); p(); ctx.set_line_width(width + 2 * lw); src(ctx, INK); ctx.stroke()
+    if STYLE == 'lowpoly':
+        ctx.set_line_join(cairo.LINE_JOIN_BEVEL); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        q = [pts[0]] + (_bez(pts[0], pts[1], pts[1], pts[2], 2) if len(pts) == 3 and smooth_curve else list(pts[1:]))
+        def pl():
+            ctx.move_to(*q[0])
+            for r in q[1:]: ctx.line_to(*r)
+        ctx.new_path(); pl(); ctx.set_line_width(width + 3); src(ctx, mix(INK, col, .25)); ctx.stroke()
+        ctx.new_path(); pl(); ctx.set_line_width(width); src(ctx, mix(col, INK, .22)); ctx.stroke()       # shadow facet
+        ctx.save(); ctx.translate(-width * .17, -width * .12)
+        ctx.new_path(); pl(); ctx.set_line_width(width * .62); src(ctx, col); ctx.stroke(); ctx.restore()  # main facet
+        ctx.save(); ctx.translate(-width * .3, -width * .24)
+        ctx.new_path(); pl(); ctx.set_line_width(width * .2); src(ctx, mix(col, WHITE, .35)); ctx.stroke(); ctx.restore()
+        return
+    lw = lw * .68
+    ctx.new_path(); p(); ctx.set_line_width(width + 2 * lw); src(ctx, alpha(INK, .9)); ctx.stroke()
     ctx.new_path(); p(); ctx.set_line_width(width); src(ctx, col); ctx.stroke()
+    ctx.save(); ctx.translate(width * .22, width * .16)                 # soft shadow side
+    ctx.new_path(); p(); ctx.set_line_width(width * .38); src(ctx, alpha(mix(col, INK, .3), .35)); ctx.stroke(); ctx.restore()
     if light:
         ctx.save(); ctx.translate(-width * .18, -width * .14)
         ctx.new_path(); p(); ctx.set_line_width(width * .28); src(ctx, light); ctx.stroke(); ctx.restore()
 
 def ellipse(ctx, x, y, rx, ry, a=0.0):
+    if STYLE == 'lowpoly':
+        n = int(clamp(max(abs(rx), abs(ry)) / 6.0, 8, 16))
+        ca, sa = math.cos(a), math.sin(a)
+        for i in range(n):
+            u = TAU * (i + .5) / n
+            px, py = math.cos(u) * rx, math.sin(u) * ry
+            (ctx.move_to if i == 0 else ctx.line_to)(x + px * ca - py * sa, y + px * sa + py * ca)
+        ctx.close_path(); return
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(max(rx, .01), max(ry, .01)); ctx.arc(0, 0, 1, 0, TAU); ctx.restore()
 
 def rrect(ctx, x, y, w, h, r):
@@ -284,8 +502,13 @@ def draw_eye(ctx, ex, ey, p, side, cfg, t):
     ctx.save(); ctx.new_path(); eye(); ctx.clip()
     pr = 14 * p.get('pupil', 1.0) * (sc ** .5)
     px, py = ex + look[0] * rx * .45, ey + look[1] * ry * .4
-    ctx.new_path(); ctx.arc(px, py, pr, 0, TAU); src(ctx, INK); ctx.fill()
-    ctx.new_path(); ctx.arc(px - pr * .35, py - pr * .4, pr * .35, 0, TAU); src(ctx, WHITE); ctx.fill()
+    ir = pr * 1.4                                         # storybook eye: warm brown iris, dark pupil, two catchlights
+    g = cairo.RadialGradient(px, py - ir * .3, ir * .1, px, py, ir)
+    g.add_color_stop_rgb(0, .62, .40, .22); g.add_color_stop_rgb(1, .36, .21, .11)
+    ctx.new_path(); ellipse(ctx, px, py, ir, ir); ctx.set_source(g); ctx.fill()
+    ctx.new_path(); ellipse(ctx, px, py, pr * .72, pr * .72); src(ctx, hexc('#24140c', raw=True)); ctx.fill()
+    ctx.new_path(); ellipse(ctx, px - ir * .38, py - ir * .42, ir * .32, ir * .32); src(ctx, WHITE); ctx.fill()
+    ctx.new_path(); ctx.arc(px + ir * .38, py + ir * .36, ir * .14, 0, TAU); src(ctx, alpha(WHITE, .85)); ctx.fill()
     if p.get('eye_sparkle', 0):
         sparkle(ctx, px + pr * .4, py + pr * .3, pr * .9, p['eye_sparkle'])
     if lids > 0.01:
@@ -383,9 +606,11 @@ def draw_head(ctx, cfg, p, t):
         ctx.save(); ctx.new_path(); head_path(ctx, cfg['jaw'], sx); ctx.clip()
         ctx.new_path(); ctx.move_to(70 * sx + fx * .3, 112); ctx.line_to(26, 150)
         ctx.set_line_width(5); src(ctx, alpha(cfg['skin_sh'], .8)); ctx.stroke(); ctx.restore()
+    p = dict(p); p['blush'] = max(p.get('blush', 0), .32)    # storybook rosy cheeks, always
     if p.get('blush', 0) > 0:
         for side in (-1, 1):
-            ellipse(ctx, side * 82 * sx + fx, 52, 30, 16); src(ctx, hexc('#ff6f8a', .55 * p['blush'])); ctx.fill()
+            ctx.save(); ctx.translate(side * 82 * sx + fx, 54); ctx.scale(1, .6)
+            glow(ctx, 0, 0, 40, hexc('#ff6f7a'), .5 * p['blush']); ctx.restore()
     if p.get('red', 0) > 0:
         ctx.save(); ctx.new_path(); head_path(ctx, cfg['jaw'], sx); ctx.clip()
         ctx.new_path(); ctx.rectangle(-200, -200 + 360 * (1 - p['red']), 400, 400); src(ctx, hexc('#ff3b3b', .45)); ctx.fill(); ctx.restore()

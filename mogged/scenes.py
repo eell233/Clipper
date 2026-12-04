@@ -1,6 +1,8 @@
 """Scene functions (one per segment, each takes global time t) + overlays + frame compositor."""
 import math, cairo
 from toon import *
+import toon
+STYLE = toon.STYLE
 from timeline import talk, speaking, CAPTIONS, COLORS
 
 SAFE_TOP, SAFE_BOT, SAFE_RIGHT = int(H * .12), int(H * .80), 940
@@ -164,7 +166,7 @@ def door(ctx, x0, y0, w, h, col, open_=0.0, inside=hexc('#120f22'), plate=None, 
 
 
 def apartment_bg(ctx, t, lamp=1.0, door_shake=0.0):
-    src(ctx, hexc('#2c2650')); ctx.paint()
+    src(ctx, hexc('#54446e')); ctx.paint()
     ctx.set_line_width(26)
     for i in range(-10, 30):
         ctx.new_path(); ctx.move_to(i * 90, -800); ctx.line_to(i * 90, 1600); src(ctx, hexc('#ffffff', .025)); ctx.stroke()
@@ -172,6 +174,7 @@ def apartment_bg(ctx, t, lamp=1.0, door_shake=0.0):
     for i in range(-20, 40):
         ctx.new_path(); ctx.move_to(i * 140, 1560); ctx.line_to(i * 140 - 300, 2600); ctx.set_line_width(5); src(ctx, hexc('#000000', .2)); ctx.stroke()
     ctx.new_path(); ctx.rectangle(-1200, 1530, 3600, 34); src(ctx, hexc('#4b3b63')); ctx.fill()
+    facets(ctx, -1200, -900, 2400, 1530, 170, seed='apw'); facets(ctx, -1200, 1564, 2400, 2800, 140, .1, 'apf')
     city_window(ctx, 600, 300, 1000, 860, t)
     door(ctx, -60, 560, 300, 1000, hexc('#7a4a2e'), 0, plate=None, shake_x=door_shake)
     # framed picture
@@ -180,7 +183,7 @@ def apartment_bg(ctx, t, lamp=1.0, door_shake=0.0):
     ctx.new_path(); poly(ctx, [(348, 482), (400, 410), (440, 450), (482, 400), (482, 482)]); src(ctx, hexc('#4d9a6e')); ctx.fill()
     # floor lamp
     L = lamp * lamp_level(t)
-    glow(ctx, 330, 760, 760, hexc('#ffb85a'), .30 * L)
+    glow(ctx, 330, 760, 900, hexc('#ffb85a'), .42 * L)
     ctx.new_path(); ctx.move_to(330, 720); ctx.line_to(330, 1540); ctx.set_line_width(14); src(ctx, INK); ctx.stroke()
     shape(ctx, lambda: ellipse(ctx, 330, 1545, 70, 16), hexc('#3a3050'))
     shape(ctx, lambda: poly(ctx, [(270, 620), (390, 620), (430, 730), (230, 730)]), mix(hexc('#ffd88a'), hexc('#7a6a5a'), 1 - lamp), hexc('#e9b25e'), hexc('#fff3cf', .9))
@@ -300,6 +303,7 @@ def party_panel(ctx, t):
     g = cairo.LinearGradient(0, 0, 0, 960)
     g.add_color_stop_rgb(0, .12, .05, .3); g.add_color_stop_rgb(1, .55, .15, .45)
     ctx.set_source(g); ctx.paint()
+    facets(ctx, -100, -100, 1200, 980, 150, .1, 'sky')
     # fireworks (period 1.5 s)
     for k in range(3):
         per = 1.5
@@ -370,6 +374,7 @@ def scene_split(ctx, t):
     # --- bottom: Milo + tiny desk lamp
     ctx.save(); ctx.new_path(); ctx.rectangle(0, div, W, H - div); ctx.clip()
     src(ctx, hexc('#171329')); ctx.paint()
+    facets(ctx, 0, 0, W, H, 150, .1, 'den')
     zb = keys(t, [(3.5, 1.0), (6.9, 1.06), (7.02, 1.32, back_out), (7.3, 1.36), (7.55, 1.7, back_out), (8.55, 1.95, ease_out), (9.4, 1.6)])
     cyb = keys(t, [(3.5, 1440.0), (7.55, 1380.0, back_out), (8.6, 1360.0)])
     sh = shake(t)
@@ -427,6 +432,8 @@ def hallway_bg(ctx, t, night=0.0, door_m2=0.0, door_m2_light=0.0, door_jaz=0.0, 
     ctx.new_path(); ctx.rectangle(-1200, 1236, 4400, 20); src(ctx, mix(hexc('#f3e3cf'), hexc('#3a4170'), night)); ctx.fill()
     ctx.new_path(); ctx.rectangle(-1200, 1560, 4400, 1200); src(ctx, mix(hexc('#8c2f3a'), hexc('#2a1430'), night)); ctx.fill()
     ctx.new_path(); ctx.rectangle(-1200, 1650, 4400, 30); src(ctx, mix(hexc('#e0b54a'), hexc('#5a4a2a'), night)); ctx.fill()
+    facets(ctx, -1200, -900, 3200, 1236, 170, seed='hw'); facets(ctx, -1200, 1250, 3200, 1560, 120, seed='hwain')
+    facets(ctx, -1200, 1560, 3200, 2800, 140, .1, 'hf')
     x0, y0, x1, y1 = HALL['win']
     city_window(ctx, x0, y0, x1, y1, t, night=night > .5, rain=night, flash=flash, truck=None if night > .5 else (x0 + 20, y1 - 30))
     door(ctx, HALL['jaz'][0], HALL['jaz'][1], 260, 960, hexc('#3f7fbf'), door_jaz, plate='4B')
@@ -566,6 +573,7 @@ def coffee_bg(ctx, t):
     src(ctx, hexc('#2f7d73')); ctx.paint()
     for i in range(-4, 16):
         ctx.new_path(); ctx.rectangle(i * 120, -400, 60, 2000); src(ctx, hexc('#ffffff', .04)); ctx.fill()
+    facets(ctx, -600, -600, 1700, 2600, 160, seed='cof')
     shape(ctx, lambda: rrect(ctx, 140, 330, 800, 340, 20), hexc('#26262e'), hexc('#18181e'))
     for r in range(5):
         ctx.new_path(); ctx.move_to(190, 420 + r * 52); ctx.line_to(190 + 260 + 120 * hsh('m', r), 420 + r * 52)
@@ -645,6 +653,7 @@ def scene_gym(ctx, t):
     for i in range(4):
         ctx.new_path(); ctx.move_to(200 + i * 200, 380); ctx.line_to(120 + i * 200, 1100); ctx.set_line_width(26); src(ctx, hexc('#ffffff', .25)); ctx.stroke()
     ctx.new_path(); ctx.rectangle(-800, 1560, 2800, 900); src(ctx, hexc('#24262e')); ctx.fill()
+    facets(ctx, -800, -600, 2000, 2600, 160, seed='gym')
     plain_text(ctx, 'NO PAIN NO GAIN', 540, 300, 44, hexc('#ffd21f'))
     strain = wave(t, .1) * 6
     curl = ease_io(seg(t, 22.0, 22.35)) * (1 - .4 * ease_io(seg(t, 22.6, 23.2)))
@@ -678,6 +687,7 @@ def scene_elevator(ctx, t):
     for i in range(-4, 16):
         ctx.new_path(); ctx.rectangle(i * 140, -400, 70, 2000); src(ctx, hexc('#ffffff', .06)); ctx.fill()
     ctx.new_path(); ctx.rectangle(-800, 1560, 2800, 900); src(ctx, hexc('#6a5f8a')); ctx.fill()
+    facets(ctx, -800, -600, 2000, 2600, 160, seed='elv')
     gap = keys(t, [(23.95, 220.0), (24.2, 220.0), (24.5, 0.0, ease_in), (25.25, 0.0), (25.6, 240.0, back_out)])
     x0, y0, w, h = 300, 640, 480, 920
     shape(ctx, lambda: rrect(ctx, x0 - 40, y0 - 40, w + 80, h + 40, 10), hexc('#d6dbe6'), hexc('#a7adbd'))
@@ -731,6 +741,7 @@ def scene_mirror(ctx, t):
     for i in range(-6, 16):
         for j in range(-4, 24):
             ctx.new_path(); ctx.rectangle(i * 110 + 4, j * 110 + 4, 102, 102); src(ctx, hexc('#ffffff', .18)); ctx.fill()
+    facets(ctx, -600, -600, 1700, 2600, 150, .06, 'bath')
     mx0, my0, mx1, my1 = 130, 300, 950, 1360
     shape(ctx, lambda: rrect(ctx, mx0 - 30, my0 - 30, mx1 - mx0 + 60, my1 - my0 + 60, 40), hexc('#f2d27a'), hexc('#c9a24a'), hexc('#fff3c4', .9))
     ctx.save(); ctx.new_path(); rrect(ctx, mx0, my0, mx1 - mx0, my1 - my0, 24); ctx.clip()
@@ -866,6 +877,7 @@ def scene_nonchalant(ctx, t):
 # ============================================================================ confrontation
 def watch_insert(ctx, t):
     src(ctx, hexc('#0c0b1c')); ctx.paint()
+    facets(ctx, -100, -100, 1200, 2100, 170, .12, 'wat')
     glow(ctx, 520, 900, 700, hexc('#ffd86b'), .35)
     z = 1 + .08 * seg(t, 44.5, 45.45)
     ctx.save(); ctx.translate(520, 900); ctx.scale(z, z); ctx.rotate(-.12)
@@ -947,6 +959,7 @@ def scene_flashback(ctx, t):
         ctx.line_to(540 + math.cos(ang - .1) * 1800, 300 + math.sin(ang - .1) * 1800)
         ctx.line_to(540 + math.cos(ang + .1) * 1800, 300 + math.sin(ang + .1) * 1800)
         ctx.close_path(); src(ctx, hexc(['#ff5ea8', '#7ef2ff', '#ffd76b'][k % 3], .16)); ctx.fill()
+    facets(ctx, -100, -100, 1200, 2100, 170, .1, 'club')
     shape(ctx, lambda: ellipse(ctx, 540, 300, 70, 70), hexc('#d6dbe6'), hexc('#8d91a0'), hexc('#ffffff', .9))
     for i in range(6):
         x = 60 + i * 200
@@ -1235,7 +1248,13 @@ def scene_at(t):
         if a <= t < b: return fn
     return SCENES[-1][2]
 
-def render_frame(ctx, t):
+def render_frame(ctx, t, post=None):
+    """Art, then an optional post pass (paper texture) on the art only, then the crisp overlays on top."""
+    render_art(ctx, t)
+    if post: post()
+    render_overlays(ctx, t)
+
+def render_art(ctx, t):
     ctx.save()
     whip = None
     for c in WHIPS:
@@ -1254,6 +1273,8 @@ def render_frame(ctx, t):
     ctx.restore()
     if 7.55 <= t < 8.6:
         freeze_fx(ctx, t, 7.55)
+
+def render_overlays(ctx, t):
     draw_stamp(ctx, t)
     draw_counter(ctx, t)
     draw_captions(ctx, t)

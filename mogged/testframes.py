@@ -7,7 +7,10 @@ def render(t):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(surf)
     ctx.set_source_rgb(0, 0, 0); ctx.paint()
-    scenes.render_frame(ctx, t)
+    import numpy as np, style
+    def post():
+        surf.flush(); buf = np.ndarray((H, W, 4), np.uint8, surf.get_data()); style.apply(buf, int(round(t * 30))); surf.mark_dirty()
+    scenes.render_frame(ctx, t, post if scenes.STYLE == 'storybook' else None)
     return surf
 
 if __name__ == '__main__':
