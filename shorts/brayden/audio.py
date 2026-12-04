@@ -18,7 +18,14 @@ from timeline import BUILD, DUR, FACE_BACK, SCENES, SCRIPT, Timeline, scene_text
 SR = 44100
 N = int(DUR * SR)
 EL_VOICE_NAME_PREFS = ["Liam", "Will", "Chris", "Charlie", "Eric"]
-EDGE_VOICE = "en-US-BrianNeural"
+EDGE_VOICE = "en-US-AndrewMultilingualNeural"
+# per-sentence delivery for edge-tts: energetic by default, extra lift on punchlines,
+# hushed in the silent test so "rizz" lands
+EDGE_BASE = ("+15%", "+8Hz")
+EDGE_PUNCH = ("+18%", "+14Hz")
+EDGE_HUSH = ("+4%", "+0Hz")
+PUNCH = {"s1", "s2c", "s2e", "s2f", "s3d", "s3f", "s4b", "s4c", "s4d", "s5d", "s5e", "s6b"}
+HUSH = {"s5b", "s5c"}
 
 
 # ------------------------------------------------------------------ helpers
@@ -103,10 +110,10 @@ def el_scene(text, prev, nxt, voice_id, out_mp3):
     return words
 
 
-async def _edge_scene(text, out_mp3):
+async def _edge_sentence(text, rate, pitch, out_mp3):
     import edge_tts
-    com = edge_tts.Communicate(text, EDGE_VOICE, rate="+10%", pitch="+4Hz", boundary="WordBoundary",
-                             proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
+    com = edge_tts.Communicate(text, EDGE_VOICE, rate=rate, pitch=pitch, boundary="WordBoundary",
+                               proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
     words = []
     with open(out_mp3, "wb") as f:
         async for ch in com.stream():
@@ -116,6 +123,33 @@ async def _edge_scene(text, out_mp3):
                 s = ch["offset"] / 1e7
                 words.append({"w": ch["text"], "s": s, "e": s + ch["duration"] / 1e7})
     return words
+
+
+def edge_scene(sc, out_prefix):
+    """Record each sentence separately with its own delivery, then join them (0.3 s apart)."""
+    parts, words, cur = [], [], 0.0
+    for s_, sid, text in SCRIPT:
+        if s_ != sc:
+            continue
+        rate, pitch = EDGE_PUNCH if sid in PUNCH else EDGE_HUSH if sid in HUSH else EDGE_BASE
+        mp3 = f"{out_prefix}_{sid}.mp3"
+        import time
+        for attempt in range(6):
+            try:
+                ws = asyncio.run(_edge_sentence(text, rate, pitch, mp3))
+                break
+            except Exception as e:  # transient service drops / rate limits
+                print(f"  retry {sid} ({type(e).__name__})", flush=True)
+                time.sleep(3 * (attempt + 1))
+        else:
+            raise RuntimeError(f"edge-tts failed for {sid}")
+        time.sleep(0.8)
+        a = read_wav_any(mp3)
+        ws = align_tokens(ws, text)
+        words += [{"w": w["w"], "s": w["s"] + cur, "e": w["e"] + cur} for w in ws]
+        parts += [a, np.zeros(int(0.3 * SR), np.float32)]
+        cur += len(a) / SR + 0.3
+    return np.concatenate(parts), words
 
 
 def align_tokens(words, text):
@@ -152,7 +186,10 @@ def tts_all(engine):
             nxt = scene_text(scenes[i + 1]) if i + 1 < len(scenes) else scene_text(scenes[0])
             words = el_scene(text, prev, nxt, vid, mp3)
         else:
-            words = asyncio.run(_edge_scene(text, mp3))
+            audio, words = edge_scene(sc, os.path.join(BUILD, f"vo_scene{sc}"))
+            res[sc] = {"audio": audio, "words": words}
+            print(f"scene {sc}: {len(audio) / SR:.2f}s, {len(words)} words", flush=True)
+            continue
         res[sc] = {"audio": read_wav_any(mp3), "words": align_tokens(words, text)}
         print(f"scene {sc}: {len(res[sc]['audio']) / SR:.2f}s, {len(words)} words", flush=True)
     return res, voice_label
