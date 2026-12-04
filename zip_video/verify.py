@@ -49,12 +49,10 @@ res['MAD_1798_vs_1799'] = round(step_end, 3)
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', V, '-map', '0:a', '-af', 'ebur128=peak=true+sample', '-f', 'null', '-'],
                    capture_output=True, text=True).stderr
 tail = r[r.rindex('Summary:'):]
-def grab(key, txt):
-    i = txt.index(key)
-    return float(txt[i:].split(':')[1].split()[0])
-res['integrated_LUFS'] = grab('I:', tail)
-res['true_peak_dBTP'] = grab('True peak:\n    Peak:', tail) if 'True peak:' in tail else None
-res['sample_peak_dBFS'] = grab('Sample peak:\n    Peak:', tail)
+import re
+res['integrated_LUFS'] = float(re.search(r'I:\s+(-?[\d.]+) LUFS', tail).group(1))
+res['true_peak_dBTP'] = float(re.search(r'True peak:\s+Peak:\s+(-?[\d.]+)', tail).group(1))
+res['sample_peak_dBFS'] = float(re.search(r'Sample peak:\s+Peak:\s+(-?[\d.]+)', tail).group(1))
 pcm = np.frombuffer(sh_bytes(['ffmpeg', '-v', 'error', '-i', V, '-map', '0:a', '-f', 'f32le', '-ac', '1', '-']), np.float32)
 res['clipped_samples'] = int(np.sum(np.abs(pcm) >= 0.999))
 res['audio_seam_jump'] = float(abs(pcm[-1] - pcm[0]))
