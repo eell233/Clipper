@@ -45,7 +45,7 @@ def main():
     # --- sync: every caption word must sit on voiced audio in the final mix's voice stem
     tl = Timeline()
     voice = read_wav_any(os.path.join(BUILD, "voice.wav"))
-    hop = int(0.01 * SR)
+    hop = int(0.005 * SR)
     rms = np.sqrt(np.convolve(voice ** 2, np.ones(hop) / hop, "same"))
     thr = 0.02
     offs, misses = [], 0
@@ -53,8 +53,10 @@ def main():
         t = s["start"]
         i = int(t * SR)
         seg = rms[max(0, i - int(0.3 * SR)): i + int(0.3 * SR)]
-        on = np.argmax(seg > thr)
-        if seg[on] <= thr:
+        sent = rms[int(s["start"] * SR): int(s["end"] * SR) + 1]
+        lthr = 0.08 * sent.max()
+        on = np.argmax(seg > lthr)
+        if seg[on] <= lthr:
             misses += 1
             continue
         offs.append((on - min(i, int(0.3 * SR))) / SR)
@@ -66,18 +68,16 @@ def main():
         a0, b0 = int(w["s"] * SR), int(max(w["e"], w["s"] + 0.05) * SR)
         covered += rms[a0:b0].max() > thr
     print(f"  words whose caption window contains speech: {covered}/{len(tl.words)}")
-    ok_sync = np.abs(offs).max() < 120 and misses == 0
-    print(f"  sync check (onsets within 120 ms): {'PASS' if ok_sync else 'FAIL'}")
+    ok_sync = np.abs(offs).max() < 80 and misses == 0
+    print(f"  sync check (onsets within 80 ms): {'PASS' if ok_sync else 'FAIL'}")
 
     # --- loop seam: first vs last frame, and music level at both ends
     f0, fl = frame_at(OUT, 0), frame_at(OUT, int(DUR * FPS) - 1)
     art = slice(0, 1150)  # compare the picture above the caption band
     diff = np.abs(f0[art] - fl[art]).mean()
     print(f"  first vs last frame mean pixel difference (art area): {diff:.2f} / 255")
-    bed = read_wav_any(os.path.join(BUILD, "music_bed.wav"))
-    w = int(1.0 * SR)
-    l0, l1 = np.sqrt((bed[:w] ** 2).mean()), np.sqrt((bed[-w:] ** 2).mean())
-    print(f"  music bed RMS first 1 s {20 * np.log10(l0):.1f} dBFS vs last 1 s {20 * np.log10(l1):.1f} dBFS")
+    g = np.load(os.path.join(BUILD, "music_gain.npy"))
+    print(f"  music gain at frame 0: {20 * np.log10(g[0]):.2f} dB, at the last sample: {20 * np.log10(g[-1]):.2f} dB")
     mixw = read_wav_any(mixp)
     jump = abs(float(mixw[0]) - float(mixw[-1]))
     print(f"  sample jump across the loop point: {jump:.4f}")

@@ -184,6 +184,14 @@ def layout(res):
             clip[:fade] *= np.linspace(0, 1, fade)
             clip[-fade:] *= np.linspace(1, 0, fade)
             rel = [{"w": w["w"], "s": w["s"] - s0, "e": w["e"] - s0} for w in ws]
+            # snap word times to the real speech onset of this clip (TTS word offsets can drift)
+            hop = int(0.005 * SR)
+            r = np.sqrt(np.convolve(clip ** 2, np.ones(hop) / hop, "same"))
+            above = np.nonzero(r > 0.08 * r.max())[0]
+            if len(above):
+                delta = above[0] / SR - rel[0]["s"]
+                if abs(delta) < 0.3:
+                    rel = [{"w": w["w"], "s": max(0.0, w["s"] + delta), "e": w["e"] + delta} for w in rel]
             clips.append([sid, t, clip, rel])
         speech = sum(len(c[2]) for c in clips) / SR
         lead = 0.0 if sc == 1 else 0.35
@@ -393,19 +401,19 @@ def sfx_track(tl):
         elif name not in ("pencil", "test_rows", "teacher_down"):  # keep the test scene quiet
             add_circ(s, pop() * 0.45, t0)
         if name == "skibidi":
-            add_circ(s, boom() * 0.35, t0)
+            add_circ(s, boom() * 0.35, tl.word_t("s2c", "skibidi"))
         if name == "crickets":
             add_circ(s, crickets(min(1.8, sh["t1"] - t0)), t0 + 0.2)
         if name == "pencil":
             add_circ(s, tick() * 0.8, t0 + 0.75)
         if name == "sigma":
-            add_circ(s, boom() * 0.45, t0)
+            add_circ(s, boom() * 0.45, tl.word_t("s3d", "sigma"))
         if name in ("lunch2", "lunch3"):
             add_circ(s, boom() * 0.25, t0)
         if name == "bell":
             add_circ(s, bell(min(2.2, sh["t1"] - t0 + 0.2)) * 0.7, t0)
         if name == "rizz":
-            add_circ(s, pop() * 0.6, t0 + 0.35)
+            add_circ(s, pop() * 0.6, tl.word_t("s5d", "rizz"))
     add_circ(s, boom() * 0.6, 0.15)  # POV slam
     return s
 
@@ -433,6 +441,7 @@ def mix(voice, tl):
     venv = np.convolve(np.abs(voice), np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
     duck = 1 - 0.25 * np.clip(venv / 0.05, 0, 1)
     duck = np.convolve(np.concatenate([duck[-4410:], duck, duck[:4410]]), np.ones(4410) / 4410, "same")[4410:-4410]
+    np.save(os.path.join(BUILD, "music_gain.npy"), (g * duck).astype(np.float32))
     out = voice * 1.0 + music * g * duck + sfx * 0.7
     out = np.tanh(out * 1.1) / np.tanh(1.1)
     return (out / np.abs(out).max() * 0.93).astype(np.float32), music * g * duck

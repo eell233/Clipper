@@ -247,7 +247,8 @@ def s_skibidi(P, t, lt, d, tl):
     speed_lines(P, 540, 900, t, col=(200, 140, 255))
     draw_person(P, 540, 1900, 1.55, BRAYDEN, mouth="laugh", eyes="wide", arms="up", bob=abs(math.sin(lt * 14)) * 18,
                 brow=1.0, tilt=0.06 * math.sin(lt * 10))
-    bubble(P, 540, 420, "SKIBIDI!!", size=120, tail=(0, 1), scale=back_out(clamp(lt * 5)), col=YELLOW, wobble=t * 3)
+    k = lt - (tl.word_t("s2c", "skibidi") - (t - lt))
+    bubble(P, 540, 420, "SKIBIDI!!", size=120, tail=(0, 1), scale=back_out(clamp(k * 5)), col=YELLOW, wobble=t * 3)
 
 
 def cricket(P, x, y, ph):
@@ -348,7 +349,8 @@ def s_sigma(P, t, lt, d, tl):
     draw_person(P, 540, 1900, 1.5, BRAYDEN, mouth="smirk", eyes="half", arms="point", brow=-0.6, lean=0.0)
     hx, hy = 540, 1900 - 470 * 1.5
     sunglasses(P, hx, hy, 1.5, clamp((lt - 0.35) / 0.35))
-    bubble(P, 540, 400, "SIGMA GRINDSET", size=86, tail=(0, 1), scale=back_out(clamp(lt * 4)), wobble=t)
+    k = lt - (tl.word_t("s3d", "sigma") - (t - lt))
+    bubble(P, 540, 400, "SIGMA GRINDSET", size=86, tail=(0, 1), scale=back_out(clamp(k * 4)), wobble=t)
 
 
 def s_sigma_react(P, t, lt, d, tl):
@@ -524,8 +526,9 @@ def s_rizz(P, t, lt, d, tl):
     desk(P, 560, 1310, w=300, col=tint((176, 116, 64)))
     seated_row(P, [120, 1000], 1520, 0.9, [KIDS[0], KIDS[5]], t, eyes="wide", mouth="open", dark=True,
                look=[(1, -0.3), (-1, -0.3)])
-    if lt > 0.35:
-        bubble(P, 600, 720, "rizz.", size=72, tail=(-0.1, 1), scale=back_out(clamp((lt - 0.35) * 5)))
+    k = lt - (tl.word_t("s5d", "rizz") - (t - lt))
+    if k > 0:
+        bubble(P, 600, 720, "rizz.", size=72, tail=(-0.1, 1), scale=back_out(clamp(k * 5)))
 
 
 def s_teacher_down(P, t, lt, d, tl):
