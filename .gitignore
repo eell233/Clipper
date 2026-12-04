@@ -3,3 +3,8 @@ __pycache__/
 .viral-clipper/
 output/
 .venv/
+
+# zip_video build intermediates
+zip_video/build/
+zip_video/audio/mix_tmp.wav
+zip_video/audio/mix_raw.wav
