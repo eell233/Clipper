@@ -10,9 +10,9 @@ Python + Pillow + numpy, then stitched with ffmpeg. No paid APIs, no downloaded 
     python3 render.py --preview 0,21.3,59.9   # write PNG stills for these timestamps (seconds)
     python3 render.py --voice my_vo.wav       # use your own recorded narration (timed to captions.srt)
 
-Voice-over: if a local TTS engine is installed (piper, espeak-ng, espeak, pico2wave, or macOS `say`) it is
-used automatically, one clip per narration line, placed at that line's start time.
-Set PIPER_MODEL=/path/to/voice.onnx to use piper. Otherwise the video ships with captions + subtle SFX.
+Voice-over: Kokoro-82M (open-source, runs locally; see README for the 2 model files). One clip per sentence is
+placed on its caption beat and the captions are re-timed to the real speech. Falls back to piper / espeak-ng /
+pico2wave / `say`, then to the cached voiceover.wav (if NARRATION is unchanged), then to captions + SFX only.
 
 Tweak points: PALETTE (colours), NARRATION (text + caption timing), SHOTS (scene timing), SFX list.
 """
@@ -100,8 +100,8 @@ NARRATION = [
      [(47.6, "He marches all the way"), (48.6, "to *India*"), (49.35, "and beats King *Porus*"),
       (50.6, "and his *war elephants*"), (52.15, "at the *Hydaspes*.")], 53.9),
     ("His exhausted army refuses to go on. Unbeaten. Unfinished. And it all started with a horse—",
-     [(54.1, "His exhausted army"), (55.1, "refuses to go on."), (56.35, "Unbeaten."), (57.0, "Unfinished…"),
-      (57.85, "And it all started"), (58.8, "with a *horse*—")], 59.8),
+     [(54.1, "His exhausted army"), (55.0, "refuses to go on."), (56.45, "Unbeaten."), (57.2, "Unfinished…"),
+      (58.1, "And it all started"), (58.8, "with a *horse*—")], 59.8),
 ]
 
 
@@ -1606,7 +1606,59 @@ def build_sfx():
     return events
 
 
+# ---- voice-over ------------------------------------------------------------
+KOKORO_DIR = os.environ.get("KOKORO_DIR", os.path.join(HERE, "models"))
+KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "am_michael")
+KOKORO_SPEED = float(os.environ.get("KOKORO_SPEED", "1.15"))
+VOICE_CACHE = os.path.join(HERE, "voiceover.wav")
+TIMING_CACHE = os.path.join(HERE, "voice_timing.json")
+SPOKEN_OVERRIDES = {"Except a *12-year-old*.": "Except a twelve-year-old.",
+                    "*334 BC*:": "In three thirty-four B.C.,"}
+LOOP_TAIL = 0.15       # last spoken word ends this long before the cut...
+LOOP_HEAD = 0.12       # ...and the first starts this long after it
+
+
+def spoken(caption, first=True):
+    if caption in SPOKEN_OVERRIDES:
+        return SPOKEN_OVERRIDES[caption]
+    s = caption.replace("*", "").replace("…", "...").lstrip("—")
+    def fix(w):
+        core = w.strip(".,:;!?")
+        if w.isupper() and len(core) > 1 and core != "BC":
+            return w.capitalize() if len(core) > 3 else w.lower()
+        return w
+    words = [fix(w) for w in s.split(" ")]
+    s = " ".join(words)
+    return s[0].upper() + s[1:] if first else s
+
+
+def speech_groups():
+    """Split narration into sentences. Each = (line_idx, [chunk indices], window start, window end)."""
+    groups = []
+    flat = 0
+    for li, (_, chunks, end) in enumerate(NARRATION):
+        cur = []
+        for ci, (t0, txt) in enumerate(chunks):
+            cur.append(flat + ci)
+            if txt.rstrip("*").endswith((".", "?", "!", "…", "—")) or ci == len(chunks) - 1:
+                groups.append((li, cur))
+                cur = []
+        flat += len(chunks)
+    out = []
+    for gi, (li, idxs) in enumerate(groups):
+        w0 = CHUNKS[idxs[0]][0]
+        w1 = CHUNKS[groups[gi + 1][1][0]][0] - 0.06 if gi + 1 < len(groups) else DURATION - LOOP_TAIL
+        out.append((li, idxs, w0, w1))
+    return out
+
+
 def find_tts():
+    if os.path.exists(os.path.join(KOKORO_DIR, "kokoro-v1.0.int8.onnx")):
+        try:
+            import kokoro_onnx  # noqa: F401
+            return "kokoro"
+        except ImportError:
+            pass
     if os.environ.get("PIPER_MODEL") and shutil.which("piper"):
         return "piper"
     for eng in ("espeak-ng", "espeak", "pico2wave", "say"):
@@ -1616,14 +1668,27 @@ def find_tts():
 
 
 def read_audio(path):
-    """Decode any audio file to mono float32 at SR via ffmpeg."""
+    """Decode any audio file to mono float64 at SR via ffmpeg."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 
 
-def tts_line(engine, text, out_wav):
-    if engine == "piper":
+_KOKORO = None
+
+
+def tts_to_wav(engine, text, out_wav):
+    global _KOKORO
+    if engine == "kokoro":
+        import soundfile as sf
+        from kokoro_onnx import Kokoro
+        if _KOKORO is None:
+            _KOKORO = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.int8.onnx"),
+                             os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+        a, sr = _KOKORO.create(text, voice=KOKORO_VOICE, speed=KOKORO_SPEED,
+                               lang="en-gb" if KOKORO_VOICE.startswith("b") else "en-us")
+        sf.write(out_wav, a, sr)
+    elif engine == "piper":
         subprocess.run(["piper", "--model", os.environ["PIPER_MODEL"], "--output_file", out_wav],
                        input=text.encode(), check=True, capture_output=True)
     elif engine in ("espeak-ng", "espeak"):
@@ -1636,62 +1701,143 @@ def tts_line(engine, text, out_wav):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", aiff, out_wav], check=True)
 
 
-def build_voice(n, voice_file=None):
-    """Returns (voice track or None, description)."""
+def _trim(v, thr=0.004):
+    nz = np.nonzero(np.abs(v) > thr * (np.abs(v).max() or 1))[0]
+    return v[nz[0]:nz[-1] + 1] if len(nz) else v
+
+
+def _script_key():
+    import hashlib
+    return hashlib.sha1(repr((NARRATION, SPOKEN_OVERRIDES, KOKORO_VOICE, KOKORO_SPEED)).encode()).hexdigest()
+
+
+def synthesize_voice(n, engine):
+    """One clip per sentence, placed on its caption; captions re-timed to the real speech."""
+    import json
+    track = np.zeros(n)
+    new_chunks = list(CHUNKS)
+    report = []
+    groups = speech_groups()
+    with tempfile.TemporaryDirectory() as td:
+        for gi, (li, idxs, w0, w1) in enumerate(groups):
+            texts = [spoken(CHUNKS[i][2], k == 0) for k, i in enumerate(idxs)]
+            text = " ".join(texts)
+            wav = os.path.join(td, f"g{gi}.wav")
+            tts_to_wav(engine, text, wav)
+            v = _trim(read_audio(wav))
+            window = w1 - w0
+            tempo = 1.0
+            if len(v) / SR > window:
+                tempo = (len(v) / SR) / window
+                fast = wav + ".fast.wav"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-filter:a",
+                                f"atempo={min(tempo, 2.0):.4f}", fast], check=True)
+                v = _trim(read_audio(fast))[: int(window * SR)]
+            dur = len(v) / SR
+            start = w0
+            if gi == len(groups) - 1:       # end exactly at the loop point so it flows into line 1
+                start = max(w0, DURATION - LOOP_TAIL - dur)
+            if gi == 0:
+                start = max(start, LOOP_HEAD)
+            fade = min(len(v) // 2, int(0.008 * SR))
+            v[:fade] *= np.linspace(0, 1, fade); v[len(v) - fade:] *= np.linspace(1, 0, fade)
+            s = int(start * SR)
+            track[s:s + len(v)] += v[: n - s]
+            # re-time this sentence's caption chunks by spoken-character share
+            lens = np.array([len(x) + 3 for x in texts], float)
+            cum = np.concatenate([[0], np.cumsum(lens) / lens.sum()])
+            for k, i in enumerate(idxs):
+                t0 = start + cum[k] * dur - (0.05 if k == 0 else 0.0)
+                t1 = start + cum[k + 1] * dur
+                new_chunks[i] = (max(0.12, t0), t1, CHUNKS[i][2])
+            report.append(f"  {start:6.2f}-{start + dur:6.2f}s  (window {w0:.2f}-{w1:.2f}, x{tempo:.2f})  {text}")
+    # each caption stays up until the next one starts
+    for i in range(len(new_chunks) - 1):
+        t0, t1, txt = new_chunks[i]
+        nxt = new_chunks[i + 1][0]
+        new_chunks[i] = (t0, nxt if nxt - t1 < 1.2 else t1 + 0.35, txt)
+    t0, t1, txt = new_chunks[-1]
+    new_chunks[-1] = (t0, min(DURATION - 0.1, t1 + 0.1), txt)
+    peak = np.abs(track).max() or 1.0
+    track *= 0.89 / peak
+    pcm = (np.clip(track, -1, 1) * 32767).astype(np.int16)
+    with wave.open(VOICE_CACHE, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+    with open(TIMING_CACHE, "w") as fh:
+        json.dump({"key": _script_key(), "engine": engine, "voice": KOKORO_VOICE, "chunks": new_chunks}, fh, indent=1)
+    print("\n".join(report))
+    return track, new_chunks
+
+
+def build_voice(n, voice_file=None, tts="auto"):
+    """Returns (voice track or None, chunks re-timed to it, description)."""
+    import json
     if voice_file:
         v = read_audio(voice_file)[:n]
-        return np.pad(v, (0, n - len(v))), f"user narration file {voice_file}"
-    eng = find_tts()
-    if not eng:
-        return None, "no local TTS engine found -> captions + SFX only"
-    track = np.zeros(n)
-    with tempfile.TemporaryDirectory() as td:
-        for i, (speak, chunks, end) in enumerate(NARRATION):
-            wav = os.path.join(td, f"l{i}.wav")
-            tts_line(eng, speak, wav)
-            v = read_audio(wav)
-            nz = np.nonzero(np.abs(v) > 1e-3)[0]
-            if len(nz):
-                v = v[nz[0]:nz[-1] + 1]
-            slot = end - chunks[0][0]
-            if len(v) / SR > slot:  # speed up to fit the line's caption window
-                tempo = min(2.0, (len(v) / SR) / slot)
-                fast = wav + ".fast.wav"
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-filter:a", f"atempo={tempo:.4f}", fast],
-                               check=True)
-                v = read_audio(fast)
-                nz = np.nonzero(np.abs(v) > 1e-3)[0]
-                if len(nz):
-                    v = v[nz[0]:nz[-1] + 1]
-            v = v[: int(slot * SR)]
-            fade = min(len(v), int(0.01 * SR))
-            v[:fade] *= np.linspace(0, 1, fade); v[len(v) - fade:] *= np.linspace(1, 0, fade)
-            s = int(chunks[0][0] * SR)
-            track[s:s + len(v)] += v[: n - s]
-    peak = np.abs(track).max() or 1.0
-    return track * (0.5 / peak), f"local TTS engine: {eng}"
+        return np.pad(v, (0, n - len(v))), CHUNKS, f"user narration file {voice_file}"
+    if tts == "none":
+        return None, CHUNKS, "voice disabled (--tts none)"
+    eng = find_tts() if tts == "auto" else tts
+    if eng:
+        track, chunks = synthesize_voice(n, eng)
+        return track, chunks, f"local TTS: {eng}" + (f" ({KOKORO_VOICE})" if eng == "kokoro" else "")
+    if os.path.exists(VOICE_CACHE) and os.path.exists(TIMING_CACHE):
+        meta = json.load(open(TIMING_CACHE))
+        if meta.get("key") == _script_key():
+            v = read_audio(VOICE_CACHE)[:n]
+            return np.pad(v, (0, n - len(v))), [tuple(c) for c in meta["chunks"]], \
+                f"cached voiceover.wav ({meta.get('engine')})"
+        print("WARNING: voiceover.wav is out of date with NARRATION and no TTS engine is available")
+    return None, CHUNKS, "no TTS engine found -> captions + SFX only"
 
 
-def build_audio(path, voice_file=None):
+def build_audio(path, voice_file=None, tts="auto"):
+    global CHUNKS
     n = int(round(DURATION * SR))
     mix = np.zeros(n)
     for t0, clip in build_sfx():
         s = int(t0 * SR)
         e = min(n, s + len(clip))
         mix[s:e] += clip[: e - s]
-    voice, desc = build_voice(n, voice_file)
+    voice, chunks, desc = build_voice(n, voice_file, tts)
+    CHUNKS = chunks
     if voice is not None:
-        mix = mix * 0.6 + voice
+        mix = mix * 0.8 + voice
+        mix /= max(1.0, np.abs(mix).max() / 0.95)
     # clean loop point: both ends are true digital silence with short fades
     f = int(0.02 * SR)
     mix[:f] *= np.linspace(0, 1, f) ** 2
     mix[-f:] *= np.linspace(1, 0, f) ** 2
     mix[:int(0.005 * SR)] = 0; mix[-int(0.005 * SR):] = 0
+    if voice is not None:
+        mix = loudnorm(mix)
+        mix[:f] *= np.linspace(0, 1, f) ** 2
+        mix[-f:] *= np.linspace(1, 0, f) ** 2
+        mix[:int(0.005 * SR)] = 0; mix[-int(0.005 * SR):] = 0
     pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes(pcm.tobytes())
     return desc
+
+
+def loudnorm(x, target=-14.0, tp=-1.5):
+    """Two-pass EBU R128 normalisation (social platforms play at about -14 LUFS)."""
+    import json
+    with tempfile.TemporaryDirectory() as td:
+        src, dst = os.path.join(td, "in.wav"), os.path.join(td, "out.wav")
+        with wave.open(src, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        flt = f"loudnorm=I={target}:TP={tp}:LRA=11"
+        err = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", flt + ":print_format=json", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        m = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
+        flt += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+                f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", flt, "-ar", str(SR), dst], check=True)
+        y = read_audio(dst)
+    return np.pad(y, (0, max(0, len(x) - len(y))))[: len(x)]
 
 
 # ----------------------------------------------------------------------------- text deliverables
@@ -1712,7 +1858,9 @@ def write_narration(path):
         fh.write("ALEXANDER THE GREAT: 60-SECOND LOOP. Narration script\n")
         fh.write(f"~{words} words, ~60 s. The last line runs straight into the first when the video loops:\n")
         fh.write("  \"...and it all started with a horse— —that nobody could ride.\"\n\n")
-        fh.write("Read briskly; each line should start at its timestamp and finish before the next one.\n\n")
+        fh.write("Voice-over in alexander_loop.mp4: Kokoro-82M open-source TTS (voice am_michael, speed 1.15), generated\n")
+        fh.write("locally, one clip per sentence placed on its caption beat (see voice_timing.json / captions.srt).\n")
+        fh.write("To record it yourself: read briskly; each line starts at its timestamp and ends before the next.\n\n")
         for speak, chunks, end in NARRATION:
             fh.write(f"[{chunks[0][0]:05.2f}–{end:05.2f}]  {speak}\n")
         fh.write("\nFULL TEXT\n")
@@ -1726,6 +1874,7 @@ def main():
     ap.add_argument("--fast", action="store_true", help="no supersampling, fast encode")
     ap.add_argument("--preview", help="comma-separated timestamps (s) to save as PNG instead of rendering video")
     ap.add_argument("--voice", help="pre-recorded narration audio file to use (timed to captions.srt)")
+    ap.add_argument("--tts", default="auto", help="auto | kokoro | piper | espeak-ng | espeak | pico2wave | say | none")
     ap.add_argument("--out", default=os.path.join(HERE, "alexander_loop.mp4"))
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     a = ap.parse_args()
@@ -1734,6 +1883,7 @@ def main():
     MAPDATA = MapData(SHOTS)
 
     if a.preview:
+        build_audio(os.path.join(tempfile.gettempdir(), "alexander_preview.wav"), a.voice, a.tts)
         os.makedirs(os.path.join(HERE, "preview"), exist_ok=True)
         for ts in a.preview.split(","):
             i = min(NFRAMES - 1, int(round(float(ts) * FPS)))
@@ -1742,15 +1892,15 @@ def main():
             print("wrote", p)
         return
 
+
+
+    wav = os.path.join(tempfile.gettempdir(), "alexander_audio.wav")
+    print("audio:", build_audio(wav, a.voice, a.tts))
     write_srt(os.path.join(HERE, "captions.srt"))
     write_narration(os.path.join(HERE, "narration.txt"))
-
     # loop sanity check: first and last frame must be pixel-identical
     f0, fl = render_frame_bytes(0), render_frame_bytes(NFRAMES - 1)
     print("first frame == last frame:", f0 == fl)
-
-    wav = os.path.join(tempfile.gettempdir(), "alexander_audio.wav")
-    print("audio:", build_audio(wav, a.voice))
 
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a",

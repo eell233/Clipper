@@ -22,10 +22,25 @@ Every run rewrites `alexander_loop.mp4`, `captions.srt` and `narration.txt`, and
 `first frame == last frame: True` to confirm the loop.
 
 ### Voice-over
-If a local TTS engine is installed (`piper` with `PIPER_MODEL=/path/voice.onnx`, `espeak-ng`, `espeak`,
-`pico2wave`, or macOS `say`), it is used automatically. Each narration line is placed at its caption start
-and sped up if it runs over its slot. With no engine installed, the video has captions plus subtle
-generated sound effects only (no music).
+The narration is read by **Kokoro-82M**, a free, open-source TTS model that runs locally (Apache-2.0). It uses the
+`am_michael` voice at 1.15x speed. There's one clip per sentence, each starting at its caption's beat, and the
+captions are re-timed to match the actual speech. The last sentence is placed so "...with a horse—" ends 0.15 s
+before the cut, and "—that nobody could ride." starts 0.17 s after it. The mix is normalised to about -14 LUFS.
+
+To regenerate the voice after changing `NARRATION`:
+```bash
+pip install kokoro-onnx soundfile
+mkdir -p models && cd models
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+cd .. && python3 render.py
+```
+You can choose another voice or speed with `KOKORO_VOICE=bm_george KOKORO_SPEED=1.1 python3 render.py`. Other
+voices include `am_fenrir`, `am_puck` and `bm_fable`.
+
+If the model isn't installed, `render.py` reuses the committed `voiceover.wav` and `voice_timing.json`, as long as the
+narration text hasn't changed. Otherwise it falls back to piper, espeak-ng, pico2wave or macOS `say`. Use `--tts none`
+to render with no voice, or `--voice file.wav` to use your own recording.
 
 ## Where to tweak
 * **Colours**: the `PALETTE` block at the top (`MAC_BLUE`, `GOLD`, `PER_PURPLE`, `SEA`, ...).

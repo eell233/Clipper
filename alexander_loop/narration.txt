@@ -2,7 +2,9 @@ ALEXANDER THE GREAT: 60-SECOND LOOP. Narration script
 ~148 words, ~60 s. The last line runs straight into the first when the video loops:
   "...and it all started with a horse— —that nobody could ride."
 
-Read briskly; each line should start at its timestamp and finish before the next one.
+Voice-over in alexander_loop.mp4: Kokoro-82M open-source TTS (voice am_michael, speed 1.15), generated
+locally, one clip per sentence placed on its caption beat (see voice_timing.json / captions.srt).
+To record it yourself: read briskly; each line starts at its timestamp and ends before the next.
 
 [00.17–06.40]  That nobody could ride. Except a twelve-year-old. He turns the horse toward the sun, so it can't see its own shadow.
 [06.55–11.90]  His teacher? Aristotle. Yes, that Aristotle. Big brain. Bigger beard.

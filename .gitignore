@@ -4,3 +4,4 @@ __pycache__/
 output/
 .venv/
 alexander_loop/preview/
+alexander_loop/models/
