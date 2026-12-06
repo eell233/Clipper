@@ -12,6 +12,6 @@ python3 build.py --stills 1.0 29.5          # preview PNG stills
 - `backgrounds.py`, `scenes.py`: locations and the 26 shots (none longer than ~3.6 s)
 - `timeline.py`: voice-over placement, word timings, SFX cues, music sections
 - `captions.py`: word-by-word pop-in captions in the upper-middle safe area
-- `audio.py`: mixes the voice-over with a synthesized blip voice, SFX and music (numpy only), loudness-normalised
+- `audio.py`: mixes the voice-over with a synthesized blip voice and SFX (numpy only; no background music), loudness-normalised
 
 Voice-over clips in `assets/vo/` were generated with ElevenLabs TTS (narrator, the girl, Chad).

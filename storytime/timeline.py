@@ -98,11 +98,5 @@ SFX = [
     (58.0, "pop", 0.6),
 ]
 
-# music sections: (start, end, kind)
-MUSIC = [
-    (0.0, 23.7, "bouncy"),
-    (23.7, 28.1, "romance"),
-    (33.0, 41.6, "awkward"),
-    (44.6, 47.4, "awkward"),
-    (47.4, DURATION, "bouncy"),
-]
+# music sections: (start, end, kind). Empty = no background music (voice + sound effects only).
+MUSIC = []
