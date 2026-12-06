@@ -3,3 +3,5 @@ __pycache__/
 .viral-clipper/
 output/
 .venv/
+storytime/stills/
+storytime/build_audio.wav
