@@ -1,0 +1,7 @@
+prev/
+check/
+seg_*.mp4
+segs.txt
+video_silent.mp4
+*.wav
+__pycache__/
