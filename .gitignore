@@ -5,3 +5,4 @@ output/
 .venv/
 storytime/stills/
 storytime/build_audio.wav
+storytime/build_1x.mp4

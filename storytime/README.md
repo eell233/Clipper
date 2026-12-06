@@ -1,6 +1,6 @@
 # sub5_storytime
 
-Code-built vertical 2D storytime short (1080x1920, 30 fps, 58.6 s), saved as `../sub5_storytime.mp4`.
+Code-built vertical 2D storytime short (1080x1920, 30 fps; rendered at 58.6 s and sped up 1.5x to about 39 s, see `--speed`), saved as `../sub5_storytime.mp4`.
 
 ```
 cd storytime && python3 build.py            # full render (Pillow + numpy frames -> ffmpeg)

@@ -83,6 +83,7 @@ def main():
     ap.add_argument("--stills-dir", default=None)
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--frames", type=int, default=None, help="render only the first N frames (test)")
+    ap.add_argument("--speed", type=float, default=1.5, help="playback speed of the final video (1.0 = original)")
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.abspath(__file__))
@@ -103,7 +104,8 @@ def main():
     audio.render(wav)
 
     n = args.frames or NFRAMES
-    out = os.path.abspath(args.out)
+    final = os.path.abspath(args.out)
+    out = final if args.speed == 1.0 else os.path.join(here, "build_1x.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
@@ -116,7 +118,16 @@ def main():
                 print(f"frame {k}/{n}", flush=True)
     proc.stdin.close()
     proc.wait()
-    print("wrote", out)
+    if args.speed != 1.0:
+        # speed up picture and sound together; atempo keeps voices at their normal pitch
+        sp = args.speed
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out,
+                        "-filter_complex", f"[0:v]setpts=PTS/{sp},fps={FPS}[v];[0:a]atempo={sp}[a]",
+                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                        "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                        "-movflags", "+faststart", final], check=True)
+        os.remove(out)
+    print("wrote", final)
 
 
 if __name__ == "__main__":
