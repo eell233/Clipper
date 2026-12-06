@@ -162,35 +162,32 @@ def centroid(pts):
 
 def lowpoly(ctx, pts, color, edge=True, lw=5, strength=0.22, seed=0,
             alpha=1.0, explode=0.0):
-    """Fill a polygon as a glossy plastic part (toy-brick look).
-
-    (Name kept from the low-poly version so scene code is unchanged.)
-    """
+    """Fill a polygon as a fan of flat-shaded triangles (low-poly 2D look)."""
     c = C(color)
+    cx, cy = centroid(pts)
     xs = [p[0] for p in pts]
     ys = [p[1] for p in pts]
-    x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
-    g = cairo.LinearGradient(x0, y0, x0 + (x1 - x0) * 0.6, y1)
-    k = 0.6 + strength
-    g.add_color_stop_rgba(0, *shade(c, 1 + 0.2 * k), alpha)
-    g.add_color_stop_rgba(0.5, *c, alpha)
-    g.add_color_stop_rgba(1, *shade(c, 1 - 0.3 * k), alpha)
-    ctx.new_path()
-    path(ctx, pts)
-    ctx.set_source(g)
-    ctx.fill()
-    # specular highlight along the top edge
-    top = sorted(pts, key=lambda p: p[1])[:2]
-    if len(pts) >= 3 and (x1 - x0) > 20:
-        ctx.set_source_rgba(1, 1, 1, 0.18 * alpha)
-        ctx.set_line_width(max(3, min(8, (y1 - y0) * 0.06)))
-        cx = (x0 + x1) / 2
-        ty = y0 + (y1 - y0) * 0.1
-        ctx.move_to(x0 + (cx - x0) * 0.35, ty)
-        ctx.line_to(cx, ty)
+    bw, bh = max(xs) - min(xs), max(ys) - min(ys)
+    # fan apex shifted toward the light so the facets read as a faceted dome
+    ax, ay = cx + LIGHT[0] * bw * 0.12, cy + LIGHT[1] * bh * 0.12
+    n = len(pts)
+    for i in range(n):
+        p0, p1 = pts[i], pts[(i + 1) % n]
+        mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        dx, dy = mx - ax, my - ay
+        d = math.hypot(dx, dy) or 1.0
+        lit = (dx * LIGHT[0] + dy * LIGHT[1]) / d
+        f = 1 + strength * lit * (0.8 if lit < 0 else 0.6)
+        f += (hash01(seed, i) - 0.5) * 0.06
+        col = shade(c, f)
+        ctx.new_path()
+        ctx.set_source_rgba(col[0], col[1], col[2], alpha)
+        path(ctx, [(ax, ay), p0, p1])
+        ctx.fill_preserve()
+        ctx.set_line_width(1.2)
         ctx.stroke()
     if edge:
-        outline(ctx, pts, shade(c, 0.32), lw * 0.9, alpha)
+        outline(ctx, pts, shade(c, 0.35), lw, alpha)
 
 
 def quad_limb(p0, p1, w0, w1):
@@ -206,55 +203,48 @@ def quad_limb(p0, p1, w0, w1):
 
 def tri_background(ctx, x0, y0, x1, y1, top, bottom, cols=7, rows=10, seed=1,
                    jitter=0.35, var=0.07, studs=False):
-    """Plastic block-panel wall/floor: smooth gradient tiles with seams.
-
-    studs=True adds a toy-brick stud grid (used for grass / baseplates).
-    """
+    """Low-poly triangulated gradient panel. studs=True adds a toy-brick stud grid."""
     top, bottom = C(top), C(bottom)
-    rows = max(2, rows // 2)
-    cols = max(2, cols // 2)
     cw, ch = (x1 - x0) / cols, (y1 - y0) / rows
+    grid = []
+    for r in range(rows + 1):
+        row = []
+        for c in range(cols + 1):
+            jx = (hash01(seed, r, c) - 0.5) * cw * jitter * (0 < c < cols)
+            jy = (hash01(seed, c, r, 3) - 0.5) * ch * jitter * (0 < r < rows)
+            row.append((x0 + c * cw + jx, y0 + r * ch + jy))
+        grid.append(row)
     for r in range(rows):
         for c in range(cols):
-            off = (cw / 2) * (r % 2)
-            for half in (0, 1) if r % 2 else (0,):
-                bx = x0 + c * cw - off + half * cols * cw if r % 2 else x0 + c * cw
-                bx0, bx1 = max(bx, x0), min(bx + cw, x1)
-                if bx1 <= bx0:
-                    continue
-                by = y0 + r * ch
-                base = mix(top, bottom, clamp((by + ch / 2 - y0) / (y1 - y0)))
-                base = shade(base, 1 + (hash01(seed, r, c, half) - 0.5) * var * 1.6)
-                g = cairo.LinearGradient(bx0, by, bx0, by + ch)
-                g.add_color_stop_rgb(0, *shade(base, 1.07))
-                g.add_color_stop_rgb(1, *shade(base, 0.93))
+            a, b = grid[r][c], grid[r][c + 1]
+            d, e = grid[r + 1][c], grid[r + 1][c + 1]
+            flip = hash01(seed, r, c, 9) > 0.5
+            tris = [(a, b, e), (a, e, d)] if flip else [(a, b, d), (b, e, d)]
+            for k, tri in enumerate(tris):
+                cy = sum(p[1] for p in tri) / 3
+                base = mix(top, bottom, clamp((cy - y0) / (y1 - y0)))
+                col = shade(base, 1 + (hash01(seed, r, c, k) - 0.5) * var * 2)
                 ctx.new_path()
-                ctx.rectangle(bx0, by, bx1 - bx0, ch)
-                ctx.set_source(g)
-                ctx.fill()
-                ctx.set_source_rgba(1, 1, 1, 0.07)
-                ctx.set_line_width(3)
-                ctx.move_to(bx0 + 3, by + 3)
-                ctx.line_to(bx1 - 3, by + 3)
+                ctx.set_source_rgb(*col)
+                path(ctx, tri)
+                ctx.fill_preserve()
+                ctx.set_line_width(1.5)
                 ctx.stroke()
-                ctx.set_source_rgba(0, 0, 0, 0.22)
-                ctx.set_line_width(3)
-                ctx.rectangle(bx0, by, bx1 - bx0, ch)
-                ctx.stroke()
-    if studs:
-        sp = 54
-        ny, nx = int((y1 - y0) // sp), int((x1 - x0) // sp)
-        for r in range(ny):
-            for c in range(nx + 1):
-                sx = x0 + sp / 2 + c * sp
-                sy = y0 + sp / 2 + r * sp
+    if studs:  # flat low-poly studs (hexagons with a lit facet)
+        sp = 60
+        for r in range(int((y1 - y0) // sp)):
+            for c in range(int((x1 - x0) // sp) + 1):
+                sx, sy = x0 + sp / 2 + c * sp, y0 + sp / 2 + r * sp
                 base = mix(top, bottom, clamp((sy - y0) / (y1 - y0)))
+                hexa = [(sx + 15 * math.cos(i * math.pi / 3), sy + 13 * math.sin(i * math.pi / 3))
+                        for i in range(6)]
                 ctx.new_path()
-                ctx.arc(sx, sy, 15, 0, math.tau)
-                ctx.set_source_rgb(*shade(base, 0.82))
+                path(ctx, hexa)
+                ctx.set_source_rgb(*shade(base, 0.84))
                 ctx.fill()
-                ctx.arc(sx - 2, sy - 3, 14, 0, math.tau)
-                ctx.set_source_rgb(*shade(base, 1.1))
+                ctx.new_path()
+                path(ctx, [hexa[3], hexa[4], hexa[5], (sx, sy)])
+                ctx.set_source_rgb(*shade(base, 1.12))
                 ctx.fill()
 
 

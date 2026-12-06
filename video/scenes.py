@@ -11,37 +11,41 @@ from engine import (W, H, clamp, lerp, seg, ease_in, ease_out, ease_in_out,
                     quad_limb, tri_background, text, Camera, cam_lerp)
 from characters import KAI, SPEED, JYNX, JOE, BLUD, pose, blud_pose
 
-TITLE = "WHY DOES KAI CENAT HATE DIDDY BLUDS?"
+TITLE = "I HATE DIDDY BLUDS!"
 CAP_Y = 1690
 
 # ------------------------------------------------------------------ timeline
-# Voice clips (file in assets/voice, start time, optional max length)
+# Voice clips (file in assets/voice/*.wav, start time, optional max length)
 VOICE = [
-    ("title", 0.20, None),
-    ("goback", 4.30, None),
-    ("heyyy", 15.55, None),
+    ("kai_hate", 0.25, None),
+    ("kai_story", 4.30, None),
+    ("kai_million", 10.30, None),
+    ("kai_behind", 12.75, 1.45),
+    ("blud_heyyy", 15.55, None),
     ("kai_scream", 17.45, 1.75),
-    ("heyyy", 24.35, None),
-    ("fridge", 26.00, None),
-    ("heyyy", 35.55, None),
-    ("pattern", 40.40, None),
-    ("itsover", 51.15, None),
-    ("heyyy", 54.30, None),
+    ("kai_hideme", 20.45, None),
+    ("jynx_drink", 22.50, None),
+    ("blud_heyyy", 24.55, 1.45),
+    ("jynx_fridge", 26.00, None),
+    ("blud_heyyy", 35.50, 1.5),
+    ("joe_pattern", 40.40, None),
+    ("kai_over", 51.15, None),
+    ("blud_heyyy", 54.30, None),
     ("kai_scream", 56.92, 1.45),
 ]
 
 # Sound effects: (name, time, gain)
 SFX = [
-    ("whoosh", 3.95, 0.6), ("rewind", 9.15, 0.8),
+    ("slam", 0.75, 0.5), ("whoosh", 3.95, 0.6), ("rewind", 9.15, 0.8),
     ("pop", 10.0, 0.5),
     ("ding", 12.0, 0.35), ("ding", 12.6, 0.35), ("ding", 13.1, 0.35), ("ding", 13.5, 0.35),
     ("sting", 15.35, 0.8), ("shatter", 17.55, 0.9), ("whoosh", 18.35, 0.9),
-    ("whoosh", 20.1, 0.7), ("door", 24.0, 0.5), ("sting", 24.25, 0.8),
+    ("whoosh", 20.1, 0.7), ("door", 24.0, 0.5), ("sting", 24.35, 0.8),
     ("slam", 27.15, 1.0), ("whoosh", 27.3, 0.6), ("glass", 27.8, 0.9), ("whoosh", 28.25, 0.8),
     ("bark3", 31.6, 0.9), ("kick", 33.0, 0.9), ("boing", 33.5, 0.8), ("boing", 34.0, 0.8),
     ("clang", 34.45, 0.8), ("thud", 34.9, 0.8), ("sting", 35.3, 0.8), ("bark2", 36.75, 0.9),
     ("whoosh", 37.4, 0.6), ("whoosh", 38.3, 0.9),
-    ("pop", 40.72, 0.6), ("pop", 42.0, 0.6), ("pop", 43.28, 0.6), ("sting", 44.6, 0.6),
+    ("pop", 40.55, 0.6), ("pop", 41.12, 0.6), ("pop", 41.84, 0.6), ("sting", 43.3, 0.6),
     ("whoosh", 46.3, 0.5), ("whoosh", 47.5, 0.5), ("whoosh", 48.7, 0.5),
     ("door", 50.05, 0.6), ("slam", 50.7, 0.7), ("sting", 54.1, 0.9),
     ("whoosh", 56.88, 0.9), ("slam", 57.55, 0.8), ("bark2", 57.75, 1.0),
@@ -50,29 +54,31 @@ SFX = [
 
 # Captions: (start, end, text, color)
 CAPTIONS = [
-    (4.45, 6.15, "To understand this...", "#ffffff"),
-    (6.15, 8.25, "we have to go back.", "#ffffff"),
-    (8.25, 9.15, "Three days ago.", "#ffffff"),
-    (10.3, 12.3, "WE 'BOUT TO HIT A MILLION!!", "#ffe14d"),
-    (12.6, 14.0, "chat... behind me?", "#ffffff"),
-    (15.75, 17.35, "heyyy... what's good", "#9dff6a"),
+    (4.3, 5.4, "Chat, chat, chat!", "#ffffff"),
+    (5.45, 7.0, "Lemme tell y'all what happened.", "#ffffff"),
+    (7.1, 8.9, "Three days ago...", "#ffe14d"),
+    (10.3, 12.7, "YO! WE 'BOUT TO HIT A MILLION, CHAT!", "#ffe14d"),
+    (12.75, 14.3, "Chat... behind me?", "#ffffff"),
+    (15.7, 17.4, "heyyy... what's good", "#9dff6a"),
     (17.5, 19.0, "NAH NAH NAH!", "#ff5a5a"),
-    (20.6, 22.3, "BRO HIDE ME!!", "#ffe14d"),
-    (22.3, 23.7, "chill, I need a drink", "#ffffff"),
+    (20.45, 22.45, "BRO, HIDE ME!", "#ffe14d"),
+    (22.5, 24.0, "Chill bro, I need a drink.", "#ffffff"),
     (24.6, 25.9, "heyyy...", "#9dff6a"),
     (26.05, 27.6, "WHY ARE YOU IN MY FRIDGE?!", "#ff5a5a"),
     (30.2, 31.5, "IRL stream. Outside. SAFE.", "#ffffff"),
     (31.6, 32.7, "ARF! ARF! ARF!", "#ffe14d"),
-    (35.8, 37.2, "heyyy... what's good", "#9dff6a"),
+    (35.7, 36.7, "heyyy...", "#9dff6a"),
     (36.75, 37.5, "ARF ARF!!", "#ffe14d"),
     (38.4, 39.9, "NOPE.", "#ff5a5a"),
-    (40.6, 41.9, "The room.", "#ffffff"),
-    (41.9, 43.2, "The fridge.", "#ffffff"),
-    (43.2, 44.5, "The bush.", "#ffffff"),
-    (44.5, 46.2, "A pattern emerges.", "#ffe14d"),
+    (40.5, 41.1, "The room!", "#ffffff"),
+    (41.1, 41.8, "The fridge!", "#ffffff"),
+    (41.8, 42.7, "The bush!", "#ffffff"),
+    (42.7, 43.3, "Guys...", "#ffffff"),
+    (43.3, 45.1, "A pattern emerges!", "#ffe14d"),
+    (45.15, 46.25, "...bro WHAT", "#ffffff"),
     (46.35, 49.95, "HE WAS THERE THE WHOLE TIME", "#ff5a5a"),
-    (51.3, 53.2, "It's over... he's gone.", "#ffffff"),
-    (54.55, 56.8, "heyyy...", "#9dff6a"),
+    (51.2, 53.4, "It's over... he's GONE!", "#ffffff"),
+    (54.5, 56.8, "heyyy... what's good", "#9dff6a"),
     (56.95, 57.7, "AAAAHHH!", "#ff5a5a"),
     (57.75, 58.45, "ARF ARF!!", "#ffe14d"),
 ]
@@ -271,11 +277,19 @@ def desk(ctx, t):
     text(ctx, "Z", 888, 1180, 40, fill="#111", stroke=None)
     line(ctx, (180, 1240), (180, 1060), "#222", 10)
     lowpoly(ctx, ngon(180, 1030, 34, 52, 8), "#333340", lw=4)
+    # neon name sign on the desk front: it's Kai Cenat's setup
+    for w_, a_ in ((26, 0.15), (12, 0.3)):
+        outline(ctx, rect(250, 1380, 580, 140), "#ff3fd8", w_, a_)
+    outline(ctx, rect(250, 1380, 580, 140), "#ff9df0", 5)
+    text(ctx, "KAI CENAT", 540, 1452, 96, fill="#ffffff", stroke="#ff3fd8", sw=5)
 
 
-def stream_ui(ctx, t, viewers, live=True, label="LIVE"):
+def stream_ui(ctx, t, viewers, live=True, label="LIVE", name="KAI CENAT"):
     if not live:
         return
+    if name:  # channel name, so it's obvious whose stream this is
+        poly(ctx, rect(520, 110, 300, 64), "#7b2cff")
+        text(ctx, name, 670, 143, 38, fill="#ffffff", stroke=None)
     blink = 0.6 + 0.4 * (math.sin(t * 6) > 0)
     poly(ctx, rect(30, 110, 170, 64), "#e8202a")
     poly(ctx, ngon(62, 142, 12, n=10), "#ffffff", blink)
@@ -323,11 +337,13 @@ def chat_panel(ctx, t, x=680, y=330, w=385, h=560, alpha=1.0):
              stroke="#000" if behind else None, sw=3, align="left", alpha=alpha)
 
 
-# ======================================================== S1: TITLE (0-4 s)
+# ======================================================== S1: OPENING (0-4 s)
 def kai_title_pose(t):
-    raise_ = seg(t, 0.9, 1.15) - seg(t, 3.3, 3.6)
-    return pose(eyes="side", look=(-1, 0.1), mouth="smirk", brow_up=raise_ * 1.0,
-                arm_l=(0.1, 0.0), arm_r=(0.1, 0.0), head_rot=-0.04 * raise_)
+    tk = talk(t, [(0.3, 2.45)])
+    k = seg(t, 0.55, 0.75) - seg(t, 2.5, 2.8)   # fist goes up on "HATE"
+    return pose(eyes="angry", brows=0.7, mouth="open" if tk > 0 else "frown", talk=tk,
+                arm_l=(0.1, 0.0), arm_r=(0.1 + 2.5 * ease_out(k), 0.0),
+                head_rot=0.05 * k, squash=1 + 0.03 * k)
 
 
 def draw_title_card(ctx, k, t):
@@ -335,11 +351,11 @@ def draw_title_card(ctx, k, t):
         return
     sc = ease_out_back(k, 2.2) if k < 1 else 1.0
     ctx.save()
-    ctx.translate(W / 2, 330)
+    ctx.translate(W / 2, 370)
     ctx.scale(sc, sc)
-    plate = [(-500, -170), (500, -190), (520, 170), (-510, 185)]
-    lowpoly(ctx, plate, "#ffd23f", seed=31, lw=8, strength=0.14)
-    text(ctx, TITLE, 0, 0, 96, fill="#ffffff", stroke="#16081f", sw=15, max_w=920)
+    plate = [(-480, -150), (480, -168), (500, 150), (-490, 162)]
+    lowpoly(ctx, plate, "#ff3b3b", seed=31, lw=8, strength=0.18)
+    text(ctx, TITLE, 0, 0, 118, fill="#ffffff", stroke="#16081f", sw=16, max_w=900)
     ctx.restore()
 
 
@@ -349,68 +365,46 @@ def scene_title(ctx, t, title_k=1.0, zoom=1.0):
     kai_room(ctx, t, glint=1.0,
              kai_draw=lambda c: KAI.draw(c, 540, 1450, 1.25, kai_title_pose(t), t))
     ctx.restore()
+    stream_ui(ctx, t, 912_480)
     draw_title_card(ctx, title_k, t)
 
 
-# ===================================================== S2: JOE (4-10 s)
-def joe_studio_bg(ctx, t):
+# ================================================= S2: KAI TELLS CHAT (4-10 s)
+def joe_studio_bg(ctx, t, sign="DETECTIVE MODE"):
+    """Joe Bart's room (used for the corkboard scene)."""
     tri_background(ctx, 0, 0, W, 1350, "#1b2440", "#0d1220", cols=6, rows=9, seed=41)
-    # spotlight
     for i in range(5):
         poly(ctx, ngon(540, 760, 420 - i * 70, 460 - i * 70, 12), "#ffffff", 0.025)
-    # neon sign
     flick = 1.0 if (int(t * 7) % 23) else 0.4
-    text(ctx, "THE BREAKDOWN", 540, 300, 92, fill="#ff9a3c", stroke="#5a1e00", sw=6,
-         alpha=flick)
+    text(ctx, sign, 540, 300, 92, fill="#ff9a3c", stroke="#5a1e00", sw=6, alpha=flick)
     for r_, a_ in ((40, 0.08), (20, 0.12)):
         line(ctx, (190, 360), (890, 360), "#ff9a3c", r_, a_ * flick)
     tri_background(ctx, 0, 1350, W, H, "#1a1a24", "#0b0b10", cols=5, rows=4, seed=42)
-    # acoustic foam panels
     for i, x in enumerate((70, 870)):
         for j in range(3):
             lowpoly(ctx, rect(x, 520 + j * 170, 140, 150), "#2b1f3a", seed=43 + i * 3 + j,
                     lw=3)
 
 
-def podcast_desk(ctx, t, mic_x=650):
-    lowpoly(ctx, [(60, 1260), (1020, 1260), (1050, 1300), (30, 1300)], "#5a3b26", lw=5,
-            seed=44)
-    lowpoly(ctx, rect(50, 1300, 980, 320), "#3a2618", seed=45, lw=5)
-    # boom arm mic
-    line(ctx, (1040, 760), (860, 900), "#202020", 14)
-    line(ctx, (860, 900), (mic_x + 30, 1010), "#202020", 12)
-    lowpoly(ctx, ngon(mic_x, 1040, 44, 74, 8, rot=0.3), "#2a2a30", lw=5)
-    for i in range(4):
-        line(ctx, (mic_x - 32, 1000 + i * 22), (mic_x + 32, 1012 + i * 22), "#555", 4)
+def scene_story(ctx, t):
+    """Kai leans into the camera and starts the story for chat."""
+    z = 1.45 + 0.035 * (t - 4.0)
+    spans = [(4.3, 5.35), (5.5, 6.9), (7.2, 8.6)]
+    g = math.sin(t * 5.5)
+    dramatic = t > 7.1
 
+    def dk(c):
+        KAI.draw(c, 540, 1450, 1.25,
+                 pose(mouth="open", talk=talk(t, spans), eyes="wide" if dramatic else "normal",
+                      brow_up=0.9 if dramatic else 0.4, look=(0, 0.1),
+                      arm_l=(0.25 + 0.7 * max(g, 0), 0.0), arm_r=(0.25 + 0.7 * max(-g, 0), 0.0),
+                      lean=0.03 * g, head_rot=0.04 * g), t)
 
-def lower_third(ctx, k):
-    if k <= 0:
-        return
-    x = lerp(-700, 0, ease_out(k))
-    poly(ctx, [(x + 0, 1360), (x + 700, 1360), (x + 660, 1440), (x + 0, 1440)], "#ff9a3c")
-    poly(ctx, [(x + 0, 1440), (x + 560, 1440), (x + 530, 1490), (x + 0, 1490)], "#111")
-    text(ctx, "JOE BART", x + 40, 1402, 56, fill="#111", stroke=None, align="left")
-    text(ctx, "Expert Analyst (self-certified)", x + 40, 1466, 28, fill="#fff", stroke=None,
-         align="left")
-
-
-def scene_joe_intro(ctx, t):
-    lt = t - 4.0
-    zoom = 1.0 + 0.04 * lt
     ctx.save()
-    Camera(540, 1000, zoom).apply(ctx)
-    joe_studio_bg(ctx, t)
-    spans = [(4.46, 4.62), (4.82, 6.14), (6.46, 7.66), (8.38, 9.5)]
-    nod = math.sin(t * 2.0) * 0.03
-    JOE.draw(ctx, 540, 1560, 1.3,
-             pose(mouth="open", talk=talk(t, spans), eyes="normal", look=(0, 0.1),
-                  head_rot=nod, arm_l=(0.15, 0.0), arm_r=(0.15, 0.0),
-                  brows=-0.2), t)
-    podcast_desk(ctx, t, mic_x=760)
+    Camera(540, 820, z).apply(ctx)
+    kai_room(ctx, t, glint=1.0, kai_draw=dk, mood=0.8 * seg(t, 7.1, 7.4))
     ctx.restore()
-    lower_third(ctx, seg(t, 4.3, 4.8) - seg(t, 8.9, 9.1))
-    # VHS rewind
+    stream_ui(ctx, t, 912_480 + int((t - 4) * 900))
     k = seg(t, 9.15, 10.0)
     if k > 0:
         vhs_rewind(ctx, t, k)
@@ -446,7 +440,7 @@ def scene_stream(ctx, t):
     # ---------- camera
     base = Camera(540, 960, 1.0)
     on_blud = Camera(300, 900, 1.9)
-    on_kai = Camera(540, 860, 1.55)
+    on_kai = Camera(540, 820, 1.55)
     if t < 15.3:
         cam = base
     elif t < 15.75:
@@ -465,12 +459,12 @@ def scene_stream(ctx, t):
     def draw_kai(c):
         if t < 12.4:  # hype
             hype = math.sin(t * 9)
-            p = pose(mouth="open", talk=talk(t, [(10.3, 12.3)]), eyes="normal",
+            p = pose(mouth="open", talk=talk(t, [(10.3, 12.7)]), eyes="normal",
                      arm_l=(2.3 + 0.3 * hype, 0.4), arm_r=(2.3 - 0.3 * hype, 0.4),
                      squash=1 + 0.03 * hype, brow_up=0.6)
             KAI.draw(c, 540, 1450 - abs(hype) * 14, 1.25, p, t)
         elif t < 14.0:  # reading chat, confused
-            p = pose(mouth="frown", eyes="normal", look=(0.8, 0.3), brows=0.6,
+            p = pose(mouth="open", talk=talk(t, [(12.75, 14.0)]), eyes="normal", look=(0.8, 0.3), brows=0.6,
                      arm_l=(0.1, 0.0), arm_r=(0.35, 0.0), head_rot=0.08)
             KAI.draw(c, 540, 1450, 1.25, p, t)
         elif t < 17.45:  # slow turn
@@ -597,8 +591,8 @@ def scene_jynx(ctx, t):
         if t < 23.0:
             mash = math.sin(t * 30) * 0.12
             return 250, 1450, pose(hold="controller", arm_l=(0.3 + mash, 0.0), arm_r=(0.3 - mash, 0.0),
-                                   eyes="normal", look=(0.9, 0.2), mouth="open" if t > 22.3 else "flat",
-                                   talk=talk(t, [(22.3, 23.6)]), brows=0.4), "seat"
+                                   eyes="normal", look=(0.9, 0.2), mouth="open" if t > 22.5 else "flat",
+                                   talk=talk(t, [(22.5, 24.0)]), brows=0.4), "seat"
         if t < 24.0:
             k = seg(t, 23.0, 24.0)
             return lerp(250, 680, ease_in_out(k)), 1640, pose(**run_cycle(t, 9, 0.5),
@@ -628,7 +622,7 @@ def scene_jynx(ctx, t):
         if t < 28.2:
             tremble = math.sin(t * 50) * 4
             return 450 + tremble, 1650, pose(eyes="wide", mouth="open" if t < 22.3 else "frown",
-                                             talk=talk(t, [(20.6, 22.2)]),
+                                             talk=talk(t, [(20.45, 22.4)]),
                                              arm_l=(0.2, 0.0), arm_r=(0.2, 0.0), look=(0.7, 0) if t > 24 else (-0.5, 0),
                                              brows=-0.6, squash=0.97)
         k = seg(t, 28.25, 29.5)
@@ -677,7 +671,7 @@ def scene_jynx(ctx, t):
 
 
 # ===================================================== S5: THE PARK (30-40 s)
-BALL_PTS = [(33.0, (300, 1690)), (33.5, (330, 760)), (34.0, (560, 1130)),
+BALL_PTS = [(33.0, (230, 1700)), (33.5, (330, 760)), (34.0, (560, 1130)),
             (34.45, (770, 1050)), (34.9, (950, 1150)), (35.6, (1250, 1300))]
 
 
@@ -780,20 +774,25 @@ def scene_park(ctx, t):
             sy = 1720 - math.sin(k * math.pi) * 420
             srot = -k * math.pi * 2
         ctx.save()
-        ctx.translate(250, sy - 300)
+        ctx.translate(180, sy - 270)
         ctx.rotate(srot)
-        SPEED.draw(ctx, 0, 300, 0.95, sp, t)
+        SPEED.draw(ctx, 0, 270, 0.85, sp, t)
         ctx.restore()
         # Kai holding the selfie stick
         scared = t > 35.0
         kp = pose(hold="selfie", arm_r=(2.2, -0.3), arm_l=(0.4, 0.6) if not scared else (2.5, 0.3),
                   mouth="open" if not scared else "scream", eyes="normal" if not scared else "wide",
                   talk=talk(t, [(30.2, 31.5)]), look=(0.8, 0) if scared else (0, 0))
-        KAI.draw(ctx, 560, 1730 + (math.sin(t * 40) * 4 if scared else 0), 0.95, kp, t)
+        KAI.draw(ctx, 420, 1730 + (math.sin(t * 40) * 4 if scared else 0), 0.85, kp, t)
         # Jynxzi
         jp = pose(eyes="wide" if scared else "normal", mouth="scream" if scared else "smile",
                   arm_l=(0.5, 0.6), arm_r=(0.5, 0.6) if not scared else (2.4, 0.4), look=(1, 0))
-        JYNX.draw(ctx, 840, 1730, 0.95, jp, t)
+        JYNX.draw(ctx, 650, 1730, 0.85, jp, t)
+        # Joe Bart is on the IRL stream too
+        jb = pose(eyes="wide" if scared else "normal", mouth="scream" if scared else "smile",
+                  arm_l=(0.3, 0.0) if not scared else (2.5, 0.0), arm_r=(0.3, 0.0) if not scared else (2.3, 0.0),
+                  look=(1, -0.2) if scared else (-0.6, 0), squash=1 + 0.03 * math.sin(t * 7))
+        JOE.draw(ctx, 880 + (math.sin(t * 37) * 4 if scared else 0), 1730, 0.85, jb, t)
     else:
         dust_cloud(ctx, t)
     bp = ball_pos(t)
@@ -818,8 +817,8 @@ def dust_cloud(ctx, t, x0=540, y0=1560):
         lowpoly(ctx, ngon(px, py, 110 + 20 * hash01("dc", i), n=7, rot=t * 3 + i), "#e8e0d0",
                 edge=True, lw=4, seed=i, strength=0.25)
     # limbs and heads poking out
-    for i, ch in enumerate((KAI, SPEED, JYNX)):
-        ang = t * 8 + i * 2.1
+    for i, ch in enumerate((KAI, SPEED, JYNX, JOE)):
+        ang = t * 8 + i * 1.57
         hx = cx + math.cos(ang) * 230
         hy = y0 + math.sin(ang) * 120
         ctx.save()
@@ -838,8 +837,8 @@ def dust_cloud(ctx, t, x0=540, y0=1560):
 
 
 # ======================================= S6: CORKBOARD + MONTAGE (40-50 s)
-POLAROIDS = [(40.72, (610, 560), "room", -0.08), (42.0, (880, 700), "fridge", 0.07),
-             (43.28, (640, 1010), "bush", 0.05)]
+POLAROIDS = [(40.55, (610, 560), "room", -0.08), (41.12, (880, 700), "fridge", 0.07),
+             (41.84, (640, 1010), "bush", 0.05)]
 
 
 def polaroid(ctx, cx, cy, kind, rot, scale=1.0, highlight=0.0, t=0.0):
@@ -882,7 +881,7 @@ def corkboard(ctx, t):
     tri_background(ctx, 465, 405, 1025, 1255, "#c99a62", "#a87a46", cols=5, rows=7, seed=83,
                    var=0.1)
     centre = (820, 940)
-    pk = seg(t, 44.6, 45.2)
+    pk = seg(t, 43.3, 43.9)
     # red strings
     if pk > 0:
         for (_, p, _, _) in POLAROIDS:
@@ -894,14 +893,14 @@ def corkboard(ctx, t):
         if t >= tp:
             k = seg(t, tp, tp + 0.25)
             sc = 0.72 * (ease_out_back(k) if k < 1 else 1)
-            hl = seg(t, tp + 0.1, tp + 0.5) * (1 - seg(t, 44.5, 44.7))
+            hl = seg(t, tp + 0.1, tp + 0.5) * (1 - seg(t, 43.2, 43.4))
             polaroid(ctx, p[0], p[1], kind, rot, sc, hl, t)
-    if t >= 44.6:
-        k = seg(t, 44.6, 44.9)
+    if t >= 43.3:
+        k = seg(t, 43.3, 43.6)
         polaroid(ctx, centre[0], centre[1], "blud", -0.03,
-                 0.8 * (ease_out_back(k) if k < 1 else 1), seg(t, 45.0, 45.5), t)
+                 0.8 * (ease_out_back(k) if k < 1 else 1), seg(t, 43.7, 44.2), t)
         text(ctx, "?!", 930, 1110, 120, fill="#ff2a2a", stroke="#000", sw=8,
-             scale=ease_out_back(seg(t, 45.0, 45.3)) if t > 45.0 else 0.01)
+             scale=ease_out_back(seg(t, 43.7, 44.0)) if t > 43.7 else 0.01)
 
 
 def scene_corkboard(ctx, t):
@@ -909,18 +908,31 @@ def scene_corkboard(ctx, t):
     Camera(540, 960, 1.0 + 0.02 * (t - 40)).apply(ctx)
     joe_studio_bg(ctx, t)
     corkboard(ctx, t)
-    spans = [(40.56, 41.48), (41.76, 42.76), (43.04, 43.8), (44.64, 46.16)]
+    spans = [(40.5, 42.6), (42.75, 44.6)]
     tp = 0
     for idx, pol in enumerate(POLAROIDS):
         if t > pol[0] - 0.3:
             tp = idx
     point_angles = [(1.75, 0.15), (1.55, 0.4), (1.35, 0.0)]
-    pa = point_angles[tp] if t < 44.5 else (2.2, 0.3)
-    JOE.draw(ctx, 250, 1640, 1.05,
-             pose(hold="pointer", arm_r=pa, arm_l=(0.3, 0.3), mouth="open",
-                  talk=talk(t, spans), eyes="normal", look=(1, -0.2), brows=0.5,
-                  turn=0.4), t)
+    pa = point_angles[tp] if t < 43.2 else (2.6, 0.0)
+    excited = t > 43.2
+    JOE.draw(ctx, 200, 1660, 0.95,
+             pose(hold="pointer", arm_r=pa, arm_l=(0.2, 0.0) if not excited else (2.6, 0.0),
+                  mouth="open", talk=talk(t, spans), eyes="wide" if excited else "normal",
+                  look=(1, -0.3), brows=0.5, turn=0.4, squash=1 + 0.04 * math.sin(t * 12) * excited), t)
+    # Kai watches the theory unfold
+    shook = t > 43.3
+    KAI.draw(ctx, 520, 1830, 0.8,
+             pose(eyes="wide" if shook else "normal", look=(0.6, -0.8) if not shook else (0, 0),
+                  mouth="open" if shook else "flat", talk=talk(t, [(45.15, 46.2)]) or (0.8 if shook else 0),
+                  arm_l=(0.15, 0.0) if not shook else (2.7, 0.0), arm_r=(0.15, 0.0) if not shook else (2.7, 0.0),
+                  brows=-0.6 if shook else 0.3), t)
     ctx.restore()
+    # name tag so viewers know who Joe Bart is
+    nk = seg(t, 40.0, 40.3) - seg(t, 42.4, 42.6)
+    if nk > 0:
+        poly(ctx, rect(40, 1000, 330, 70), "#2f7fd0", nk)
+        text(ctx, "JOE BART", 205, 1036, 52, fill="#ffffff", stroke="#0b2a4a", sw=5, alpha=nk)
     vignette(ctx, 0.6)
 
 
@@ -1065,11 +1077,11 @@ def render_frame(ctx, t):
     name = scene_at(t)
     if name == "title":
         # hold the static end-state for the first 0.4 s so t=0 == t=60
-        scene_title(ctx, max(0.0, t - 0.4))
+        scene_title(ctx, t)
         if t > 3.85:
             flash(ctx, seg(t, 3.85, 4.0) * 0.7)
     elif name == "joe":
-        scene_joe_intro(ctx, t)
+        scene_story(ctx, t)
         flash(ctx, 0.7 * (1 - seg(t, 4.0, 4.15)))
     elif name == "stream":
         scene_stream(ctx, t)

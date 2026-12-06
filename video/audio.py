@@ -244,7 +244,7 @@ def music(n_total):
 
 # ----------------------------------------------------------------- voice
 def load_voice(name):
-    path = os.path.join(VOICE_DIR, name + ".mp3")
+    path = os.path.join(VOICE_DIR, name + ".wav")
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1",
                           "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).astype(np.float64)

@@ -1,6 +1,6 @@
-"""Blocky toy-avatar character rigs (Roblox-inspired R6-style proportions).
+"""Low-poly 2D blocky avatar rigs (Roblox-inspired R6-style proportions).
 
-Each character is built from glossy plastic "parts": a rounded box head, a box
+Each character is built from flat, faceted low-poly "parts": a block head, a box
 torso, and four stiff box limbs that rotate at the shoulder/hip (no elbows or
 knees, like classic blocky avatars). Faces are simple flat decals. Clothing
 is drawn as "shirt/pants textures" on the parts, hair and headsets are block
@@ -10,9 +10,8 @@ Poses are plain dicts. Elbow/knee values are folded into the limb angle so
 older pose definitions still read well.
 """
 import math
-import cairo
 from engine import (poly, outline, line, ngon, shade, C, text, hexc, rect, hash01,
-                    path)
+                    lowpoly)
 
 INK = (0.07, 0.06, 0.09)
 
@@ -41,63 +40,25 @@ def pose(**kw):
     return p
 
 
-# ------------------------------------------------------------ plastic parts
-def rrect_path(ctx, x, y, w, h, r):
-    r = min(r, w / 2, h / 2)
-    ctx.new_sub_path()
-    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
-    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
-    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
-    ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
-    ctx.close_path()
+# ------------------------------------------------------------ low-poly parts
+def chamfer(x, y, w, h, r):
+    """Rectangle with cut corners (reads as a rounded block in low-poly)."""
+    r = min(r, w / 2.2, h / 2.2)
+    k = r * 0.42
+    return [(x + r, y), (x + w - r, y), (x + w - k, y + k), (x + w, y + r),
+            (x + w, y + h - r), (x + w - k, y + h - k), (x + w - r, y + h),
+            (x + r, y + h), (x + k, y + h - k), (x, y + h - r), (x, y + r), (x + k, y + k)]
 
 
-def plastic_fill(ctx, x, y, w, h, col):
-    """Glossy gradient (light top-left -> darker bottom-right) for the current path."""
-    g = cairo.LinearGradient(x, y, x + w * 0.6, y + h)
-    g.add_color_stop_rgb(0, *shade(col, 1.16))
-    g.add_color_stop_rgb(0.45, *col)
-    g.add_color_stop_rgb(1, *shade(col, 0.8))
-    ctx.set_source(g)
-
-
-def part(ctx, x, y, w, h, col, r=8, depth=DEPTH, edge=True):
-    """A blocky plastic part: extruded side + top faces, rounded glossy front."""
-    col = C(col)
-    d = depth
-    if d:
-        side = [(x + w - r * 0.3, y + r * 0.3), (x + w + d, y - d + r * 0.3),
-                (x + w + d, y + h - d), (x + w - r * 0.3, y + h)]
-        poly(ctx, side, shade(col, 0.62))
-        top = [(x + r * 0.3, y), (x + d + r * 0.3, y - d), (x + w + d, y - d), (x + w, y)]
-        poly(ctx, top, shade(col, 1.25))
-    ctx.new_path()
-    rrect_path(ctx, x, y, w, h, r)
-    plastic_fill(ctx, x, y, w, h, col)
-    ctx.fill_preserve()
-    if edge:
-        ctx.set_source_rgb(*shade(col, 0.32))
-        ctx.set_line_width(4.5)
-        ctx.stroke()
-    else:
-        ctx.new_path()
-    # specular glint
-    ctx.set_source_rgba(1, 1, 1, 0.22)
-    ctx.set_line_width(5)
-    ctx.move_to(x + r + 4, y + 9)
-    ctx.line_to(x + w * 0.45, y + 9)
-    ctx.stroke()
+def part(ctx, x, y, w, h, col, r=8, depth=0, edge=True, seed=0):
+    """A flat 2D block part, shaded as low-poly facets (no fake 3D)."""
+    lowpoly(ctx, chamfer(x, y, w, h, r), col, edge=edge, lw=4.5, strength=0.28, seed=seed)
 
 
 def band(ctx, x, y, w, h, col, r=0):
-    """Flat texture band painted on a part (sleeves, shoes, shorts...)."""
-    ctx.new_path()
-    if r:
-        rrect_path(ctx, x, y, w, h, r)
-    else:
-        path(ctx, rect(x, y, w, h))
-    plastic_fill(ctx, x, y, w, h, C(col))
-    ctx.fill()
+    """Texture band painted on a part (sleeves, shoes, shorts...)."""
+    pts = chamfer(x, y, w, h, r) if r else rect(x, y, w, h)
+    lowpoly(ctx, pts, col, edge=False, strength=0.2)
 
 
 class Character:
@@ -323,6 +284,13 @@ class Character:
                       (x0 + 2, y0 + 30), (x0 + 2, y0 + 90), (x0 - 14, y0 + 90)]
             poly(ctx, bangs, col)
             outline(ctx, bangs, shade(col, 0.4), 3.5)
+        elif kind == "swoop":  # blonde side-swept fringe
+            part(ctx, x0 - 6, y0 - 18, HEAD_W + 12, 46, col, r=16)
+            sw = [(x0 - 6, y0 + 10), (x0 + HEAD_W * 0.75, y0 + 10), (x0 + HEAD_W + 6, y0 - 4),
+                  (x0 + HEAD_W + 6, y0 + 22), (x0 + HEAD_W * 0.55, y0 + 46),
+                  (x0 + 18, y0 + 30), (x0 + 4, y0 + 48), (x0 - 6, y0 + 44)]
+            lowpoly(ctx, sw, col, lw=3.5, strength=0.3)
+            line(ctx, (x0 + 30, y0 - 4), (x0 + 90, y0 - 8), shade(col, 1.35), 6, 0.9)
         elif kind == "slick":
             part(ctx, x0 - 4, y0 - 16, HEAD_W + 8, 40, col, r=14, depth=10)
             part(ctx, x0 + 10, y0 - 40, HEAD_W * 0.62, 34, col, r=16, depth=8)
@@ -437,9 +405,9 @@ JYNX = Character("jynxzi", skin="#f0c6a2", top="#2a2a34", pants="#17171c", shoes
                  hair="#6e4a2a",
                  extra=dict(hood=True, headset="#f2f2f2", hair_style="shaggy"))
 
-JOE = Character("joe", skin="#8a5a3b", top="#35577a", pants="#2c2c2c", shoes="#4a3220",
-                hair="#191919",
-                extra=dict(glasses=True, beard=True, sweater=True, hair_style="short"))
+JOE = Character("joe", skin="#f2cba8", top="#2f7fd0", pants="#3b3f52", shoes="#f4f4f4",
+                hair="#f3cf5a",
+                extra=dict(sweater=True, hair_style="swoop"))
 
 BLUD = Character("blud", skin="#d8ae88", top="#b38b52", pants="#2a2a2a", shoes="#3a2a1a",
                  hair="#0f0f0f",
