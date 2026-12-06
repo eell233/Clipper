@@ -533,7 +533,7 @@ def sc_school(c, lt, t):
     c.move_to(915, 145); c.line_to(915 + 30 * cos(lt * 2), 145 + 30 * sin(lt * 2)); c.stroke()
     # teacher
     pnt = 0.9 + 0.35 * sin(lt * 3)
-    person(c, 260, 1420, 1.95, age=1.0, look=TEACHER, pose=dict(ra=-pnt - 1.4, la=0.15, bob=3 * sin(lt * 4)),
+    person(c, 250, 1640, 1.75, age=1.0, look=TEACHER, pose=dict(ra=-pnt - 1.4, la=0.15, bob=3 * sin(lt * 4)),
            face=dict(mouth='talk', blink=blink_at(lt, 0.5, 2.7), look=(0.6, -0.4)), t=lt)
     # pointer stick
     # speech bubble
