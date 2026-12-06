@@ -83,7 +83,7 @@ def main():
     ap.add_argument("--stills-dir", default=None)
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--frames", type=int, default=None, help="render only the first N frames (test)")
-    ap.add_argument("--speed", type=float, default=1.5, help="playback speed of the final video (1.0 = original)")
+    ap.add_argument("--speed", type=float, default=1.25, help="playback speed of the final video (1.0 = original)")
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.abspath(__file__))
