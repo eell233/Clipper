@@ -138,6 +138,8 @@ def starfield(c, t, x0, y0, w, h, scroll=0.0, streak=0.0, density=1.0):
 
 # ---------------------------------------------------------------- characters
 MATEO = dict(skin=SKIN, hair=HAIR, shirt=RED, pants=BLUE, shoe=SHOE, hairstyle='mateo', emblem=True, glasses=False, chub=1.0)
+MATEO_V2 = dict(skin=rgb('7A4A2E'), hair=rgb('17100C'), shirt=rgb('F2652E'), pants=rgb('2E5AA8'), shoe=rgb('F2F2F2'),
+                hairstyle='buzz', emblem=False, glasses=False, chub=1.0, stripes=rgb('B8321E'), blush=rgb('C9604A'))
 TEACHER = dict(skin=rgb('C98B5E'), hair=rgb('8E3B1E'), shirt=rgb('3FAE6A'), pants=rgb('4A4E69'), shoe=SHOE,
                hairstyle='bun', emblem=False, glasses=True)
 
@@ -157,6 +159,13 @@ def draw_head(c, cx, cy, Hs, face, look, helmet=False, t=0.0):
         box(c, cx + h2 - Hs * 0.07, cy - h2 + Hs * 0.16, Hs * 0.13, Hs * 0.22, hair, oc=None)
         # little tuft on top
         box(c, cx - Hs * 0.05, cy - h2 - 30, Hs * 0.18, 18, hair, lw=4)
+    elif look['hairstyle'] == 'buzz':
+        box(c, cx - h2 - 4, cy - h2 - 10, Hs + 8, Hs * 0.24, hair, lw=4)
+        box(c, cx - h2 - 4, cy - h2 + Hs * 0.12, Hs * 0.10, Hs * 0.22, hair, oc=None)
+        box(c, cx + h2 - Hs * 0.06, cy - h2 + Hs * 0.12, Hs * 0.10, Hs * 0.22, hair, oc=None)
+        for k in range(6):
+            box(c, cx - h2 + 8 + k * Hs * 0.16, cy - h2 + Hs * 0.10, Hs * 0.08, 6, hair, oc=None)
+        box(c, cx - h2 + 10, cy - h2 - 4, Hs * 0.35, 6, (1, 1, 1), oc=None, alpha=0.15)
     elif look['hairstyle'] == 'bun':
         box(c, cx - Hs * 0.18, cy - h2 - 52, Hs * 0.36, 42, hair, lw=4)
         box(c, cx - h2 - 8, cy - h2 - 12, Hs + 16, Hs * 0.26, hair, lw=4)
@@ -195,7 +204,7 @@ def draw_head(c, cx, cy, Hs, face, look, helmet=False, t=0.0):
     # cheeks
     for sd in (-1, 1):
         cw_ = 18 + 10 * look.get('chub', 0); chh = 9 + 6 * look.get('chub', 0)
-        c.rectangle(cx + sd * Hs * 0.33 - cw_ / 2, ey + 18, cw_, chh); c.set_source_rgba(*PINK, 0.8); c.fill()
+        c.rectangle(cx + sd * Hs * 0.33 - cw_ / 2, ey + 18, cw_, chh); c.set_source_rgba(*look.get('blush', PINK), 0.8); c.fill()
     if look.get('chub'):
         box(c, cx - Hs * 0.3, cy + h2 - 4, Hs * 0.6, 12, shade(sk, 0.9), lw=3)
     m = f.get('mouth', 'smile')
@@ -257,6 +266,8 @@ def person(c, x, y, s, age=0.0, outfit='kid', pose=None, face=None, helmet=False
         c.save(); c.translate(sd * max(lw_ / 2 + 1, tw * 0.21), hip); c.rotate(rot)
         box(c, -lw_ / 2, -6, lw_, lg + 6, pants, lw=4, sh=0.1)
         box(c, -lw_ / 2 - 2, lg - 18, lw_ + 6, 20, shoe, lw=4)
+        if shoe == lk.get('shoe') and lk.get('hairstyle') == 'buzz':
+            box(c, -lw_ / 2 + 4, lg - 12, lw_ * 0.5, 5, RED, oc=None)
         c.restore()
     # torso
     ty = hip - th
@@ -266,6 +277,17 @@ def person(c, x, y, s, age=0.0, outfit='kid', pose=None, face=None, helmet=False
         box(c, -tw / 2 - bw, ty + th * 0.40, tw + 2 * bw, th * 0.47, shirt, lw=4, sh=0.22)
         box(c, -tw / 2 - bw * 0.5, ty + th * 0.30, tw + bw, th * 0.12, shirt, oc=None)
         box(c, -tw * 0.30, ty + th * 0.58, tw * 0.6, th * 0.06, shade(shirt, 1.12), oc=None)
+    if lk.get('stripes') and outfit == 'kid':
+        bw = 16 * ch_
+        y = ty + 12
+        while y < hip - th * 0.14 - 4:
+            inb = ch_ and ty + th * 0.40 <= y <= ty + th * 0.87
+            ww = tw + 2 * bw if inb else tw
+            box(c, -ww / 2 + 2, y, ww - 4, 9, lk['stripes'], oc=None)
+            y += 24
+        c.rectangle(-tw / 2, ty, tw, th); c.set_source_rgb(*OUT); c.set_line_width(4); c.stroke()
+        if ch_:
+            c.rectangle(-tw / 2 - bw, ty + th * 0.40, tw + 2 * bw, th * 0.47); c.stroke()
     box(c, -tw / 2, hip - th * 0.14, tw, th * 0.14 + 2, pants, lw=4)
     if outfit == 'suit':
         box(c, -tw * 0.28, ty + th * 0.30, tw * 0.56, th * 0.28, GREY, lw=3)
@@ -284,6 +306,10 @@ def person(c, x, y, s, age=0.0, outfit='kid', pose=None, face=None, helmet=False
         sl = al * (0.45 if outfit == 'kid' else 0.82)
         box(c, -aw / 2, -10, aw, al + 10, hand, lw=4)
         box(c, -aw / 2, -10, aw, sl + 10, sleeve, lw=4, sh=0.1)
+        if lk.get('stripes') and outfit == 'kid':
+            for k in range(int((sl + 4) // 24)):
+                box(c, -aw / 2 + 2, 2 + k * 24, aw - 4, 9, lk['stripes'], oc=None)
+            c.rectangle(-aw / 2, -10, aw, sl + 10); c.set_source_rgb(*OUT); c.set_line_width(4); c.stroke()
         box(c, -aw / 2 - 3, al - 22, aw + 6, 26, hand, lw=4)
         if hold and ((hold[0] == 'L' and sd == -1) or (hold[0] == 'R' and sd == 1)):
             hold[1](c, 0, al)
