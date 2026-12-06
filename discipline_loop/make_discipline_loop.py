@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """
-Discipline loop: a 60-second, seamlessly looping, silent stick-figure video.
+Discipline loop: a 60-second, seamlessly looping, narrated stick-figure video.
 
     python3 make_discipline_loop.py                 # renders discipline_loop.mp4 next to this script
+    python3 make_discipline_loop.py --silent        # same video with no audio track
     python3 make_discipline_loop.py --preview 0 9 21   # writes PNG stills at those seconds instead
     python3 make_discipline_loop.py --save-frames DIR  # also keeps every frame as a PNG
 
 Needs: python3, pycairo (pip install pycairo), numpy, ffmpeg with libx264.
+Narration: edge-tts (pip install edge-tts), only when a line is not cached yet in narration/.
+
+Narration is set in NARRATION (start time, spoken text).  Each line is synthesised once with
+edge-tts and cached in narration/ (file name = hash of voice + settings + text), so re-renders
+work offline and only new or changed lines are fetched.  Lines must finish before the next one
+starts and before T_END, so the loop point is silent and the audio loops as cleanly as the picture.
 
 Every frame is drawn with Cairo and piped to ffmpeg.  To change the words, edit TEXT_CUES.
 To change the timing, edit the T_* constants (story beats) and TEXT_CUES (on-screen text).
@@ -54,6 +61,25 @@ TEXT_CUES = [
     (40.4, 49.8, "Small steps.\nEvery day."),
     (50.6, 56.8, "Success is just\nnot quitting."),
 ]
+# ----------------------------------------------------------------------------------------------
+# Narrator: (start time in seconds, spoken text).  Ellipses ("...") make the voice pause.
+# ----------------------------------------------------------------------------------------------
+NARRATOR_VOICE = "en-US-ChristopherNeural"   # `edge-tts --list-voices` shows the others
+NARRATOR_RATE = "-12%"                       # slower than default
+NARRATOR_PITCH = "-8Hz"                      # a little deeper
+NARRATION_LUFS = -14.0                       # loudness target used by TikTok / Reels / Shorts
+NARRATION = [
+    (0.8, "Every day... it starts here."),
+    (7.0, "You will fall."),
+    (14.8, "Get up anyway."),
+    (20.6, "Discipline is doing it..."),
+    (26.4, "when you don't feel like it."),
+    (32.8, "Again."),
+    (36.6, "And again."),
+    (40.8, "Small steps. Every day."),
+    (51.0, "Success is just... not quitting."),
+]
+
 # Day counter in the top-left corner: (time, value) keys; it rolls between them.
 COUNTER_ON, COUNTER_OFF = 40.2, 50.4
 COUNTER_KEYS = [(40.2, 1), (42.4, 1), (43.9, 100), (45.9, 100), (47.4, 365), (50.4, 365)]
@@ -818,6 +844,81 @@ def render_frame(t):
     return surf_
 
 
+# ----------------------------------------------------------------------------------------------
+# Narration audio
+# ----------------------------------------------------------------------------------------------
+def _media_duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", path], capture_output=True, text=True, check=True)
+    return float(out.stdout.strip())
+
+
+def narration_clips(cache_dir):
+    """Synthesise (or reuse cached) clips.  Returns [(start, path, duration)]."""
+    import hashlib
+    os.makedirs(cache_dir, exist_ok=True)
+    todo, clips = [], []
+    for start, text in NARRATION:
+        key = hashlib.sha1(f"{NARRATOR_VOICE}|{NARRATOR_RATE}|{NARRATOR_PITCH}|{text}".encode()).hexdigest()[:12]
+        path = os.path.join(cache_dir, f"{key}.mp3")
+        if not os.path.exists(path):
+            todo.append((text, path))
+        clips.append((start, path))
+    if todo:
+        import asyncio
+        import ssl
+        import edge_tts
+        import edge_tts.communicate as etc
+        extra_ca = os.environ.get("SSL_CERT_FILE")   # e.g. a TLS-inspecting proxy's CA bundle
+        if extra_ca and isinstance(getattr(etc, "SSL_CTX", None), ssl.SSLContext):
+            etc.SSL_CTX.load_verify_locations(extra_ca)
+
+        async def synth():
+            for text, path in todo:
+                print(f"narration: {text!r}", file=sys.stderr)
+                await edge_tts.Communicate(text, NARRATOR_VOICE, rate=NARRATOR_RATE,
+                                           pitch=NARRATOR_PITCH).save(path + ".part")
+                os.replace(path + ".part", path)
+        asyncio.run(synth())
+    out = [(st, p, _media_duration(p)) for st, p in clips]
+    for i, (st, p, d) in enumerate(out):
+        nxt = out[i + 1][0] if i + 1 < len(out) else T_END
+        if st + d > nxt:
+            text = NARRATION[i][1]
+            sys.exit(f"narration line {text!r} runs {st + d:.2f}s, past {nxt:.2f}s: move it or shorten it")
+    return out
+
+
+def build_audio(clips, path):
+    """Place clips on a DURATION-long silent track, loudness-normalised, as 48 kHz WAV."""
+    inputs, chains = [], []
+    for i, (st, p, _) in enumerate(clips):
+        inputs += ["-i", p]
+        ms = int(round(st * 1000))
+        chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,adelay={ms}:all=1[a{i}]")
+    mix = "".join(f"[a{i}]" for i in range(len(clips)))
+    base = ";".join(chains) + f";{mix}amix=inputs={len(clips)}:normalize=0,apad,atrim=0:{DURATION}"
+    # pass 1: measure loudness; pass 2: one fixed gain + a peak limiter (no pumping in silences)
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *inputs, "-filter_complex",
+                           base + ",ebur128", "-f", "null", "-"], capture_output=True, text=True,
+                          check=True).stderr
+    import re
+    def loudness(text):
+        return float(re.findall(r"I:\s+(-?[0-9.]+) LUFS", text)[-1])
+
+    gain = NARRATION_LUFS - loudness(meas)
+    for _ in range(3):        # the limiter shaves a little off, so measure the result and correct
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex",
+                        base + f",volume={gain:.2f}dB,alimiter=limit=0.84:level=false:attack=2:release=60"
+                        f",aresample=48000,atrim=0:{DURATION}",
+                        "-ac", "2", "-ar", "48000", path], check=True)
+        got = loudness(subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128",
+                                       "-f", "null", "-"], capture_output=True, text=True).stderr)
+        if abs(got - NARRATION_LUFS) < 0.3:
+            break
+        gain += NARRATION_LUFS - got
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
@@ -826,6 +927,8 @@ def main():
     ap.add_argument("--preview-dir", default=os.path.join(here, "preview"))
     ap.add_argument("--save-frames", help="also write every frame as PNG into this folder")
     ap.add_argument("--qp", type=int, default=16, help="x264 constant quantiser (lower = better)")
+    ap.add_argument("--silent", action="store_true", help="no narration, no audio track")
+    ap.add_argument("--narration-dir", default=os.path.join(here, "narration"))
     args = ap.parse_args()
 
     for a, b, text in TEXT_CUES:
@@ -838,6 +941,11 @@ def main():
             render_frame(t).write_to_png(path)
             print(path)
         return
+
+    clips = None if args.silent else narration_clips(args.narration_dir)
+    final_output = args.output
+    if clips:
+        args.output = os.path.splitext(final_output)[0] + ".video_only.mp4"
 
     n = int(round(DURATION * FPS))
     if args.save_frames:
@@ -860,7 +968,15 @@ def main():
     proc.stdin.close()
     if proc.wait() != 0:
         sys.exit("ffmpeg failed")
-    print(args.output)
+    if clips:
+        wav = os.path.splitext(final_output)[0] + ".narration.wav"
+        build_audio(clips, wav)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", args.output, "-i", wav,
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-t", str(DURATION), "-movflags", "+faststart", final_output], check=True)
+        os.remove(args.output)
+        os.remove(wav)
+    print(final_output)
 
 
 if __name__ == "__main__":
