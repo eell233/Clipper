@@ -1,8 +1,8 @@
-# Alexander the Great: 60-second looping block-animation short
+# Alexander the Great: 63-second looping block-animation short
 
 | File | What it is |
 |---|---|
-| `alexander_loop.mp4` | Final video: 1080x1920, 30 fps, 60.0 s, H.264 + AAC. Built to loop seamlessly. |
+| `alexander_loop.mp4` | Final video: 1080x1920, 30 fps, 63.0 s, H.264 + AAC. Built to loop seamlessly. |
 | `narration.txt` | Voice-over script with a timestamp for each line (~150 words). |
 | `captions.srt` | The on-screen captions as SRT subtitles. |
 | `render.py` | The whole animation: scenes, map, captions, sound effects, encoding. |
@@ -23,7 +23,7 @@ Every run rewrites `alexander_loop.mp4`, `captions.srt` and `narration.txt`, and
 
 ### Voice-over
 The narration is read by **Kokoro-82M**, a free, open-source TTS model that runs locally (Apache-2.0). It uses the
-`am_michael` voice at 1.15x speed. There's one clip per sentence, each starting at its caption's beat, and the
+`am_fenrir` voice (a younger, livelier male) at 1.2x speed. There's one clip per sentence, each starting at its caption's beat, and the
 captions are re-timed to match the actual speech. The last sentence is placed so "...with a horse—" ends 0.15 s
 before the cut, and "—that nobody could ride." starts 0.17 s after it. The mix is normalised to about -14 LUFS.
 
@@ -36,7 +36,7 @@ curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-fil
 cd .. && python3 render.py
 ```
 You can choose another voice or speed with `KOKORO_VOICE=bm_george KOKORO_SPEED=1.1 python3 render.py`. Other
-voices include `am_fenrir`, `am_puck` and `bm_fable`.
+voices include `am_michael` (deeper, older), `am_puck` and `bm_fable`.
 
 If the model isn't installed, `render.py` reuses the committed `voiceover.wav` and `voice_timing.json`, as long as the
 narration text hasn't changed. Otherwise it falls back to piper, espeak-ng, pico2wave or macOS `say`. Use `--tts none`
@@ -49,6 +49,12 @@ to render with no voice, or `--voice file.wav` to use your own recording.
 * **Scene timing**: `SHOTS` (name, start, end, function). Each `scene_*` function takes local time `t`.
 * **Map route**: `ROUTE_LEGS` (lon/lat waypoints). Map titles: `MAP_CHIPS`.
 * **Sound effects**: `build_sfx()`.
+
+## The hook
+The opening 5 s make the payoff obvious right away. On frame 3 a headline slams in: "THIS HORSE BUILT AN EMPIRE".
+The narration sets up the turn ("…Except a 12-year-old… who'd rule an empire by age 30."), and a 2 s flash-forward
+map races the whole route from Greece to India while Persia flips to Macedonian blue. Then the story goes back to
+the shadow trick. The headline is in `scene_horse(hook=True)`, and the flash-forward is the `teaser` shot.
 
 ## The loop
 Frame 0 and the last frame are both drawn by `draw_plain_horse()` (Bucephalus on a plain background), with no
