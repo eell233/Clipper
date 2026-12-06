@@ -137,7 +137,7 @@ def starfield(c, t, x0, y0, w, h, scroll=0.0, streak=0.0, density=1.0):
 
 
 # ---------------------------------------------------------------- characters
-MATEO = dict(skin=SKIN, hair=HAIR, shirt=RED, pants=BLUE, shoe=SHOE, hairstyle='mateo', emblem=True, glasses=False)
+MATEO = dict(skin=SKIN, hair=HAIR, shirt=RED, pants=BLUE, shoe=SHOE, hairstyle='mateo', emblem=True, glasses=False, chub=1.0)
 TEACHER = dict(skin=rgb('C98B5E'), hair=rgb('8E3B1E'), shirt=rgb('3FAE6A'), pants=rgb('4A4E69'), shoe=SHOE,
                hairstyle='bun', emblem=False, glasses=True)
 
@@ -194,7 +194,10 @@ def draw_head(c, cx, cy, Hs, face, look, helmet=False, t=0.0):
         c.move_to(cx - Hs * 0.2 + 20, ey - 4); c.line_to(cx + Hs * 0.2 - 20, ey - 4); c.stroke()
     # cheeks
     for sd in (-1, 1):
-        c.rectangle(cx + sd * Hs * 0.33 - 9, ey + 20, 18, 9); c.set_source_rgba(*PINK, 0.75); c.fill()
+        cw_ = 18 + 10 * look.get('chub', 0); chh = 9 + 6 * look.get('chub', 0)
+        c.rectangle(cx + sd * Hs * 0.33 - cw_ / 2, ey + 18, cw_, chh); c.set_source_rgba(*PINK, 0.8); c.fill()
+    if look.get('chub'):
+        box(c, cx - Hs * 0.3, cy + h2 - 4, Hs * 0.6, 12, shade(sk, 0.9), lw=3)
     m = f.get('mouth', 'smile')
     my = cy + Hs * 0.3
     if m == 'talk':
@@ -230,12 +233,13 @@ def draw_head(c, cx, cy, Hs, face, look, helmet=False, t=0.0):
 
 def person(c, x, y, s, age=0.0, outfit='kid', pose=None, face=None, helmet=False, flip=1, t=0.0, look=MATEO,
            hold=None):
-    p = dict(la=0.12, ra=-0.12, ll=0.0, rl=0.0, tilt=0.0, ht=0.0, bob=0.0, sq=1.0)
+    ch_ = look.get('chub', 0.0)
+    p = dict(la=0.12 + 0.14 * ch_, ra=-0.12 - 0.14 * ch_, ll=0.0, rl=0.0, tilt=0.0, ht=0.0, bob=0.0, sq=1.0)
     if pose:
         p.update(pose)
-    lg = 62 + 58 * age; lw_ = 46
-    th = 100 + 40 * age; tw = 132 - 6 * age
-    al = 86 + 42 * age; aw = 38
+    lg = (62 + 58 * age) * (1 - 0.12 * ch_); lw_ = 46 + 14 * ch_
+    th = 100 + 40 * age; tw = 132 - 6 * age + 44 * ch_
+    al = 86 + 42 * age; aw = 38 + 10 * ch_
     Hs = 118 - 6 * age
     lk = dict(look)
     if outfit == 'suit':
@@ -250,13 +254,18 @@ def person(c, x, y, s, age=0.0, outfit='kid', pose=None, face=None, helmet=False
     hip = -lg
     # legs
     for sd, rot in ((-1, p['ll']), (1, p['rl'])):
-        c.save(); c.translate(sd * (lw_ / 2 + 1), hip); c.rotate(rot)
+        c.save(); c.translate(sd * max(lw_ / 2 + 1, tw * 0.21), hip); c.rotate(rot)
         box(c, -lw_ / 2, -6, lw_, lg + 6, pants, lw=4, sh=0.1)
         box(c, -lw_ / 2 - 2, lg - 18, lw_ + 6, 20, shoe, lw=4)
         c.restore()
     # torso
     ty = hip - th
     box(c, -tw / 2, ty, tw, th, shirt, lw=4, sh=0.14)
+    if ch_:
+        bw = 16 * ch_
+        box(c, -tw / 2 - bw, ty + th * 0.40, tw + 2 * bw, th * 0.47, shirt, lw=4, sh=0.22)
+        box(c, -tw / 2 - bw * 0.5, ty + th * 0.30, tw + bw, th * 0.12, shirt, oc=None)
+        box(c, -tw * 0.30, ty + th * 0.58, tw * 0.6, th * 0.06, shade(shirt, 1.12), oc=None)
     box(c, -tw / 2, hip - th * 0.14, tw, th * 0.14 + 2, pants, lw=4)
     if outfit == 'suit':
         box(c, -tw * 0.28, ty + th * 0.30, tw * 0.56, th * 0.28, GREY, lw=3)
@@ -456,7 +465,7 @@ def sc_window(c, u, t):
     mouth = 'talk' if talk else ('o' if whisper else 'smile')
     bob = 4 * sin(u * 2.6)
     raise_ = 2.55 + 0.08 * sin(u * 2.0)
-    person(c, 745, 1800, 2.35, age=0.0, outfit='kid',
+    person(c, 715, 1800, 2.3, age=0.0, outfit='kid',
            pose=dict(la=raise_, ra=-0.15, bob=bob, ht=-0.06),
            face=dict(look=(-0.9, -0.9), blink=blink_at(u, 1.2), mouth=mouth), t=u,
            hold=('L', lambda cc, hx, hy: toy_rocket(cc, hx, hy + 10, 1.25, pi)))
@@ -629,12 +638,12 @@ def sc_grow(c, lt, t, d):
     for i, s_ in enumerate(steps):
         prog += back(clamp((lt - s_ * d) * 4)) if lt >= s_ * d else 0
     age = 0.45 + 0.13 * prog
-    lg = 62 + 58 * age; th = 100 + 40 * age; Hs = 118 - 6 * age
+    lg = (62 + 58 * age) * 0.88; th = 100 + 40 * age; Hs = 118 - 6 * age
     sc_ = 1.85
     top = 1760 - (lg + th + Hs) * sc_
     for i in range(k):
         a_ = 0.45 + 0.13 * (i + 1)
-        tt = 1760 - (62 + 58 * a_ + 100 + 40 * a_ + 118 - 6 * a_) * sc_
+        tt = 1760 - ((62 + 58 * a_) * 0.88 + 100 + 40 * a_ + 118 - 6 * a_) * sc_
         box(c, 220, tt, 140, 8, RED, oc=None)
     person(c, 600, 1760, sc_, age=age, pose=dict(la=0.1, ra=-2.6, bob=0),
            face=dict(look=(-0.6, -0.8), mouth='grin', blink=blink_at(lt, 0.7)), t=lt)

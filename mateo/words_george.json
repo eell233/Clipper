@@ -1,0 +1,582 @@
+[
+{
+"text": "One",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "day,",
+"start": 0.32,
+"end": 0.8
+},
+{
+"text": "I'm",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "going",
+"start": 1.2,
+"end": 1.44
+},
+{
+"text": "to",
+"start": 1.48,
+"end": 1.52
+},
+{
+"text": "space!",
+"start": 1.76,
+"end": 2.4
+},
+{
+"text": "Little",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "Mateo",
+"start": 3.2,
+"end": 3.68
+},
+{
+"text": "told",
+"start": 3.76,
+"end": 4.0
+},
+{
+"text": "the",
+"start": 4.04,
+"end": 4.08
+},
+{
+"text": "stars",
+"start": 4.16,
+"end": 4.56
+},
+{
+"text": "that",
+"start": 4.68,
+"end": 4.8
+},
+{
+"text": "every",
+"start": 5.04,
+"end": 5.36
+},
+{
+"text": "night.",
+"start": 5.44,
+"end": 6.12
+},
+{
+"text": "At",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "school,",
+"start": 6.72,
+"end": 7.28
+},
+{
+"text": "the",
+"start": 7.36,
+"end": 7.4
+},
+{
+"text": "teacher",
+"start": 7.44,
+"end": 7.84
+},
+{
+"text": "talked",
+"start": 7.92,
+"end": 8.16
+},
+{
+"text": "fractions.",
+"start": 8.24,
+"end": 9.12
+},
+{
+"text": "Mateo",
+"start": 9.36,
+"end": 9.92
+},
+{
+"text": "drew",
+"start": 10.0,
+"end": 10.16
+},
+{
+"text": "rockets.",
+"start": 10.24,
+"end": 11.04
+},
+{
+"text": "Big",
+"start": 11.28,
+"end": 11.44
+},
+{
+"text": "ones.",
+"start": 11.52,
+"end": 12.08
+},
+{
+"text": "Tiny",
+"start": 12.24,
+"end": 12.56
+},
+{
+"text": "ones.",
+"start": 12.64,
+"end": 13.04
+},
+{
+"text": "Rockets",
+"start": 13.44,
+"end": 13.84
+},
+{
+"text": "with",
+"start": 13.92,
+"end": 14.0
+},
+{
+"text": "snack",
+"start": 14.08,
+"end": 14.32
+},
+{
+"text": "bars.",
+"start": 14.4,
+"end": 15.12
+},
+{
+"text": "He",
+"start": 15.44,
+"end": 15.6
+},
+{
+"text": "studied",
+"start": 15.68,
+"end": 16.0
+},
+{
+"text": "hard.",
+"start": 16.08,
+"end": 16.56
+},
+{
+"text": "He",
+"start": 16.88,
+"end": 17.04
+},
+{
+"text": "trained",
+"start": 17.12,
+"end": 17.52
+},
+{
+"text": "harder.",
+"start": 17.6,
+"end": 18.08
+},
+{
+"text": "Every",
+"start": 18.56,
+"end": 18.88
+},
+{
+"text": "year,",
+"start": 18.96,
+"end": 19.44
+},
+{
+"text": "a",
+"start": 19.48,
+"end": 19.52
+},
+{
+"text": "little",
+"start": 19.6,
+"end": 19.76
+},
+{
+"text": "taller.",
+"start": 19.92,
+"end": 20.6
+},
+{
+"text": "Every",
+"start": 20.88,
+"end": 21.12
+},
+{
+"text": "year,",
+"start": 21.28,
+"end": 21.76
+},
+{
+"text": "a",
+"start": 21.8,
+"end": 21.84
+},
+{
+"text": "little",
+"start": 21.92,
+"end": 22.08
+},
+{
+"text": "closer.",
+"start": 22.24,
+"end": 22.72
+},
+{
+"text": "Then",
+"start": 23.36,
+"end": 23.68
+},
+{
+"text": "one",
+"start": 23.84,
+"end": 24.0
+},
+{
+"text": "morning,",
+"start": 24.08,
+"end": 24.64
+},
+{
+"text": "the",
+"start": 24.72,
+"end": 24.8
+},
+{
+"text": "suit",
+"start": 24.88,
+"end": 25.12
+},
+{
+"text": "fit.",
+"start": 25.28,
+"end": 25.6
+},
+{
+"text": "Helmet",
+"start": 26.08,
+"end": 26.4
+},
+{
+"text": "on.",
+"start": 26.48,
+"end": 27.12
+},
+{
+"text": "Three,",
+"start": 27.2,
+"end": 27.84
+},
+{
+"text": "two,",
+"start": 28.0,
+"end": 28.48
+},
+{
+"text": "one,",
+"start": 28.6,
+"end": 29.12
+},
+{
+"text": "LIFTOFF!",
+"start": 29.2,
+"end": 29.92
+},
+{
+"text": "He",
+"start": 30.4,
+"end": 30.56
+},
+{
+"text": "zoomed",
+"start": 30.72,
+"end": 31.12
+},
+{
+"text": "past",
+"start": 31.28,
+"end": 31.44
+},
+{
+"text": "the",
+"start": 31.48,
+"end": 31.52
+},
+{
+"text": "Moon,",
+"start": 31.6,
+"end": 32.16
+},
+{
+"text": "waved",
+"start": 32.24,
+"end": 32.56
+},
+{
+"text": "at",
+"start": 32.64,
+"end": 32.72
+},
+{
+"text": "Mars,",
+"start": 32.8,
+"end": 33.28
+},
+{
+"text": "and",
+"start": 33.36,
+"end": 33.44
+},
+{
+"text": "landed",
+"start": 33.52,
+"end": 33.84
+},
+{
+"text": "on",
+"start": 33.92,
+"end": 34.0
+},
+{
+"text": "Jupiter.",
+"start": 34.08,
+"end": 34.64
+},
+{
+"text": "Orange",
+"start": 35.12,
+"end": 35.52
+},
+{
+"text": "clouds.",
+"start": 35.6,
+"end": 36.32
+},
+{
+"text": "Swirling",
+"start": 36.48,
+"end": 36.96
+},
+{
+"text": "stripes.",
+"start": 37.04,
+"end": 37.6
+},
+{
+"text": "A",
+"start": 37.92,
+"end": 38.0
+},
+{
+"text": "storm",
+"start": 38.16,
+"end": 38.56
+},
+{
+"text": "bigger",
+"start": 38.72,
+"end": 38.96
+},
+{
+"text": "than",
+"start": 39.04,
+"end": 39.12
+},
+{
+"text": "Earth.",
+"start": 39.2,
+"end": 39.68
+},
+{
+"text": "He",
+"start": 40.16,
+"end": 40.32
+},
+{
+"text": "took",
+"start": 40.4,
+"end": 40.56
+},
+{
+"text": "one",
+"start": 40.64,
+"end": 40.88
+},
+{
+"text": "chubby",
+"start": 41.04,
+"end": 41.28
+},
+{
+"text": "step,",
+"start": 41.36,
+"end": 41.92
+},
+{
+"text": "and",
+"start": 42.0,
+"end": 42.08
+},
+{
+"text": "heard",
+"start": 42.2,
+"end": 42.32
+},
+{
+"text": "jingling.",
+"start": 42.4,
+"end": 42.96
+},
+{
+"text": "Keys.",
+"start": 43.44,
+"end": 44.0
+},
+{
+"text": "Hundreds",
+"start": 44.32,
+"end": 44.72
+},
+{
+"text": "of",
+"start": 44.8,
+"end": 44.88
+},
+{
+"text": "flying",
+"start": 44.96,
+"end": 45.36
+},
+{
+"text": "keys.",
+"start": 45.44,
+"end": 46.0
+},
+{
+"text": "With",
+"start": 46.32,
+"end": 46.48
+},
+{
+"text": "teeth!",
+"start": 46.56,
+"end": 47.28
+},
+{
+"text": "Nobody",
+"start": 47.52,
+"end": 47.84
+},
+{
+"text": "warned",
+"start": 47.92,
+"end": 48.24
+},
+{
+"text": "him",
+"start": 48.28,
+"end": 48.32
+},
+{
+"text": "about",
+"start": 48.4,
+"end": 48.56
+},
+{
+"text": "the",
+"start": 48.64,
+"end": 48.72
+},
+{
+"text": "keys!",
+"start": 48.8,
+"end": 49.36
+},
+{
+"text": "Mateo",
+"start": 49.84,
+"end": 50.32
+},
+{
+"text": "ran.",
+"start": 50.4,
+"end": 50.96
+},
+{
+"text": "Mateo",
+"start": 51.12,
+"end": 51.44
+},
+{
+"text": "screamed.",
+"start": 51.52,
+"end": 52.16
+},
+{
+"text": "Everything",
+"start": 52.64,
+"end": 53.12
+},
+{
+"text": "went",
+"start": 53.24,
+"end": 53.36
+},
+{
+"text": "dark...",
+"start": 53.44,
+"end": 54.24
+},
+{
+"text": "and",
+"start": 54.32,
+"end": 54.4
+},
+{
+"text": "back",
+"start": 54.48,
+"end": 54.64
+},
+{
+"text": "at",
+"start": 54.68,
+"end": 54.72
+},
+{
+"text": "his",
+"start": 54.8,
+"end": 54.88
+},
+{
+"text": "window,",
+"start": 54.96,
+"end": 55.68
+},
+{
+"text": "little",
+"start": 55.8,
+"end": 55.92
+},
+{
+"text": "Mateo",
+"start": 56.0,
+"end": 56.48
+},
+{
+"text": "whispered...",
+"start": 56.56,
+"end": 57.28
+}
+]
