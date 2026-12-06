@@ -7,8 +7,20 @@ import cairo, math, random, json, subprocess, sys, os
 from multiprocessing import Pool
 
 W, H, FPS = 1080, 1920, 30
-DUR = 58.0
+OLD_DUR = 58.0  # length of the scene timeline the animation was authored on
+_TIMING = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timing.json')))
+DUR = _TIMING['dur']
 NF = int(round(DUR * FPS))
+_ANCH = _TIMING['anchors']  # [new_t, old_t] pairs, increasing
+
+
+def warp(T):
+    """Map output time (new narration) to authored scene time."""
+    for i in range(len(_ANCH) - 1):
+        (n0, o0), (n1, o1) = _ANCH[i], _ANCH[i + 1]
+        if T <= n1:
+            return o0 + (o1 - o0) * (T - n0) / max(n1 - n0, 1e-6)
+    return _ANCH[-1][1]
 pi = math.pi
 sin, cos = math.sin, math.cos
 
@@ -140,6 +152,7 @@ def starfield(c, t, x0, y0, w, h, scroll=0.0, streak=0.0, density=1.0):
 MATEO = dict(skin=SKIN, hair=HAIR, shirt=RED, pants=BLUE, shoe=SHOE, hairstyle='mateo', emblem=True, glasses=False, chub=1.0)
 MATEO_V2 = dict(skin=rgb('7A4A2E'), hair=rgb('17100C'), shirt=rgb('F2652E'), pants=rgb('2E5AA8'), shoe=rgb('F2F2F2'),
                 hairstyle='buzz', emblem=False, glasses=False, chub=1.0, stripes=rgb('B8321E'), blush=rgb('C9604A'))
+MATEO = MATEO_V2
 TEACHER = dict(skin=rgb('C98B5E'), hair=rgb('8E3B1E'), shirt=rgb('3FAE6A'), pants=rgb('4A4E69'), shoe=SHOE,
                hairstyle='bun', emblem=False, glasses=True)
 
@@ -1019,7 +1032,7 @@ def draw_scene(c, t):
     if name == 'window0':
         sc_window(c, t, t)
     elif name == 'window1':
-        sc_window(c, t - DUR, t)
+        sc_window(c, t - OLD_DUR, t)
         k = clamp((t - 54.5) / 0.6)
         c.set_source_rgba(0, 0, 0, 1 - ease(k)); c.paint()
     elif name == 'school': sc_school(c, lt, t)
@@ -1052,7 +1065,7 @@ def draw_scene(c, t):
 
 # ---------------------------------------------------------------- captions
 WORDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'words.json')))
-CHUNK_SIZES = [2, 4, 5, 3, 4, 2, 3, 4, 4, 3, 3, 5, 5, 3, 3, 2, 2, 2, 5, 3, 4, 2, 2, 5, 5, 3, 5, 2, 3, 3, 4, 3, 5, 3]
+CHUNK_SIZES = _TIMING['chunks']
 assert sum(CHUNK_SIZES) == len(WORDS)
 CHUNKS = []
 _i = 0
@@ -1112,7 +1125,7 @@ def render_frame(t):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     c = cairo.Context(surf)
     c.set_source_rgb(0, 0, 0); c.paint()
-    c.save(); draw_scene(c, t); c.restore()
+    c.save(); draw_scene(c, warp(t)); c.restore()
     captions(c, t)
     surf.flush()
     return surf
