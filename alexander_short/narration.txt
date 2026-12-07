@@ -1,0 +1,69 @@
+ALEXANDER THE GREAT IN 60 SECONDS: narration script
+Runtime 60s · 167 words · brisk read (~167 wpm)
+LOOP: the last line runs straight into the first:
+  "...and it all started with a horse—" / "—that nobody could ride."
+Timecodes match captions.srt; record each line to start on its cue.
+
+[1 · BUCEPHALUS]  00.00s–07.00s
+  00:00,120  —that nobody could ride.
+  00:01,550  Except a 12-year-old.
+  00:03,000  He saw it feared its shadow,
+  00:04,550  turned it to the sun—
+  00:05,700  and rode Bucephalus.
+
+[2 · ARISTOTLE]  07.00s–12.50s
+  00:07,000  His tutor?
+  00:07,850  Aristotle. Yes, THAT Aristotle.
+  00:09,400  Philosophy, science, Homer—
+  00:10,900  the Iliad under his pillow.
+
+[3 · KING AT 20]  12.50s–18.00s
+  00:12,500  336 BC: his dad, King Philip,
+  00:14,200  is assassinated.
+  00:15,200  Alexander is king. At 20.
+  00:17,000  Time to go big.
+
+[4 · GRANICUS]  18.00s–24.60s
+  00:18,000  334 BC: he crosses into Asia.
+  00:19,800  First stop: the Granicus.
+  00:21,800  He charges in first—
+  00:23,200  nearly dies, wins anyway.
+
+[5 · ISSUS]  24.60s–31.00s
+  00:24,600  Issus. Darius III shows up
+  00:26,300  with a huge army...
+  00:27,500  ...and flees.
+  00:28,600  Leaves his family behind.
+  00:30,000  Very awkward.
+
+[6 · TYRE]  31.00s–37.00s
+  00:31,000  Island city Tyre says no.
+  00:32,800  So he builds a causeway.
+  00:34,800  Seven months later: Tyre falls.
+
+[7 · EGYPT]  37.00s–43.00s
+  00:37,000  Egypt hails him pharaoh.
+  00:38,800  He founds a city—
+  00:40,200  and names it Alexandria.
+  00:41,700  Then lots more. Modest.
+
+[8 · GAUGAMELA]  43.00s–49.00s
+  00:43,000  331 BC: Gaugamela.
+  00:44,400  Darius brings everything—
+  00:45,600  and runs. Again.
+  00:46,800  The Persian Empire crumbles.
+
+[9 · HYDASPES]  49.00s–55.00s
+  00:49,000  Then east. Way east.
+  00:50,400  326 BC, India: King Porus
+  00:51,800  brings war elephants.
+  00:53,000  Chaos. Still a win.
+  00:54,000  Porus keeps his crown.
+
+[10 · THE END OF THE ROAD]  55.00s–60.00s
+  00:55,000  Eight years in, his army quits.
+  00:56,600  The horizon? Unfinished.
+  00:58,350  And it all started with a horse—
+
+Full read:
+—that nobody could ride. Except a 12-year-old. He saw it feared its shadow, turned it to the sun— and rode Bucephalus. His tutor? Aristotle. Yes, THAT Aristotle. Philosophy, science, Homer— the Iliad under his pillow. 336 BC: his dad, King Philip, is assassinated. Alexander is king. At 20. Time to go big. 334 BC: he crosses into Asia. First stop: the Granicus. He charges in first— nearly dies, wins anyway. Issus. Darius III shows up with a huge army...and flees. Leaves his family behind. Very awkward. Island city Tyre says no. So he builds a causeway. Seven months later: Tyre falls. Egypt hails him pharaoh. He founds a city— and names it Alexandria. Then lots more. Modest. 331 BC: Gaugamela. Darius brings everything— and runs. Again. The Persian Empire crumbles. Then east. Way east. 326 BC, India: King Porus brings war elephants. Chaos. Still a win. Porus keeps his crown. Eight years in, his army quits. The horizon? Unfinished. And it all started with a horse—
