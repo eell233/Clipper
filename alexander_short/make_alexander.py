@@ -9,7 +9,7 @@ track with NumPy, and stitches everything with ffmpeg into an H.264/AAC MP4.
     python3 make_alexander.py --preview 12.3  # write a single PNG frame at t=12.3 s
     python3 make_alexander.py --contact       # contact sheet of 24 frames
     python3 make_alexander.py --voice vo.wav  # mux your own recorded voiceover
-    python3 make_alexander.py --tts espeak    # use a local TTS (espeak-ng / pico2wave / piper)
+    python3 make_alexander.py --tts kokoro    # Kokoro TTS voiceover (default when installed)
 
 Everything you might want to tweak lives near the top: PALETTE, TIMELINE,
 CAPTIONS (= the narration script, also used for narration.txt and captions.srt)
@@ -1326,12 +1326,12 @@ def scene_hydaspes(R, t):
         # Porus keeps his crown: Alexander (on tiptoes) hands it back to the very tall king
         u = t - 3.75
         person(R, 680, 1700, 2.1, -1, body=C["saffron"], beard=beard_porus, skin=C["skin_dk"],
-               hat=hat_crown if u > 0.55 else None, arm_f=-40, eyes="open",
-               squash=wobble(t, 3.75 + 0.55, 0.4, 0.12))
-        alexander(R, 420, 1700 - 30 * math.sin(clamp(u / 0.5) * math.pi), 1.3, 1, t, arm_f=-160,
-                  held=(lambda ag: hat_crown(ag.sub(0, 260, sc=1.0))) if u < 0.55 else None,
+               hat=hat_crown if u > 0.4 else None, arm_f=-40, eyes="open",
+               squash=wobble(t, 3.75 + 0.4, 0.4, 0.12))
+        alexander(R, 420, 1700 - 30 * math.sin(clamp(u / 0.4) * math.pi), 1.3, 1, t, arm_f=-160,
+                  held=(lambda ag: hat_crown(ag.sub(0, 260, sc=1.0))) if u < 0.4 else None,
                   squash=wobble(t, 3.75, 0.4, 0.15))
-        if u > 0.6:
+        if u > 0.45:
             R.rect(470, 1250, 120, 80, C["white"])
             R.text(530, 1290, "<3", 50, C["cape"])
     # rain
@@ -1670,13 +1670,25 @@ def segment_at(t):
     return len(TIMELINE) - 1, name, a, b
 
 
+# Visual nudges so key gags land on the (Kokoro, default voice) narration:
+# scene -> (warp start, warp end, seconds of delay added smoothly between them)
+VISUAL_DELAY = {"philip": (0.4, 1.6, 0.5), "gaugamela": (1.0, 1.8, 0.3), "hydaspes": (0.6, 1.6, 0.45)}
+
+
+def warp(name, lt):
+    if name in VISUAL_DELAY:
+        a, b, amt = VISUAL_DELAY[name]
+        return lt - amt * ease_io(prog(lt, a, b))
+    return lt
+
+
 def render_named(name, lt, dur):
     if name.startswith("map"):
         img, R = new_canvas(C["sea"])
         draw_map(R, name, lt, dur)
         return img
     img, R = new_canvas(C["cream"])
-    SCENES[name](R, lt)
+    SCENES[name](R, warp(name, lt))
     draw_tag(R, name, lt)
     return img
 
@@ -1790,11 +1802,69 @@ def ffmpeg_decode(path, sr=AUDIO_SR, extra_filter=None):
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse")
 
+# ── narration voice ──────────────────────────────────────────────────────────
+KOKORO_DIR = os.environ.get("KOKORO_DIR", os.path.join(HERE, "models"))
+KOKORO_MODEL = os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx")
+KOKORO_VOICES = os.path.join(KOKORO_DIR, "voices-v1.0.bin")
+TTS_VOICE = "af_heart"        # Kokoro voice (e.g. af_heart, af_bella, am_michael, am_fenrir, am_puck, bm_george)
+TTS_SPEED = 1.2               # Kokoro speaking rate
+MAX_TEMPO = 1.15              # max extra pitch-preserving speed-up used to fit a line into its slot
+LINE_GAP = 0.07               # min silence between consecutive lines (s)
+LAST_END = 59.85              # the last line must finish by here (the final frame stays caption-free)
+
+# How a line is read aloud when it should differ from the on-screen caption
+SPOKEN = {
+    "336 BC": "three thirty-six B.C.", "334 BC": "three thirty-four B.C.",
+    "331 BC": "three thirty-one B.C.", "326 BC": "three twenty-six B.C.",
+    "Darius III": "Darius the Third", "THAT Aristotle": "that Aristotle", "12-year-old": "twelve-year-old",
+}
+
+
+def plain(text):
+    return text.replace("*", "")
+
+
+def spoken_text(text):
+    s = plain(text)
+    for a, b in SPOKEN.items():
+        s = s.replace(a, b)
+    trailing = s.rstrip().endswith(("—", "...", ","))
+    s = s.replace("—", ", ").replace("...", ", ").replace(" ,", ",").strip(" ,")
+    return s + ("," if trailing else "")     # comma keeps a rising, "to be continued" intonation
+
+
+def ffmpeg_filter(x, sr_in, filt=None, sr_out=AUDIO_SR):
+    cmd = ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr_in), "-ac", "1", "-i", "-"]
+    if filt:
+        cmd += ["-af", filt]
+    cmd += ["-ar", str(sr_out), "-ac", "1", "-f", "f32le", "-"]
+    raw = subprocess.run(cmd, input=np.asarray(x, dtype=np.float32).tobytes(), check=True,
+                         capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+
+
+def trim_silence(x, sr, th=0.012, pad=0.02):
+    idx = np.nonzero(np.abs(x) > th * max(1e-9, np.max(np.abs(x))) / 0.5)[0]
+    if not len(idx):
+        return x
+    p = int(pad * sr)
+    return x[max(0, idx[0] - p):idx[-1] + p]
+
+
+def kokoro_available():
+    try:
+        import kokoro_onnx  # noqa: F401
+    except ImportError:
+        return False
+    return os.path.exists(KOKORO_MODEL) and os.path.exists(KOKORO_VOICES)
+
 
 def tts_engine(choice):
     if choice == "none":
         return None
     engines = []
+    if kokoro_available():
+        engines.append("kokoro")
     if os.environ.get("PIPER_MODEL") and shutil.which("piper"):
         engines.append("piper")
     for e in ("espeak-ng", "espeak", "pico2wave"):
@@ -1802,53 +1872,104 @@ def tts_engine(choice):
             engines.append(e)
     if choice == "auto":
         return engines[0] if engines else None
-    want = {"espeak": ["espeak-ng", "espeak"], "pico": ["pico2wave"], "piper": ["piper"]}.get(choice, [choice])
+    want = {"espeak": ["espeak-ng", "espeak"], "pico": ["pico2wave"], "piper": ["piper"],
+            "kokoro": ["kokoro"]}.get(choice, [choice])
     for e in want:
         if e in engines:
             return e
-    sys.exit(f"TTS engine '{choice}' not found on this machine.")
+    hint = (" (pip install kokoro-onnx soundfile, and put kokoro-v1.0.onnx + voices-v1.0.bin in "
+            f"{KOKORO_DIR})") if choice == "kokoro" else ""
+    sys.exit(f"TTS engine '{choice}' not available on this machine{hint}.")
 
 
-def tts_line(engine, text, out):
-    if engine == "piper":
-        subprocess.run(["piper", "--model", os.environ["PIPER_MODEL"], "--output_file", out],
-                       input=text.encode(), check=True, capture_output=True)
-    elif engine in ("espeak-ng", "espeak"):
-        subprocess.run([engine, "-v", "en-us", "-s", "175", "-w", out, text], check=True, capture_output=True)
-    elif engine == "pico2wave":
-        subprocess.run(["pico2wave", "-l", "en-US", "-w", out, text], check=True, capture_output=True)
+def tts_lines(engine, voice_name, speed):
+    """Synthesize every caption line; returns a list of mono float arrays at AUDIO_SR, silence-trimmed."""
+    out = []
+    if engine == "kokoro":
+        from kokoro_onnx import Kokoro
+        k = Kokoro(KOKORO_MODEL, KOKORO_VOICES)
+        for _, _, text in CAPTIONS:
+            x, sr = k.create(spoken_text(text), voice=voice_name, speed=speed, lang="en-us")
+            out.append(ffmpeg_filter(trim_silence(np.asarray(x, dtype=np.float64), sr), sr))
+        return out
+    with tempfile.TemporaryDirectory() as td:
+        for i, (_, _, text) in enumerate(CAPTIONS):
+            f = os.path.join(td, f"l{i}.wav")
+            txt = spoken_text(text)
+            if engine == "piper":
+                subprocess.run(["piper", "--model", os.environ["PIPER_MODEL"], "--output_file", f],
+                               input=txt.encode(), check=True, capture_output=True)
+            elif engine in ("espeak-ng", "espeak"):
+                subprocess.run([engine, "-v", "en-us", "-s", "175", "-w", f, txt], check=True, capture_output=True)
+            elif engine == "pico2wave":
+                subprocess.run(["pico2wave", "-l", "en-US", "-w", f, txt], check=True, capture_output=True)
+            out.append(ffmpeg_decode(f, extra_filter=TRIM))
+    return out
 
 
-def plain(text):
-    return text.replace("*", "")
+def schedule_lines(lines):
+    """Place each line at its caption cue, or right after the previous line if that one ran long.
+    Lines longer than their own slot are sped up by at most MAX_TEMPO first.  Returns (lines, starts)."""
+    n = len(CAPTIONS)
+    cues = [c[0] for c in CAPTIONS]
+    lines = list(lines)
+    for i in range(n):
+        slot = (cues[i + 1] if i + 1 < n else LAST_END) - cues[i] - LINE_GAP
+        d = len(lines[i]) / AUDIO_SR
+        if d > slot:
+            r = min(d / slot, MAX_TEMPO)
+            lines[i] = ffmpeg_filter(lines[i], AUDIO_SR, f"atempo={r:.4f}")
+    dur = [len(x) / AUDIO_SR for x in lines]
+    starts, t = [], None
+    for i in range(n):
+        st = cues[i] if t is None else max(cues[i], t + LINE_GAP)
+        starts.append(st)
+        t = st + dur[i]
+    if t > LAST_END:      # pull lines earlier from the end so the loop point stays clean
+        limit = LAST_END
+        for i in reversed(range(n)):
+            starts[i] = min(starts[i], limit - dur[i])
+            limit = starts[i] - LINE_GAP
+    if starts[0] < 0.04:
+        sys.exit("narration does not fit in the loop: raise --tts-speed or shorten CAPTIONS")
+    return lines, starts, dur
 
 
-def build_audio(path, voice=None, tts=None):
+def build_audio(path, voice=None, tts=None, tts_voice=TTS_VOICE, tts_speed=TTS_SPEED):
+    """Mixes SFX (+ voice) into a loop-safe WAV.  Returns the caption list retimed to the voice."""
     n = int(DURATION * AUDIO_SR)
     mix = np.zeros(n)
-    for t0, kind, gain in SFX_CUES:
-        s = synth(kind) * gain
-        i = int(t0 * AUDIO_SR)
-        mix[i:i + len(s)] += s[:max(0, n - i)]
+    sfx_gain = 1.0
+    captions = list(CAPTIONS)
     if voice:
         v = ffmpeg_decode(voice)[:n]
         mix[:len(v)] += v
         print(f"  voice: mixed {voice} ({len(v) / AUDIO_SR:.2f}s)")
     elif tts:
-        print(f"  voice: synthesizing with {tts}")
-        with tempfile.TemporaryDirectory() as td:
-            for k, (t0, t1, text) in enumerate(CAPTIONS):
-                spoken = plain(text).replace("—", ", ").replace("...", ", ").strip(" ,")
-                spoken = spoken.replace("336 BC", "336 B.C.").replace("III", "the Third")
-                f = os.path.join(td, f"l{k}.wav")
-                tts_line(tts, spoken, f)
-                v = ffmpeg_decode(f, extra_filter=TRIM)
-                slot = (t1 - t0) + 0.05
-                ratio = len(v) / AUDIO_SR / slot
-                if ratio > 1.0:   # speed up to fit its caption slot (atempo keeps pitch)
-                    v = ffmpeg_decode(f, extra_filter=TRIM + f",atempo={min(ratio, 2.0):.3f}")
-                i = int(t0 * AUDIO_SR)
-                mix[i:i + len(v)] += v[:max(0, n - i)] * 0.9
+        print(f"  voice: synthesizing {len(CAPTIONS)} lines with {tts}"
+              + (f" ({tts_voice}, speed {tts_speed})" if tts == "kokoro" else ""))
+        lines, starts, dur = schedule_lines(tts_lines(tts, tts_voice, tts_speed))
+        peak = max(np.max(np.abs(x)) for x in lines) or 1.0
+        for x, st in zip(lines, starts):
+            i = int(round(st * AUDIO_SR))
+            seg = x * (0.85 / peak)
+            f = min(len(seg) // 2, int(0.005 * AUDIO_SR))       # tiny fades: no clicks at line edges
+            seg[:f] *= np.linspace(0, 1, f)
+            seg[len(seg) - f:] *= np.linspace(1, 0, f)
+            mix[i:i + len(seg)] += seg[:max(0, n - i)]
+        # captions follow the voice: each shows from its line's start until the next line starts
+        captions = []
+        for k, (c0, c1, text) in enumerate(CAPTIONS):
+            end = starts[k + 1] if k + 1 < len(CAPTIONS) else min(LAST_END, starts[k] + dur[k] + 0.25)
+            captions.append((round(starts[k], 3), round(end, 3), text))
+        drift = max(abs(st - c[0]) for st, c in zip(starts, CAPTIONS))
+        print(f"  voice: speech {sum(dur):.1f}s, last line ends {starts[-1] + dur[-1]:.2f}s, "
+              f"max caption shift vs. planned cue {drift:.2f}s")
+        sfx_gain = 0.8
+    for t0, kind, gain in SFX_CUES:
+        s_ = synth(kind) * gain * sfx_gain
+        i = int(t0 * AUDIO_SR)
+        mix[i:i + len(s_)] += s_[:max(0, n - i)]
     peak = np.max(np.abs(mix))
     if peak > 0.98:
         mix *= 0.98 / peak
@@ -1862,6 +1983,7 @@ def build_audio(path, voice=None, tts=None):
         w.setsampwidth(2)
         w.setframerate(AUDIO_SR)
         w.writeframes(np.repeat(pcm, 2).tobytes())
+    return captions
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -1888,7 +2010,7 @@ def write_narration(path):
         f.write(f"Runtime {DURATION:.0f}s · {words} words · brisk read (~{words / DURATION * 60:.0f} wpm)\n")
         f.write("LOOP: the last line runs straight into the first:\n"
                 "  \"...and it all started with a horse—\" / \"—that nobody could ride.\"\n")
-        f.write("Timecodes match captions.srt; record each line to start on its cue.\n\n")
+        f.write("Timecodes match captions.srt (and the voiceover, when one was generated).\n\n")
         for title, a, b in beats:
             f.write(f"[{title}]  {a:05.2f}s–{b:05.2f}s\n")
             for t0, t1, text in CAPTIONS:
@@ -1909,7 +2031,9 @@ def main():
     ap.add_argument("--preview", type=float, help="render one frame at this time (s) to preview.png")
     ap.add_argument("--contact", action="store_true", help="render a contact sheet of the whole film")
     ap.add_argument("--voice", help="WAV/MP3 voiceover to mix in (timed to captions.srt)")
-    ap.add_argument("--tts", default="auto", help="auto | none | espeak | pico | piper (default auto)")
+    ap.add_argument("--tts", default="auto", help="auto | none | kokoro | espeak | pico | piper (default auto)")
+    ap.add_argument("--tts-voice", default=TTS_VOICE, help=f"Kokoro voice (default {TTS_VOICE})")
+    ap.add_argument("--tts-speed", type=float, default=TTS_SPEED, help=f"Kokoro speed (default {TTS_SPEED})")
     ap.add_argument("--ss", type=int, default=SS, help="supersampling factor (1 = fast draft, 2 = default)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--crf", type=int, default=18)
@@ -1933,15 +2057,16 @@ def main():
         print(f"wrote {out}")
         return
 
-    write_srt(os.path.join(HERE, "captions.srt"))
-    write_narration(os.path.join(HERE, "narration.txt"))
-    print("wrote captions.srt, narration.txt")
-
+    global CAPTIONS
     engine = None if args.voice else tts_engine(args.tts)
     if not args.voice and not engine:
         print("  voice: no local TTS engine found -> captions + SFX only (add one later with --voice)")
     audio = os.path.join(tempfile.gettempdir(), "alexander_audio.wav")
-    build_audio(audio, voice=args.voice, tts=engine)
+    CAPTIONS = build_audio(audio, voice=args.voice, tts=engine, tts_voice=args.tts_voice,
+                           tts_speed=args.tts_speed)
+    write_srt(os.path.join(HERE, "captions.srt"))
+    write_narration(os.path.join(HERE, "narration.txt"))
+    print("wrote captions.srt, narration.txt")
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -1952,7 +2077,7 @@ def main():
            "-c:a", "aac", "-b:a", "192k", "-ar", str(AUDIO_SR),
            "-t", f"{DURATION:.3f}", "-movflags", "+faststart", args.out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    with Pool(args.jobs, initializer=_init_worker, initargs=(SS,)) as pool:
+    with Pool(args.jobs, initializer=_init_worker, initargs=(SS, CAPTIONS)) as pool:
         for k, buf in enumerate(pool.imap(render_frame_bytes, range(N_FRAMES), chunksize=4)):
             ff.stdin.write(buf)
             if k % 150 == 0:
@@ -1963,9 +2088,10 @@ def main():
     print(f"done -> {args.out}")
 
 
-def _init_worker(ss):
-    global SS
+def _init_worker(ss, captions):
+    global SS, CAPTIONS
     SS = ss
+    CAPTIONS = captions
 
 
 if __name__ == "__main__":
