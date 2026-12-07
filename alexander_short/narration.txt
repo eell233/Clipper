@@ -1,69 +1,73 @@
 ALEXANDER THE GREAT IN 60 SECONDS: narration script
-Runtime 60s · 167 words · brisk read (~167 wpm)
+Runtime 63s · 178 words · brisk read (~169 wpm)
 LOOP: the last line runs straight into the first:
-  "...and it all started with a horse—" / "—that nobody could ride."
+  "...23 centuries later, we still say—" / "Alexander the Great was truly great."
 Timecodes match captions.srt (and the voiceover, when one was generated).
 
-[1 · BUCEPHALUS]  00.00s–07.00s
-  00:00,120  —that nobody could ride.
-  00:01,550  Except a 12-year-old.
-  00:03,000  He saw it feared its shadow,
-  00:04,550  turned it to the sun—
-  00:05,700  and rode Bucephalus.
+[0 · HOOK]  00.00s–03.10s
+  00:00,120  Alexander the Great was truly great.
+  00:02,250  It all started with a horse
 
-[2 · ARISTOTLE]  07.00s–12.50s
-  00:07,000  His tutor?
-  00:07,850  Aristotle. Yes, THAT Aristotle.
-  00:09,562  Philosophy, science, Homer—
-  00:11,058  the Iliad under his pillow.
+[1 · BUCEPHALUS]  03.10s–10.10s
+  00:03,563  that nobody could ride.
+  00:04,745  Except a 12-year-old.
+  00:06,100  He saw it feared its shadow,
+  00:07,650  turned it to the sun—
+  00:08,800  and rode Bucephalus.
 
-[3 · KING AT 20]  12.50s–18.00s
-  00:12,500  336 BC: his dad, King Philip,
-  00:14,766  is assassinated.
-  00:15,673  Alexander is king. At 20.
-  00:17,473  Time to go big.
+[2 · ARISTOTLE]  10.10s–15.60s
+  00:10,111  His tutor?
+  00:10,950  Aristotle. Yes, THAT Aristotle.
+  00:12,755  Philosophy, science, Homer—
+  00:14,267  the Iliad under his pillow.
 
-[4 · GRANICUS]  18.00s–24.60s
-  00:18,355  334 BC: he crosses into Asia.
-  00:20,669  First stop: the Granicus.
-  00:22,112  He charges in first—
-  00:23,316  nearly dies, wins anyway.
+[3 · KING AT 20]  15.60s–21.10s
+  00:15,727  336 BC: his dad, King Philip,
+  00:18,079  is assassinated.
+  00:19,090  Alexander is king. At 20.
+  00:20,883  Time to go big.
 
-[5 · ISSUS]  24.60s–31.00s
-  00:24,722  Issus. Darius III shows up
-  00:26,411  with a huge army...
-  00:27,500  ...and flees.
-  00:28,600  Leaves his family behind.
-  00:30,000  Very awkward.
+[4 · GRANICUS]  21.10s–27.70s
+  00:21,844  334 BC: he crosses into Asia.
+  00:24,338  First stop: the Granicus.
+  00:25,766  He charges in first—
+  00:27,044  nearly dies, wins anyway.
 
-[6 · TYRE]  31.00s–37.00s
-  00:31,000  Island city Tyre says no.
-  00:32,800  So he builds a causeway.
-  00:34,800  Seven months later: Tyre falls.
+[5 · ISSUS]  27.70s–34.10s
+  00:28,454  Issus. Darius III shows up
+  00:30,161  with a huge army...
+  00:31,259  ...and flees.
+  00:32,029  Leaves his family behind.
+  00:33,441  Very awkward.
 
-[7 · EGYPT]  37.00s–43.00s
-  00:37,000  Egypt hails him pharaoh.
-  00:38,800  He founds a city—
-  00:40,200  and names it Alexandria.
-  00:41,700  Then lots more. Modest.
+[6 · TYRE]  34.10s–40.10s
+  00:34,318  Island city Tyre says no.
+  00:35,900  So he builds a causeway.
+  00:37,900  Seven months later: Tyre falls.
 
-[8 · GAUGAMELA]  43.00s–49.00s
-  00:43,031  331 BC: Gaugamela.
-  00:44,835  Darius brings everything—
-  00:46,046  and runs. Again.
-  00:47,034  The Persian Empire crumbles.
-  00:48,815  Then east. Way east.
+[7 · EGYPT]  40.10s–46.10s
+  00:40,100  Egypt hails him pharaoh.
+  00:41,727  He founds a city—
+  00:42,652  and names it Alexandria.
+  00:44,033  Then lots more. Modest.
+  00:45,491  331 BC: Gaugamela.
 
-[9 · HYDASPES]  49.00s–55.00s
-  00:50,099  326 BC, India: King Porus
-  00:52,369  brings war elephants.
-  00:53,496  Chaos. Still a win.
-  00:54,505  Porus keeps his crown.
+[8 · GAUGAMELA]  46.10s–52.10s
+  00:47,405  Darius brings everything—
+  00:48,618  and runs. Again.
+  00:49,579  The Persian Empire crumbles.
+  00:51,162  Then east. Way east.
 
-[10 · THE END OF THE ROAD]  55.00s–60.00s
-  00:55,539  Eight years in, his army quits.
-  00:57,129  The horizon? Unfinished.
-  00:58,561  And it all started with a horse—
+[9 · HYDASPES]  52.10s–58.10s
+  00:52,516  326 BC, India: King Porus
+  00:54,765  brings war elephants.
+  00:55,974  Chaos. Still a win.
+  00:56,977  Porus keeps his crown.
+  00:58,090  Eight years in, his army quits.
+
+[10 · THE END OF THE ROAD]  58.10s–63.10s
+  00:59,693  The horizon? Unfinished.
+  01:01,074  23 centuries later, we still say—
 
 Full read:
-—that nobody could ride. Except a 12-year-old. He saw it feared its shadow, turned it to the sun— and rode Bucephalus. His tutor? Aristotle. Yes, THAT Aristotle. Philosophy, science, Homer— the Iliad under his pillow. 336 BC: his dad, King Philip, is assassinated. Alexander is king. At 20. Time to go big. 334 BC: he crosses into Asia. First stop: the Granicus. He charges in first— nearly dies, wins anyway. Issus. Darius III shows up with a huge army...and flees. Leaves his family behind. Very awkward. Island city Tyre says no. So he builds a causeway. Seven months later: Tyre falls. Egypt hails him pharaoh. He founds a city— and names it Alexandria. Then lots more. Modest. 331 BC: Gaugamela. Darius brings everything— and runs. Again. The Persian Empire crumbles. Then east. Way east. 326 BC, India: King Porus brings war elephants. Chaos. Still a win. Porus keeps his crown. Eight years in, his army quits. The horizon? Unfinished. And it all started with a horse—
+Alexander the Great was truly great. It all started with a horse that nobody could ride. Except a 12-year-old. He saw it feared its shadow, turned it to the sun— and rode Bucephalus. His tutor? Aristotle. Yes, THAT Aristotle. Philosophy, science, Homer— the Iliad under his pillow. 336 BC: his dad, King Philip, is assassinated. Alexander is king. At 20. Time to go big. 334 BC: he crosses into Asia. First stop: the Granicus. He charges in first— nearly dies, wins anyway. Issus. Darius III shows up with a huge army...and flees. Leaves his family behind. Very awkward. Island city Tyre says no. So he builds a causeway. Seven months later: Tyre falls. Egypt hails him pharaoh. He founds a city— and names it Alexandria. Then lots more. Modest. 331 BC: Gaugamela. Darius brings everything— and runs. Again. The Persian Empire crumbles. Then east. Way east. 326 BC, India: King Porus brings war elephants. Chaos. Still a win. Porus keeps his crown. Eight years in, his army quits. The horizon? Unfinished. 23 centuries later, we still say—

@@ -2,8 +2,8 @@
 
 | File | What it is |
 |---|---|
-| `alexander_loop.mp4` | Final video: 1080x1920, 30 fps, 60.0 s, H.264 + AAC, Kokoro voiceover (`af_heart`). Seamless loop. |
-| `narration.txt` | Narration script (167 words) with per-line cue times. |
+| `alexander_loop.mp4` | Final video: 1080x1920, 30 fps, 63.1 s, H.264 + AAC, Kokoro voiceover (`am_michael`). Seamless loop. |
+| `narration.txt` | Narration script with per-line cue times. |
 | `captions.srt` | Subtitles, timed to the generated voiceover (same as the burned-in captions). |
 | `make_alexander.py` | The whole renderer (Python + Pillow + NumPy + ffmpeg). |
 | `contact_sheet.png` | 24-frame overview of the film. |
@@ -24,7 +24,7 @@ python3 make_alexander.py --preview 27.7  # one frame -> preview.png
 python3 make_alexander.py --contact       # contact_sheet.png
 python3 make_alexander.py --ss 1          # fast draft (no supersampling)
 python3 make_alexander.py --voice vo.wav  # mix in a recorded voiceover (record to captions.srt cues)
-python3 make_alexander.py --tts-voice am_michael --tts-speed 1.15   # other Kokoro voice / pace
+python3 make_alexander.py --tts-voice af_heart --tts-speed 1.2   # other Kokoro voice / pace (default am_michael)
 python3 make_alexander.py --tts none      # captions + SFX only (also: espeak | pico | piper)
 ```
 
@@ -36,7 +36,10 @@ python3 make_alexander.py --tts none      # captions + SFX only (also: espeak | 
 - `TTS_VOICE`, `TTS_SPEED`, `MAX_TEMPO`: voice settings. Each line starts on its caption cue, or right after the
   previous line if that ran long; captions and captions.srt are retimed to the actual voice, and the last line always
   ends by 59.85 s so the loop stays exact.
-- `VISUAL_DELAY`: small per-scene nudges so gags land on the default voice's timing. Retune if you change voice/speed.
+- The animation is time-mapped to the generated voice (each line's planned cue is pinned to where it is actually
+  spoken), so gags stay in sync whatever voice/speed you pick. `VISUAL_DELAY` allows extra manual nudges.
+- `HOOK`, `HOOK_CAPTIONS`, `CLOSING_LINE`: the opening hook ("Alexander the Great was truly great.") plays over the
+  loop shot; the closing line ("23 centuries later, we still say—") flows into it on replay.
 - `SFX_CUES`: the few subtle synthesized sound effects (set gains to 0 for voice-only).
 - `TAGS`: the date/place chips. `CAPTION_Y` / `CAPTION_SIZE`: caption placement.
 - Each scene is a function `scene_<name>(R, t)` with local time `t` in seconds.

@@ -1,164 +1,172 @@
 1
-00:00:00,120 --> 00:00:01,550
-—that nobody could ride.
+00:00:00,120 --> 00:00:02,250
+Alexander the Great was truly great.
 
 2
-00:00:01,550 --> 00:00:03,000
-Except a 12-year-old.
+00:00:02,250 --> 00:00:03,563
+It all started with a horse
 
 3
-00:00:03,000 --> 00:00:04,550
-He saw it feared its shadow,
+00:00:03,563 --> 00:00:04,745
+that nobody could ride.
 
 4
-00:00:04,550 --> 00:00:05,700
-turned it to the sun—
+00:00:04,745 --> 00:00:06,100
+Except a 12-year-old.
 
 5
-00:00:05,700 --> 00:00:07,000
-and rode Bucephalus.
+00:00:06,100 --> 00:00:07,650
+He saw it feared its shadow,
 
 6
-00:00:07,000 --> 00:00:07,850
-His tutor?
+00:00:07,650 --> 00:00:08,800
+turned it to the sun—
 
 7
-00:00:07,850 --> 00:00:09,562
-Aristotle. Yes, THAT Aristotle.
+00:00:08,800 --> 00:00:10,111
+and rode Bucephalus.
 
 8
-00:00:09,562 --> 00:00:11,058
-Philosophy, science, Homer—
+00:00:10,111 --> 00:00:10,950
+His tutor?
 
 9
-00:00:11,058 --> 00:00:12,500
-the Iliad under his pillow.
+00:00:10,950 --> 00:00:12,755
+Aristotle. Yes, THAT Aristotle.
 
 10
-00:00:12,500 --> 00:00:14,766
-336 BC: his dad, King Philip,
+00:00:12,755 --> 00:00:14,267
+Philosophy, science, Homer—
 
 11
-00:00:14,766 --> 00:00:15,673
-is assassinated.
+00:00:14,267 --> 00:00:15,727
+the Iliad under his pillow.
 
 12
-00:00:15,673 --> 00:00:17,473
-Alexander is king. At 20.
+00:00:15,727 --> 00:00:18,079
+336 BC: his dad, King Philip,
 
 13
-00:00:17,473 --> 00:00:18,355
-Time to go big.
+00:00:18,079 --> 00:00:19,090
+is assassinated.
 
 14
-00:00:18,355 --> 00:00:20,669
-334 BC: he crosses into Asia.
+00:00:19,090 --> 00:00:20,883
+Alexander is king. At 20.
 
 15
-00:00:20,669 --> 00:00:22,112
-First stop: the Granicus.
+00:00:20,883 --> 00:00:21,844
+Time to go big.
 
 16
-00:00:22,112 --> 00:00:23,316
-He charges in first—
+00:00:21,844 --> 00:00:24,338
+334 BC: he crosses into Asia.
 
 17
-00:00:23,316 --> 00:00:24,722
-nearly dies, wins anyway.
+00:00:24,338 --> 00:00:25,766
+First stop: the Granicus.
 
 18
-00:00:24,722 --> 00:00:26,411
-Issus. Darius III shows up
+00:00:25,766 --> 00:00:27,044
+He charges in first—
 
 19
-00:00:26,411 --> 00:00:27,500
-with a huge army...
+00:00:27,044 --> 00:00:28,454
+nearly dies, wins anyway.
 
 20
-00:00:27,500 --> 00:00:28,600
-...and flees.
+00:00:28,454 --> 00:00:30,161
+Issus. Darius III shows up
 
 21
-00:00:28,600 --> 00:00:30,000
-Leaves his family behind.
+00:00:30,161 --> 00:00:31,259
+with a huge army...
 
 22
-00:00:30,000 --> 00:00:31,000
-Very awkward.
+00:00:31,259 --> 00:00:32,029
+...and flees.
 
 23
-00:00:31,000 --> 00:00:32,800
-Island city Tyre says no.
+00:00:32,029 --> 00:00:33,441
+Leaves his family behind.
 
 24
-00:00:32,800 --> 00:00:34,800
-So he builds a causeway.
+00:00:33,441 --> 00:00:34,318
+Very awkward.
 
 25
-00:00:34,800 --> 00:00:37,000
-Seven months later: Tyre falls.
+00:00:34,318 --> 00:00:35,900
+Island city Tyre says no.
 
 26
-00:00:37,000 --> 00:00:38,800
-Egypt hails him pharaoh.
+00:00:35,900 --> 00:00:37,900
+So he builds a causeway.
 
 27
-00:00:38,800 --> 00:00:40,200
-He founds a city—
+00:00:37,900 --> 00:00:40,100
+Seven months later: Tyre falls.
 
 28
-00:00:40,200 --> 00:00:41,700
-and names it Alexandria.
+00:00:40,100 --> 00:00:41,727
+Egypt hails him pharaoh.
 
 29
-00:00:41,700 --> 00:00:43,031
-Then lots more. Modest.
+00:00:41,727 --> 00:00:42,652
+He founds a city—
 
 30
-00:00:43,031 --> 00:00:44,835
-331 BC: Gaugamela.
+00:00:42,652 --> 00:00:44,033
+and names it Alexandria.
 
 31
-00:00:44,835 --> 00:00:46,046
-Darius brings everything—
+00:00:44,033 --> 00:00:45,491
+Then lots more. Modest.
 
 32
-00:00:46,046 --> 00:00:47,034
-and runs. Again.
+00:00:45,491 --> 00:00:47,405
+331 BC: Gaugamela.
 
 33
-00:00:47,034 --> 00:00:48,815
-The Persian Empire crumbles.
+00:00:47,405 --> 00:00:48,618
+Darius brings everything—
 
 34
-00:00:48,815 --> 00:00:50,099
-Then east. Way east.
+00:00:48,618 --> 00:00:49,579
+and runs. Again.
 
 35
-00:00:50,099 --> 00:00:52,369
-326 BC, India: King Porus
+00:00:49,579 --> 00:00:51,162
+The Persian Empire crumbles.
 
 36
-00:00:52,369 --> 00:00:53,496
-brings war elephants.
+00:00:51,162 --> 00:00:52,516
+Then east. Way east.
 
 37
-00:00:53,496 --> 00:00:54,505
-Chaos. Still a win.
+00:00:52,516 --> 00:00:54,765
+326 BC, India: King Porus
 
 38
-00:00:54,505 --> 00:00:55,539
-Porus keeps his crown.
+00:00:54,765 --> 00:00:55,974
+brings war elephants.
 
 39
-00:00:55,539 --> 00:00:57,129
-Eight years in, his army quits.
+00:00:55,974 --> 00:00:56,977
+Chaos. Still a win.
 
 40
-00:00:57,129 --> 00:00:58,561
-The horizon? Unfinished.
+00:00:56,977 --> 00:00:58,090
+Porus keeps his crown.
 
 41
-00:00:58,561 --> 00:00:59,850
-And it all started with a horse—
+00:00:58,090 --> 00:00:59,693
+Eight years in, his army quits.
+
+42
+00:00:59,693 --> 00:01:01,074
+The horizon? Unfinished.
+
+43
+00:01:01,074 --> 00:01:02,950
+23 centuries later, we still say—
 

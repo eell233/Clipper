@@ -37,8 +37,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 #  FORMAT
 # ════════════════════════════════════════════════════════════════════════════
 W, H, FPS = 1080, 1920, 30
-DURATION = 60.0
-N_FRAMES = int(round(DURATION * FPS))      # 1800 frames; frame N-1 == frame 0
+HOOK = 3.1                                 # opening hook over the loop shot, before the story starts
+DURATION = 60.0 + HOOK
+N_FRAMES = int(round(DURATION * FPS))      # frame N-1 == frame 0
 SS = 2                                     # supersampling factor (1 = fast draft)
 AUDIO_SR = 48000
 
@@ -171,6 +172,19 @@ SFX_CUES = [
     (51.95, "trumpet", 0.10),
     (53.05, "clang", 0.18),
 ]
+
+# ── the opening hook: the story tables above are written from 0 s; shift them after the hook ──
+HOOK_CAPTIONS = [
+    (0.12, 2.25, "Alexander the Great was *truly great.*"),
+    (2.25, 3.55, "It all started with a *horse*"),
+    (3.55, HOOK + 1.55, "that nobody could *ride.*"),
+]
+CLOSING_LINE = "23 centuries later, we still *say—*"   # flows on replay into the hook
+TIMELINE = [("hook", 0.0, HOOK)] + [(n, a + HOOK, b + HOOK) for n, a, b in TIMELINE]
+CAPTIONS = HOOK_CAPTIONS + [(a + HOOK, b + HOOK, txt) for a, b, txt in CAPTIONS[1:-1]] + \
+    [(CAPTIONS[-1][0] + HOOK, CAPTIONS[-1][1] + HOOK, CLOSING_LINE)]
+SFX_CUES = [(t0 + HOOK, k, g) for t0, k, g in SFX_CUES]
+IRIS = (IRIS[0] + HOOK, IRIS[1] + HOOK)
 
 # Little date/place tags that slide in at the start of scenes (scene, text)
 TAGS = {
@@ -824,11 +838,11 @@ def scene_horse(R, t):
                C["cream_dk"])
     else:
         R.rect(hx - 230, 1428, 470, 26, C["cream_dk"])
-    rear, toss, sq = horse_wild_params(t, amp)
+    rear, toss, sq = horse_wild_params(t + HOOK, amp)
     mounted = t >= 5.95
     gallop = ease_io(prog(t, 5.95, 6.3))
     rider = rider_alex(t, hat=hat_circlet, arm_f=-120, sc=0.72) if mounted else None
-    horse(R, hx, 1440, 1.6, facing, t, rear=rear, toss=toss, squash=sq + wobble(t, 5.95, 0.4, 0.12),
+    horse(R, hx, 1440, 1.6, facing, t + HOOK, rear=rear, toss=toss, squash=sq + wobble(t, 5.95, 0.4, 0.12),
           kick=amp, eye="wide" if t < 5.0 else "open", rider=rider, gallop=gallop,
           cloth=C["mac"] if mounted else None)
     exclaim(R, 330, 980, t, 3.2, 1.2)
@@ -1643,11 +1657,6 @@ def draw_tag(R, name, lt):
     txt = TAGS.get(name)
     if not txt:
         return
-    if name == "horse" and lt < 7.0:
-        # only once the plain loop shot has given way (keeps frame 0 == last frame)
-        if lt < 1.6:
-            return
-        lt -= 1.6
     u = ease_out(prog(lt, 0.05, 0.35))
     out = ease_in(prog(lt, 3.6, 3.9))
     if u <= 0 or out >= 1:
@@ -1670,9 +1679,30 @@ def segment_at(t):
     return len(TIMELINE) - 1, name, a, b
 
 
-# Visual nudges so key gags land on the (Kokoro, default voice) narration:
-# scene -> (warp start, warp end, seconds of delay added smoothly between them)
-VISUAL_DELAY = {"philip": (0.4, 1.6, 0.5), "gaugamela": (1.0, 1.8, 0.3), "hydaspes": (0.6, 1.6, 0.45)}
+# Optional hand nudges: scene -> (warp start, warp end, seconds of delay).  Usually not needed:
+# with a generated voice the whole animation is time-mapped to the narration (see TIME_MAP).
+VISUAL_DELAY = {}
+
+# Time map (actual video time -> planned story time).  Identity unless a voice was generated, in which case each
+# line's planned cue is pinned to where the voice actually says it, so the visuals follow the narration.
+TIME_MAP = None
+
+
+def story_time(t):
+    if TIME_MAP is None:
+        return t
+    return float(np.interp(t, TIME_MAP[0], TIME_MAP[1]))
+
+
+def build_time_map(starts):
+    pts = [(0.0, 0.0)] + [(st, c[0]) for st, c in zip(starts, CAPTIONS)] + \
+          [(IRIS[1], IRIS[1]), ((N_FRAMES - 1) / FPS, (N_FRAMES - 1) / FPS), (DURATION, DURATION)]
+    ax, px = [], []
+    for a_, p_ in sorted(pts):
+        if not ax or (a_ > ax[-1] + 1e-6 and p_ > px[-1] + 1e-6):
+            ax.append(a_)
+            px.append(p_)
+    return (ax, px)
 
 
 def warp(name, lt):
@@ -1683,6 +1713,10 @@ def warp(name, lt):
 
 
 def render_named(name, lt, dur):
+    if name == "hook":
+        img, R = new_canvas(C["cream"])
+        horse_shot(R, lt)
+        return img
     if name.startswith("map"):
         img, R = new_canvas(C["sea"])
         draw_map(R, name, lt, dur)
@@ -1701,7 +1735,8 @@ def horse_end_image(t):
 
 
 def render_frame(fi):
-    t = fi / FPS
+    t_real = fi / FPS
+    t = story_time(t_real)
     if fi == N_FRAMES - 1 or fi == 0:
         img, R = new_canvas(C["cream"])
         horse_shot(R, 0.0)
@@ -1711,7 +1746,8 @@ def render_frame(fi):
         if name == "horse_end" and t >= IRIS[1]:
             img = horse_end_image(t)
         elif name == "horse_end" or (IRIS[0] <= t < IRIS[1]):
-            base = render_named("end", t - TIMELINE[i - 1][1] if name != "horse_end" else t - 55.8, 0)
+            end_start = next(a_ for n_, a_, _ in TIMELINE if n_ == "end")
+            base = render_named("end", t - end_start, 0)
             top = horse_end_image(t)
             u = ease_in(prog(t, *IRIS))
             r = u * 1250 * SS
@@ -1739,7 +1775,7 @@ def render_frame(fi):
                 img = mimg
         else:
             img = render_named(name, lt, b - a)
-    draw_caption(img, t)
+    draw_caption(img, t_real)
     if SS != 1:
         img = img.resize((W, H), Image.LANCZOS)
     return img
@@ -1808,17 +1844,17 @@ KOKORO_DIR = os.environ.get("KOKORO_DIR") or next(
     os.path.join(HERE, "models"))
 KOKORO_MODEL = os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx")
 KOKORO_VOICES = os.path.join(KOKORO_DIR, "voices-v1.0.bin")
-TTS_VOICE = "af_heart"        # Kokoro voice (e.g. af_heart, af_bella, am_michael, am_fenrir, am_puck, bm_george)
+TTS_VOICE = "am_michael"        # Kokoro voice (e.g. af_heart, af_bella, am_michael, am_fenrir, am_puck, bm_george)
 TTS_SPEED = 1.2               # Kokoro speaking rate
 MAX_TEMPO = 1.15              # max extra pitch-preserving speed-up used to fit a line into its slot
 LINE_GAP = 0.07               # min silence between consecutive lines (s)
-LAST_END = 59.85              # the last line must finish by here (the final frame stays caption-free)
+LAST_END = DURATION - 0.15              # the last line must finish by here (the final frame stays caption-free)
 
 # How a line is read aloud when it should differ from the on-screen caption
 SPOKEN = {
     "336 BC": "three thirty-six B.C.", "334 BC": "three thirty-four B.C.",
     "331 BC": "three thirty-one B.C.", "326 BC": "three twenty-six B.C.",
-    "Darius III": "Darius the Third", "THAT Aristotle": "that Aristotle", "12-year-old": "twelve-year-old",
+    "Darius III": "Darius the Third", "23 centuries": "Twenty-three centuries", "THAT Aristotle": "that Aristotle", "12-year-old": "twelve-year-old",
 }
 
 
@@ -1943,6 +1979,7 @@ def build_audio(path, voice=None, tts=None, tts_voice=TTS_VOICE, tts_speed=TTS_S
     mix = np.zeros(n)
     sfx_gain = 1.0
     captions = list(CAPTIONS)
+    tmap = None
     if voice:
         v = ffmpeg_decode(voice)[:n]
         mix[:len(v)] += v
@@ -1964,12 +2001,15 @@ def build_audio(path, voice=None, tts=None, tts_voice=TTS_VOICE, tts_speed=TTS_S
         for k, (c0, c1, text) in enumerate(CAPTIONS):
             end = starts[k + 1] if k + 1 < len(CAPTIONS) else min(LAST_END, starts[k] + dur[k] + 0.25)
             captions.append((round(starts[k], 3), round(end, 3), text))
+        tmap = build_time_map(starts)
         drift = max(abs(st - c[0]) for st, c in zip(starts, CAPTIONS))
         print(f"  voice: speech {sum(dur):.1f}s, last line ends {starts[-1] + dur[-1]:.2f}s, "
-              f"max caption shift vs. planned cue {drift:.2f}s")
+              f"max shift vs. planned cue {drift:.2f}s (animation time-mapped to follow the voice)")
         sfx_gain = 0.8
     for t0, kind, gain in SFX_CUES:
         s_ = synth(kind) * gain * sfx_gain
+        if tmap:   # planned story time -> actual time
+            t0 = float(np.interp(t0, tmap[1], tmap[0]))
         i = int(t0 * AUDIO_SR)
         mix[i:i + len(s_)] += s_[:max(0, n - i)]
     peak = np.max(np.abs(mix))
@@ -1985,7 +2025,7 @@ def build_audio(path, voice=None, tts=None, tts_voice=TTS_VOICE, tts_speed=TTS_S
         w.setsampwidth(2)
         w.setframerate(AUDIO_SR)
         w.writeframes(np.repeat(pcm, 2).tobytes())
-    return captions
+    return captions, tmap
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -2003,15 +2043,17 @@ def write_srt(path):
 
 
 def write_narration(path):
-    beats = [("1 · BUCEPHALUS", 0, 7), ("2 · ARISTOTLE", 7, 12.5), ("3 · KING AT 20", 12.5, 18),
-             ("4 · GRANICUS", 18, 24.6), ("5 · ISSUS", 24.6, 31), ("6 · TYRE", 31, 37), ("7 · EGYPT", 37, 43),
-             ("8 · GAUGAMELA", 43, 49), ("9 · HYDASPES", 49, 55), ("10 · THE END OF THE ROAD", 55, 60)]
+    beats = [("0 · HOOK", -HOOK, 0), ("1 · BUCEPHALUS", 0, 7), ("2 · ARISTOTLE", 7, 12.5),
+             ("3 · KING AT 20", 12.5, 18), ("4 · GRANICUS", 18, 24.6), ("5 · ISSUS", 24.6, 31), ("6 · TYRE", 31, 37),
+             ("7 · EGYPT", 37, 43), ("8 · GAUGAMELA", 43, 49), ("9 · HYDASPES", 49, 55),
+             ("10 · THE END OF THE ROAD", 55, 60)]
+    beats = [(n, a + HOOK, b + HOOK) for n, a, b in beats]
     words = sum(len(plain(c[2]).split()) for c in CAPTIONS)
     with open(path, "w", encoding="utf-8") as f:
         f.write("ALEXANDER THE GREAT IN 60 SECONDS: narration script\n")
         f.write(f"Runtime {DURATION:.0f}s · {words} words · brisk read (~{words / DURATION * 60:.0f} wpm)\n")
         f.write("LOOP: the last line runs straight into the first:\n"
-                "  \"...and it all started with a horse—\" / \"—that nobody could ride.\"\n")
+                "  \"...23 centuries later, we still say—\" / \"Alexander the Great was truly great.\"\n")
         f.write("Timecodes match captions.srt (and the voiceover, when one was generated).\n\n")
         for title, a, b in beats:
             f.write(f"[{title}]  {a:05.2f}s–{b:05.2f}s\n")
@@ -2059,12 +2101,12 @@ def main():
         print(f"wrote {out}")
         return
 
-    global CAPTIONS
+    global CAPTIONS, TIME_MAP
     engine = None if args.voice else tts_engine(args.tts)
     if not args.voice and not engine:
         print("  voice: no local TTS engine found -> captions + SFX only (add one later with --voice)")
     audio = os.path.join(tempfile.gettempdir(), "alexander_audio.wav")
-    CAPTIONS = build_audio(audio, voice=args.voice, tts=engine, tts_voice=args.tts_voice,
+    CAPTIONS, TIME_MAP = build_audio(audio, voice=args.voice, tts=engine, tts_voice=args.tts_voice,
                            tts_speed=args.tts_speed)
     write_srt(os.path.join(HERE, "captions.srt"))
     write_narration(os.path.join(HERE, "narration.txt"))
@@ -2079,7 +2121,7 @@ def main():
            "-c:a", "aac", "-b:a", "192k", "-ar", str(AUDIO_SR),
            "-t", f"{DURATION:.3f}", "-movflags", "+faststart", args.out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    with Pool(args.jobs, initializer=_init_worker, initargs=(SS, CAPTIONS)) as pool:
+    with Pool(args.jobs, initializer=_init_worker, initargs=(SS, CAPTIONS, TIME_MAP)) as pool:
         for k, buf in enumerate(pool.imap(render_frame_bytes, range(N_FRAMES), chunksize=4)):
             ff.stdin.write(buf)
             if k % 150 == 0:
@@ -2090,10 +2132,11 @@ def main():
     print(f"done -> {args.out}")
 
 
-def _init_worker(ss, captions):
-    global SS, CAPTIONS
+def _init_worker(ss, captions, tmap):
+    global SS, CAPTIONS, TIME_MAP
     SS = ss
     CAPTIONS = captions
+    TIME_MAP = tmap
 
 
 if __name__ == "__main__":
