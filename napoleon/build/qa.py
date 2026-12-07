@@ -14,7 +14,7 @@ m = WhisperModel("base.en", device="cpu", compute_type="int8")
 segs, _ = m.transcribe(a, word_timestamps=True, beam_size=5)
 heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " "))
-script = norm(open("script.txt").read().replace("1769", "1769")).split()
+script = norm(open("script.txt").read().replace("\n", " ")).split()
 hw = norm(" ".join(h[0] for h in heard)).split()
 sm = difflib.SequenceMatcher(None, script, hw, autojunk=False)
 print("transcript/script word match ratio: %.3f" % sm.ratio())
