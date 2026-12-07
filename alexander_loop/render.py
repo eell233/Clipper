@@ -1919,15 +1919,15 @@ def synthesize_voice(n, engine):
 
 
 def voice_fx(track):
-    """'epic' = trailer narrator: ~1.4 semitones deeper (same timing), warm low end, presence,
-    compression and a short hall echo. VOICE_FX=none leaves the voice untouched."""
+    """'epic' = soft trailer narrator: ~1.4 semitones deeper (same timing), warm low end, softened
+    upper-mids and highs (no harshness/sibilance), gentle compression and a hall echo. VOICE_FX=none leaves the voice untouched."""
     if VOICE_FX != "epic":
         return track
     r = 0.92
     flt = (f"asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.6f},"
-           "bass=g=4:f=110,equalizer=f=3200:t=q:w=1.2:g=2.5,"
-           "acompressor=threshold=-20dB:ratio=3:attack=5:release=150:makeup=2,"
-           "aecho=0.8:0.75:70|140:0.22|0.12")
+           "bass=g=3.5:f=120,equalizer=f=3500:t=q:w=1.4:g=-2.5,treble=g=-4:f=7000,"
+           "acompressor=threshold=-24dB:ratio=2:attack=20:release=250:makeup=2,"
+           "aecho=0.8:0.8:90|180:0.24|0.14")
     with tempfile.TemporaryDirectory() as td:
         src, dst = os.path.join(td, "v.wav"), os.path.join(td, "fx.wav")
         with wave.open(src, "wb") as w:

@@ -24,7 +24,7 @@ Every run rewrites `alexander_loop.mp4`, `captions.srt` and `narration.txt`, and
 ### Voice-over
 The narration is read by **Kokoro-82M**, a free, open-source TTS model that runs locally (Apache-2.0). It uses the
 `am_michael` voice at 1.1x speed, with an "epic trailer" effects chain (`voice_fx()`): about 1.4 semitones deeper
-at the same timing, a warm low end, presence, compression and a short hall echo. There's one clip per sentence,
+at the same timing, a warm low end, softened upper-mids and highs, gentle compression and a hall echo. There's one clip per sentence,
 each starting at its caption's beat, and the captions are re-timed to the actual speech. The mix is normalised to
 about -14 LUFS. To hear the voice without effects, use `VOICE_FX=none`.
 
