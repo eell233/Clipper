@@ -1803,7 +1803,9 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse")
 
 # ── narration voice ──────────────────────────────────────────────────────────
-KOKORO_DIR = os.environ.get("KOKORO_DIR", os.path.join(HERE, "models"))
+KOKORO_DIR = os.environ.get("KOKORO_DIR") or next(
+    (d for d in (os.path.join(HERE, "models"), "/opt/kokoro") if os.path.exists(os.path.join(d, "kokoro-v1.0.onnx"))),
+    os.path.join(HERE, "models"))
 KOKORO_MODEL = os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx")
 KOKORO_VOICES = os.path.join(KOKORO_DIR, "voices-v1.0.bin")
 TTS_VOICE = "af_heart"        # Kokoro voice (e.g. af_heart, af_bella, am_michael, am_fenrir, am_puck, bm_george)

@@ -15,7 +15,7 @@ mkdir -p models && cd models
 curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 ```
-(`models/` is git-ignored; set `KOKORO_DIR` to keep them elsewhere.) With these present, Kokoro is used automatically.
+(`models/` is git-ignored. The script also finds the models in `/opt/kokoro`, which this cloud environment's setup script fills automatically; or set `KOKORO_DIR`.) With these present, Kokoro is used automatically.
 
 ## Re-render
 ```bash
