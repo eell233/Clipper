@@ -1,0 +1,182 @@
+[
+ {
+  "text": "becomes the man who conquers Europe.",
+  "chapter": "hook",
+  "start": 0.0,
+  "end": 1.9715
+ },
+ {
+  "text": "Corsica, 1769.",
+  "chapter": "corsica",
+  "start": 2.3315,
+  "end": 4.2675
+ },
+ {
+  "text": "A poor, rocky island France has just taken.",
+  "chapter": "corsica",
+  "start": 4.4275,
+  "end": 6.97775
+ },
+ {
+  "text": "You are born an outsider.",
+  "chapter": "corsica",
+  "start": 7.0977500000000004,
+  "end": 8.474333333333334
+ },
+ {
+  "text": "At military school in France, they mock your accent.",
+  "chapter": "school",
+  "start": 8.794333333333334,
+  "end": 11.582250000000002
+ },
+ {
+  "text": "They mock your poverty.",
+  "chapter": "school",
+  "start": 11.678250000000002,
+  "end": 12.962833333333336
+ },
+ {
+  "text": "You say nothing. You study.",
+  "chapter": "school",
+  "start": 13.082833333333335,
+  "end": 14.635041666666668
+ },
+ {
+  "text": "Toulon, 1793.",
+  "chapter": "toulon",
+  "start": 14.955041666666668,
+  "end": 16.57916666666667
+ },
+ {
+  "text": "Nobody knows your name.",
+  "chapter": "toulon",
+  "start": 16.699166666666667,
+  "end": 18.07775
+ },
+ {
+  "text": "You place the guns. The city falls.",
+  "chapter": "toulon",
+  "start": 18.17375,
+  "end": 20.315708333333333
+ },
+ {
+  "text": "Now they know.",
+  "chapter": "toulon",
+  "start": 20.43570833333333,
+  "end": 21.17545833333333
+ },
+ {
+  "text": "Italy, 1796.",
+  "chapter": "italy",
+  "start": 21.495458333333332,
+  "end": 23.197249999999997
+ },
+ {
+  "text": "Your army is starving, outnumbered.",
+  "chapter": "italy",
+  "start": 23.317249999999998,
+  "end": 25.166874999999997
+ },
+ {
+  "text": "You beat bigger armies anyway. Again. And again.",
+  "chapter": "italy",
+  "start": 25.262874999999998,
+  "end": 28.109499999999997
+ },
+ {
+  "text": "1804. The Pope watches as you crown yourself.",
+  "chapter": "emperor",
+  "start": 28.429499999999997,
+  "end": 31.681541666666664
+ },
+ {
+  "text": "Emperor.",
+  "chapter": "emperor",
+  "start": 31.801541666666665,
+  "end": 32.61158333333333
+ },
+ {
+  "text": "Austerlitz, 1805.",
+  "chapter": "austerlitz",
+  "start": 32.93158333333333,
+  "end": 34.662791666666664
+ },
+ {
+  "text": "Two empires, crushed in a single day.",
+  "chapter": "austerlitz",
+  "start": 34.75879166666666,
+  "end": 36.93449999999999
+ },
+ {
+  "text": "Then Russia, 1812.",
+  "chapter": "russia",
+  "start": 37.29449999999999,
+  "end": 38.98779166666666
+ },
+ {
+  "text": "The winter devours your army.",
+  "chapter": "russia",
+  "start": 39.083791666666656,
+  "end": 40.99649999999999
+ },
+ {
+  "text": "Exile.",
+  "chapter": "elba",
+  "start": 41.15649999999999,
+  "end": 42.03379166666665
+ },
+ {
+  "text": "Elba.",
+  "chapter": "elba",
+  "start": 42.233791666666654,
+  "end": 42.92470833333332
+ },
+ {
+  "text": "But you escape. 1815.",
+  "chapter": "return",
+  "start": 43.28470833333332,
+  "end": 45.27604166666666
+ },
+ {
+  "text": "They send soldiers to stop you.",
+  "chapter": "return",
+  "start": 45.372041666666654,
+  "end": 47.06199999999998
+ },
+ {
+  "text": "Not one shot is fired.",
+  "chapter": "return",
+  "start": 47.15799999999999,
+  "end": 48.59358333333332
+ },
+ {
+  "text": "France is yours again.",
+  "chapter": "return",
+  "start": 48.71358333333332,
+  "end": 49.97258333333332
+ },
+ {
+  "text": "Return.",
+  "chapter": "return",
+  "start": 50.17258333333332,
+  "end": 51.041791666666654
+ },
+ {
+  "text": "Waterloo. Saint Helena, a speck in the ocean.",
+  "chapter": "helena",
+  "start": 51.401791666666654,
+  "end": 54.01758333333332
+ },
+ {
+  "text": "But your Code becomes law for millions, and still shapes the world today.",
+  "chapter": "legacy",
+  "start": 54.13758333333332,
+  "end": 57.85949999999998
+ },
+ {
+  "text": "Never forget: the outsider they laughed at...",
+  "chapter": "legacy",
+  "start": 58.099499999999985,
+  "end": 60.48404166666665
+ }
+]
