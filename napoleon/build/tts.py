@@ -9,42 +9,42 @@ PAUSE_SCALE = 0.8
 
 # (display text, spoken text, pause after in seconds, chapter id)
 LINES = [
- ("becomes the man who conquers Europe.", "becomes the man who conquers Europe.", 0.45, "hook"),
+ ("How Napoleon became the man who conquered Europe.", "How Napoleon became the man who conquered Europe.", 0.45, "hook", 1.05),
  ("Corsica, 1769.", "Corsica. Seventeen sixty-nine.", 0.20, "corsica"),
  ("A poor, rocky island France has just taken.", "A poor, rocky island France has just taken.", 0.15, "corsica"),
- ("You are born an outsider.", "You are born an outsider.", 0.40, "corsica"),
- ("At military school in France, they mock your accent.", "At military school in France, they mock your accent.", 0.12, "school"),
- ("They mock your poverty.", "They mock your poverty.", 0.15, "school"),
- ("You say nothing. You study.", "You say nothing. You study.", 0.40, "school"),
+ ("He is born an outsider.", "He is born an outsider.", 0.40, "corsica"),
+ ("At military school in France, they mock his accent.", "At military school in France, they mock his accent.", 0.12, "school"),
+ ("They mock his poverty.", "They mock his poverty.", 0.15, "school"),
+ ("He says nothing. He studies.", "He says nothing. He studies.", 0.40, "school"),
  ("Toulon, 1793.", "Toulon. Seventeen ninety-three.", 0.15, "toulon"),
- ("Nobody knows your name.", "Nobody knows your name.", 0.12, "toulon"),
- ("You place the guns. The city falls.", "You place the guns. The city falls.", 0.15, "toulon"),
+ ("Nobody knows his name.", "Nobody knows his name.", 0.12, "toulon"),
+ ("He places the guns. The city falls.", "He places the guns. The city falls.", 0.15, "toulon"),
  ("Now they know.", "Now they know.", 0.40, "toulon"),
  ("Italy, 1796.", "Italy. Seventeen ninety-six.", 0.15, "italy"),
- ("Your army is starving, outnumbered.", "Your army is starving, outnumbered.", 0.12, "italy"),
- ("You beat bigger armies anyway. Again. And again.", "You beat bigger armies anyway. Again. And again!", 0.40, "italy"),
- ("1804. The Pope watches as you crown yourself.", "Eighteen oh four. The Pope watches, as you crown yourself.", 0.15, "emperor"),
+ ("His army is starving, outnumbered.", "His army is starving, outnumbered.", 0.12, "italy"),
+ ("He beats bigger armies anyway. Again. And again.", "He beats bigger armies anyway. Again. And again!", 0.40, "italy"),
+ ("1804. The Pope watches as he crowns himself.", "Eighteen oh four. The Pope watches, as he crowns himself.", 0.15, "emperor"),
  ("Emperor.", "Emperor.", 0.40, "emperor", 0.85),
  ("Austerlitz, 1805.", "Austerlitz. Eighteen oh five.", 0.12, "austerlitz"),
  ("Two empires, crushed in a single day.", "Two empires, crushed in a single day.", 0.45, "austerlitz"),
  ("Then Russia, 1812.", "Then Russia. Eighteen twelve.", 0.12, "russia"),
- ("The winter devours your army.", "The winter devours your army.", 0.20, "russia"),
+ ("The winter devours his army.", "The winter devours his army.", 0.20, "russia"),
  ("Exile.", "Exile.", 0.25, "elba", 0.85),
  ("Elba.", "Elba.", 0.45, "elba", 0.9),
- ("But you escape. 1815.", "But you escape. Eighteen fifteen.", 0.12, "return"),
- ("They send soldiers to stop you.", "They send soldiers to stop you.", 0.12, "return"),
+ ("But he escapes. 1815.", "But he escapes. Eighteen fifteen.", 0.12, "return"),
+ ("They send soldiers to stop him.", "They send soldiers to stop him.", 0.12, "return"),
  ("Not one shot is fired.", "Not one shot is fired.", 0.15, "return"),
- ("France is yours again.", "France is yours again.", 0.25, "return"),
+ ("France is his again.", "France is his again.", 0.25, "return"),
  ("Return.", "Return.", 0.45, "return", 0.85),
  ("Waterloo. Saint Helena, a speck in the ocean.", "Waterloo. Saint Heleena, a speck in the ocean.", 0.15, "helena"),
- ("But your Code becomes law for millions, and still shapes the world today.", "But your Code becomes law for millions, and still shapes the world today.", 0.30, "legacy"),
- ("Never forget: the outsider they laughed at...", "Never forget. The outsider they laughed at", 0.0, "legacy"),
+ ("But his Code becomes law for millions, and still shapes the world today.", "But his Code becomes law for millions, and still shapes the world today.", 0.30, "legacy"),
+ ("Never forget: this is the story of...", "Never forget. This is the story of", 0.0, "legacy"),
 ]
 
 def trim(x, sr, thr=0.01):
     idx = np.where(np.abs(x) > thr)[0]
     if len(idx) == 0: return x
-    a = max(0, idx[0] - int(0.02*sr)); b = min(len(x), idx[-1] + int(0.06*sr))
+    a = max(0, idx[0] - int(0.04*sr)); b = min(len(x), idx[-1] + int(0.06*sr))
     return x[a:b]
 
 if __name__ == "__main__":

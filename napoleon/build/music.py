@@ -34,10 +34,10 @@ CH = {'Dm':['D','F','A'], 'Bb':['Bb','D','F'], 'F':['F','A','C'], 'C':['C','E','
 tE, tR, tX = seg_start("Emperor"), seg_start("Return"), seg_start("Exile")
 chords = [(0,'Dm'),(4.86,'Bb'),(7.28,'A'),(9.71,'Dm'),(12.14,'Bb'),(14.57,'F'),(17.0,'C'),(19.4,'Dm'),
           (21.85,'Bb'),(24.28,'F'),(26.7,'C'),(29.13,'Bb'),(tE,'F'),(tE+1.15,'Dm'),(35.0,'C'),
-          (seg_start("Then Russia"),'Gm'),(tX,'Dm'),(seg_start("But you escape"),'A'),(45.4,'Bb'),(47.2,'C'),
-          (tR,'Dm'),(seg_start("Waterloo"),'Bb'),(seg_start("But your Code"),'F'),(56.6,'C'),(seg_start("Never forget"),'A')]
+          (seg_start("Then Russia"),'Gm'),(tX,'Dm'),(seg_start("But he escapes"),'A'),(45.4,'Bb'),(47.2,'C'),
+          (tR,'Dm'),(seg_start("Waterloo"),'Bb'),(seg_start("But his Code"),'F'),(56.6,'C'),(seg_start("Never forget"),'A')]
 ipts = [(0,.85),(2.4,.42),(8.8,.5),(15,.66),(21.5,.8),(28.4,.84),(tE,1),(37.0,.9),(37.4,.32),(tX,.12),
-        (seg_start("But you escape"),.28),(tR-0.05,.97),(tR,1),(tR+1.2,.75),(seg_start("Waterloo"),.4),(54,.5),(T,.85)]
+        (seg_start("But he escapes"),.28),(tR-0.05,.97),(tR,1),(tR+1.2,.75),(seg_start("Waterloo"),.4),(54,.5),(T,.85)]
 def inten(t): return np.interp(t % T, [p[0] for p in ipts], [p[1] for p in ipts])
 chord_t = [c[0] for c in chords] + [T]
 

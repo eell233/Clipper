@@ -1,1024 +1,1038 @@
 [
  {
-  "word": "becomes",
+  "word": "How",
   "line": 0,
   "chapter": "hook",
   "start": 0.0,
-  "end": 0.18
+  "end": 0.12
+ },
+ {
+  "word": "Napoleon",
+  "line": 0,
+  "chapter": "hook",
+  "start": 0.12,
+  "end": 0.56
+ },
+ {
+  "word": "became",
+  "line": 0,
+  "chapter": "hook",
+  "start": 0.56,
+  "end": 0.9
  },
  {
   "word": "the",
   "line": 0,
   "chapter": "hook",
-  "start": 0.18,
-  "end": 0.4
+  "start": 0.9,
+  "end": 1.22
  },
  {
   "word": "man",
   "line": 0,
   "chapter": "hook",
-  "start": 0.4,
-  "end": 0.62
+  "start": 1.22,
+  "end": 1.46
  },
  {
   "word": "who",
   "line": 0,
   "chapter": "hook",
-  "start": 0.62,
-  "end": 0.98
+  "start": 1.46,
+  "end": 1.94
  },
  {
-  "word": "conquers",
+  "word": "conquered",
   "line": 0,
   "chapter": "hook",
-  "start": 0.98,
-  "end": 1.46
+  "start": 1.94,
+  "end": 2.24
  },
  {
   "word": "Europe.",
   "line": 0,
   "chapter": "hook",
-  "start": 1.46,
-  "end": 1.74
+  "start": 2.24,
+  "end": 2.8
  },
  {
   "word": "Corsica,",
   "line": 1,
   "chapter": "corsica",
-  "start": 2.24,
-  "end": 2.64
+  "start": 3.3,
+  "end": 3.66
  },
  {
   "word": "1769.",
   "line": 1,
   "chapter": "corsica",
-  "start": 2.64,
-  "end": 4.268
+  "start": 3.66,
+  "end": 5.295
  },
  {
   "word": "A",
   "line": 2,
   "chapter": "corsica",
-  "start": 4.42,
-  "end": 4.48
+  "start": 5.36,
+  "end": 5.52
  },
  {
   "word": "poor,",
   "line": 2,
   "chapter": "corsica",
-  "start": 4.48,
-  "end": 4.72
+  "start": 5.52,
+  "end": 5.78
  },
  {
   "word": "rocky",
   "line": 2,
   "chapter": "corsica",
-  "start": 4.96,
-  "end": 5.22
+  "start": 6.02,
+  "end": 6.28
  },
  {
   "word": "island",
   "line": 2,
   "chapter": "corsica",
-  "start": 5.22,
-  "end": 5.58
+  "start": 6.28,
+  "end": 6.62
  },
  {
   "word": "France",
   "line": 2,
   "chapter": "corsica",
-  "start": 5.58,
-  "end": 5.94
+  "start": 6.62,
+  "end": 6.98
  },
  {
   "word": "has",
   "line": 2,
   "chapter": "corsica",
-  "start": 5.94,
-  "end": 6.22
+  "start": 6.98,
+  "end": 7.26
  },
  {
   "word": "just",
   "line": 2,
   "chapter": "corsica",
-  "start": 6.22,
-  "end": 6.44
+  "start": 7.26,
+  "end": 7.5
  },
  {
   "word": "taken.",
   "line": 2,
   "chapter": "corsica",
-  "start": 6.44,
-  "end": 6.82
+  "start": 7.5,
+  "end": 7.86
  },
  {
-  "word": "You",
+  "word": "He",
   "line": 3,
   "chapter": "corsica",
-  "start": 7.1,
-  "end": 7.16
+  "start": 8.2,
+  "end": 8.22
  },
  {
-  "word": "are",
+  "word": "is",
   "line": 3,
   "chapter": "corsica",
-  "start": 7.16,
-  "end": 7.24
+  "start": 8.22,
+  "end": 8.3
  },
  {
   "word": "born",
   "line": 3,
   "chapter": "corsica",
-  "start": 7.24,
-  "end": 7.48
+  "start": 8.3,
+  "end": 8.56
  },
  {
   "word": "an",
   "line": 3,
   "chapter": "corsica",
-  "start": 7.48,
-  "end": 7.82
+  "start": 8.56,
+  "end": 8.88
  },
  {
   "word": "outsider.",
   "line": 3,
   "chapter": "corsica",
-  "start": 7.82,
-  "end": 8.04
+  "start": 8.88,
+  "end": 9.18
  },
  {
   "word": "At",
   "line": 4,
   "chapter": "school",
-  "start": 8.76,
-  "end": 8.86
+  "start": 9.86,
+  "end": 9.94
  },
  {
   "word": "military",
   "line": 4,
   "chapter": "school",
-  "start": 8.86,
-  "end": 9.02
+  "start": 9.94,
+  "end": 10.1
  },
  {
   "word": "school",
   "line": 4,
   "chapter": "school",
-  "start": 9.02,
-  "end": 9.54
+  "start": 10.1,
+  "end": 10.62
  },
  {
   "word": "in",
   "line": 4,
   "chapter": "school",
-  "start": 9.54,
-  "end": 9.76
+  "start": 10.62,
+  "end": 10.84
  },
  {
   "word": "France,",
   "line": 4,
   "chapter": "school",
-  "start": 9.76,
-  "end": 10.06
+  "start": 10.84,
+  "end": 11.14
  },
  {
   "word": "they",
   "line": 4,
   "chapter": "school",
-  "start": 10.44,
-  "end": 10.6
+  "start": 11.56,
+  "end": 11.68
  },
  {
   "word": "mock",
   "line": 4,
   "chapter": "school",
-  "start": 10.6,
-  "end": 10.76
+  "start": 11.68,
+  "end": 11.82
  },
  {
-  "word": "your",
+  "word": "his",
   "line": 4,
   "chapter": "school",
-  "start": 10.76,
-  "end": 11.0
+  "start": 11.82,
+  "end": 12.06
  },
  {
   "word": "accent.",
   "line": 4,
   "chapter": "school",
-  "start": 11.0,
-  "end": 11.28
+  "start": 12.06,
+  "end": 12.28
  },
  {
   "word": "They",
   "line": 5,
   "chapter": "school",
-  "start": 11.68,
-  "end": 11.74
+  "start": 12.76,
+  "end": 12.82
  },
  {
   "word": "mock",
   "line": 5,
   "chapter": "school",
-  "start": 11.74,
-  "end": 11.96
+  "start": 12.82,
+  "end": 13.02
  },
  {
-  "word": "your",
+  "word": "his",
   "line": 5,
   "chapter": "school",
-  "start": 11.96,
-  "end": 12.36
+  "start": 13.02,
+  "end": 13.34
  },
  {
   "word": "poverty.",
   "line": 5,
   "chapter": "school",
-  "start": 12.36,
-  "end": 12.7
+  "start": 13.34,
+  "end": 13.66
  },
  {
-  "word": "You",
+  "word": "He",
   "line": 6,
   "chapter": "school",
-  "start": 13.1,
-  "end": 13.14
+  "start": 14.08,
+  "end": 14.16
  },
  {
-  "word": "say",
+  "word": "says",
   "line": 6,
   "chapter": "school",
-  "start": 13.14,
-  "end": 13.28
+  "start": 14.16,
+  "end": 14.28
  },
  {
   "word": "nothing.",
   "line": 6,
   "chapter": "school",
-  "start": 13.28,
-  "end": 13.7
+  "start": 14.28,
+  "end": 14.7
  },
  {
-  "word": "You",
+  "word": "He",
   "line": 6,
   "chapter": "school",
-  "start": 13.94,
-  "end": 14.14
+  "start": 15.08,
+  "end": 15.12
  },
  {
-  "word": "study.",
+  "word": "studies.",
   "line": 6,
   "chapter": "school",
-  "start": 14.14,
-  "end": 14.4
+  "start": 15.12,
+  "end": 15.36
  },
  {
   "word": "Toulon,",
   "line": 7,
   "chapter": "toulon",
-  "start": 15.0,
-  "end": 15.28
+  "start": 16.1,
+  "end": 16.34
  },
  {
   "word": "1793.",
   "line": 7,
   "chapter": "toulon",
-  "start": 15.28,
-  "end": 16.579
+  "start": 16.34,
+  "end": 17.663
  },
  {
   "word": "Nobody",
   "line": 8,
   "chapter": "toulon",
-  "start": 16.64,
-  "end": 16.9
+  "start": 17.7,
+  "end": 18.02
  },
  {
   "word": "knows",
   "line": 8,
   "chapter": "toulon",
-  "start": 16.9,
-  "end": 17.36
+  "start": 18.02,
+  "end": 18.5
  },
  {
-  "word": "your",
+  "word": "his",
   "line": 8,
   "chapter": "toulon",
-  "start": 17.36,
-  "end": 17.76
+  "start": 18.5,
+  "end": 18.76
  },
  {
   "word": "name.",
   "line": 8,
   "chapter": "toulon",
-  "start": 17.76,
-  "end": 17.96
+  "start": 18.76,
+  "end": 18.98
  },
  {
-  "word": "You",
+  "word": "He",
   "line": 9,
   "chapter": "toulon",
-  "start": 18.16,
-  "end": 18.22
+  "start": 19.22,
+  "end": 19.28
  },
  {
-  "word": "place",
+  "word": "places",
   "line": 9,
   "chapter": "toulon",
-  "start": 18.22,
-  "end": 18.4
+  "start": 19.28,
+  "end": 19.52
  },
  {
   "word": "the",
   "line": 9,
   "chapter": "toulon",
-  "start": 18.4,
-  "end": 18.66
+  "start": 19.52,
+  "end": 19.82
  },
  {
   "word": "guns.",
   "line": 9,
   "chapter": "toulon",
-  "start": 18.66,
-  "end": 18.82
+  "start": 19.82,
+  "end": 20.0
  },
  {
   "word": "The",
   "line": 9,
   "chapter": "toulon",
-  "start": 19.3,
-  "end": 19.42
+  "start": 20.5,
+  "end": 20.6
  },
  {
   "word": "city",
   "line": 9,
   "chapter": "toulon",
-  "start": 19.42,
-  "end": 19.64
+  "start": 20.6,
+  "end": 20.8
  },
  {
   "word": "falls.",
   "line": 9,
   "chapter": "toulon",
-  "start": 19.64,
-  "end": 19.96
+  "start": 20.8,
+  "end": 21.12
  },
  {
   "word": "Now",
   "line": 10,
   "chapter": "toulon",
-  "start": 20.48,
-  "end": 20.58
+  "start": 21.64,
+  "end": 21.74
  },
  {
   "word": "they",
   "line": 10,
   "chapter": "toulon",
-  "start": 20.58,
-  "end": 20.76
+  "start": 21.74,
+  "end": 21.94
  },
  {
   "word": "know.",
   "line": 10,
   "chapter": "toulon",
-  "start": 20.76,
-  "end": 20.98
+  "start": 21.94,
+  "end": 22.16
  },
  {
   "word": "Italy,",
   "line": 11,
   "chapter": "italy",
-  "start": 21.48,
-  "end": 21.6
+  "start": 22.66,
+  "end": 22.84
  },
  {
   "word": "1796.",
   "line": 11,
   "chapter": "italy",
-  "start": 21.6,
-  "end": 23.197
+  "start": 22.84,
+  "end": 24.391
  },
  {
-  "word": "Your",
+  "word": "His",
   "line": 12,
   "chapter": "italy",
-  "start": 23.34,
-  "end": 23.4
+  "start": 24.44,
+  "end": 24.6
  },
  {
   "word": "army",
   "line": 12,
   "chapter": "italy",
-  "start": 23.4,
-  "end": 23.66
+  "start": 24.6,
+  "end": 24.82
  },
  {
   "word": "is",
   "line": 12,
   "chapter": "italy",
-  "start": 23.66,
-  "end": 23.84
+  "start": 24.82,
+  "end": 25.0
  },
  {
   "word": "starving,",
   "line": 12,
   "chapter": "italy",
-  "start": 23.84,
-  "end": 24.08
+  "start": 25.0,
+  "end": 25.26
  },
  {
   "word": "outnumbered.",
   "line": 12,
   "chapter": "italy",
-  "start": 24.54,
-  "end": 24.7
+  "start": 25.74,
+  "end": 25.88
  },
  {
-  "word": "You",
+  "word": "He",
   "line": 13,
   "chapter": "italy",
-  "start": 25.26,
-  "end": 25.32
+  "start": 26.46,
+  "end": 26.5
  },
  {
-  "word": "beat",
+  "word": "beats",
   "line": 13,
   "chapter": "italy",
-  "start": 25.32,
-  "end": 25.46
+  "start": 26.5,
+  "end": 26.72
  },
  {
   "word": "bigger",
   "line": 13,
   "chapter": "italy",
-  "start": 25.46,
-  "end": 25.7
+  "start": 26.72,
+  "end": 26.94
  },
  {
   "word": "armies",
   "line": 13,
   "chapter": "italy",
-  "start": 25.7,
-  "end": 26.08
+  "start": 26.94,
+  "end": 27.32
  },
  {
   "word": "anyway.",
   "line": 13,
   "chapter": "italy",
-  "start": 26.08,
-  "end": 26.32
+  "start": 27.32,
+  "end": 27.58
  },
  {
   "word": "Again.",
   "line": 13,
   "chapter": "italy",
-  "start": 26.98,
-  "end": 27.16
+  "start": 28.06,
+  "end": 28.34
  },
  {
   "word": "And",
   "line": 13,
   "chapter": "italy",
-  "start": 27.16,
-  "end": 27.66
+  "start": 28.34,
+  "end": 28.84
  },
  {
   "word": "again.",
   "line": 13,
   "chapter": "italy",
-  "start": 27.66,
-  "end": 27.88
+  "start": 28.84,
+  "end": 29.1
  },
  {
   "word": "1804.",
   "line": 14,
   "chapter": "emperor",
-  "start": 28.429,
-  "end": 29.44
+  "start": 29.605,
+  "end": 30.7
  },
  {
   "word": "The",
   "line": 14,
   "chapter": "emperor",
-  "start": 29.44,
-  "end": 29.62
+  "start": 30.7,
+  "end": 30.9
  },
  {
   "word": "Pope",
   "line": 14,
   "chapter": "emperor",
-  "start": 29.62,
-  "end": 29.76
+  "start": 30.9,
+  "end": 31.02
  },
  {
   "word": "watches",
   "line": 14,
   "chapter": "emperor",
-  "start": 29.76,
-  "end": 30.1
+  "start": 31.02,
+  "end": 31.34
  },
  {
   "word": "as",
   "line": 14,
   "chapter": "emperor",
-  "start": 30.1,
-  "end": 30.62
+  "start": 31.34,
+  "end": 31.84
  },
  {
-  "word": "you",
+  "word": "he",
   "line": 14,
   "chapter": "emperor",
-  "start": 30.62,
-  "end": 30.74
+  "start": 31.84,
+  "end": 31.92
  },
  {
-  "word": "crown",
+  "word": "crowns",
   "line": 14,
   "chapter": "emperor",
-  "start": 30.74,
-  "end": 30.96
+  "start": 31.92,
+  "end": 32.34
  },
  {
-  "word": "yourself.",
+  "word": "himself.",
   "line": 14,
   "chapter": "emperor",
-  "start": 30.96,
-  "end": 31.54
+  "start": 32.34,
+  "end": 32.66
  },
  {
   "word": "Emperor.",
   "line": 15,
   "chapter": "emperor",
-  "start": 31.84,
-  "end": 32.3
+  "start": 32.92,
+  "end": 33.42
  },
  {
   "word": "Austerlitz,",
   "line": 16,
   "chapter": "austerlitz",
-  "start": 32.932,
-  "end": 33.364
+  "start": 34.047,
+  "end": 34.481
  },
  {
   "word": "1805.",
   "line": 16,
   "chapter": "austerlitz",
-  "start": 33.364,
-  "end": 34.663
+  "start": 34.481,
+  "end": 35.784
  },
  {
   "word": "Two",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 34.76,
-  "end": 34.84
+  "start": 35.82,
+  "end": 35.98
  },
  {
   "word": "empires,",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 34.84,
-  "end": 35.18
+  "start": 35.98,
+  "end": 36.3
  },
  {
   "word": "crushed",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 35.18,
-  "end": 35.74
+  "start": 36.78,
+  "end": 36.92
  },
  {
   "word": "in",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 35.74,
-  "end": 36.1
+  "start": 36.92,
+  "end": 37.24
  },
  {
   "word": "a",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 36.1,
-  "end": 36.2
+  "start": 37.24,
+  "end": 37.34
  },
  {
   "word": "single",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 36.2,
-  "end": 36.34
+  "start": 37.34,
+  "end": 37.5
  },
  {
   "word": "day.",
   "line": 17,
   "chapter": "austerlitz",
-  "start": 36.34,
-  "end": 36.76
+  "start": 37.5,
+  "end": 37.9
  },
  {
   "word": "Then",
   "line": 18,
   "chapter": "russia",
-  "start": 37.4,
-  "end": 37.42
+  "start": 38.44,
+  "end": 38.58
  },
  {
   "word": "Russia,",
   "line": 18,
   "chapter": "russia",
-  "start": 37.42,
-  "end": 37.66
+  "start": 38.58,
+  "end": 38.82
  },
  {
   "word": "1812.",
   "line": 18,
   "chapter": "russia",
-  "start": 37.66,
-  "end": 38.988
+  "start": 38.82,
+  "end": 40.146
  },
  {
   "word": "The",
   "line": 19,
   "chapter": "russia",
-  "start": 39.1,
-  "end": 39.12
+  "start": 40.24,
+  "end": 40.32
  },
  {
   "word": "winter",
   "line": 19,
   "chapter": "russia",
-  "start": 39.12,
-  "end": 39.36
+  "start": 40.32,
+  "end": 40.54
  },
  {
   "word": "devours",
   "line": 19,
   "chapter": "russia",
-  "start": 39.36,
-  "end": 40.12
+  "start": 40.54,
+  "end": 41.3
  },
  {
-  "word": "your",
+  "word": "his",
   "line": 19,
   "chapter": "russia",
-  "start": 40.12,
-  "end": 40.48
+  "start": 41.3,
+  "end": 41.48
  },
  {
   "word": "army.",
   "line": 19,
   "chapter": "russia",
-  "start": 40.48,
-  "end": 40.84
+  "start": 41.48,
+  "end": 41.78
  },
  {
   "word": "Exile.",
   "line": 20,
   "chapter": "elba",
-  "start": 41.18,
-  "end": 41.52
+  "start": 42.12,
+  "end": 42.48
  },
  {
   "word": "Elba.",
   "line": 21,
   "chapter": "elba",
-  "start": 42.234,
-  "end": 42.925
+  "start": 43.197,
+  "end": 43.896
  },
  {
   "word": "But",
   "line": 22,
   "chapter": "return",
-  "start": 43.18,
-  "end": 43.36
+  "start": 44.14,
+  "end": 44.32
  },
  {
-  "word": "you",
+  "word": "he",
   "line": 22,
   "chapter": "return",
-  "start": 43.36,
-  "end": 43.48
+  "start": 44.32,
+  "end": 44.42
  },
  {
-  "word": "escape.",
+  "word": "escapes.",
   "line": 22,
   "chapter": "return",
-  "start": 43.48,
-  "end": 43.7
+  "start": 44.42,
+  "end": 44.58
  },
  {
   "word": "1815.",
   "line": 22,
   "chapter": "return",
-  "start": 43.7,
-  "end": 45.276
+  "start": 44.58,
+  "end": 46.138
  },
  {
   "word": "They",
   "line": 23,
   "chapter": "return",
-  "start": 45.38,
-  "end": 45.44
+  "start": 46.2,
+  "end": 46.32
  },
  {
   "word": "send",
   "line": 23,
   "chapter": "return",
-  "start": 45.44,
-  "end": 45.64
+  "start": 46.32,
+  "end": 46.52
  },
  {
   "word": "soldiers",
   "line": 23,
   "chapter": "return",
-  "start": 45.64,
-  "end": 46.14
+  "start": 46.52,
+  "end": 46.88
  },
  {
   "word": "to",
   "line": 23,
   "chapter": "return",
-  "start": 46.14,
-  "end": 46.52
+  "start": 46.88,
+  "end": 47.42
  },
  {
   "word": "stop",
   "line": 23,
   "chapter": "return",
-  "start": 46.52,
-  "end": 46.72
+  "start": 47.42,
+  "end": 47.68
  },
  {
-  "word": "you.",
+  "word": "him.",
   "line": 23,
   "chapter": "return",
-  "start": 46.72,
-  "end": 46.96
+  "start": 47.68,
+  "end": 47.84
  },
  {
   "word": "Not",
   "line": 24,
   "chapter": "return",
-  "start": 47.24,
-  "end": 47.26
+  "start": 48.1,
+  "end": 48.18
  },
  {
   "word": "one",
   "line": 24,
   "chapter": "return",
-  "start": 47.26,
-  "end": 47.46
+  "start": 48.18,
+  "end": 48.36
  },
  {
   "word": "shot",
   "line": 24,
   "chapter": "return",
-  "start": 47.46,
-  "end": 47.78
+  "start": 48.36,
+  "end": 48.68
  },
  {
   "word": "is",
   "line": 24,
   "chapter": "return",
-  "start": 47.78,
-  "end": 48.1
+  "start": 48.68,
+  "end": 49.0
  },
  {
   "word": "fired.",
   "line": 24,
   "chapter": "return",
-  "start": 48.1,
-  "end": 48.32
+  "start": 49.0,
+  "end": 49.22
  },
  {
   "word": "France",
   "line": 25,
   "chapter": "return",
-  "start": 48.86,
-  "end": 48.86
+  "start": 49.66,
+  "end": 49.78
  },
  {
   "word": "is",
   "line": 25,
   "chapter": "return",
-  "start": 48.86,
-  "end": 49.22
+  "start": 49.78,
+  "end": 50.16
  },
  {
-  "word": "yours",
+  "word": "his",
   "line": 25,
   "chapter": "return",
-  "start": 49.22,
-  "end": 49.46
+  "start": 50.16,
+  "end": 50.36
  },
  {
   "word": "again.",
   "line": 25,
   "chapter": "return",
-  "start": 49.46,
-  "end": 49.8
+  "start": 50.36,
+  "end": 50.68
  },
  {
   "word": "Return.",
   "line": 26,
   "chapter": "return",
-  "start": 50.173,
-  "end": 51.042
+  "start": 51.1,
+  "end": 51.26
  },
  {
   "word": "Waterloo.",
   "line": 27,
   "chapter": "helena",
-  "start": 51.36,
-  "end": 51.6
+  "start": 52.24,
+  "end": 52.54
  },
  {
   "word": "Saint",
   "line": 27,
   "chapter": "helena",
-  "start": 51.6,
-  "end": 52.25
+  "start": 52.54,
+  "end": 53.16
  },
  {
   "word": "Helena,",
   "line": 27,
   "chapter": "helena",
-  "start": 52.25,
-  "end": 52.9
+  "start": 53.16,
+  "end": 53.78
  },
  {
   "word": "a",
   "line": 27,
   "chapter": "helena",
-  "start": 52.9,
-  "end": 52.9
+  "start": 53.78,
+  "end": 53.82
  },
  {
   "word": "speck",
   "line": 27,
   "chapter": "helena",
-  "start": 52.9,
-  "end": 53.26
+  "start": 53.82,
+  "end": 54.18
  },
  {
   "word": "in",
   "line": 27,
   "chapter": "helena",
-  "start": 53.26,
-  "end": 53.42
+  "start": 54.18,
+  "end": 54.34
  },
  {
   "word": "the",
   "line": 27,
   "chapter": "helena",
-  "start": 53.42,
-  "end": 53.54
+  "start": 54.34,
+  "end": 54.46
  },
  {
   "word": "ocean.",
   "line": 27,
   "chapter": "helena",
-  "start": 53.54,
-  "end": 53.7
+  "start": 54.46,
+  "end": 54.64
  },
  {
   "word": "But",
   "line": 28,
   "chapter": "legacy",
-  "start": 54.16,
-  "end": 54.2
+  "start": 55.08,
+  "end": 55.12
  },
  {
-  "word": "your",
+  "word": "his",
   "line": 28,
   "chapter": "legacy",
-  "start": 54.2,
-  "end": 54.3
+  "start": 55.12,
+  "end": 55.22
  },
  {
   "word": "Code",
   "line": 28,
   "chapter": "legacy",
-  "start": 54.3,
-  "end": 54.56
+  "start": 55.22,
+  "end": 55.46
  },
  {
   "word": "becomes",
   "line": 28,
   "chapter": "legacy",
-  "start": 54.56,
-  "end": 55.02
+  "start": 55.46,
+  "end": 55.96
  },
  {
   "word": "law",
   "line": 28,
   "chapter": "legacy",
-  "start": 55.02,
-  "end": 55.26
+  "start": 55.96,
+  "end": 56.2
  },
  {
   "word": "for",
   "line": 28,
   "chapter": "legacy",
-  "start": 55.26,
-  "end": 55.52
+  "start": 56.2,
+  "end": 56.44
  },
  {
   "word": "millions,",
   "line": 28,
   "chapter": "legacy",
-  "start": 55.52,
-  "end": 55.74
+  "start": 56.44,
+  "end": 56.64
  },
  {
   "word": "and",
   "line": 28,
   "chapter": "legacy",
-  "start": 55.74,
-  "end": 56.34
+  "start": 56.64,
+  "end": 57.26
  },
  {
   "word": "still",
   "line": 28,
   "chapter": "legacy",
-  "start": 56.34,
-  "end": 56.56
+  "start": 57.26,
+  "end": 57.48
  },
  {
   "word": "shapes",
   "line": 28,
   "chapter": "legacy",
-  "start": 56.56,
-  "end": 56.86
+  "start": 57.48,
+  "end": 57.76
  },
  {
   "word": "the",
   "line": 28,
   "chapter": "legacy",
-  "start": 56.86,
-  "end": 57.16
+  "start": 57.76,
+  "end": 58.08
  },
  {
   "word": "world",
   "line": 28,
   "chapter": "legacy",
-  "start": 57.16,
-  "end": 57.32
+  "start": 58.08,
+  "end": 58.26
  },
  {
   "word": "today.",
   "line": 28,
   "chapter": "legacy",
-  "start": 57.32,
-  "end": 57.7
+  "start": 58.26,
+  "end": 58.56
  },
  {
   "word": "Never",
   "line": 29,
   "chapter": "legacy",
-  "start": 58.12,
-  "end": 58.24
+  "start": 58.56,
+  "end": 59.14
  },
  {
   "word": "forget:",
   "line": 29,
   "chapter": "legacy",
-  "start": 58.24,
-  "end": 58.58
+  "start": 59.14,
+  "end": 59.52
+ },
+ {
+  "word": "this",
+  "line": 29,
+  "chapter": "legacy",
+  "start": 59.88,
+  "end": 60.1
+ },
+ {
+  "word": "is",
+  "line": 29,
+  "chapter": "legacy",
+  "start": 60.1,
+  "end": 60.24
  },
  {
   "word": "the",
   "line": 29,
   "chapter": "legacy",
-  "start": 59.08,
-  "end": 59.12
+  "start": 60.24,
+  "end": 60.4
  },
  {
-  "word": "outsider",
+  "word": "story",
   "line": 29,
   "chapter": "legacy",
-  "start": 59.12,
-  "end": 59.44
+  "start": 60.4,
+  "end": 60.78
  },
  {
-  "word": "they",
+  "word": "of...",
   "line": 29,
   "chapter": "legacy",
-  "start": 59.44,
-  "end": 59.82
- },
- {
-  "word": "laughed",
-  "line": 29,
-  "chapter": "legacy",
-  "start": 59.82,
-  "end": 60.08
- },
- {
-  "word": "at...",
-  "line": 29,
-  "chapter": "legacy",
-  "start": 60.08,
-  "end": 60.32
+  "start": 60.78,
+  "end": 61.12
  }
 ]

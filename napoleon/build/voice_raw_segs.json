@@ -1,182 +1,182 @@
 [
  {
-  "text": "becomes the man who conquers Europe.",
+  "text": "How Napoleon became the man who conquered Europe.",
   "chapter": "hook",
   "start": 0.0,
-  "end": 1.9715
+  "end": 2.979791666666667
  },
  {
   "text": "Corsica, 1769.",
   "chapter": "corsica",
-  "start": 2.3315,
-  "end": 4.2675
+  "start": 3.3397916666666667,
+  "end": 5.294625
  },
  {
   "text": "A poor, rocky island France has just taken.",
   "chapter": "corsica",
-  "start": 4.4275,
-  "end": 6.97775
+  "start": 5.454625,
+  "end": 8.019916666666667
  },
  {
-  "text": "You are born an outsider.",
+  "text": "He is born an outsider.",
   "chapter": "corsica",
-  "start": 7.0977500000000004,
-  "end": 8.474333333333334
+  "start": 8.139916666666666,
+  "end": 9.540125
  },
  {
-  "text": "At military school in France, they mock your accent.",
+  "text": "At military school in France, they mock his accent.",
   "chapter": "school",
-  "start": 8.794333333333334,
-  "end": 11.582250000000002
+  "start": 9.860125,
+  "end": 12.640583333333334
  },
  {
-  "text": "They mock your poverty.",
+  "text": "They mock his poverty.",
   "chapter": "school",
-  "start": 11.678250000000002,
-  "end": 12.962833333333336
+  "start": 12.736583333333334,
+  "end": 13.952583333333333
  },
  {
-  "text": "You say nothing. You study.",
+  "text": "He says nothing. He studies.",
   "chapter": "school",
-  "start": 13.082833333333335,
-  "end": 14.635041666666668
+  "start": 14.072583333333334,
+  "end": 15.705333333333334
  },
  {
   "text": "Toulon, 1793.",
   "chapter": "toulon",
-  "start": 14.955041666666668,
-  "end": 16.57916666666667
+  "start": 16.025333333333336,
+  "end": 17.662625000000002
  },
  {
-  "text": "Nobody knows your name.",
+  "text": "Nobody knows his name.",
   "chapter": "toulon",
-  "start": 16.699166666666667,
-  "end": 18.07775
+  "start": 17.782625000000003,
+  "end": 19.122833333333336
  },
  {
-  "text": "You place the guns. The city falls.",
+  "text": "He places the guns. The city falls.",
   "chapter": "toulon",
-  "start": 18.17375,
-  "end": 20.315708333333333
+  "start": 19.218833333333336,
+  "end": 21.476875000000003
  },
  {
   "text": "Now they know.",
   "chapter": "toulon",
-  "start": 20.43570833333333,
-  "end": 21.17545833333333
+  "start": 21.596875000000004,
+  "end": 22.349125000000004
  },
  {
   "text": "Italy, 1796.",
   "chapter": "italy",
-  "start": 21.495458333333332,
-  "end": 23.197249999999997
+  "start": 22.669125000000005,
+  "end": 24.390916666666673
  },
  {
-  "text": "Your army is starving, outnumbered.",
+  "text": "His army is starving, outnumbered.",
   "chapter": "italy",
-  "start": 23.317249999999998,
-  "end": 25.166874999999997
+  "start": 24.51091666666667,
+  "end": 26.335666666666672
  },
  {
-  "text": "You beat bigger armies anyway. Again. And again.",
+  "text": "He beats bigger armies anyway. Again. And again.",
   "chapter": "italy",
-  "start": 25.262874999999998,
-  "end": 28.109499999999997
+  "start": 26.431666666666672,
+  "end": 29.285333333333337
  },
  {
-  "text": "1804. The Pope watches as you crown yourself.",
+  "text": "1804. The Pope watches as he crowns himself.",
   "chapter": "emperor",
-  "start": 28.429499999999997,
-  "end": 31.681541666666664
+  "start": 29.605333333333338,
+  "end": 32.78833333333334
  },
  {
   "text": "Emperor.",
   "chapter": "emperor",
-  "start": 31.801541666666665,
-  "end": 32.61158333333333
+  "start": 32.90833333333334,
+  "end": 33.72679166666667
  },
  {
   "text": "Austerlitz, 1805.",
   "chapter": "austerlitz",
-  "start": 32.93158333333333,
-  "end": 34.662791666666664
+  "start": 34.04679166666667,
+  "end": 35.78445833333334
  },
  {
   "text": "Two empires, crushed in a single day.",
   "chapter": "austerlitz",
-  "start": 34.75879166666666,
-  "end": 36.93449999999999
+  "start": 35.88045833333334,
+  "end": 38.07616666666667
  },
  {
   "text": "Then Russia, 1812.",
   "chapter": "russia",
-  "start": 37.29449999999999,
-  "end": 38.98779166666666
+  "start": 38.43616666666667,
+  "end": 40.14608333333334
  },
  {
-  "text": "The winter devours your army.",
+  "text": "The winter devours his army.",
   "chapter": "russia",
-  "start": 39.083791666666656,
-  "end": 40.99649999999999
+  "start": 40.24208333333334,
+  "end": 41.947250000000004
  },
  {
   "text": "Exile.",
   "chapter": "elba",
-  "start": 41.15649999999999,
-  "end": 42.03379166666665
+  "start": 42.10725000000001,
+  "end": 42.99658333333334
  },
  {
   "text": "Elba.",
   "chapter": "elba",
-  "start": 42.233791666666654,
-  "end": 42.92470833333332
+  "start": 43.19658333333334,
+  "end": 43.89583333333334
  },
  {
-  "text": "But you escape. 1815.",
+  "text": "But he escapes. 1815.",
   "chapter": "return",
-  "start": 43.28470833333332,
-  "end": 45.27604166666666
+  "start": 44.25583333333334,
+  "end": 46.13816666666668
  },
  {
-  "text": "They send soldiers to stop you.",
+  "text": "They send soldiers to stop him.",
   "chapter": "return",
-  "start": 45.372041666666654,
-  "end": 47.06199999999998
+  "start": 46.234166666666674,
+  "end": 47.95020833333334
  },
  {
   "text": "Not one shot is fired.",
   "chapter": "return",
-  "start": 47.15799999999999,
-  "end": 48.59358333333332
+  "start": 48.04620833333334,
+  "end": 49.501791666666676
  },
  {
-  "text": "France is yours again.",
+  "text": "France is his again.",
   "chapter": "return",
-  "start": 48.71358333333332,
-  "end": 49.97258333333332
+  "start": 49.621791666666674,
+  "end": 50.85479166666667
  },
  {
   "text": "Return.",
   "chapter": "return",
-  "start": 50.17258333333332,
-  "end": 51.041791666666654
+  "start": 51.054791666666674,
+  "end": 51.94400000000001
  },
  {
   "text": "Waterloo. Saint Helena, a speck in the ocean.",
   "chapter": "helena",
-  "start": 51.401791666666654,
-  "end": 54.01758333333332
+  "start": 52.30400000000001,
+  "end": 54.93862500000001
  },
  {
-  "text": "But your Code becomes law for millions, and still shapes the world today.",
+  "text": "But his Code becomes law for millions, and still shapes the world today.",
   "chapter": "legacy",
-  "start": 54.13758333333332,
-  "end": 57.85949999999998
+  "start": 55.058625000000006,
+  "end": 58.780666666666676
  },
  {
-  "text": "Never forget: the outsider they laughed at...",
+  "text": "Never forget: this is the story of...",
   "chapter": "legacy",
-  "start": 58.099499999999985,
-  "end": 60.48404166666665
+  "start": 59.02066666666667,
+  "end": 61.156333333333336
  }
 ]

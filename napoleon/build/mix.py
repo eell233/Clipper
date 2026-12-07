@@ -25,7 +25,9 @@ env = np.fft.irfft(np.fft.rfft(env)*np.fft.rfft(ker/ker.sum()), N); env = np.cli
 duck = 1 - 0.55*env**0.7
 tt = np.arange(N)/SR
 swell = 1 + 0.6*np.exp(-((tt - seg_start("Return") - 0.4)/0.9)**2) + 0.35*np.exp(-((tt - seg_start("Emperor") - 0.3)/0.7)**2)
-mus = music*(0.42*duck*swell)[:, None]
+MUSIC_GAIN = 0.0 if "--no-music" in sys.argv else 1.0
+OUT = "build/mix_nomusic.wav" if "--no-music" in sys.argv else "build/mix.wav"
+mus = music*(0.42*duck*swell)[:, None]*MUSIC_GAIN
 mix = mus + voice[:, None]*np.array([1, 1])*0.95
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 meter = pyln.Meter(SR)
@@ -37,5 +39,5 @@ def limit(x, lim=0.89):
 lufs0 = meter.integrated_loudness(mix)
 for _ in range(3):
     mix *= 10**((-14 - meter.integrated_loudness(mix))/20); pk = np.max(np.abs(mix)); mix = limit(mix)
-sf.write("build/mix.wav", mix.astype(np.float32), SR, subtype="FLOAT")
+sf.write(OUT, mix.astype(np.float32), SR, subtype="FLOAT")
 print("in %.1f LUFS -> %.1f LUFS, peak pre-limit %.2f, final peak %.3f, seam delta %.4f" % (lufs0, meter.integrated_loudness(mix), pk, np.max(np.abs(mix)), np.max(np.abs(mix[0]-mix[-1]))))

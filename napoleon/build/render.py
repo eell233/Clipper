@@ -15,29 +15,29 @@ SHOTS = [
  (0.0, "hero", None, None, None, None),                                   # loop shot (handled specially)
  (S("Corsica"), "corsica", 1.0, 1.12, (.5, .52), (.5, .5)),
  (S("A poor"), "corsica", 1.4, 1.55, (.52, .4), (.5, .42)),
- (S("You are born"), "outsider", 1.05, 1.22, (.4, .62), (.38, .66)),
+ (S("He is born"), "outsider", 1.05, 1.22, (.4, .62), (.38, .66)),
  (S("At military"), "school", 1.0, 1.18, (.5, .55), (.5, .6)),
- (S("You say nothing"), "study", 1.1, 1.3, (.5, .62), (.5, .58)),
+ (S("He says nothing"), "study", 1.1, 1.3, (.5, .62), (.5, .58)),
  (S("Toulon"), "harbor", 1.25, 1.08, (.5, .58), (.5, .6)),
- (S("You place the guns"), "cannon", 1.05, 1.25, (.45, .6), (.55, .55)),
+ (S("He places the guns"), "cannon", 1.05, 1.25, (.45, .6), (.55, .55)),
  (S("Italy"), "alps", 1.0, 1.15, (.4, .6), (.6, .65)),
- (S("You beat bigger"), "battle", 1.1, 1.3, (.55, .62), (.45, .66)),
+ (S("He beats bigger"), "battle", 1.1, 1.3, (.55, .62), (.45, .66)),
  (S("1804"), "cathedral", 1.0, 1.15, (.5, .5), (.5, .55)),
  (S("Emperor"), "laurel_n", 1.35, 1.12, (.5, .5), (.5, .5)),
  (S("Austerlitz"), "austerlitz", 1.0, 1.2, (.5, .56), (.5, .6)),
  (S("Then Russia"), "russia", 1.0, 1.18, (.55, .6), (.45, .62)),
  (S("Exile"), "elba", 1.0, 1.3, (.5, .52), (.5, .5)),
- (S("But you escape"), "confront", 1.0, 1.25, (.5, .6), (.62, .7)),
- (S("France is yours"), "triumph", 1.0, 1.1, (.5, .6), (.5, .55)),
+ (S("But he escapes"), "confront", 1.0, 1.25, (.5, .6), (.62, .7)),
+ (S("France is his"), "triumph", 1.0, 1.1, (.5, .6), (.5, .55)),
  (S("Waterloo"), "helena", 1.25, 1.0, (.48, .58), (.5, .55)),
- (S("But your Code"), "code", 1.0, 1.25, (.5, .7), (.5, .72)),
+ (S("But his Code"), "code", 1.0, 1.25, (.5, .7), (.5, .72)),
  (tNF, "hero", None, None, None, None),
 ]
 CHAPTERS = [(S("Corsica"), "CORSICA · 1769"), (S("At military"), "BRIENNE MILITARY SCHOOL · 1779"), (S("Toulon"), "TOULON · 1793"),
             (S("Italy"), "ITALY · 1796"), (S("1804"), "NOTRE-DAME, PARIS · 1804"), (S("Austerlitz"), "AUSTERLITZ · 1805"),
-            (S("Then Russia"), "RUSSIA · 1812"), (S("Exile"), "ELBA · 1814"), (S("But you escape"), "THE HUNDRED DAYS · 1815"),
-            (S("Waterloo"), "WATERLOO · ST. HELENA · 1815"), (S("But your Code"), "THE NAPOLEONIC CODE"), (tNF, None)]
-HITS = [(S("Toulon"), .5), (S("You place the guns") + 1.05, .7), (S("Italy"), .5), (S("Emperor"), 1.0),
+            (S("Then Russia"), "RUSSIA · 1812"), (S("Exile"), "ELBA · 1814"), (S("But he escapes"), "THE HUNDRED DAYS · 1815"),
+            (S("Waterloo"), "WATERLOO · ST. HELENA · 1815"), (S("But his Code"), "THE NAPOLEONIC CODE"), (tNF, None)]
+HITS = [(S("Toulon"), .5), (S("He places the guns") + 1.05, .7), (S("Italy"), .5), (S("Emperor"), 1.0),
         (S("Austerlitz"), .6), (S("Then Russia"), .4), (S("Exile"), .6), (S("Return"), 1.2), (S("Waterloo"), .35)]
 COLD = (S("Then Russia"), S("Exile"))
 
@@ -46,7 +46,7 @@ def hero_kb(t):   # one continuous slow push-in that wraps across the loop point
     return 1.0 + 0.032*u, (.5, .5 - 0.004*u)
 
 # ---------------- captions ----------------
-KEY = {"EMPEROR", "EXILE", "ELBA", "RETURN", "OUTSIDER", "EUROPE", "CODE", "WATERLOO", "AUSTERLITZ", "TOULON", "CORSICA"}
+KEY = {"NAPOLEON", "EMPEROR", "EXILE", "ELBA", "RETURN", "OUTSIDER", "EUROPE", "CODE", "WATERLOO", "AUSTERLITZ", "TOULON", "CORSICA"}
 SOLO = {"EMPEROR", "EXILE", "ELBA", "RETURN"}
 words = json.load(open("build/words.json"))
 for w in words: w["start"] += VOICE_OFFSET; w["end"] += VOICE_OFFSET
@@ -187,7 +187,7 @@ if __name__ == "__main__":
             Image.frombytes("RGB", (FW, FH), render(fi)).save(f"/tmp/claude-0/s/535414821480/scratchpad/f{fi:04d}.png")
         sys.exit()
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{FW}x{FH}", "-r", str(FPS), "-i", "-",
-                           "-i", "build/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+                           "-i", "build/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
                            "-profile:v", "high", "-level", "4.1", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-t", f"{T:.4f}", "-movflags", "+faststart", "napoleon_short.mp4"],
                           stdin=subprocess.PIPE)
     with Pool(4, initializer=init) as p:

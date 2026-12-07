@@ -2,7 +2,7 @@
 import subprocess, json, re, difflib, numpy as np, sys, io
 from faster_whisper import WhisperModel
 from PIL import Image
-V = "napoleon_short.mp4"
+V = sys.argv[1] if len(sys.argv) > 1 else "napoleon_short.mp4"
 pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", V]))
 for s in pr["streams"]:
     print(s["codec_type"], s["codec_name"], s.get("width", ""), s.get("height", ""), s.get("r_frame_rate", ""), s.get("sample_rate", ""), "dur", s.get("duration"), "frames", s.get("nb_frames"))
@@ -21,7 +21,7 @@ print("transcript/script word match ratio: %.3f" % sm.ratio())
 for op, a1, a2, b1, b2 in sm.get_opcodes():
     if op != "equal": print("  diff:", op, script[a1:a2], "->", hw[b1:b2])
 # caption sync: compare burned caption word onsets vs whisper onsets on the final mix
-sys.argv = ["x"]; sys.path.insert(0, "build")
+sys.path.insert(0, "build")
 from render import words, chunks, chunk_times
 cw = [(re.sub(r"[^a-z]", "", w["word"].lower()), w["start"]) for w in words]
 hv = [(re.sub(r"[^a-z]", "", h[0].lower()), h[1]) for h in heard]
