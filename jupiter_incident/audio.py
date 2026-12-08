@@ -369,6 +369,16 @@ def build():
     ref = np.percentile(np.abs(x), 99.98)
     x = x / ref * 0.8
     x = np.tanh(x / 0.9) * 0.9
+
+    # narrator on top; effects and static duck ~8 dB while the narrator speaks
+    from narration import build_narration
+    voice, active = build_narration()
+    voice = filt(voice, 85, 9500)
+    voice = voice / (np.max(np.abs(voice)) + 1e-9) * 0.62
+    duck = 1.0 - 0.6 * active
+    x = x * duck[:, None] + voice[:, None]
+    x = np.tanh(x / 0.95) * 0.95
+    x *= 0.85 / np.max(np.abs(x))  # headroom for AAC overshoot
     return x
 
 

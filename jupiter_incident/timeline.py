@@ -64,3 +64,26 @@ ALARM_START, ALARM_END, ALARM_PERIOD = 21.5, 47.95, 1.0
 QUESO_STEP = 0.36
 QUESO_RUN = (40.0, 44.55)
 POOF_TIMES = [27.45, 38.55]
+
+# Narrator: (start, latest end, spoken text).  Spelled for the TTS engine, so names read right:
+# "Keis" -> "Keys", "CaseOh" -> "Case-oh", "Queso" -> "Kay-so".  Lines are sped up if they would
+# run past their latest end, and never overlap the radio chatter (20.3-22.6s, 33.05-33.95s).
+NARRATOR_VOICE = "am_michael"
+NARRATOR_SPEED = 0.95
+NARRATION = [
+    (0.30, 4.80, "In twenty eleven, five streamers launched for Jupiter."),
+    (5.40, 8.40, "Officially, they were only there to observe it."),
+    (8.90, 11.90, "But the real mission... was Europa."),
+    (12.30, 15.80, "Then I Show Speed saw something on camera five."),
+    (16.60, 19.90, "He went to check it out. He never came back."),
+    (23.10, 27.20, "They weren't aliens. They were keys. The Keys."),
+    (27.90, 29.95, "Kreek Craft was the first to go."),
+    (30.15, 32.95, "Joe armed up. The keys multiplied."),
+    (35.10, 36.90, "Then Mateo went quiet."),
+    (38.60, 39.70, "Then Joe."),
+    (40.60, 44.40, "Only Kay-so made it to the escape pod. Barely."),
+    (48.70, 51.40, "Years later, the black box washed ashore."),
+    (51.70, 53.90, "The sole survivor? Case-oh."),
+    (54.70, 56.90, "But Kay-so never forgot his crew."),
+    (57.30, 59.20, "So he went back."),
+]
