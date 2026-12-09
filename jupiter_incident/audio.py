@@ -1,13 +1,15 @@
 """Synthesises every sound effect for the short with numpy and writes a 60.0 s stereo WAV.
 
-    python audio.py OUT.wav
+    python audio.py OUT.wav VOICE_DIR   (VOICE_DIR from voices.py)
 """
 import math
+import os
 import sys
 import wave
 
 import numpy as np
 
+from timeline import (TOTAL, FLASH, SHIFT, FLASH_CAPTIONS, FLASH_GLITCHES)
 from timeline import (SR, DUR, CAPTIONS, TYPE_CPS, GLITCHES, ALARM_START, ALARM_END, ALARM_PERIOD,
                       QUESO_STEP, QUESO_RUN, POOF_TIMES)
 
@@ -45,17 +47,18 @@ def env(n, a=0.005, r=0.05, sustain=True):
     return e
 
 
-def add(t0, sig, gain=1.0, pan=0.0):
+def add(t0, sig, gain=1.0, pan=0.0, buf=None):
+    buf = OUT if buf is None else buf
     i0 = int(round(t0 * SR))
     if i0 < 0:
         sig = sig[-i0:]
         i0 = 0
-    n = min(len(sig), N - i0)
+    n = min(len(sig), len(buf) - i0)
     if n <= 0:
         return
     l, r = math.cos((pan + 1) * math.pi / 4), math.sin((pan + 1) * math.pi / 4)
-    OUT[i0:i0 + n, 0] += sig[:n] * gain * l * 1.414
-    OUT[i0:i0 + n, 1] += sig[:n] * gain * r * 1.414
+    buf[i0:i0 + n, 0] += sig[:n] * gain * l * 1.414
+    buf[i0:i0 + n, 1] += sig[:n] * gain * r * 1.414
 
 
 def sweep_tone(f0, f1, d, shape="sine", log=True):
@@ -292,7 +295,7 @@ def build():
         add(17.35 + k * 0.2, thud(0.3), 0.12, -0.5 + k * 0.08)
     # 20-30 armory
     add(20.2, radio_click(), 0.35, -0.4)
-    add(20.3, radio_voice(2.3), 0.28, -0.4)
+    # (Mateo's radio line is now voiced, see voices.py)
     add(22.65, radio_click(), 0.3, -0.4)
     al = alarm(ALARM_END - ALARM_START)
     al[-int(0.1 * SR):] *= np.linspace(1, 0, int(0.1 * SR))
@@ -307,7 +310,7 @@ def build():
         if v:
             add(32.0 + k / 15, tick() * 4, 0.25)  # light relay clicks
     add(33.0, radio_click(), 0.35)
-    add(33.05, radio_voice(0.9), 0.3)
+    # (Joe's radio line is now voiced, see voices.py)
     sb = static_burst(1.0)
     add(34.0, sb, 0.33)  # static ... then sharp cut at 35.0
     add(35.0, jingle(1.0, 6, seed=5), 0.18, -0.5)  # the dangling radio swaying
@@ -364,17 +367,120 @@ def build():
             if ch != " ":
                 add(tt, tick(), 0.25, 0.3)
 
-    x = OUT.copy()
+    return OUT.copy()
+
+
+# ---------------------------------------------------------------- v2: school flashback sounds
+def school_bell(d=1.1):
+    t = T(d)
+    s = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((1180, 1.0), (2410, 0.6), (3720, 0.3)))
+    return s * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 18 * t))) * env(len(t), 0.005, 0.25)
+
+
+def sad_trombone():
+    out = []
+    for f, d in ((233, 0.38), (220, 0.38), (208, 0.38), (196, 1.0)):
+        t = T(d)
+        vib = 1 + (0.012 * np.sin(2 * np.pi * 5.5 * t) if d > 0.5 else 0)
+        ph = np.cumsum(2 * np.pi * f * vib / SR)
+        tone = sum(np.sin(ph * k) / k ** 1.1 for k in range(1, 9))
+        out.append(filt(tone, 120, 1800) * env(len(t), 0.03, 0.12))
+    return norm(np.concatenate(out))
+
+
+def chirp():
+    d = 0.09
+    return sweep_tone(rng.uniform(2800, 3400), rng.uniform(4200, 5200), d) * np.sin(np.pi * T(d) / d)
+
+
+def shutter():
+    c = np.zeros(int(0.25 * SR))
+    c[:30] = 1.0
+    c[int(0.06 * SR):int(0.06 * SR) + 30] = -0.8
+    c += filt(noise(0.25), 1500, 8000) * np.exp(-T(0.25) / 0.03) * 0.5
+    whine = sweep_tone(1800, 7000, 0.6) * np.linspace(0.3, 0, int(0.6 * SR))
+    return np.concatenate([c, np.zeros(0)]), whine
+
+
+def kid_murmur(d):
+    """Distant classroom chatter: several pitched, syllable-gated buzzes, heavily filtered."""
+    t = T(d)
+    out = np.zeros(len(t))
+    for k in range(5):
+        f0 = rng.uniform(230, 330) * (1 + 0.08 * np.sin(2 * np.pi * rng.uniform(1, 3) * t + k))
+        ph = np.cumsum(2 * np.pi * f0 / SR)
+        src = sum(np.sin(ph * h) / h for h in range(1, 8))
+        gate = np.clip(np.sin(2 * np.pi * rng.uniform(3, 6) * t + rng.uniform(0, 6)), 0, 1) ** 2
+        out += src * gate * rng.uniform(0.5, 1.0)
+    return norm(filt(out, 300, 1600))
+
+
+def flash_sfx():
+    n = int(SR * (FLASH[1] - FLASH[0]))
+    B = np.zeros((n, 2))
+    tl = np.arange(n) / SR
+    bed = filt(rng.standard_normal(n), 700, 5200)
+    B[:, 0] += norm(bed) * 0.6 * 0.05
+    B[:, 1] += norm(np.roll(bed, 977)) * 0.6 * 0.05
+    # rewind (local 0-1.2)
+    add(0.0, whoosh(1.2, 3500, 150, 0.9), 0.5, 0, B)
+    add(0.0, sweep_tone(900, 120, 1.2, "saw") * env(int(1.2 * SR), 0.01, 0.2), 0.12, 0, B)
+    for k in range(5):
+        add(0.1 + k * 0.2, glitch_snd(0.6), 0.2, float(rng.uniform(-0.5, 0.5)), B)
+    # classroom (1.2-7.0)
+    add(1.2, school_bell(), 0.25, 0, B)
+    m = kid_murmur(5.8)
+    m[-int(0.05 * SR):] *= np.linspace(1, 0, int(0.05 * SR))
+    add(1.2, m, 0.07, 0, B)
+    for k in range(5):
+        add(2.0 + k * 0.33, thud(0.3), 0.15, 0.6 - k * 0.15, B)  # Queso walking in
+    add(3.9, thud(0.4), 0.2, 0, B)  # sits
+    # lunch (7.0-12.5)
+    add(7.0, jingle(0.5, 40, seed=21) * 0.4, 0.25, 0.3, B)  # cutlery / tray clatter
+    m = kid_murmur(5.5)
+    add(7.0, m, 0.08, 0, B)
+    for k in range(3):
+        add(10.9 + k * 0.2, thud(0.25), 0.12, -0.3, B)
+    add(11.5, filt(noise(1.0), 1500, 7000) * env(int(1.0 * SR), 0.1, 0.1), 0.06, -0.3, B)  # rain
+    add(11.6, sad_trombone(), 0.3, -0.2, B)
+    # recess (12.5-17.5)
+    m = kid_murmur(5.0)
+    add(12.5, m, 0.06, 0, B)
+    for k in range(9):
+        add(12.7 + k * 0.55 + rng.uniform(0, 0.2), chirp(), 0.12, float(rng.uniform(-0.8, 0.8)), B)
+    add(12.5, filt(noise(5.0), 200, 1200) * 0.4, 0.05, 0, B)  # breeze
+    # class photos (17.5, 18.7, 19.9)
+    for st in (17.5, 18.7, 19.9):
+        c, w = shutter()
+        add(st - 0.05, c, 0.5, 0, B)
+        add(st, w, 0.06, 0, B)
+    for (st, du, inten) in FLASH_GLITCHES:
+        if st >= FLASH[0]:
+            add(st - FLASH[0], glitch_snd(inten), 0.22 + 0.15 * inten, 0, B)
+    for (st, en, text, col) in FLASH_CAPTIONS:
+        for i, ch in enumerate(text):
+            tt = st + i / TYPE_CPS
+            if tt >= en:
+                break
+            if ch != " ":
+                add(tt - FLASH[0], tick(), 0.25, 0.3, B)
+    return B
+
+
+def build_v2(voice_dir):
+    old = build()  # the original 60 s mission timeline
+    a, b = int(FLASH[0] * SR), int(FLASH[1] * SR)
+    flash = flash_sfx()
+    x = np.concatenate([old[:a], flash, old[a:]])
+    assert len(x) == int(TOTAL * SR), len(x)
     x -= x.mean(axis=0)
     ref = np.percentile(np.abs(x), 99.98)
     x = x / ref * 0.8
     x = np.tanh(x / 0.9) * 0.9
-
-    # narrator on top; effects and static duck ~8 dB while the narrator speaks
-    from narration import build_narration
-    voice, active = build_narration()
-    voice = filt(voice, 85, 9500)
-    voice = voice / (np.max(np.abs(voice)) + 1e-9) * 0.62
+    # narrator + cast on top; effects and static duck ~8 dB under speech
+    voice = np.load(os.path.join(voice_dir, "voice_track.npy")).astype(np.float64)
+    active = np.load(os.path.join(voice_dir, "voice_active.npy")).astype(np.float64)
+    voice = voice / (np.max(np.abs(voice)) + 1e-9) * 0.66
     duck = 1.0 - 0.6 * active
     x = x * duck[:, None] + voice[:, None]
     x = np.tanh(x / 0.95) * 0.95
@@ -384,7 +490,7 @@ def build():
 
 def main():
     out = sys.argv[1]
-    x = build()
+    x = build_v2(sys.argv[2])
     pk = np.max(np.abs(x))
     print(f"samples {len(x)} = {len(x) / SR:.3f}s, peak {pk:.3f} ({20 * math.log10(pk):.2f} dBFS)")
     pcm = (x * 32767).astype(np.int16)

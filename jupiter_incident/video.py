@@ -14,7 +14,24 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from timeline import (W, H, FPS, NF, CAPTIONS, TYPE_CPS, MONTAGE, GLITCHES, ALARM_START,
-                      ALARM_END, ALARM_PERIOD, QUESO_STEP, QUESO_RUN, POOF_TIMES, GREEN, AMBER)
+                      ALARM_END, ALARM_PERIOD, QUESO_STEP, QUESO_RUN, POOF_TIMES, GREEN, AMBER,
+                      TOTAL, NF_TOTAL, FLASH, SHIFT, FLASH_CAPTIONS, FLASH_GLITCHES)
+import json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TIMINGS_PATH = os.path.join(HERE, "..", "output", "voices", "timings.json")
+TIMINGS = json.load(open(TIMINGS_PATH)) if os.path.exists(TIMINGS_PATH) else []
+TAGS = {}         # per frame: character key -> name-tag box
+HEADS = {}        # per frame: character key -> head box (for speech bubbles)
+NOW = [0.0]       # per frame: time on the NEW (83 s) timeline
+
+
+SPEAKING_KEYS = [set()]
+
+
+def speaking_now():
+    return {ln["speaker"].replace("_kid", "") for ln in TIMINGS
+            if ln["speaker"] != "narrator" and ln["start"] <= NOW[0] < ln["end"]}
 
 MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf"
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -63,16 +80,16 @@ def text_c(d, xy, s, fnt, fill, stroke=0, sfill=(0, 0, 0), anchor="mm"):
 # ----------------------------------------------------------------------------- characters
 CHARS = {
     "queso": dict(tag="CASEOH (QUESO)", patch="QUESO", skin=(141, 92, 62), hair=(34, 24, 20),
-                  hair_style="short", accent=(255, 140, 30), scale=1.22, wide=1.8, cheese=True,
+                  hair_style="short", accent=(255, 140, 30), shirt=(250, 140, 40), scale=1.22, wide=1.8, cheese=True,
                   tagcol=(255, 205, 50)),
     "joe": dict(tag="JOE BARTOLOZZI", patch="JOE", skin=(240, 200, 166), hair=(112, 72, 40),
-                hair_style="messy", accent=(40, 110, 235), scale=1.0, wide=1.0),
+                hair_style="messy", accent=(40, 110, 235), shirt=(60, 120, 230), scale=1.0, wide=1.0),
     "speed": dict(tag="ISHOWSPEED", patch="SPEED", skin=(120, 76, 50), hair=(22, 16, 14),
-                  hair_style="flat", accent=(225, 30, 45), scale=0.98, wide=0.95),
+                  hair_style="flat", accent=(225, 30, 45), shirt=(215, 25, 40), scale=0.98, wide=0.95),
     "kreek": dict(tag="KREEKCRAFT", patch="KREEK", skin=(244, 208, 178), hair=(66, 44, 28),
-                  hair_style="side", accent=(40, 185, 85), scale=1.0, wide=1.0),
+                  hair_style="side", accent=(40, 185, 85), shirt=(40, 175, 80), scale=1.0, wide=1.0),
     "mateo": dict(tag="MATEO O ALGO", patch="MATEO", skin=(214, 162, 120), hair=(26, 20, 18),
-                  hair_style="curly", accent=(150, 75, 210), scale=0.92, wide=0.92, headset=True),
+                  hair_style="curly", accent=(150, 75, 210), shirt=(150, 80, 210), scale=0.92, wide=0.92, headset=True),
 }
 SUIT = (232, 236, 243)
 SUIT_SH = (196, 202, 214)
@@ -131,6 +148,11 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
     yh0 = yh1 - hh
     back = p.get("back", False)
     accent = c["accent"]
+    casual = p.get("casual", False)
+    suitc = c["shirt"] if casual else SUIT
+    legc = (62, 92, 150) if casual else SUIT_SH
+    bootc = (235, 235, 240) if casual else BOOT
+    glovec = c["skin"] if casual else accent
 
     # legs
     ph = p.get("walk", None)
@@ -140,12 +162,28 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
             sn = math.sin(ph)
             lift = max(0.0, sn if side < 0 else -sn) * 24 * s
         lx = x + side * bw * 0.24
-        R(d, lx - lw / 2, yb1 - 8, lx + lw / 2, yf - lift, SUIT_SH, w=ow)
-        R(d, lx - lw / 2, yf - lift - 24 * s, lx + lw / 2, yf - lift, BOOT, w=ow)
+        R(d, lx - lw / 2, yb1 - 8, lx + lw / 2, yf - lift, legc, w=ow)
+        R(d, lx - lw / 2, yf - lift - 24 * s, lx + lw / 2, yf - lift, bootc, w=ow)
     # body
-    R(d, x - bw / 2, yb0, x + bw / 2, yb1, SUIT, w=ow)
-    R(d, x - bw / 2, yb0 + bh * 0.62, x + bw / 2, yb0 + bh * 0.62 + 17 * s, accent, w=ow)
-    if not back:
+    R(d, x - bw / 2, yb0, x + bw / 2, yb1, suitc, w=ow)
+    if not casual:
+        R(d, x - bw / 2, yb0 + bh * 0.62, x + bw / 2, yb0 + bh * 0.62 + 17 * s, accent, w=ow)
+    if casual and not back:
+        if key == "speed":  # red #7 jersey
+            R(d, x - bw / 2, yb0, x + bw / 2, yb0 + 12 * s, (255, 255, 255), ol=None)
+            text_c(d, (x, yb0 + bh * 0.5), "7", font(SANS, int(64 * s)), (255, 255, 255), stroke=max(2, int(3 * s)), sfill=OL)
+        elif key == "kreek":  # hoodie
+            d.line([x - 12 * s, yb0 + 4, x - 12 * s, yb0 + 44 * s], fill=(235, 235, 235), width=max(2, int(4 * s)))
+            d.line([x + 12 * s, yb0 + 4, x + 12 * s, yb0 + 44 * s], fill=(235, 235, 235), width=max(2, int(4 * s)))
+            R(d, x - bw * 0.3, yb0 + bh * 0.62, x + bw * 0.3, yb0 + bh * 0.9, (30, 150, 70), w=max(2, ow - 2))
+        elif key == "joe":
+            R(d, x - bw / 2, yb0 + bh * 0.4, x + bw / 2, yb0 + bh * 0.5, (255, 255, 255), ol=None)
+        elif key == "queso":
+            cx0, cy0 = x - bw * 0.17, yb0 + bh * 0.25
+            cw, ch = bw * 0.34, 50 * s
+            d.polygon([(cx0, cy0 + ch), (cx0 + cw, cy0 + ch), (cx0 + cw, cy0)], fill=(255, 214, 40),
+                      outline=(150, 100, 0), width=max(2, round(3 * s)))
+    if not back and not casual:
         # name patch (left chest)
         px0, py0 = x - bw * 0.43, yb0 + 28 * s
         pw_, ph_ = bw * 0.42, 28 * s
@@ -161,8 +199,12 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
                 q = hs * cw
                 R(d, cx0 + cw * hx - q, cy0 + ch * hy - q / 2, cx0 + cw * hx + q * 0.4,
                   cy0 + ch * hy + q / 2, (220, 150, 20), ol=None)
+    if key == "speed" and not casual and not back:  # #7 badge
+        R(d, x + bw * 0.1, yb0 + 22 * s, x + bw * 0.42, yb0 + 62 * s, (225, 30, 45), w=max(2, round(3 * s)))
+        text_c(d, (x + bw * 0.26, yb0 + 43 * s), "7", font(SANS, int(32 * s)), (255, 255, 255))
     # collar ring
-    R(d, x - hw * 0.5, yb0 - 4 * s, x + hw * 0.5, yb0 + 14 * s, (150, 158, 172), w=ow)
+    if not casual:
+        R(d, x - hw * 0.5, yb0 - 4 * s, x + hw * 0.5, yb0 + 14 * s, (150, 158, 172), w=ow)
 
     # arms
     hands = {}
@@ -170,9 +212,9 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
         sx = x + side * (bw / 2 + aw / 2 - 4 * s)
         sy = yb0 + 16 * s
         poly, (ex, ey), (dx, dy) = arm_poly(sx, sy, ang, al, aw, side)
-        d.polygon(poly, fill=SUIT, outline=OL, width=ow)
+        d.polygon(poly, fill=suitc, outline=OL, width=ow)
         gpoly, _, _ = arm_poly(sx + dx * al * 0.74, sy + dy * al * 0.74, ang, al * 0.30, aw * 1.08, side)
-        d.polygon(gpoly, fill=accent, outline=OL, width=ow)
+        d.polygon(gpoly, fill=glovec, outline=OL, width=ow)
         hands[side] = (ex, ey)
 
     hold = p.get("hold")
@@ -182,6 +224,11 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
         R(d, ex - rw / 2, ey - rh, ex + rw / 2, ey, (30, 30, 36), w=max(2, ow - 2))
         d.line([ex + rw * 0.3, ey - rh, ex + rw * 0.3, ey - rh - 26 * s], fill=OL, width=max(3, ow - 2))
         R(d, ex - rw * 0.3, ey - rh * 0.8, ex + rw * 0.3, ey - rh * 0.55, (120, 255, 140), ol=None)
+    elif hold == "tray":
+        ty = yb0 + bh * 0.72
+        R(d, x - bw * 0.85, ty - 10 * s, x + bw * 0.85, ty + 10 * s, (170, 175, 185), w=max(2, ow - 2))
+        R(d, x - bw * 0.6, ty - 34 * s, x - bw * 0.15, ty - 10 * s, (230, 170, 60), w=max(2, ow - 3))
+        R(d, x + bw * 0.1, ty - 28 * s, x + bw * 0.5, ty - 10 * s, (90, 180, 80), w=max(2, ow - 3))
     elif hold == "blaster":
         by = yb0 + bh * 0.42 + p.get("blaster_dy", 0.0)
         x0, x1 = x - bw * 0.75, x + bw * 1.25
@@ -238,6 +285,8 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
                 tilt = (7 if brows == "angry" else -7) * s * side
                 d.line([ex_ - 12 * s, by_ - tilt, ex_ + 12 * s, by_ + tilt], fill=OL, width=max(3, round(5 * s)))
         mouth = p.get("mouth", "smile")
+        if key in SPEAKING_KEYS[0] and not p.get("no_talk"):
+            mouth = "open" if (NOW[0] * 9) % 1 < 0.5 else "o"
         my = yh0 + hh * 0.74
         mw = hw * 0.36
         if mouth == "smile":
@@ -251,6 +300,10 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
             R(d, x - 8 * s, my - 6 * s, x + 8 * s, my + 12 * s, (40, 10, 14), ol=None)
         elif mouth == "grin":
             R(d, x - mw / 2, my - 4 * s, x + mw / 2, my + 12 * s, (255, 255, 255), w=max(2, round(3 * s)))
+        elif mouth == "sad":
+            R(d, x - mw / 2, my + 4 * s, x + mw / 2, my + 11 * s, OL, ol=None)
+            R(d, x - mw / 2 - 7 * s, my + 8 * s, x - mw / 2, my + 18 * s, OL, ol=None)
+            R(d, x + mw / 2, my + 8 * s, x + mw / 2 + 7 * s, my + 18 * s, OL, ol=None)
         else:  # flat
             R(d, x - mw * 0.4, my, x + mw * 0.4, my + 6 * s, OL, ol=None)
         if p.get("sweat"):
@@ -265,19 +318,24 @@ def draw_char(img, key, x, yf, pose=None, t=0.0):
         R(d, x - hw * 0.56, yh0 - 10 * s, x + hw * 0.56, yh0 + 2 * s, (50, 50, 60), w=ow)
         if not back:
             d.line([x - hw * 0.5, yh0 + hh * 0.62, x - hw * 0.2, yh0 + hh * 0.8], fill=(50, 50, 60), width=max(3, ow))
-    # helmet bubble
+    # helmet bubble (astronauts, or kids playing astronaut)
     m = 18 * s
     vb = (x - hw / 2 - m, yh0 - m - (10 * s if c["hair_style"] in ("flat", "curly", "messy") else 0),
           x + hw / 2 + m, yh1 + 6 * s)
-    d.rounded_rectangle(vb, radius=30 * s, outline=(190, 240, 255), width=max(3, round(5 * s)))
-    d.line([vb[0] + 14 * s, vb[1] + 30 * s, vb[0] + 14 * s, vb[1] + 62 * s], fill=(255, 255, 255), width=max(3, round(6 * s)))
-    d.line([vb[0] + 30 * s, vb[1] + 14 * s, vb[0] + 58 * s, vb[1] + 14 * s], fill=(255, 255, 255), width=max(3, round(6 * s)))
+    if not casual or p.get("toy_helmet"):
+        d.rounded_rectangle(vb, radius=30 * s, outline=(190, 240, 255), width=max(3, round(5 * s)))
+        d.line([vb[0] + 14 * s, vb[1] + 30 * s, vb[0] + 14 * s, vb[1] + 62 * s], fill=(255, 255, 255), width=max(3, round(6 * s)))
+        d.line([vb[0] + 30 * s, vb[1] + 14 * s, vb[0] + 58 * s, vb[1] + 14 * s], fill=(255, 255, 255), width=max(3, round(6 * s)))
+    if img.size == (W, H):
+        HEADS[key] = vb
     # floating name tag
     if not p.get("no_tag"):
         lift = p.get("tag_lift", 0)
         bottom = vb[1] - 16 - lift
-        name_tag(d, c["tag"], x, bottom, size=p.get("tag_size", int(34 * max(1.0, min(1.25, p.get("smul", 1.0))))), col=c.get("tagcol", (255, 255, 255)),
-                 leader_to=(x, vb[1] - 4) if lift else None)
+        tb = name_tag(d, c["tag"], x, bottom, size=p.get("tag_size", int(34 * max(1.0, min(1.25, p.get("smul", 1.0))))), col=c.get("tagcol", (255, 255, 255)),
+                      leader_to=(x, vb[1] - 4) if lift else None)
+        if img.size == (W, H):
+            TAGS[key] = tb
     return vb
 
 
@@ -992,6 +1050,7 @@ def draw_pod(img, d, cx, cy, s, t, with_tag=True):
     R(d, cx + r * 0.6, cy - 15 * s, cx + r * 0.95, cy + 15 * s, (255, 214, 40), ol=None)
     if with_tag:
         name_tag(d, c["tag"], cx, cy - r * 1.2 - 18, col=c["tagcol"])
+    HEADS["queso"] = (cx - r * 0.6, cy - r * 0.6, cx + r * 0.6, cy + r * 0.6)
 
 
 def scene_escape(img, lt, t):
@@ -1197,6 +1256,8 @@ def compose(t, scene=None, lt=None):
                 scene, lt = fn, t - a
                 break
     img = Image.new("RGB", (W, H))
+    HEADS.clear()
+    TAGS.clear()
     shake, own_cap = scene(img, lt, t)
     if shake > 0.5:
         dx = int((hrand(t, 1) - 0.5) * 2 * shake)
@@ -1205,10 +1266,327 @@ def compose(t, scene=None, lt=None):
     tint = alarm_pulse(t) if 20 <= t < 46.6 else 0.0
     if tint > 0:
         img = red_tint(img, tint)
+    draw_bubbles(img)
     if own_cap:
         caption_panel(img, own_cap, cursor=False)
     else:
         typed_caption(img, t)
+    return img
+
+
+
+# ----------------------------------------------------------------------------- dialogue bubbles
+SPEAKER_NAME = {"speed": "SPEED", "queso": "QUESO", "joe": "JOE", "kreek": "KREEK", "mateo": "MATEO"}
+
+
+def draw_bubbles(img):
+    d = ImageDraw.Draw(img)
+    f = font(SANS, 40)
+    fh = font(SANS, 28)
+    for ln in TIMINGS:
+        if ln["speaker"] == "narrator" or not (ln["start"] <= NOW[0] < ln["end"] + 0.15):
+            continue
+        key = ln["speaker"].replace("_kid", "")
+        radio = ln.get("fx") == "radio"
+        head = HEADS.get(key)
+        lines = wrap(ln["text"], f, 470)
+        tw = max(f.getlength(x) for x in lines)
+        bw_, bh_ = tw + 44, len(lines) * 48 + 62
+        tag = TAGS.get(key)
+        if head is not None and tag is not None and tag[1] - 30 - bh_ >= 500:
+            hx = (head[0] + head[2]) / 2
+            bx0 = clamp(hx - bw_ / 2, 24, W - 24 - bw_)
+            by0 = tag[1] - 30 - bh_
+            tail = (clamp(hx, bx0 + 50, bx0 + bw_ - 50), tag[1] - 4)
+        elif head is not None:
+            hx, hy = (head[0] + head[2]) / 2, head[1] + (head[3] - head[1]) * 0.45
+            if hx < W / 2:
+                bx0 = head[2] + 26
+            else:
+                bx0 = head[0] - 26 - bw_
+            bx0 = clamp(bx0, 24, W - 24 - bw_)
+            by0 = clamp(hy - bh_ - 40, 520, H - 120 - bh_)
+            tail = (hx + (30 if hx < bx0 else -30), hy + 30)
+        else:
+            bx0, by0 = (W - bw_) / 2, 1560 - bh_
+            tail = None
+        fill = (220, 255, 225) if radio else (255, 255, 255)
+        col = CHARS[key]["accent"]
+        if tail:
+            tx = clamp(tail[0], bx0 + 30, bx0 + bw_ - 30) if False else tail[0]
+            base_x = clamp(tail[0], bx0 + 40, bx0 + bw_ - 40)
+            d.polygon([(base_x - 22, by0 + bh_ - 4), (base_x + 22, by0 + bh_ - 4), (tx, tail[1])],
+                      fill=fill, outline=OL, width=5)
+        d.rounded_rectangle([bx0, by0, bx0 + bw_, by0 + bh_], radius=22, fill=fill, outline=OL, width=5)
+        if tail:
+            d.rectangle([base_x - 17, by0 + bh_ - 9, base_x + 17, by0 + bh_ - 1], fill=fill)
+        hdr = SPEAKER_NAME[key] + (" (RADIO)" if radio else "")
+        d.text((bx0 + 22, by0 + 12), hdr, font=fh, fill=col, stroke_width=2, stroke_fill=OL)
+        for k, x in enumerate(lines):
+            d.text((bx0 + 22, by0 + 46 + k * 48), x, font=f, fill=(15, 15, 20))
+
+
+# ----------------------------------------------------------------------------- school flashback (new 5-28 s)
+def kid(img, key, x, yf, pose, t, smul=0.95, **kw):
+    q = dict(casual=True, smul=smul, tag_size=30)
+    q.update(pose)
+    q.update(kw)
+    return draw_char(img, key, x, yf, q, t)
+
+
+@lru_cache(maxsize=1)
+def bg_classroom():
+    img = gradient((236, 224, 176), (226, 210, 160))
+    d = ImageDraw.Draw(img)
+    R(d, -10, 0, W + 10, 520, (196, 182, 140), ol=None)
+    R(d, -10, 1480, W + 10, H + 10, (160, 108, 64), ol=None)
+    for k in range(0, H, 70):
+        d.line([0, 1480 + k, W, 1480 + k], fill=(130, 86, 50), width=4)
+    R(d, 110, 580, 970, 960, (44, 84, 62), ol=(120, 80, 40), w=16)
+    cf = font(MONO, 44)
+    d.text((150, 610), "MRS. ORBIT - 2ND GRADE", font=cf, fill=(235, 240, 230))
+    d.text((150, 680), "JUPITER = BIGGEST", font=font(MONO, 40), fill=(235, 240, 230))
+    d.text((150, 740), "PLANET!!", font=font(MONO, 40), fill=(235, 240, 230))
+    d.ellipse([700, 700, 900, 900], outline=(235, 240, 230), width=6)
+    for y in (750, 790, 830, 860):
+        d.line([712, y, 888, y], fill=(235, 240, 230), width=4)
+    d.text((150, 850), "2 + 2 = 4", font=font(MONO, 40), fill=(235, 240, 230))
+    R(d, 470, 990, 610, 1010, (120, 80, 40), ol=None)
+    for k, (col, lbl) in enumerate([((200, 80, 60), "MARS"), ((80, 140, 210), "EARTH"), ((210, 160, 90), "JUPITER")]):
+        R(d, 40 + k * 350, 1060, 300 + k * 350, 1200, col, w=5)
+        text_c(d, (170 + k * 350, 1130), lbl, font(SANS, 36), (255, 255, 255), stroke=3, sfill=OL)
+    return img
+
+
+def desk(d, x, y, w=230):
+    R(d, x - w / 2, y, x + w / 2, y + 30, (196, 150, 90), w=5)
+    R(d, x - w / 2 + 10, y + 30, x + w / 2 - 10, y + 165, (150, 110, 64), w=5)
+
+
+def scene_rewind(img, lt, t):
+    img.paste(darken(bg_classroom(), 0.5))
+    d = ImageDraw.Draw(img)
+    comic(d, "◀◀ REWIND", 540, 1100, 130, (255, 255, 255))
+    for k in range(8):
+        y = (k * 260 + t * 2400) % H
+        R(d, -10, y, W + 10, y + 26, (230, 230, 230), ol=None)
+    return 4.0, None
+
+
+def scene_classroom(img, lt, t):
+    img.paste(bg_classroom())
+    d = ImageDraw.Draw(img)
+    back_y = 1500
+    # Queso walks in from the right and takes the empty seat
+    if t < 8.9:
+        u = smooth((t - 7.0) / 1.7)
+        qx, qwalk = lerp(1250, 600, u), (t - 7.0) * 12 if u < 1 else None
+    else:
+        qx, qwalk = 600, None
+    joe_sad = t >= 11.2
+    kid(img, "speed", 130, back_y, dict(al=150 + 20 * math.sin(t * 12) if t < 9 else 20, ar=20, mouth="open" if t < 9 else "smile", look=(1, 0)), t)
+    kid(img, "kreek", 350, back_y, dict(tag_lift=60, look=(0, 1) if 9.8 < t < 12 else (1, 0), mouth="smile"), t)
+    kid(img, "mateo", 860, back_y, dict(tag_lift=60, hold="radio", ar=60, look=(-1, 0), mouth="smile"), t)
+    for x in (130, 350, 860):
+        desk(d, x, back_y - 150)
+    desk(d, 600, back_y - 150, 300)
+    kid(img, "queso", qx, back_y + (0 if qwalk is None else 40), dict(walk=qwalk, mouth="smile", look=(-1, 0)), t)
+    if qwalk is None:
+        desk(d, 600, back_y - 150, 300)
+    # Joe alone at the front
+    kid(img, "joe", 780, 1880, dict(look=(-1, -1), mouth="sad" if joe_sad else "smile", tag_lift=0,
+                                    ar=150 if 9.75 < t < 11.0 else 10), t, smul=1.0)
+    desk(d, 780, 1740, 260)
+    desk(d, 250, 1740, 260)
+    return 0.0, None
+
+
+@lru_cache(maxsize=1)
+def bg_cafeteria():
+    img = gradient((190, 222, 236), (170, 205, 225))
+    d = ImageDraw.Draw(img)
+    R(d, -10, 0, W + 10, 520, (120, 150, 170), ol=None)
+    for y in range(520, 1480, 80):
+        for x in range(0, W, 80):
+            R(d, x + 3, y + 3, x + 77, y + 77, (205, 230, 240), ol=(160, 190, 205), w=2)
+    R(d, -10, 1480, W + 10, H + 10, (150, 150, 160), ol=None)
+    for x in range(0, W, 120):
+        for y in range(1480, H, 120):
+            if (x // 120 + y // 120) % 2 == 0:
+                R(d, x, y, x + 120, y + 120, (120, 120, 132), ol=None)
+    R(d, 260, 580, 820, 680, (30, 40, 60), ol=(240, 200, 40), w=6)
+    text_c(d, (540, 631), "CAFETERIA", font(MONO, 60), (240, 200, 40))
+    R(d, 300, 720, 780, 900, (20, 20, 24), ol=(160, 120, 70), w=10)
+    text_c(d, (540, 775), "TODAY:", font(MONO, 40), (255, 255, 255))
+    text_c(d, (540, 840), "TACO TUESDAY", font(MONO, 44), (255, 200, 90))
+    return img
+
+
+def rain_cloud(d, cx, cy, t, u):
+    if u <= 0:
+        return
+    sc = smooth(u)
+    for k, (dx, dy, sz) in enumerate([(-60, 0, 80), (0, -30, 100), (70, 0, 80), (20, 20, 90)]):
+        z = sz * sc
+        R(d, cx + dx * sc - z / 2, cy + dy * sc - z / 2, cx + dx * sc + z / 2, cy + dy * sc + z / 2, (120, 124, 140), ol=(70, 72, 84), w=4)
+    if u >= 1:
+        for k in range(8):
+            px = cx - 80 + k * 22
+            py = cy + 40 + ((t * 600 + k * 53) % 160)
+            R(d, px, py, px + 6, py + 18, (110, 170, 255), ol=None)
+
+
+def scene_lunch(img, lt, t):
+    img.paste(bg_cafeteria())
+    d = ImageDraw.Draw(img)
+    by = 1500
+    kid(img, "speed", 130, by, dict(mouth="smile", look=(1, 0), ar=60 + 30 * math.sin(t * 8)), t)
+    kid(img, "queso", 360, by, dict(mouth="smile", look=(1, 1) if t > 12.5 else (0, 0), tag_lift=60), t)
+    kid(img, "kreek", 600, by, dict(mouth="smile", look=(1, 1)), t)
+    kid(img, "mateo", 930, by, dict(mouth="smile", look=(-1, 0), tag_lift=60), t)
+    # backpack on the "saved" seat
+    R(d, 705, 1180, 835, 1370, (150, 80, 210), w=6)
+    R(d, 728, 1250, 812, 1310, (120, 60, 180), w=4)
+    R(d, 30, by - 150, W - 30, by - 120, (200, 160, 100), w=6)  # table top
+    R(d, 50, by - 120, W - 50, by + 20, (170, 130, 80), w=6)
+    for x in (130, 360, 600, 930):
+        R(d, x - 60, by - 170, x + 60, by - 150, (170, 175, 185), w=4)
+        R(d, x - 40, by - 192, x, by - 170, (230, 170, 60), w=3)
+    # Joe with his tray
+    if t < 15.9:
+        jx, jwalk = 780, None
+    else:
+        u = smooth((t - 15.9) / 0.6)
+        jx, jwalk = lerp(780, 230, u), (t - 15.9) * 12 if u < 1 else None
+    sad = t >= 14.3
+    if t >= 15.9:
+        R(d, 110, 1720, 350, 1752, (200, 160, 100), w=5)
+        R(d, 220, 1752, 240, 1880, (150, 110, 64), ol=None)
+    kid(img, "joe", jx, 1880, dict(hold="tray", al=25, ar=25, walk=jwalk, mouth="sad" if sad else "smile",
+                                   look=(-1, -1) if t < 15.9 else (0, 0)), t, smul=1.0)
+    if t >= 16.5:
+        rain_cloud(d, jx, TAGS["joe"][1] - 45, t, (t - 16.5) / 0.35)
+    return 0.0, None
+
+
+@lru_cache(maxsize=1)
+def bg_playground():
+    img = gradient((110, 180, 240), (190, 225, 250))
+    d = ImageDraw.Draw(img)
+    for k, (x, y) in enumerate([(160, 620), (700, 560), (900, 700)]):
+        for j in range(3):
+            R(d, x + j * 60, y - (20 if j == 1 else 0), x + j * 60 + 90, y + 50, (255, 255, 255), ol=None)
+    R(d, -10, 1420, W + 10, H + 10, (90, 170, 80), ol=None)
+    for k in range(60):
+        x, y = int(1080 * hrand(k, 31)), int(1430 + 480 * hrand(k, 32))
+        R(d, x, y, x + 8, y + 16, (70, 140, 60), ol=None)
+    # swing set
+    R(d, 760, 1000, 780, 1430, (200, 60, 60))
+    R(d, 1000, 1000, 1020, 1430, (200, 60, 60))
+    R(d, 740, 990, 1040, 1015, (200, 60, 60))
+    for sx in (830, 940):
+        d.line([sx, 1015, sx, 1260], fill=(60, 60, 60), width=4)
+        d.line([sx + 40, 1015, sx + 40, 1260], fill=(60, 60, 60), width=4)
+        R(d, sx - 5, 1258, sx + 45, 1272, (90, 60, 40))
+    # cardboard rocket
+    R(d, 250, 900, 520, 1430, (196, 150, 96), w=6)
+    R(d, 250, 1120, 520, 1135, (170, 125, 75), ol=None)
+    d.polygon([(250, 900), (520, 900), (385, 720)], fill=(196, 150, 96), outline=OL, width=6)
+    for k, ch in enumerate("ODYSSEY 1"):
+        if ch != " ":
+            text_c(d, (385, 960 + k * 46), ch, font(MONO, 40), (40, 40, 160))
+    d.ellipse([340, 1260, 430, 1350], fill=(150, 210, 250), outline=OL, width=5)
+    return img
+
+
+def scene_recess(img, lt, t):
+    img.paste(bg_playground())
+    d = ImageDraw.Draw(img)
+    yf = 1740
+    kid(img, "kreek", 115, yf, dict(toy_helmet=True, al=150 if 17.8 < t < 19.9 else 15, ar=150 if 17.8 < t < 19.9 else 15,
+                                    mouth="grin"), t)
+    kid(img, "speed", 320, yf, dict(toy_helmet=True, tag_lift=60, al=140 + 25 * math.sin(t * 13), ar=140 + 25 * math.sin(t * 13 + 3),
+                                    mouth="open"), t)
+    kid(img, "queso", 555, yf, dict(toy_helmet=True, ar=160 if t >= 21.1 else 15, mouth="smile", look=(1, 0)), t)
+    kid(img, "mateo", 800, yf, dict(toy_helmet=True, tag_lift=60, hold="radio", ar=110, mouth="smile"), t)
+    joe_sad = t >= 21.4
+    kid(img, "joe", 985, 1900, dict(tag_lift=150, ar=160 if 20.0 < t < 21.1 else 10, mouth="sad" if joe_sad else "smile",
+                                    look=(-1, -1)), t, smul=0.95)
+    if t >= 21.1:
+        comic(d, "4", 600, 1150, 90, (255, 255, 255))
+    return 0.0, None
+
+
+@lru_cache(maxsize=1)
+def bg_photo():
+    img = gradient((60, 90, 150), (30, 50, 100))
+    d = ImageDraw.Draw(img)
+    for k in range(120):
+        x, y = int(1080 * hrand(k, 41)), int(520 + 1300 * hrand(k, 42))
+        z = 30 + int(60 * hrand(k, 43))
+        R(d, x, y, x + z, y + z, (70, 100, 160), ol=None)
+    return img
+
+
+def scene_photos(img, lt, t):
+    img.paste(bg_photo())
+    d = ImageDraw.Draw(img)
+    if t < 23.7:
+        yr, sm, casual, st = "CLASS PHOTO: 2003", 1.0, True, 22.5
+        xs = [170, 390, 640, 880]
+        joe = (1060, 1700, dict(look=(-1, 0), mouth="smile", tag_lift=0))
+        yf = 1640
+    elif t < 24.9:
+        yr, sm, casual, st = "CLASS PHOTO: 2007", 1.1, True, 23.7
+        xs = [290, 500, 750, 985]
+        joe = (20, 1760, dict(look=(1, 0), mouth="smile", tag_lift=0))
+        yf = 1700
+    else:
+        yr, sm, casual, st = "2011: ODYSSEY 9 CREW", 1.05, False, 24.9
+        xs = [95, 285, 500, 712]
+        joe = (970, 1760, dict(ar=160, al=10, mouth="smile" if t < 27.6 else "flat", look=(-1, 0), tag_lift=0))
+        yf = 1740
+    lifts = [0, 140, 0, 150]
+    for k, (key, x) in enumerate(zip(["speed", "kreek", "queso", "mateo"], xs)):
+        pose = dict(smul=sm, casual=casual, al=150, ar=150, mouth="grin" if key != "mateo" else "smile",
+                    tag_lift=lifts[k], tag_size=30 if casual else 32)
+        if key == "queso":
+            pose.update(al=40, ar=40)
+        draw_char(img, key, x, yf, pose, t)
+    jx, jy, jp = joe
+    jp.update(smul=sm, casual=casual, tag_size=30 if casual else 32)
+    draw_char(img, "joe", jx, jy, jp, t)
+    R(d, 14, 520, W - 14, H - 14, None, ol=(250, 250, 245), w=22)
+    fl = 1 - (t - st) / 0.18
+    if fl > 0:
+        img.paste(Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), clamp(fl)))
+    return 0.0, [(yr, AMBER)]
+
+
+FLASH_SCENES = [(5.0, 6.2, scene_rewind), (6.2, 12.0, scene_classroom), (12.0, 17.5, scene_lunch),
+                (17.5, 22.5, scene_recess), (22.5, 28.0, scene_photos)]
+
+
+def compose_flash(t):
+    for (a, b, fn) in FLASH_SCENES:
+        if a <= t < b:
+            break
+    img = Image.new("RGB", (W, H))
+    HEADS.clear()
+    TAGS.clear()
+    shake, own_cap = fn(img, t - a, t)
+    if shake > 0.5:
+        img = ImageChops.offset(img, int((hrand(t, 1) - 0.5) * 2 * shake), int((hrand(t, 2) - 0.5) * 2 * shake))
+    if t < 24.9:  # warm "old tape" grade for childhood memories
+        img = ImageChops.multiply(img, Image.new("RGB", img.size, (255, 236, 206)))
+    draw_bubbles(img)
+    if own_cap:
+        caption_panel(img, own_cap, cursor=False)
+    else:
+        for (st, en, text, col) in FLASH_CAPTIONS:
+            if st <= t < en:
+                lines = [(ln, col) for ln in wrap(text, font(MONO, 70), W - 150)]
+                caption_panel(img, lines, shown=int((t - st) * TYPE_CPS) + 1, t=t)
     return img
 
 
@@ -1261,19 +1639,33 @@ def glitch_at(t, f):
 
 
 def render_frame(f):
-    t = f / FPS
-    if t >= 59.5:
-        a = smooth((t - 59.5) / 0.25)
-        b1 = compose(t - 60.0, scene_launch, t - 60.0)
-        img = b1 if a >= 1 else Image.blend(compose(t, scene_return, t - 54), b1, a)
-        tt = t - 60.0  # overlay timing continues into the loop
+    tn = f / FPS                     # new (83 s) timeline
+    NOW[0] = tn
+    SPEAKING_KEYS[0] = speaking_now()
+    if FLASH[0] <= tn < FLASH[1]:
+        img = compose_flash(tn)
+        t = None
+        overlay(img, tn)
+        ImageDraw.Draw(img).text((40, H - 70), "▶ ARCHIVE TAPE", font=font(MONO, 34), fill=(255, 230, 150),
+                                 stroke_width=3, stroke_fill=(0, 0, 0))
+        g = 0.0
+        for (st, du, inten) in FLASH_GLITCHES:
+            if st <= tn < st + du:
+                g = inten
     else:
-        img = compose(t)
-        tt = t
-    overlay(img, tt if t >= 59.5 else t)
+        t = tn if tn < FLASH[0] else tn - SHIFT   # original ("old") 60 s timeline
+        if t >= 59.5:
+            a = smooth((t - 59.5) / 0.25)
+            b1 = compose(t - 60.0, scene_launch, t - 60.0)
+            img = b1 if a >= 1 else Image.blend(compose(t, scene_return, t - 54), b1, a)
+        else:
+            img = compose(t)
+        overlay(img, t - 60.0 if t >= 59.5 else t)
+        g = glitch_at(t, f)
+        if FLASH[1] - 0.15 <= tn < FLASH[1] + 0.1:
+            g = max(g, 0.9)
     arr = np.asarray(img, dtype=np.uint8)
     arr = ((arr.astype(np.uint16) * post_mask()) >> 8).astype(np.uint8)
-    g = glitch_at(t, f)
     if g > 0:
         arr = glitch(arr.copy(), g, f)
     return arr.tobytes()
@@ -1284,7 +1676,7 @@ def main():
         outdir = sys.argv[2]
         os.makedirs(outdir, exist_ok=True)
         for ts in sys.argv[3:]:
-            f = min(NF - 1, int(round(float(ts) * FPS)))
+            f = min(NF_TOTAL - 1, int(round(float(ts) * FPS)))
             arr = np.frombuffer(render_frame(f), np.uint8).reshape(H, W, 3)
             Image.fromarray(arr).save(os.path.join(outdir, f"frame_{float(ts):05.1f}s.png"))
         return
@@ -1294,10 +1686,10 @@ def main():
            "-pix_fmt", "yuv420p", "-r", str(FPS), out]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as pool:
-        for i, buf in enumerate(pool.imap(render_frame, range(NF), chunksize=6)):
+        for i, buf in enumerate(pool.imap(render_frame, range(NF_TOTAL), chunksize=6)):
             proc.stdin.write(buf)
-            if i % 150 == 0:
-                print(f"frame {i}/{NF}", flush=True)
+            if i % 300 == 0:
+                print(f"frame {i}/{NF_TOTAL}", flush=True)
     proc.stdin.close()
     proc.wait()
     print("video done", out)
