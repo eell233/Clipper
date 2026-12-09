@@ -484,7 +484,7 @@ def build_v2(voice_dir):
     duck = 1.0 - 0.6 * active
     x = x * duck[:, None] + voice[:, None]
     x = np.tanh(x / 0.95) * 0.95
-    x *= 0.85 / np.max(np.abs(x))  # headroom for AAC overshoot
+    x *= 0.78 / np.max(np.abs(x))  # headroom for AAC overshoot
     return x
 
 
