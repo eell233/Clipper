@@ -3,3 +3,4 @@ __pycache__/
 .viral-clipper/
 output/
 .venv/
+escape_the_circle/out/audio.wav
