@@ -30,21 +30,7 @@ def dither(v, levels):
     return np.floor(np.clip(v, 0, 1) * levels + BAYER) / levels
 
 
-def _background():
-    top = np.array([62, 36, 88], np.float32)      # dusk purple
-    mid = np.array([38, 30, 78], np.float32)
-    bot = np.array([14, 18, 46], np.float32)      # navy
-    g = dither(YY / (H - 1), 14)[..., None]
-    a = np.clip(g * 2, 0, 1)
-    b = np.clip(g * 2 - 1, 0, 1)
-    img = np.where(g < 0.5, top + (mid - top) * a, mid + (bot - mid) * b)
-    # soft vignette, dithered
-    v = ((XX + 0.5 - W / 2) / (W / 2)) ** 2 * 0.6 + ((YY + 0.5 - H / 2) / (H / 2)) ** 2 * 0.4
-    img *= (1 - 0.35 * dither(v * 0.9, 6))[..., None]
-    return img.astype(np.float32)
-
-
-BG = _background()
+BG = np.zeros((H, W, 3), np.float32)   # pure black background
 
 _srng = np.random.default_rng(1234)
 N_STARS = 46
@@ -164,19 +150,19 @@ def draw_text(img, s, cx, y, col, alpha=1.0, scale=1):
 
 
 # ---------------------------------------------------------------- dynamic pieces
-BALL_SHADE = np.ones((4, 4), np.float32)
-BALL_SHADE[3, :] = 0.80
-BALL_SHADE[:, 3] = 0.80
-BALL_SHADE[0, 0:2] = 1.22
-BALL_SHADE[1, 0] = 1.22
-BALL_SHADE[0, 2] = 1.1
-
-
-def draw_balls(img, pos, colidx, alpha, jitter=None, white=0.0):
+def draw_balls(img, pos, colidx, alpha, jitter=None, white=0.0, squash=None, sq_x=None):
+    """4x4 pixel balls; right after a wall hit they squash to 3x5 / 5x3 (squash-and-stretch)."""
     if len(pos) == 0:
         return
-    x0 = np.floor(pos[:, 0] - 2).astype(int)
-    y0 = np.floor(pos[:, 1] - 2).astype(int)
+    n = len(pos)
+    bw = np.full(n, 4)
+    bh = np.full(n, 4)
+    if squash is not None:
+        s = squash > 0.2
+        bw[s & sq_x], bh[s & sq_x] = 3, 5          # hit a side wall: squashed horizontally
+        bw[s & ~sq_x], bh[s & ~sq_x] = 5, 3        # hit top/bottom: squashed vertically
+    x0 = np.floor(pos[:, 0] - bw / 2).astype(int)
+    y0 = np.floor(pos[:, 1] - bh / 2).astype(int)
     if jitter is not None:
         x0 += jitter[:, 0]
         y0 += jitter[:, 1]
@@ -184,11 +170,14 @@ def draw_balls(img, pos, colidx, alpha, jitter=None, white=0.0):
     if white > 0:
         base = base + (255 - base) * white
     a = alpha[:, None]
-    for dy in range(4):
-        for dx in range(4):
+    for dy in range(5):
+        for dx in range(5):
             xs, ys = x0 + dx, y0 + dy
-            ok = (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H) & (alpha > 0.01)
-            c = np.minimum(base[ok] * BALL_SHADE[dy, dx], 255)
+            ok = (dx < bw) & (dy < bh) & (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H) & (alpha > 0.01)
+            light = ((dy == 0) & (dx < bw - 2)) | ((dx == 0) & (dy == 1))
+            dark = (dx == bw - 1) | (dy == bh - 1)
+            shade = np.where(dark, 0.80, np.where(light, 1.22, 1.0))[:, None]
+            c = np.minimum(base[ok] * shade[ok], 255)
             img[ys[ok], xs[ok]] = img[ys[ok], xs[ok]] * (1 - a[ok]) + c * a[ok]
 
 
@@ -251,7 +240,7 @@ def render_internal(f, frames, splits_by_frame):
             x, y = STAR_X[i], STAR_Y[i]
             add_px(img, [x + 1, x - 1, x, x], [y, y, y + 1, y - 1], STAR_COL[i], b[i] * 0.35)
 
-    pos, colidx, alpha = frames[f]
+    pos, colidx, alpha, squash, sq_x = frames[f]
     n_alive = len(pos)
     strain = float(smoothstep((t - T_STRAIN) / (T_BOOM - T_STRAIN))) if f < F_BOOM else 0.0
 
@@ -316,7 +305,7 @@ def render_internal(f, frames, splits_by_frame):
         jit = None
         if strain > 0:
             jit = np.round(rng.normal(0, strain * 0.8, (n_alive, 2))).astype(int)
-        draw_balls(img, pos, colidx, alpha, jit)
+        draw_balls(img, pos, colidx, alpha, jit, squash=squash, sq_x=sq_x)
     else:
         p = drop_ball_pos(f)
         white = max(0.0, 1 - (f - F_DROP) / 4)

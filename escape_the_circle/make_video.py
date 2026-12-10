@@ -48,7 +48,7 @@ def write_wav(path, x):
 def main():
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
-    print(f"simulation: {len(SPLITS)} splits, peak {max(len(p) for p, _, _ in FRAMES)} balls")
+    print(f"simulation: {len(SPLITS)} splits, peak {max(len(fr[0]) for fr in FRAMES)} balls")
 
     mix = audio.build_audio(SPLITS, FPS)
     write_wav(WAV, mix)

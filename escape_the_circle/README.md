@@ -8,7 +8,7 @@ python3 make_video.py   # ~2 min on 4 cores -> out/escape_the_circle.mp4 + 3 PNG
 python3 verify.py       # duration, size, codecs, visual + audio loop seam checks
 ```
 
-- `sim.py`: ball physics (wall splits, elastic collisions, paced to ~520 balls by 0:50, explosion at 0:52)
-- `render.py`: 270x480 pixel-art renderer, nearest-neighbour x4, CRT scanlines + grain
-- `audio.py`: 80 BPM lo-fi beat (20 bars = 60 s) rendered into a circular buffer, split bloops,
-  explosion boom + tape stop, FFT low-pass
+- `sim.py`: ball physics (fast balls with light gravity, squash-and-stretch on wall hits, wall splits, elastic collisions, paced to ~520 balls by 0:50, explosion at 0:52)
+- `render.py`: 270x480 pixel-art renderer on a black background, nearest-neighbour x4, CRT scanlines + grain
+- `audio.py`: sound effects only (split bloops, strain riser, explosion boom, re-form pings) in a circular buffer;
+  the 80 BPM lo-fi beat code is still there but no longer mixed in

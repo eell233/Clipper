@@ -25,10 +25,12 @@ F_BOOM = int(T_BOOM * FPS)         # 1560
 F_DROP = 1749                      # single ball reappears (58.3 s)
 
 SEED = 7
-V0_SPEED = 1.25
+V0_SPEED = 2.6
 V0_ANGLE = np.deg2rad(78.0)        # mostly downward, slight tilt
 V0 = np.array([np.cos(V0_ANGLE), np.sin(V0_ANGLE)]) * V0_SPEED
 FIRST_COLOR = 0                    # peach
+GRAVITY = 0.035                    # px/frame^2: gives the bounces a little arc
+SQUASH_FRAMES = 4                  # squash-and-stretch after a wall hit
 
 PALETTE = np.array([
     (255, 190, 160),   # peach
@@ -49,7 +51,7 @@ def target_count(t):
 
 
 def speed_target(t):
-    return V0_SPEED + 0.6 * min(t / 50.0, 1.0) ** 1.5
+    return V0_SPEED + 1.0 * min(t / 50.0, 1.0) ** 1.5
 
 
 def rot(v, a):
@@ -88,6 +90,8 @@ def simulate():
     vel = V0[None, :].astype(np.float64).copy()
     col = np.array([FIRST_COLOR], dtype=np.int32)
     cool = np.zeros(1, dtype=np.int32)      # frames until a ball may split again
+    hitf = np.full(1, -99, dtype=np.int32)  # frame of the last wall hit (squash)
+    hitx = np.zeros(1, dtype=bool)          # wall normal mostly horizontal?
 
     frames = []            # per frame: (pos float32, col int, alpha float32)
     splits = []            # (frame, x, y)
@@ -97,20 +101,21 @@ def simulate():
     for f in range(N_FRAMES):
         t = f / FPS
         if f >= F_DROP:
-            frames.append((np.zeros((0, 2), np.float32), np.zeros(0, np.int32), np.zeros(0, np.float32)))
+            frames.append((np.zeros((0, 2), np.float32), np.zeros(0, np.int32), np.zeros(0, np.float32),
+                           np.zeros(0, np.float32), np.zeros(0, bool)))
             continue
-        if alpha is None:
-            frames.append((pos.astype(np.float32), col.copy(), np.ones(len(pos), np.float32)))
-        else:
-            frames.append((pos.astype(np.float32), col.copy(), alpha.astype(np.float32)))
+        sq = np.clip(1 - (f - hitf) / SQUASH_FRAMES, 0, 1).astype(np.float32)
+        a_now = np.ones(len(pos), np.float32) if alpha is None else alpha.astype(np.float32)
+        frames.append((pos.astype(np.float32), col.copy(), a_now, sq, hitx.copy()))
 
         # ---- advance to the next frame ----
         if f + 1 < F_BOOM:
             strain = np.clip((t - T_STRAIN) / (T_BOOM - T_STRAIN), 0, 1)
             if strain > 0:
                 vel += rng.normal(0, 0.25 * strain, vel.shape)
-            for _ in range(2):                       # 2 substeps
-                pos += vel * 0.5
+            vel[:, 1] += GRAVITY
+            for _ in range(4):                       # 4 substeps (fast balls, no tunnelling)
+                pos += vel * 0.25
                 rel = pos - centre
                 dist = np.sqrt((rel ** 2).sum(-1))
                 hit = np.nonzero(dist > R_WALL)[0]
@@ -121,6 +126,8 @@ def simulate():
                     if vn > 0:
                         vel[i] -= 2 * vn * nrm
                     pos[i] = centre + nrm * (R_WALL - 0.01)
+                    hitf[i] = f + 1
+                    hitx[i] = abs(nrm[0]) > abs(nrm[1])
                     if cool[i] <= 0 and len(pos) + len(new_p) < target_count(t) and t < T_STRAIN:
                         cool[i] = 20
                         a = np.deg2rad(rng.uniform(9, 24))
@@ -141,6 +148,8 @@ def simulate():
                     vel = np.vstack([vel, new_v])
                     col = np.concatenate([col, np.array(new_c, np.int32)])
                     cool = np.concatenate([cool, np.full(len(new_p), 20, np.int32)])
+                    hitf = np.concatenate([hitf, np.full(len(new_p), f + 1, np.int32)])
+                    hitx = np.concatenate([hitx, [abs(p[0] - CX) > abs(p[1] - CY) for p in new_p]])
                 collide(pos, vel)
             cool -= 1
             # keep the overall energy on a gentle curve (collisions conserve it anyway)
@@ -151,7 +160,7 @@ def simulate():
             rel = pos - centre
             dist = np.sqrt((rel ** 2).sum(-1)) + 1e-6
             radial = rel / dist[:, None]
-            kick = rng.uniform(2.2, 5.0, len(pos)) * (0.6 + 0.4 * dist / R_WALL)
+            kick = rng.uniform(3.0, 6.5, len(pos)) * (0.6 + 0.4 * dist / R_WALL)
             vel = vel * 0.5 + radial * kick[:, None] + rng.normal(0, 0.6, vel.shape)
             pos += vel
             alpha = np.ones(len(pos))

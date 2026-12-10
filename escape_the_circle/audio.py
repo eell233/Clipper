@@ -1,4 +1,6 @@
-"""Lo-fi beat + split bloops + explosion, all synthesised with numpy.
+"""Sound effects (split bloops, riser, explosion, re-form pings), all synthesised with numpy.
+
+The lo-fi beat code (build_music, vinyl, tape_stop) is kept but no longer mixed in.
 
 Everything is rendered into a *circular* 60 s buffer (note tails wrap around to the
 start) and every modulation has an integer number of cycles per 60 s, and the global
@@ -258,7 +260,7 @@ def build_fx(splits, fps):
         dens = len(recent)
         step = br.choice([-2, -1, 1, 1, 2])
         prev_note = int(np.clip(prev_note + step, 0, len(PENTA) - 1))
-        vel = 0.22 / (1 + 0.12 * dens)
+        vel = 0.3 / (1 + 0.12 * dens)
         add(fx, t, bloop(PENTA[prev_note], vel), pan=float(np.clip((x - 135) / 135, -1, 1)) * 0.6)
         last_t = t
     # strain riser 50 -> 52 s
@@ -289,12 +291,10 @@ def build_fx(splits, fps):
 
 
 def build_audio(splits, fps=30):
-    drums, keys, low = build_music()
-    music = drums * 0.9 + wow(keys) * 1.0 + low * 0.9
-    music = tape_stop(music)
-    mix = music + build_fx(splits, fps) + vinyl()
-    mix = np.tanh(mix * 1.2) / 1.2                     # gentle tape saturation
-    mix = fft_filter(mix, lambda f: lp(3600, 2)(f) * hp(28, 2)(f))   # muffled lo-fi LPF (circular)
+    """Sound effects only (no background music): split bloops, strain riser, boom, re-form pings."""
+    mix = build_fx(splits, fps)
+    mix = np.tanh(mix * 1.2) / 1.2                     # gentle saturation
+    mix = fft_filter(mix, lambda f: lp(6000, 2)(f) * hp(28, 2)(f))   # soft, warm top end (circular)
     mix -= mix.mean(0)
     mix *= 0.89 / np.abs(mix).max()                    # normalise to about -1 dBFS
     return mix.astype(np.float32)
