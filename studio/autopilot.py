@@ -136,6 +136,7 @@ def read_post(d):
     for s, t in texts.items():
         need(20 <= len(t) <= {"youtube": 4900}.get(s, 2100), f"{s} caption length"); need(len(re.findall(r"#\w+", t)) <= 5, f"{s} has more than 5 hashtags")
     if fic: need(all(re.search(r"\bfiction(al)?\b", t, re.I) for t in texts.values()), "a made-up story must say fiction in all three captions")
+    need(p.get("style") in ("atlas", "vox", "mix"), "style must be atlas, vox or mix")
     need(len(set(texts.values())) == 3, "each platform needs its own caption")
     if bad: raise Stop("post.json: " + "; ".join(bad))
     return p, texts
@@ -186,7 +187,7 @@ def publish(d, mode, n=None):
     org, ch = confirmed()
     if not rec:
         rec = {"id": vid, "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"),
-               **{k: p[k] for k in ("topic", "title", "format", "hook", "look", "trend_sources", "fact_sources")}, "posts": {}}; log["videos"].append(rec)
+               **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "posts": {}}; log["videos"].append(rec)
     save(LOG, log); asset = rec.get("asset")
     for s in SERVICES:
         if rec["posts"].get(s, {}).get("id"): print(f"{s}: already done, skipping"); continue
@@ -244,7 +245,7 @@ def report():
         for v, m in seen: rows.append({"v": v, "s": s, "x": m.get("views", 0) / mid if mid else 0, "views": m.get("views", 0), "watch": m.get("averageTimeWatched", 0) / v["seconds"] if v.get("seconds") and m.get("averageTimeWatched") else None})
     if len({r["v"]["id"] for r in rows}) < 6: print("Fewer than 6 videos have 48 hours of numbers. Too early to change anything."); return
     print("1.0 = a typical video for that platform. Watch = share of the video watched (TikTok and Instagram only).")
-    for key in ("format", "hook", "look", "slot"):
+    for key in ("style", "format", "hook", "look", "slot"):
         print(f"\n{key}")
         g = {}
         for r in rows: g.setdefault(str(r["v"].get(key)), []).append(r)

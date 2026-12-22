@@ -1,6 +1,6 @@
 # Daily run
 
-You are the daily run. Make three original videos in the house style and schedule them for today. Nobody is watching,
+You are the daily run. Make three original videos in the channel's two styles and schedule them for today. Nobody is watching,
 so never ask a question; if something cannot be done safely, skip it, log it and say so at the end.
 Work from `studio/`. The owner is not technical: the final message must be short, plain English.
 
@@ -22,7 +22,7 @@ Work from `studio/`. The owner is not technical: the final message must be short
 `git fetch origin main && git checkout -B main origin/main`, check for `PAUSE`, then:
 `python3 autopilot.py results` then `python3 autopilot.py check`. If check says an account has a problem, carry on for the others and tell the owner how to fix it.
 If check says it is not live, stop. If a tool is missing, run the environment's setup steps again (Kokoro in /opt/kokoro, Whisper in /opt/whisper, `npm ci`).
-Read `log/learnings.md` and the last 15 entries in `log/log.json` (topic, format, hook, look).
+Read `log/learnings.md` and the last 15 entries in `log/log.json` (topic, style, format, hook, look).
 
 **Mondays only:** run `python3 autopilot.py report`. Rewrite `log/learnings.md` (under 40 lines): what beat 1.0, what did not, what to do more of, what to stop.
 Do not judge anything on fewer than 3 videos. Keep one of every three videos as a new experiment so it keeps learning. YouTube watch time is not available; use views there.
@@ -36,11 +36,22 @@ Anything captivating: geography, history, science, nature, how things came to be
 Each must be tellable in 20-42 s and clear to someone who knows nothing about it. True ones need **two independent, reliable sources you actually opened**.
 Made-up story times are welcome, at most one a day: write them yourself from scratch, set `"fiction": true` in post.json, and say "fiction" or "fictional" in all three captions. Never let one pass as real, and never put real people in it.
 Run `python3 autopilot.py seen "<topic>"` for each; anything SIMILAR is out.
-The three must differ from each other and from the last six videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The house style itself stays. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
+The three must differ from each other and from the last six videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The two channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
 
 ## 4. Make each video
-**House style: Storybook Atlas** (`lib/style.js`; `videos/sample-hannibal` is the example the owner loved). Layered cut paper, soft shadows with a light edge, warm grain, round friendly people, ink-on-paper captions and stamps.
+**The channel has two styles, and the owner wants both used.** Choose per video by what will work best, and write it in post.json as `"style": "atlas"`, `"vox"` or `"mix"`:
+- `atlas` for epic history, journeys, nature and story times. `vox` for "why is it like this", how things work, comparisons, numbers and surprising facts. `mix` when both help, for example a Vox-style question and evidence that opens into a Storybook Atlas scene, or a paper map that comes alive. Change style at a clear beat, keep one caption style through the whole video.
+- **Alternate.** On a three-video day use at least one of each; swap which one gets two from day to day (look at `style` in the last days of `log/log.json`). On a two-video day do one of each. After Monday's report, lean toward what works, but never drop a style.
+
+**Style 1: Storybook Atlas** (`lib/style.js`; `videos/sample-hannibal` is the example the owner loved). Layered cut paper, soft shadows with a light edge, warm grain, round friendly people, ink-on-paper captions and stamps.
 - Keep in every video: `captions`, `finish`, `stamp`, the paper layers and the friendly rounded shapes, so it is recognisably one channel.
+
+**Style 2: Vox style, our own explainer collage** (`lib/vox.js`; `videos/sample-vox` is a short example). Printed cut-outs with white scissor edges, torn cards, tape, yellow highlighter, red pen arrows and circles, pale maps, black caption boxes.
+- Use `clip`, `paste`, `card`, `marked`, `pen`, `ring`, `note`, `paperMap` and vox `captions`. Open with the question on a card and the object it is about already in view. Then prove it: maps, labelled close-ups, size comparisons, simple diagrams, timelines.
+- Make it move: cut-outs slap down on the beat, pens draw, highlighter follows the spoken word, characters walk in 8 poses with `hold()`; build all clips in `setup`. Fill the page with layers; an empty pale page looks unfinished. Change the paper tint, accent color and layout each video.
+- Inspired by the look only: never Vox's name, logo, music, footage, graphics or wording, on screen or in captions.
+
+**Both styles:**
 - Bend to fit the theme, as the owner asked: palette, light, weather, textures, props, map look, character design. Examples: parchment and torchlight for ancient history, blueprint paper for engineering, deep blue layers for the sea, dark lamp-lit paper for a night story, bold cut shapes for something funny. Say what you changed in `look`.
 - Draw new characters, animals, buildings and props each time; add good reusable ones to your scene, not to `lib/`.
 - History is **epic**: `"mood": "epic"` with `drop` set to the second where the biggest picture lands, wide shots, armies, weather, scale. No gore; historical people are simple cartoons, never likenesses. Use `borders: false` on maps of the past.
@@ -61,7 +72,7 @@ Re-open both fact sources and check every claim, on screen and spoken. Then
 If it fails, fix and re-make it **once**. If it fails again: `python3 autopilot.py skip "<topic>" "<reason>"` and move on. Two good videos beat three weak ones.
 
 ## 6. Words for each app (`post.json`)
-Fields: topic, title, format, hook, look, cover_ms, trend_sources, fact_sources, youtube{title, description}, tiktok{caption}, instagram{caption}.
+Fields: topic, title, style, format, hook, look, cover_ms, trend_sources, fact_sources, youtube{title, description}, tiktok{caption}, instagram{caption}.
 Write three different texts: YouTube is searchable and clear (title under 60 characters), TikTok is casual and asks something, Instagram is made to be sent to a friend. Up to 5 hashtags each. True, no clickbait the video does not deliver.
 
 ## 7. Schedule and save

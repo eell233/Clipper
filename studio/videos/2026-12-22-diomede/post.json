@@ -1,7 +1,7 @@
 {
  "topic": "Diomede Islands date line 21 hours apart",
  "title": "The American Island Where You Can See Tomorrow",
- "format": "two places compared", "hook": "impossible-sounding claim", "look": "night globe with sunset opening",
+ "style": "atlas", "format": "two places compared", "hook": "impossible-sounding claim", "look": "night globe with sunset opening",
  "cover_ms": 2900,
  "trend_sources": ["https://www.youtube.com/shorts/wmFzxEIewVU", "https://www.youtube.com/shorts/v2SCcxmWckI"],
  "fact_sources": ["https://en.wikipedia.org/wiki/Diomede_Islands", "https://en.wikipedia.org/wiki/Lynne_Cox", "https://www.nps.gov/people/lynne-cox.htm"],

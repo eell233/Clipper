@@ -44,7 +44,7 @@ class T(unittest.TestCase):
     def video(self, name="v1", topic="island swaps country", approve=True, **over):
         d = f"{self.d}/{name}"; os.makedirs(f"{d}/build"); open(f"{d}/build/final.mp4", "w").write(name); h = hashlib.sha256(name.encode()).hexdigest()
         json.dump({"pass": True, "sha256": h, "seconds": 30}, open(f"{d}/build/qa.json", "w"))
-        p = {"topic": topic, "title": topic, "format": "f", "hook": "h", "look": "l", "trend_sources": ["https://a.b"], "fact_sources": ["https://a.b", "https://c.d"], "youtube": {"title": topic, "description": f"youtube words for {name} here"}, "tiktok": {"caption": f"tiktok words for {name} here #a"}, "instagram": {"caption": f"instagram words for {name} here #a"}, **over}
+        p = {"topic": topic, "title": topic, "style": "atlas", "format": "f", "hook": "h", "look": "l", "trend_sources": ["https://a.b"], "fact_sources": ["https://a.b", "https://c.d"], "youtube": {"title": topic, "description": f"youtube words for {name} here"}, "tiktok": {"caption": f"tiktok words for {name} here #a"}, "instagram": {"caption": f"instagram words for {name} here #a"}, **over}
         json.dump(p, open(f"{d}/post.json", "w"))
         if approve: self.run_("approve", d, "looked at twenty frames, facts match both sources")
         return d
@@ -75,6 +75,7 @@ class T(unittest.TestCase):
         self.confirm(); self.s.fail = ["refuse", "refuse"]; self.assertEqual(self.run_("post", self.video(), "1")[0], 2); self.assertEqual(len(self.s.creates), 4); self.assertEqual(len(self.log()["errors"]), 1); self.assertIn("did not accept", open(f"{self.d}/log/LOG.md").read())
     def test_needs_checks(self):
         self.confirm(); d = self.video(approve=False); self.assertEqual(self.run_("post", d, "1")[0], 3); d = self.video("v2", "b c"); open(f"{d}/build/final.mp4", "a").write("changed"); self.assertEqual(self.run_("post", d, "1")[0], 3)
+        self.assertEqual(self.run_("post", self.video("v4s", "x y", style="box"), "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v5", "d e", fact_sources=["https://a.b"]), "1")[0], 3); self.assertEqual(self.run_("post", self.video("v6", "f g", tiktok={"caption": "words words words words #a #b #c #d #e #f"}), "1")[0], 3); self.assertFalse(self.s.creates)
     def test_fiction_must_say_so(self):
         self.confirm(); self.assertEqual(self.run_("post", self.video("s1", "lamp keeper", fiction=True, fact_sources=[]), "1")[0], 3); self.assertFalse(self.s.creates)
@@ -99,7 +100,7 @@ class T(unittest.TestCase):
     def test_unschedule(self): self.confirm(); self.run_("post", self.video(), "1"); self.assertIn("3 waiting", self.run_("unschedule")[1]); self.assertFalse(self.s.posts)
     def test_report(self):
         t = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-        json.dump({"errors": [], "videos": [{"id": str(i), "mode": "live", "title": str(i), "seconds": 30, "format": "a" if i % 2 else "b", "hook": "h", "look": "l", "slot": 1, "posts": {"tiktok": {"due": t, "metrics": {"views": 100 * (i + 1), "averageTimeWatched": 15}}}} for i in range(8)]}, open(f"{self.d}/log/log.json", "w")); o = self.run_("report")[1]; self.assertIn("watch 50%", o); self.assertLess(o.index("  a:"), o.index("  b:"))
+        json.dump({"errors": [], "videos": [{"id": str(i), "mode": "live", "title": str(i), "seconds": 30, "style": "vox" if i % 2 else "atlas", "format": "a" if i % 2 else "b", "hook": "h", "look": "l", "slot": 1, "posts": {"tiktok": {"due": t, "metrics": {"views": 100 * (i + 1), "averageTimeWatched": 15}}}} for i in range(8)]}, open(f"{self.d}/log/log.json", "w")); o = self.run_("report")[1]; self.assertIn("watch 50%", o); self.assertLess(o.index("  a:"), o.index("  b:"))
 
 
 unittest.main(verbosity=1, warnings="ignore")

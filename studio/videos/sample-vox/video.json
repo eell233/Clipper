@@ -1,0 +1,7 @@
+{"id":"sample-vox","voice":"bm_george","speed":1.04,"tail":0.7,
+ "music":{"mood":"curious","seed":11,"bpm":104,"gain":0.4},
+ "lines":[
+ {"text":"How do you get almost forty elephants over a mountain?"},
+ {"text":"In 218 BC, Hannibal had to find out.","say":"In two-eighteen B-C, Hannibal had to find out."},
+ {"text":"He walked them from Spain, over the Alps, and into Italy."}],
+ "sfx":[{"line":0,"word":5,"kind":"stamp","gain":0.35},{"line":1,"word":1,"kind":"stamp","gain":0.3}]}
