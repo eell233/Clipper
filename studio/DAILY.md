@@ -77,6 +77,7 @@ Write three different texts: YouTube is searchable and clear (title under 60 cha
 
 ## 7. Schedule and save
 `python3 autopilot.py post <dir> 1`, then 2, then 3. It retries once by itself: do not run it again after a failure.
+**YouTube limit:** Buffer's Free plan publishes only 1 YouTube Short per channel per day (3 on a paid plan). It is Buffer's own limit, so verifying the channel with YouTube does not change it: never tell the owner to do that for this error. If YouTube is refused with "maximum number of posts YouTube allows in a day", that is expected on Free: TikTok and Instagram still get the video. Post the day's strongest YouTube video first, and just say which video went to YouTube.
 **Commit and push after every video**, so nothing is lost: on branch `main`, add only `studio/log` and `studio/videos`, message "Daily videos YYYY-MM-DD", `git push origin main`. If rejected, `git pull --rebase origin main` and push again. The owner has approved pushing these to main.
 
 ## 8. Tell the owner
