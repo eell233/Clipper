@@ -153,7 +153,66 @@ MOODS = {
 }
 
 
+# ---------- epic score: strings, brass, choir and big drums that build through the video ----------
+def saw(f, d, n=14, det=(0,)):
+    t = tt(d); x = 0
+    for c in det:
+        g = f * 2 ** (c / 1200); x = x + sum(np.sin(2 * np.pi * g * k * t + k * c) / k for k in range(1, n + 1) if g * k < 16000)
+    return x / len(det)
+
+
+def spicc(m, d=.2): t = tt(d); return lp(saw(hz(m), d, 10, (-9, 0, 8)), 3200) * np.exp(-t * 15) * np.clip(t / .006, 0, 1) * .6
+def brass(m, d, g=1.):
+    t = tt(d); x = saw(hz(m), d, 12, (-6, 5)); e = np.clip(t / .09, 0, 1) * np.clip((d - t) / .25, 0, 1) * (.75 + .25 * np.clip(t / d, 0, 1))
+    return (lp(x, 700) * .6 + lp(x, 2100) * .5 * np.clip(t / .3, 0, 1)) * e * .45 * g
+def choir(ms, d):
+    t = tt(d); e = np.clip(t / .6, 0, 1) * np.clip((d - t) / .7, 0, 1); v = 1 + .004 * np.sin(2 * np.pi * 5.1 * t); x = 0
+    for m in ms:
+        y = saw(hz(m), d, 16, (-11, -3, 6, 12)); x = x + lp(hp(y, 500), 1150) + .35 * lp(hp(y, 2300), 3000) + .4 * lp(y, 400)
+    return x * e * v / len(ms) * .7
+def taiko(r, big=True):
+    d = .9 if big else .35; t = tt(d); f = 58 if big else 105
+    return np.sin(2 * np.pi * (f * t + 2.6 * (1 - np.exp(-t * 26)))) * np.exp(-t * (5 if big else 13)) + .4 * lp(r.standard_normal(len(t)), 1300) * np.exp(-t * 34)
+def swell(r, d): t = tt(d); return hp(r.standard_normal(len(t)), 4200) * (t / d) ** 3 * .32
+def crash(r): t = tt(2.6); return lp(hp(r.standard_normal(len(t)), 3600), 11000) * np.exp(-t * 2.6) * .24
+
+
+def make_epic(cfg, total):
+    r = np.random.default_rng(cfg.get("seed", 1)); bpm = cfg.get("bpm", 104); beat = 60 / bpm; root = 50 + cfg.get("transpose", 0)
+    n = int((total + 3) * SR); L, R = np.zeros(n), np.zeros(n)
+    def put(x, t, g=1., p=0.):
+        i = int(t * SR)
+        if 0 <= i < n: x = x[:n - i]; L[i:i + len(x)] += x * g * (1 - max(0, p)); R[i:i + len(x)] += x * g * (1 + min(0, p))
+    prog = [[[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]], [[0, 3, 7], [-2, 2, 5], [-4, 0, 3], [-5, -1, 2]], [[0, 3, 7], [5, 8, 12], [-4, 0, 3], [-5, -1, 2]]][int(r.integers(3))]
+    ost = [[0, 0, 2, 0, 1, 0, 2, 1], [0, 1, 0, 2, 0, 1, 2, 1], [0, 0, 1, 0, 2, 0, 1, 2]][int(r.integers(3))]; mel = r.choice([7, 10, 12, 14, 15], 8)
+    bars = int(np.ceil(total / (beat * 4))); drop = cfg.get("drop"); hit = max(1, round(drop / (beat * 4))) if drop else max(1, round(bars * .35))   # bar where everything comes in
+    if drop: beat = drop / (hit * 4); bars = int(np.ceil(total / (beat * 4)))      # land exactly on the big moment
+    for b in range(bars):
+        t0 = b * beat * 4; ch = [root + x for x in prog[b % 4]]; full = b >= hit; soft = b < max(1, hit // 2)
+        put(choir([c + 12 for c in ch], beat * 4.3), t0, .30 if full else .20); put(saw(hz(ch[0] - 12), beat * 4, 6, (-4, 4)) * np.clip(tt(beat * 4) / .1, 0, 1) * .5, t0, .20)
+        for i in range(16):
+            if soft and i % 2: continue
+            m = ch[ost[i % 8]]; put(spicc(m), t0 + i * beat / 4, (.40 if i % 4 == 0 else .24) * (1.2 if full else .8), -.35); 
+            if full: put(spicc(m + 12), t0 + i * beat / 4, .17 if i % 4 else .28, .4)
+        put(taiko(r), t0, .75 if full else .5)
+        if not soft:
+            for q, big in ((1.5, 0), (2, 1), (3, 0), (3.5, 0)): put(taiko(r, big), t0 + q * beat, .6 if big else .42, r.uniform(-.4, .4))
+        if full:
+            for q in (.75, 1.75, 2.75, 3.25, 3.75): put(taiko(r, False), t0 + q * beat, .26, r.uniform(-.6, .6))
+            put(brass(ch[0], beat * 3.8), t0, .42, -.2); put(brass(ch[2], beat * 3.8), t0, .30, .25)
+            for h in (0, 1): put(brass(root + int(mel[(b * 2 + h) % 8]) + (0 if b % 4 else 0), beat * 1.9), t0 + h * beat * 2, .34, .1)
+    th = hit * beat * 4; put(swell(r, beat * 3), th - beat * 3, 1.); put(crash(r), th, 1.); put(taiko(r), th, 1.1)
+    if total > 8: put(crash(r), max(th + beat * 8, (bars - 2) * beat * 4), .7)
+    ir_t = tt(2.4); ir = r.standard_normal((2, len(ir_t))) * np.exp(-ir_t * 2.6)
+    out = np.stack([x + .028 * lp(fftconvolve(x, i)[:n], 5200) for x, i in zip((L, R), ir)], 1)[:int(total * SR)]
+    out = np.stack([.3 * x + 1.8 * hp(x, 400) + 1.9 * hp(x, 1800) for x in out.T], 1)      # stay big on phone speakers, which cannot play deep bass
+    out = np.tanh(out / (np.percentile(np.abs(out), 99.5) + 1e-9) * .8); f = int(1.2 * SR); out[-f:] *= np.linspace(1, .1, f)[:, None] ** 1.5
+    return out * .9 / np.abs(out).max()
+
+
 def make_music(cfg, total):
+    if cfg.get("mood") == "epic": return make_epic(cfg, total)
+
     r = np.random.default_rng(cfg.get("seed", 1)); m = MOODS[cfg.get("mood", "curious")]
     bpm = cfg.get("bpm", m["bpm"]); beat = 60 / bpm; root = m["root"] + cfg.get("transpose", 0)
     n = int((total + 3) * SR); L = np.zeros(n); R = np.zeros(n); mood = cfg.get("mood", "curious")
@@ -194,6 +253,9 @@ def sfx(kind, r):
     if kind == "ding": return bell(84, 1.5) + .5 * bell(91, 1.5)
     if kind == "boing": t = tt(.42); return np.sin(2 * np.pi * (170 * t + 260 * t * t + 2.2 * np.sin(2 * np.pi * 13 * t))) * np.exp(-t * 6)
     if kind == "rise": t = tt(1.1); return np.sin(2 * np.pi * (180 * t + 340 * t ** 2)) * (t / 1.1) ** 2 * np.clip((1.1 - t) / .1, 0, 1) * .5
+    if kind == "boom": t = tt(1.6); return np.sin(2 * np.pi * (38 * t + 3.2 * (1 - np.exp(-t * 14)))) * np.exp(-t * 3) + .4 * lp(r.standard_normal(len(t)), 700) * np.exp(-t * 9)
+    if kind == "wind": t = tt(2.6); return lp(hp(r.standard_normal(len(t)), 250), 900) * np.sin(np.pi * t / 2.6) * (.7 + .3 * np.sin(2 * np.pi * .9 * t)) * .7
+    if kind == "horn": return brass(57, 1.3) + brass(50, 1.3)
     if kind == "stamp": t = tt(.25); return np.sin(2 * np.pi * 70 * t) * np.exp(-t * 24) + .7 * lp(r.standard_normal(len(t)), 2600) * np.exp(-t * 85)
     raise SystemExit(f"unknown sfx {kind}")
 

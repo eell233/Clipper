@@ -43,7 +43,7 @@ export function captions(ctx, t, gs, o) {
   const sp = ctx.measureText(' ').width * (o.stroke ? 1.45 : 1), ws = g.words.map(w => ctx.measureText(w.w).width);
   const tw = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1), k = .92 + .08 * easeOut(prog(t, g.s - .03, g.s + .1));
   ctx.translate(W / 2, o.y); ctx.scale(k, k);
-  if (o.box) { ctx.fillStyle = o.box; rr(ctx, -tw / 2 - 34, -o.size * .92, tw + 68, o.size * 1.32, o.radius ?? 26); ctx.fill(); }
+  if (o.box) { ctx.save(); if (o.boxShadow) { ctx.shadowColor = o.boxShadow; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; } ctx.fillStyle = o.box; rr(ctx, -tw / 2 - 34, -o.size * .92, tw + 68, o.size * 1.32, o.radius ?? 26); ctx.fill(); ctx.restore(); }
   let x = -tw / 2;
   g.words.forEach((w, i) => {
     const on = t >= w.s - .03;

@@ -27,11 +27,12 @@ export function fly(a, b, p, hop = 0) { const e = easeIO(clamp(p)), z = Math.exp
 
 // fills = { 'Country name': colour }; feats defaults to a detail level that suits the zoom
 const cache = new Map(); const get = r => cache.get(r) || cache.set(r, countries(r)).get(r);
-export function drawMap(c, pr, L, { fills = {}, zoom = 4, border = 1, grid = true, shadow = true, feats, sphere = false } = {}) {
+export function drawMap(c, pr, L, { fills = {}, zoom = 4, border = 1, grid = true, shadow = true, feats, sphere = false, borders = true } = {}) {
   const set = feats || get(zoom < 3 ? coarse : zoom < 22 ? mid : fine), path = geoPath(pr, c);
   if (sphere) { c.fillStyle = L.sea; c.beginPath(); path({ type: 'Sphere' }); c.fill(); } else { c.fillStyle = L.sea; c.fillRect(0, 0, W, H); }
   if (grid) { c.strokeStyle = L.edge + '44'; c.lineWidth = 2; c.beginPath(); path(geoGraticule10()); c.stroke(); }
   c.save(); if (shadow) { c.shadowColor = '#00000066'; c.shadowBlur = 22; c.shadowOffsetY = 10; } c.fillStyle = L.land; c.beginPath(); for (const f of set) path(f); c.fill(); c.restore();
+  if (!borders) { c.lineJoin = 'round'; c.strokeStyle = L.land; c.lineWidth = 3; c.beginPath(); for (const f of set) path(f); c.stroke(); return; }      // for history: no modern borders
   c.lineJoin = 'round'; for (const f of set) { const col = fills[f.properties.name]; c.beginPath(); path(f); if (col) { c.fillStyle = col; c.fill(); } c.strokeStyle = col ? '#ffffffcc' : L.edge; c.lineWidth = (col ? 4 : 2) * border; c.stroke(); }
 }
 // Route between lon/lat points, drawn up to p (0..1); returns the tip in screen space

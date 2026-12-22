@@ -1,0 +1,14 @@
+{"id":"sample-hannibal","voice":"bm_george","speed":1.02,"tail":0.9,
+ "music":{"mood":"epic","seed":3,"bpm":100,"gain":0.5,"drop":11.25},
+ "lines":[
+ {"text":"He marched elephants over the Alps, to attack Rome."},
+ {"text":"It's 218 BC. Rome expects a war far away, in Spain.","say":"It's two-eighteen B-C. Rome expects a war far away, in Spain."},
+ {"text":"Hannibal has another idea.","gap":0.45},
+ {"text":"Tens of thousands of soldiers. Almost forty war elephants. Straight into the mountains.","gap":0.3},
+ {"text":"Snow.","speed":0.9,"gap":0.6},
+ {"text":"Cliffs.","speed":0.9,"gap":0.6},
+ {"text":"Ambushes.","speed":0.92,"gap":0.65},
+ {"text":"By the time they came down, nearly half the army was gone."},
+ {"text":"But they were in Italy.","gap":0.3},
+ {"text":"And Rome could not get rid of him for fifteen years.","gap":0.1}],
+ "sfx":[{"line":0,"kind":"wind","gain":0.3},{"line":1,"word":1,"kind":"stamp","gain":0.4},{"line":2,"word":0,"kind":"horn","gain":0.25},{"line":4,"kind":"wind","gain":0.55},{"line":4,"kind":"boom","gain":0.3},{"line":5,"kind":"boom","gain":0.4},{"line":6,"kind":"boom","gain":0.45},{"line":8,"word":4,"kind":"boom","gain":0.45},{"line":9,"word":9,"kind":"stamp","gain":0.45}]}
