@@ -128,12 +128,14 @@ def read_post(d):
     def need(ok, m):
         if not ok: bad.append(m)
     for k in ("topic", "title", "format", "hook", "look"): need(p.get(k), f"missing {k}")
-    need(len(p.get("trend_sources", [])) >= 1 and len(p.get("fact_sources", [])) >= 2, "needs 1 trend source and 2 fact sources")
+    fic = p.get("fiction") is True
+    need(len(p.get("trend_sources", [])) >= 1 and (fic or len(p.get("fact_sources", [])) >= 2), "needs 1 trend source and 2 fact sources (made-up stories: set fiction true)")
     need(all(re.match(r"https?://", u) for u in p.get("trend_sources", []) + p.get("fact_sources", [])), "sources must be links")
     yt, tt, ig = p.get("youtube", {}), p.get("tiktok", {}), p.get("instagram", {}); texts = {"youtube": yt.get("description", ""), "tiktok": tt.get("caption", ""), "instagram": ig.get("caption", "")}
     need(0 < len(yt.get("title", "")) <= 100, "YouTube title must be 1-100 characters"); need(not re.search(r"[<>]", yt.get("title", "") + texts["youtube"]), "YouTube text cannot contain < or >")
     for s, t in texts.items():
         need(20 <= len(t) <= {"youtube": 4900}.get(s, 2100), f"{s} caption length"); need(len(re.findall(r"#\w+", t)) <= 5, f"{s} has more than 5 hashtags")
+    if fic: need(all(re.search(r"\bfiction(al)?\b", t, re.I) for t in texts.values()), "a made-up story must say fiction in all three captions")
     need(len(set(texts.values())) == 3, "each platform needs its own caption")
     if bad: raise Stop("post.json: " + "; ".join(bad))
     return p, texts

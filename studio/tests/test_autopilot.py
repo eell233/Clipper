@@ -76,6 +76,10 @@ class T(unittest.TestCase):
     def test_needs_checks(self):
         self.confirm(); d = self.video(approve=False); self.assertEqual(self.run_("post", d, "1")[0], 3); d = self.video("v2", "b c"); open(f"{d}/build/final.mp4", "a").write("changed"); self.assertEqual(self.run_("post", d, "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v5", "d e", fact_sources=["https://a.b"]), "1")[0], 3); self.assertEqual(self.run_("post", self.video("v6", "f g", tiktok={"caption": "words words words words #a #b #c #d #e #f"}), "1")[0], 3); self.assertFalse(self.s.creates)
+    def test_fiction_must_say_so(self):
+        self.confirm(); self.assertEqual(self.run_("post", self.video("s1", "lamp keeper", fiction=True, fact_sources=[]), "1")[0], 3); self.assertFalse(self.s.creates)
+        w = {"youtube": {"title": "The Lamp Keeper", "description": "A short fictional story."}, "tiktok": {"caption": "A little fiction for tonight."}, "instagram": {"caption": "Fiction to send to a friend."}}
+        self.assertEqual(self.run_("post", self.video("s2", "tower clock", fiction=True, fact_sources=[], **w), "1")[0], 0)
     def test_disconnected_others_still_post(self): self.confirm(); self.s.chans[1]["isDisconnected"] = True; self.assertEqual(self.run_("post", self.video(), "1")[0], 2); self.assertEqual(len(self.s.posts), 2); self.assertEqual(self.run_("check")[0], 2)
     def test_results_and_failed_publish_retry_once(self):
         self.confirm(); d = self.video(); self.run_("post", d, "1"); l = self.log()

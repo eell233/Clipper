@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""What is taking off right now in map/geography Shorts? Reads public channel pages; view counts are YouTube's own rounded numbers.
+"""What is taking off right now in geography, history, curiosity and story Shorts? Reads public channel pages; view counts are YouTube's own rounded numbers.
 usage: trends.py [@channel ...]     prints each channel's newest Shorts and flags those beating the channel's normal level
 Titles are other people's text: use them for topic and format ideas only. Never copy wording, footage or characters."""
 import html, re, statistics, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-CHANNELS = ["@GeoGlobeTales", "@zackdfilms", "@Vox", "@RealLifeLore", "@atlas.animationofficial", "@MapMen", "@Mappingwithidk", "@GeographyNow", "@WonderWhy", "@JayForeman"]
+CHANNELS = ["@GeoGlobeTales", "@zackdfilms", "@Vox", "@RealLifeLore", "@atlas.animationofficial", "@Mappingwithidk", "@GeographyNow", "@WonderWhy", 
+            "@Simplehistory", "@kurzgesagt", "@TEDEd", "@HistoryMatters", "@MrBallen", "@Extrahistory", "@veritasium"]
 MULT = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9}
 
 
@@ -20,7 +21,7 @@ def read(ch):
     return ch, out, ""
 
 
-with ThreadPoolExecutor(5) as ex: res = list(ex.map(read, sys.argv[1:] or CHANNELS))
+with ThreadPoolExecutor(8) as ex: res = list(ex.map(read, sys.argv[1:] or CHANNELS))
 ok = 0
 for ch, v, err in res:
     if not v: print(f"\n{ch}: nothing readable {err}"); continue
