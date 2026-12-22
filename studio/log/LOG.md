@@ -2,7 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2026-12-22 | The American Island Where You Can See Tomorrow (test) | scheduled | draft | draft |
+| 2026-12-22 | The American Island Where You Can See Tomorrow (test) | [sent](https://www.youtube.com/watch?v=G1Xq7mddRv0) | draft | draft |
 
 ## Problems
 
