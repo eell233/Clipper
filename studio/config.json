@@ -1,0 +1,6 @@
+{
+  "live": false,
+  "timezone": "America/Chicago",
+  "slots": ["11:40", "15:20", "19:10"],
+  "accounts": {}
+}

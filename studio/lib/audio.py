@@ -21,6 +21,20 @@ def norm(w):
     return re.sub(r"[^a-z']", "", w.lower())
 
 
+# rough letter-to-sound rules: only used to time captions for names the dictionary does not know
+G2P = [("tch", "CH"), ("sch", "SH"), ("ch", "CH"), ("sh", "SH"), ("th", "TH"), ("ph", "F"), ("ck", "K"), ("ng", "NG"), ("qu", "K W"), ("ee", "IY"), ("ea", "IY"), ("oo", "UW"), ("ou", "AW"), ("ai", "EY"), ("ay", "EY"), ("ei", "EY"),
+       ("a", "AA"), ("b", "B"), ("c", "K"), ("d", "D"), ("e", "EH"), ("f", "F"), ("g", "G"), ("h", "HH"), ("i", "IH"), ("j", "JH"), ("k", "K"), ("l", "L"), ("m", "M"), ("n", "N"), ("o", "OW"), ("p", "P"), ("q", "K"), ("r", "R"), ("s", "S"), ("t", "T"), ("u", "UW"), ("v", "V"), ("w", "W"), ("x", "K S"), ("y", "IY"), ("z", "Z")]
+
+
+def rough_phones(w):
+    out, i = [], 0
+    while i < len(w):
+        g = next((g for g in G2P if w.startswith(g[0], i)), None)
+        if g and (not out or out[-1] != g[1]): out.append(g[1])
+        i += len(g[0]) if g else 1
+    return " ".join(out)
+
+
 class Aligner:
     def __init__(self):
         from pocketsphinx import Decoder
@@ -30,8 +44,9 @@ class Aligner:
         """[(start, end)] per word, or None when a word is unknown or alignment fails."""
         parts = [[norm(p) for p in w.split("-") if norm(p)] for w in words]
         ws = [p for g in parts for p in g] if all(parts) else [""]
-        if any(not w or self.d.lookup_word(w) is None for w in ws):
-            return None
+        if any(not w for w in ws): return None
+        for w in ws:
+            if self.d.lookup_word(w) is None: self.d.add_word(w, rough_phones(w), True)
         try:
             self.d.set_align_text(" ".join(ws))
             self.d.start_utt(); self.d.process_raw(audio16.tobytes(), full_utt=True); self.d.end_utt()
@@ -55,13 +70,25 @@ def proportional(words, dur):
     return out
 
 
+def phonemes(k, text): return k._prepare(text, "am_michael", 1.0, "en-us", False, .25, .1)[1]
+
+
 def make_voice(v):
     from kokoro_onnx import Kokoro
     k = Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
     al = Aligner()
     t, chunks, lines, exact = v.get("lead", 0.12), [], [], 0
     for ln in v["lines"]:
-        a, sr = k.create(ln.get("say", ln["text"]), voice=ln.get("voice", v["voice"]),
+        text, ph = ln.get("say", ln["text"]), {}
+        fix = {w: p for w, p in v.get("pron", {}).items() if w in text}      # "pron": {"Diomede": "dˈaɪəmiːd"}
+        if fix:
+            text = phonemes(k, text)
+            for w, p in fix.items():
+                bad = phonemes(k, w).strip()
+                if bad not in text: raise SystemExit(f"cannot fix the pronunciation of {w}: {bad} not in {text}")
+                text = text.replace(bad, p)
+            ph = {"is_phonemes": True}
+        a, sr = k.create(text, **ph, voice=ln.get("voice", v["voice"]),
                          speed=ln.get("speed", v.get("speed", 1.0)))
         a = resample_poly(a, SR // sr, 1)
         dur = len(a) / SR

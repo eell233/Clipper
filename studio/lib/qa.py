@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks a finished video. usage: qa.py <video_dir>   exit 0 = pass, 1 = fail
 Also writes build/sheet.jpg (frames across the whole video) for a visual check, which is still required."""
-import difflib, json, os, re, subprocess, sys
+import difflib, hashlib, json, os, re, subprocess, sys
 import numpy as np
 d = sys.argv[1].rstrip("/"); b = f"{d}/build"; f = f"{b}/final.mp4"; bad = []; info = {}
 run = lambda *a: subprocess.run(a, capture_output=True, text=True)
@@ -40,4 +40,4 @@ except ImportError: bad.append("speech check not installed")
 cap = [w["w"] for x in tl["lines"] for w in x["words"]]; need(" ".join(cap) == " ".join(x["text"] for x in tl["lines"]), "captions differ from script")
 
 run("ffmpeg", "-v", "error", "-y", "-i", f, "-vf", f"fps={20/dur:.4f},scale=300:-1,tile=10x2:padding=5", "-frames:v", "1", f"{b}/sheet.jpg")
-json.dump({"pass": not bad, "problems": bad, **info}, open(f"{b}/qa.json", "w"), indent=1); print(d, "PASS" if not bad else "FAIL", bad, info); sys.exit(bool(bad))
+json.dump({"pass": not bad, "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest(), "problems": bad, **info}, open(f"{b}/qa.json", "w"), indent=1); print(d, "PASS" if not bad else "FAIL", bad, info); sys.exit(bool(bad))

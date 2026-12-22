@@ -1,0 +1,12 @@
+{"id":"2026-12-22-diomede","voice":"am_michael","speed":1.06,"pron":{"Diomede":"dˈaɪəmiːd"},"music":{"mood":"mystery","seed":41,"gain":0.3},
+ "lines":[
+ {"text":"From this American island, you can see tomorrow."},
+ {"text":"This is Little Diomede, Alaska. And that is Big Diomede, Russia."},
+ {"text":"They're only about two and a half miles apart."},
+ {"text":"But the International Date Line runs right between them.","gap":0.25},
+ {"text":"So in winter, when it's noon on Monday here, it's already nine a.m. on Tuesday over there.","say":"So in winter, when it's noon on Monday here, it's already nine A-M on Tuesday over there."},
+ {"text":"People even call them Yesterday Island and Tomorrow Island.","gap":0.3},
+ {"text":"In 1987, Lynne Cox swam from one to the other, in near-freezing water.","say":"In nineteen-eighty-seven, Lynne Cox swam from one to the other, in near-freezing water."},
+ {"text":"It took her about two hours.","gap":0.3},
+ {"text":"But on the calendar, she arrived the next day.","gap":0.1}],
+ "sfx":[{"line":0,"word":7,"kind":"ding","gain":0.22},{"line":1,"kind":"whoosh"},{"line":2,"word":3,"kind":"pop"},{"line":3,"word":5,"kind":"rise","gain":0.25},{"line":4,"word":8,"kind":"click","gain":0.35},{"line":4,"word":16,"kind":"click","gain":0.35},{"line":5,"word":4,"kind":"stamp","gain":0.4},{"line":5,"word":7,"kind":"stamp","gain":0.4},{"line":6,"kind":"whoosh"},{"line":8,"word":8,"kind":"ding","gain":0.22}]}
