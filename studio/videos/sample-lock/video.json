@@ -1,0 +1,12 @@
+{"id":"sample-lock","voice":"af_heart","speed":1.08,"music":{"mood":"mechanical","seed":23,"gain":0.26},
+ "lines":[
+ {"text":"Your front door is held shut by a few tiny pins."},
+ {"text":"Look inside. Every pin is cut into two pieces, and a spring pushes them down."},
+ {"text":"They sit across the gap, so the cylinder can't turn."},
+ {"text":"Try the wrong key. Some pins go too high. Others stay too low.","gap":0.1},
+ {"text":"Still locked.","gap":0.3},
+ {"text":"But the right key lifts every pin to exactly the right height."},
+ {"text":"Now all the cuts line up. That's called the shear line."},
+ {"text":"Nothing is in the way anymore, so it turns.","gap":0.35},
+ {"text":"Those bumps on your key aren't random. They're a password, cut in metal.","gap":0.1}],
+ "sfx":[{"line":0,"word":3,"kind":"thunk","gain":0.5},{"line":1,"kind":"whoosh"},{"line":3,"word":3,"kind":"click","gain":0.4},{"line":4,"kind":"thunk","gain":0.6},{"line":5,"word":4,"kind":"click","gain":0.4},{"line":6,"word":4,"kind":"ding","gain":0.25},{"line":7,"word":8,"kind":"thunk","gain":0.6},{"line":8,"kind":"whoosh"}]}

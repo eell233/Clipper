@@ -1,0 +1,12 @@
+{"id":"sample-map","voice":"am_michael","speed":1.08,"music":{"mood":"curious","seed":11},
+ "lines":[
+ {"text":"This island switches countries every six months."},
+ {"text":"It's called Pheasant Island, and it sits in the river between France and Spain."},
+ {"text":"From February through July, it belongs to Spain."},
+ {"text":"Then in August, France takes over, and keeps it through January."},
+ {"text":"Why? In 1659, the two kingdoms ended a long war right here, on an island in the middle of their border.","say":"Why? In sixteen-fifty-nine, the two kingdoms ended a long war right here, on an island in the middle of their border."},
+ {"text":"So instead of fighting over it, they agreed to share it."},
+ {"text":"Nobody lives there. It's about the size of a soccer field, and most of the time you can't even visit."},
+ {"text":"But twice a year, without a single shot, a piece of one country becomes the other.","gap":0.25},
+ {"text":"And in six months, it switches back.","gap":0.1}],
+ "sfx":[{"line":0,"word":2,"kind":"stamp","gain":0.5},{"line":1,"kind":"whoosh"},{"line":2,"word":7,"kind":"stamp","gain":0.45},{"line":3,"word":3,"kind":"stamp","gain":0.45},{"line":4,"kind":"whoosh"},{"line":5,"word":8,"kind":"ding","gain":0.2},{"line":6,"kind":"pop"},{"line":7,"kind":"whoosh"},{"line":8,"word":5,"kind":"stamp","gain":0.5}]}

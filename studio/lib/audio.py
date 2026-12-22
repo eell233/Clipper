@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Voiceover + original music + sound effects for one video.
+
+usage: audio.py <video_dir>     reads video.json, writes build/timeline.json and build/audio.wav
+
+Everything is made here from scratch: the voice is Kokoro (Apache-2.0 model, not a clone of a
+person) and the music/effects are synthesised with numpy, so there is nothing to license.
+"""
+import json, os, re, subprocess, sys
+import numpy as np
+from scipy.io import wavfile
+from scipy.ndimage import uniform_filter1d
+from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
+
+SR = 48000
+KOKORO = os.environ.get("KOKORO_DIR", "/opt/kokoro")
+
+
+# ---------- voice ----------
+def norm(w):
+    return re.sub(r"[^a-z']", "", w.lower())
+
+
+class Aligner:
+    def __init__(self):
+        from pocketsphinx import Decoder
+        self.d = Decoder(samprate=16000, loglevel="FATAL", lm=None)
+
+    def align(self, audio16, words):
+        """[(start, end)] per word, or None when a word is unknown or alignment fails."""
+        parts = [[norm(p) for p in w.split("-") if norm(p)] for w in words]
+        ws = [p for g in parts for p in g] if all(parts) else [""]
+        if any(not w or self.d.lookup_word(w) is None for w in ws):
+            return None
+        try:
+            self.d.set_align_text(" ".join(ws))
+            self.d.start_utt(); self.d.process_raw(audio16.tobytes(), full_utt=True); self.d.end_utt()
+            seg = [s for s in self.d.seg() if not s.word.startswith(("<", "[", "("))]
+        except Exception:
+            return None
+        if len(seg) != len(ws):
+            return None
+        out, i = [], 0
+        for g in parts:
+            out.append((seg[i].start_frame / 100, (seg[i + len(g) - 1].end_frame + 1) / 100)); i += len(g)
+        return out
+
+
+def proportional(words, dur):
+    weight = [len(norm(w)) + 1.5 + (3 if w[-1] in ",.?!:;" else 0) for w in words]
+    total, t, out = sum(weight), 0.0, []
+    for w in weight:
+        d = dur * w / total
+        out.append((t, t + d)); t += d
+    return out
+
+
+def make_voice(v):
+    from kokoro_onnx import Kokoro
+    k = Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
+    al = Aligner()
+    t, chunks, lines, exact = v.get("lead", 0.12), [], [], 0
+    for ln in v["lines"]:
+        a, sr = k.create(ln.get("say", ln["text"]), voice=ln.get("voice", v["voice"]),
+                         speed=ln.get("speed", v.get("speed", 1.0)))
+        a = resample_poly(a, SR // sr, 1)
+        dur = len(a) / SR
+        shown, said = ln["text"].split(), ln.get("say", ln["text"]).split()
+        a16 = (np.clip(resample_poly(a, 1, 3), -1, 1) * 32767).astype(np.int16)
+        pos = al.align(a16, said) if len(shown) == len(said) else None
+        exact += pos is not None
+        pos = pos or proportional(shown, dur)
+        lines.append({"text": ln["text"], "start": round(t, 3), "end": round(t + dur, 3),
+                      "words": [{"w": w, "s": round(t + s, 3), "e": round(t + e, 3)} for w, (s, e) in zip(shown, pos)]})
+        chunks.append((t, a)); t += dur + ln.get("gap", 0.18)
+    total = t + v.get("tail", 0.5)
+    out = np.zeros(int(total * SR))
+    for s, a in chunks:
+        i = int(s * SR); out[i:i + len(a)] += a[:len(out) - i]
+    return out, {"duration": round(total, 3), "lines": lines, "aligned_lines": exact}
+
+
+# ---------- synth ----------
+def tt(d): return np.arange(int(d * SR)) / SR
+def hz(m): return 440 * 2 ** ((m - 69) / 12)
+def lp(x, f): return sosfilt(butter(2, min(f, SR * .45), fs=SR, output="sos"), x)
+def hp(x, f): return sosfilt(butter(2, f, "highpass", fs=SR, output="sos"), x)
+
+
+def pluck(m, d=.9, bright=5):
+    t = tt(d); f = hz(m)
+    return sum(np.sin(2 * np.pi * f * n * t) * np.exp(-t * (4 + bright * n * .7)) / n ** 1.3 for n in range(1, 7)) * .5
+
+
+def bell(m, d=1.8):
+    t = tt(d); f = hz(m)
+    return (np.sin(2 * np.pi * f * t + 1.6 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t * 5)) * np.exp(-t * 2.6)) * .5
+
+
+def pad(ms, d):
+    t = tt(d); env = np.clip(t / (d * .3), 0, 1) * np.clip((d - t) / (d * .3), 0, 1); x = 0
+    for m in ms:
+        for det in (-.06, .05):
+            f = hz(m + det); x = x + sum(np.sin(2 * np.pi * f * n * t) / n ** 1.8 for n in (1, 2, 3, 4))
+    return lp(x * env, 1400) / (len(ms) * 2)
+
+
+def bass(m, d=.5):
+    t = tt(d); f = hz(m)
+    return np.tanh(1.6 * np.sin(2 * np.pi * f * t)) * np.exp(-t * 4) * .8
+
+
+def kick():
+    t = tt(.28); return np.sin(2 * np.pi * (48 * t + 5.5 * (1 - np.exp(-t * 32)))) * np.exp(-t * 13)
+
+
+def shaker(r, d=.07): t = tt(d); return hp(r.standard_normal(len(t)), 6500) * np.exp(-t * 55) * .35
+
+
+MOODS = {
+    "curious":    dict(bpm=104, prog=[[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]], root=57),
+    "mechanical": dict(bpm=116, prog=[[0, 3, 7], [0, 3, 8], [-2, 2, 7], [-4, 0, 3]], root=52),
+    "space":      dict(bpm=84,  prog=[[0, 4, 7], [-3, 0, 4], [5, 9, 12], [-5, -1, 2]], root=60),
+    "sunny":      dict(bpm=112, prog=[[0, 4, 7], [5, 9, 12], [-3, 0, 4], [7, 11, 14]], root=55),
+    "mystery":    dict(bpm=92,  prog=[[0, 3, 7], [1, 5, 8], [-2, 2, 5], [0, 3, 7]], root=50),
+}
+
+
+def make_music(cfg, total):
+    r = np.random.default_rng(cfg.get("seed", 1)); m = MOODS[cfg.get("mood", "curious")]
+    bpm = cfg.get("bpm", m["bpm"]); beat = 60 / bpm; root = m["root"] + cfg.get("transpose", 0)
+    n = int((total + 3) * SR); L = np.zeros(n); R = np.zeros(n); mood = cfg.get("mood", "curious")
+
+    def put(x, t, g=1., p=0.):
+        i = int(t * SR)
+        if i >= n: return
+        x = x[:n - i]; L[i:i + len(x)] += x * g * (1 - max(0, p)); R[i:i + len(x)] += x * g * (1 + min(0, p))
+
+    motif = r.integers(0, 3, 8); rest = r.random(8) < .28; octv = r.choice([0, 12], 8, p=[.6, .4])
+    for b in range(int(total / (beat * 4)) + 1):
+        t0 = b * beat * 4; ch = [root + x for x in m["prog"][b % 4]]
+        put(pad(ch, beat * 4.4), t0, .20 if mood != "space" else .38)
+        for s in (0, 1.5, 2.5) if mood != "space" else (0,):
+            put(bass(ch[0] - 24 + (12 if ch[0] - 24 < 28 else 0)), t0 + s * beat, .42)
+        for i in range(8):
+            if rest[i] and b % 4 != 3: continue
+            note = ch[motif[i]] + octv[i] + (12 if mood in ("space", "mystery") else 0)
+            v = bell(note) if mood in ("space", "mystery") else pluck(note, bright=8 if mood == "mechanical" else 5)
+            put(v, t0 + i * beat / 2, .24 * (1 if i % 2 == 0 else .7), r.uniform(-.5, .5))
+        if b >= 1 and mood != "space":
+            for q in (0, 2): put(kick(), t0 + q * beat, .5)
+            for e in range(8): put(shaker(r), t0 + e * beat / 2, .5 if e % 2 else .25, .3)
+    ir_t = tt(1.4); ir = r.standard_normal((2, len(ir_t))) * np.exp(-ir_t * 4.5)
+    out = np.stack([x + .035 * lp(fftconvolve(x, i)[:n], 4500) for x, i in zip((L, R), ir)], 1)[:int(total * SR)]
+    out *= .9 / (np.abs(out).max() + 1e-9)
+    f = int(1.0 * SR); out[-f:] *= np.linspace(1, .15, f)[:, None]
+    return out
+
+
+def sfx(kind, r):
+    if kind == "whoosh":
+        t = tt(.5); x = r.standard_normal(len(t)); e = np.sin(np.pi * t / .5) ** 2
+        return (lp(x, 900) * (1 - t / .5) + hp(lp(x, 5000), 900) * (t / .5)) * e * .8
+    if kind == "pop": t = tt(.12); return np.sin(2 * np.pi * (420 * t + 1400 * t * t)) * np.exp(-t * 32)
+    if kind == "click": t = tt(.05); return (hp(r.standard_normal(len(t)), 2500) * np.exp(-t * 190) + .5 * np.sin(2 * np.pi * 2100 * t) * np.exp(-t * 130))
+    if kind == "thunk": t = tt(.3); return np.sin(2 * np.pi * 92 * t) * np.exp(-t * 19) + .35 * lp(r.standard_normal(len(t)), 1500) * np.exp(-t * 65)
+    if kind == "ding": return bell(84, 1.5) + .5 * bell(91, 1.5)
+    if kind == "boing": t = tt(.42); return np.sin(2 * np.pi * (170 * t + 260 * t * t + 2.2 * np.sin(2 * np.pi * 13 * t))) * np.exp(-t * 6)
+    if kind == "rise": t = tt(1.1); return np.sin(2 * np.pi * (180 * t + 340 * t ** 2)) * (t / 1.1) ** 2 * np.clip((1.1 - t) / .1, 0, 1) * .5
+    if kind == "stamp": t = tt(.25); return np.sin(2 * np.pi * 70 * t) * np.exp(-t * 24) + .7 * lp(r.standard_normal(len(t)), 2600) * np.exp(-t * 85)
+    raise SystemExit(f"unknown sfx {kind}")
+
+
+def main(d):
+    v = json.load(open(f"{d}/video.json")); b = f"{d}/build"; os.makedirs(b, exist_ok=True)
+    voice, tl = make_voice(v); n = len(voice); r = np.random.default_rng(7)
+    voice = hp(voice, 70); voice /= np.abs(voice).max() + 1e-9
+    fx = np.zeros(n)
+    for c in v.get("sfx", []):
+        ln = tl["lines"][c["line"]]
+        t = (ln["words"][c["word"]]["s"] if "word" in c else ln[c.get("at", "start")]) + c.get("offset", 0)
+        x = sfx(c["kind"], r) * c.get("gain", .35); i = max(0, int(t * SR)); x = x[:n - i]; fx[i:i + len(x)] += x
+    # duck the music under the voice
+    env = np.abs(voice); w = int(.12 * SR); env = uniform_filter1d(env, w)
+    env = np.clip(env / .07, 0, 1); env = uniform_filter1d(env, w * 2)
+    music = make_music(v.get("music", {}), tl["duration"])[:n]
+    if len(music) < n: music = np.pad(music, ((0, n - len(music)), (0, 0)))
+    mg = v.get("music", {}).get("gain", .30)
+    mix = voice[:, None] * .85 + fx[:, None] + music * mg * (1 - .55 * env[:, None])
+    mix *= .95 / np.abs(mix).max()
+    wavfile.write(f"{b}/voice16.wav", 16000, (np.clip(resample_poly(voice, 1, 3), -1, 1) * 30000).astype(np.int16))
+    wavfile.write(f"{b}/raw.wav", SR, (mix * 32767).astype(np.int16))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{b}/raw.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
+                    "-ar", str(SR), f"{b}/audio.wav"], check=True)
+    json.dump(tl, open(f"{b}/timeline.json", "w"), indent=1)
+    print(f"{d}: {tl['duration']}s, {tl['aligned_lines']}/{len(tl['lines'])} lines word-aligned")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1].rstrip("/"))

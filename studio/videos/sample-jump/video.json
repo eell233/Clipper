@@ -1,0 +1,12 @@
+{"id":"sample-jump","voice":"bf_emma","speed":1.1,"music":{"mood":"space","seed":5,"gain":0.36},
+ "lines":[
+ {"text":"Jump on this moon, and you won't land for an hour."},
+ {"text":"On Earth, a good jump gets you half a meter up.","gap":0.3},
+ {"text":"On our Moon, the same jump takes you three meters high.","gap":0.45},
+ {"text":"On Mars, about one point three.","gap":0.35},
+ {"text":"Jupiter has no ground. But if it did, you'd barely get off it.","gap":0.3},
+ {"text":"Now try Deimos, a tiny moon of Mars, only twelve kilometers wide.","say":"Now try Dymoss, a tiny moon of Mars, only twelve kilometers wide."},
+ {"text":"Its gravity is so weak, the same jump sends you more than two kilometers up."},
+ {"text":"And you'd drift for about an hour before your feet touched down.","gap":0.35},
+ {"text":"Same legs. Same jump. Very different day.","gap":0.1}],
+ "sfx":[{"line":0,"kind":"boing","gain":0.4},{"line":1,"word":4,"kind":"boing","gain":0.35},{"line":2,"word":5,"kind":"boing","gain":0.35},{"line":3,"word":3,"kind":"boing","gain":0.35},{"line":4,"word":10,"kind":"thunk","gain":0.45},{"line":5,"kind":"whoosh"},{"line":6,"word":7,"kind":"rise","gain":0.3},{"line":8,"kind":"pop"}]}
