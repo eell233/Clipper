@@ -26,7 +26,14 @@
      "id": "6b2aad00d98eb5b0fea2bc6e",
      "due": "2026-12-22T17:06:47.000Z",
      "status": "scheduled",
-     "tries": 1
+     "tries": 1,
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0
+     },
+     "metrics_at": "2026-12-22T17:01:52.191Z"
     },
     "tiktok": {
      "id": "6b2aad029df8fab15522afec",
