@@ -91,6 +91,48 @@
     }
    },
    "asset": "6b2ac77bbc5960febcf581c9"
+  },
+  {
+   "id": "2026-12-22-christmas-crossing",
+   "date": "2026-12-22",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "2d6433e4356fb24e14a12b3fddbf14a3e853aacc85f47b0072822374bb99bd93",
+   "seconds": 42.3,
+   "topic": "Washington crossing the Delaware on Christmas night 1776",
+   "title": "The Christmas Night That Saved America",
+   "style": "atlas",
+   "format": "one night, told step by step",
+   "hook": "anniversary with everything at stake",
+   "look": "midnight blue river, amber lanterns, ice floes and driving snow",
+   "trend_sources": [
+    "https://www.phillyvoice.com/washington-crossing-christmas-day-reenactment-2026/",
+    "https://www.battlefields.org/events/74th-annual-christmas-day-crossing-reenactment",
+    "https://www.youtube.com/shorts/5KrWsnpZfvo"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Trenton",
+    "https://en.wikipedia.org/wiki/George_Washington%27s_crossing_of_the_Delaware_River",
+    "https://www.history.com/articles/battles-of-trenton-and-princeton"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2ac9be203a5e256675d841",
+     "due": "2026-12-23T01:14:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2ac9bf411dac8c343094a3",
+     "due": "2026-12-23T01:14:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2ac9a785b92c2aa90a5ea3"
   }
  ],
  "errors": [
@@ -100,6 +142,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Why Reindeer Eyes Turn Blue in Winter\" after two tries."
+  },
+  {
+   "at": "2026-12-22T19:04:30.000Z",
+   "video": "2026-12-22-christmas-crossing",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Christmas Night That Saved America\" after two tries."
   }
  ]
 }
