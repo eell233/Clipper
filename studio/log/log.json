@@ -50,7 +50,56 @@
     }
    },
    "asset": "6b2aacfea48b5c7f6aa40c4e"
+  },
+  {
+   "id": "2026-12-22-reindeer-eyes",
+   "date": "2026-12-22",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "718f60c73054a4b0ada99269406aea6a58c8978b163bf79ec28d9f7898bc5e3d",
+   "seconds": 41.7,
+   "topic": "Reindeer eyes change from gold to blue in winter",
+   "title": "Why Reindeer Eyes Turn Blue in Winter",
+   "style": "vox",
+   "format": "how one hidden part works",
+   "hook": "surprising animal fact shown as a transformation",
+   "look": "gold and ice-blue split collage with giant eye close-ups",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/ku7gilLtrM8",
+    "https://www.youtube.com/shorts/nPMfBDL6FN8",
+    "https://www.pbs.org/newshour/science/7-things-didnt-know-reindeer"
+   ],
+   "fact_sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3826237/",
+    "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2ac791d6281654a1477204",
+     "due": "2026-12-22T21:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2ac792411dac8c342f9924",
+     "due": "2026-12-22T21:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2ac77bbc5960febcf581c9"
   }
  ],
- "errors": []
+ "errors": [
+  {
+   "at": "2026-12-22T18:55:13.000Z",
+   "video": "2026-12-22-reindeer-eyes",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"Why Reindeer Eyes Turn Blue in Winter\" after two tries."
+  }
+ ]
 }

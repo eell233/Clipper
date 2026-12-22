@@ -1,0 +1,14 @@
+{"id":"2026-12-22-reindeer-eyes","voice":"bm_george","speed":1.1,"tail":0.9,
+ "music":{"mood":"curious","seed":27,"bpm":98,"transpose":-2,"gain":0.36},
+ "lines":[
+ {"text":"Every winter a reindeer's eyes turn from gold to blue."},
+ {"text":"Not the brown part you can see. A tiny mirror, hidden at the back.","gap":0.22},
+ {"text":"It's the same kind of mirror that makes a cat's eyes shine at night.","gap":0.25},
+ {"text":"In the Arctic summer, the sun can stay up all night, and the mirror is gold."},
+ {"text":"Then winter comes, and the sun doesn't rise for weeks.","gap":0.25},
+ {"text":"So the pupils open wide, and stay wide. Pressure builds inside the eye."},
+ {"text":"Scientists think that squeezes the mirror's fibers together, until they bounce back blue.","gap":0.25},
+ {"text":"Their vision gets blurrier, but far more sensitive to light."},
+ {"text":"Maybe just enough to spot a wolf in the dark.","gap":0.3},
+ {"text":"So forget the shiny nose. It's all in the eyes.","gap":0.1}],
+ "sfx":[{"line":0,"word":6,"kind":"ding","gain":0.18},{"line":0,"word":8,"kind":"stamp","gain":0.35},{"line":1,"word":2,"kind":"pop","gain":0.3},{"line":1,"word":9,"kind":"whoosh","gain":0.25},{"line":2,"word":10,"kind":"ding","gain":0.2},{"line":3,"kind":"whoosh","gain":0.25},{"line":4,"kind":"wind","gain":0.4},{"line":5,"word":3,"kind":"boing","gain":0.16},{"line":5,"word":8,"kind":"rise","gain":0.22},{"line":6,"word":3,"kind":"thunk","gain":0.35},{"line":6,"word":12,"kind":"ding","gain":0.2},{"line":7,"word":5,"kind":"click","gain":0.4},{"line":8,"word":7,"kind":"boom","gain":0.35},{"line":9,"word":4,"kind":"stamp","gain":0.35},{"line":9,"word":9,"kind":"ding","gain":0.2}]}
