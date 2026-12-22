@@ -1,1 +1,48 @@
-{"videos": [], "errors": []}
+{
+ "videos": [
+  {
+   "id": "2026-12-22-diomede",
+   "date": "2026-12-22",
+   "mode": "test",
+   "slot": null,
+   "sha256": "e57176d32b9ef5e462cbf840bbccb1500a9a8fbc6f959c9708338595bb207368",
+   "seconds": 34.9,
+   "topic": "Diomede Islands date line 21 hours apart",
+   "title": "The American Island Where You Can See Tomorrow",
+   "format": "two places compared",
+   "hook": "impossible-sounding claim",
+   "look": "night globe with sunset opening",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/wmFzxEIewVU",
+    "https://www.youtube.com/shorts/v2SCcxmWckI"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Diomede_Islands",
+    "https://en.wikipedia.org/wiki/Lynne_Cox",
+    "https://www.nps.gov/people/lynne-cox.htm"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b2aad00d98eb5b0fea2bc6e",
+     "due": "2026-12-22T17:06:47.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b2aad029df8fab15522afec",
+     "due": "2026-12-22T17:06:47.000Z",
+     "status": "draft",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2aad04ce5e577950457059",
+     "due": "2026-12-22T17:06:47.000Z",
+     "status": "draft",
+     "tries": 1
+    }
+   },
+   "asset": "6b2aacfea48b5c7f6aa40c4e"
+  }
+ ],
+ "errors": []
+}

@@ -1,6 +1,14 @@
 {
-  "live": false,
-  "timezone": "America/Chicago",
-  "slots": ["11:40", "15:20", "19:10"],
-  "accounts": {}
+ "live": false,
+ "timezone": "America/Chicago",
+ "slots": [
+  "11:40",
+  "15:20",
+  "19:10"
+ ],
+ "accounts": {
+  "youtube": "7f038691de9df731b37be99968498f68e776635f80db4b59b9d8bb8d569ef609",
+  "tiktok": "f38ca34ac8c754d0e4dd994874e69e2bff65f34ccfe2931ae5e0130f1ee7d3d7",
+  "instagram": "39b19da536b62136a7d2d30f7a3ba1fddc9a7621ca4208661d9d7fc10c218dfc"
+ }
 }
