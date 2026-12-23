@@ -220,7 +220,7 @@ def results():
             try: r = gql("query($i:PostInput!){post(input:$i){" + POST + "}}", {"i": {"id": x["id"]}})["post"]
             except ApiError as e: error(log, v["id"], s, e, f"Could not read the results for {s}."); continue
             x["status"] = r["status"]
-            if r.get("externalLink"): x["link"] = r["externalLink"]
+            if r.get("externalLink"): x["link"] = re.sub(r"/@[^/]+/", "/@/", r["externalLink"])      # the repo is public: no account names
             if r.get("metrics"): x["metrics"] = {m["type"]: m["value"] for m in r["metrics"]}; x["metrics_at"] = r.get("metricsUpdatedAt")
             if r["status"] == "error" and not x.get("reported"):
                 msg = (r.get("error") or {}).get("message", "unknown reason"); x["reported"] = True
