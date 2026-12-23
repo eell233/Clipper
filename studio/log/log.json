@@ -80,14 +80,27 @@
     "tiktok": {
      "id": "6b2ac791d6281654a1477204",
      "due": "2026-12-22T21:20:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@befclips.studios/video/7722241234432953631",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-22T18:55:13.826Z"
     },
     "instagram": {
      "id": "6b2ac792411dac8c342f9924",
      "due": "2026-12-22T21:20:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhRARQRgvhU/"
     }
    },
    "asset": "6b2ac77bbc5960febcf581c9"
@@ -122,14 +135,27 @@
     "tiktok": {
      "id": "6b2b17f7c966e5f43cf5a28a",
      "due": "2026-12-23T01:14:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@befclips.studios/video/7722301532712013087",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-23T00:38:15.507Z"
     },
     "instagram": {
      "id": "6b2b17f8a7f3c17585a5b484",
      "due": "2026-12-23T01:14:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhRbC9hi0K_/"
     }
    },
    "asset": "6b2b17f5a5ba76874b6a5865"

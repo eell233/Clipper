@@ -2,8 +2,8 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2026-12-22 | The Christmas Night That Saved America | error | scheduled | scheduled |
-| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | scheduled | scheduled |
+| 2026-12-22 | The Christmas Night That Saved America | error | [sent](https://tiktok.com/@befclips.studios/video/7722301532712013087) | [sent](https://www.instagram.com/reel/DhRbC9hi0K_/) |
+| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent](https://tiktok.com/@befclips.studios/video/7722241234432953631) | [sent](https://www.instagram.com/reel/DhRARQRgvhU/) |
 | 2026-12-22 | The American Island Where You Can See Tomorrow (test) | [sent](https://www.youtube.com/watch?v=G1Xq7mddRv0) | draft | draft |
 
 ## Problems
