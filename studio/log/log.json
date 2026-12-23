@@ -159,6 +159,53 @@
     }
    },
    "asset": "6b2b17f5a5ba76874b6a5865"
+  },
+  {
+   "id": "2026-12-23-france-brazil",
+   "date": "2026-12-23",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "2d309c23f3c43eece894942a14b8c94d959e84cbbb39c2cf9af801191a40221b",
+   "seconds": 39.8,
+   "topic": "France's longest land border is with Brazil, French Guiana",
+   "title": "Why France's Longest Border Is With Brazil",
+   "style": "vox",
+   "format": "a map surprise explained",
+   "hook": "a fact that sounds wrong",
+   "look": "green jungle collage with one unbroken camera flight and lock-on marks (from Lemo satellite-briefing)",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/Mi543mIs5Ks",
+    "https://www.youtube.com/shorts/_t8ujQL3xnY",
+    "https://www.youtube.com/shorts/FiGk0j2484M"
+   ],
+   "fact_sources": [
+    "https://www.senat.fr/rap/r22-846/r22-84621.html",
+    "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+    "https://en.wikipedia.org/wiki/French_Guiana",
+    "https://en.wikipedia.org/wiki/Guiana_Space_Centre",
+    "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b2ba9c2b205fc5c2e3adec4",
+     "due": "2026-12-23T17:47:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b2ba9dcf246ed45ed138de6",
+     "due": "2026-12-23T17:47:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2ba9eabb9e79a598ead482",
+     "due": "2026-12-23T17:47:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2ba9bd3ee53b524e6d0daf"
   }
  ],
  "errors": [
