@@ -55,7 +55,7 @@ def load(c, d):
         x = read(f"{d}/sounds/{c['file']}")
     x = x[int(np.argmax(np.abs(x) > .02)):]                                   # drop silence at the front
     if "len" in c or c.get("bed"): x = x[:int(c.get("len", len(x) / SR) * SR)].copy()
-    f = min(len(x) // 2, int((.5 if c.get("bed") else .01) * SR)); x = x.copy(); x[-f:] *= np.linspace(1, 0, f)
+    f = min(len(x) // 2, int((.5 if c.get("bed") else .3 if "len" in c else .01) * SR)); x = x.copy(); x[-f:] *= np.linspace(1, 0, f)
     if c.get("bed"): x[:f] *= np.linspace(0, 1, f)
     return x, 0 if c.get("bed") or c.get("hit") is False else int(np.argmax(np.abs(x))) / SR
 

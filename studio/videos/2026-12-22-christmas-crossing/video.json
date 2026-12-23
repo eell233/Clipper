@@ -1,15 +1,179 @@
-{"id":"2026-12-22-christmas-crossing","voice":"bm_george","speed":1.1,"tail":1.0,
- "music":{"mood":"epic","seed":14,"bpm":92,"transpose":-2,"gain":0.5,"drop":16.63},
- "lines":[
- {"text":"250 years ago this Christmas, America was losing the war.","say":"Two-hundred-and-fifty years ago this Christmas, America was losing the war."},
- {"text":"George Washington's army was cold, hungry, and shrinking.","gap":0.25},
- {"text":"In one week, many of his men would be free to go home.","gap":0.3},
- {"text":"So on Christmas night, he bet everything on a river full of ice.","gap":0.3},
- {"text":"2,400 men. Horses. Cannons. All of it by boat, in the dark.","say":"Twenty-four-hundred men. Horses. Cannons. All of it by boat, in the dark.","gap":0.25},
- {"text":"Then the storm hit.","gap":0.5},
- {"text":"Their password was: Victory or Death.","gap":0.35},
- {"text":"They landed hours late, and marched anyway.","gap":0.2},
- {"text":"And out of the snow, they took Trenton by surprise.","gap":0.3},
- {"text":"About 900 enemy soldiers captured, in a single morning.","say":"About nine-hundred enemy soldiers captured, in a single morning.","gap":0.25},
- {"text":"The war went on for years. But the revolution was still alive.","gap":0.1}],
- "sfx":[{"line":0,"word":0,"kind":"boom","gain":0.35},{"line":1,"kind":"wind","gain":0.4},{"line":2,"word":2,"kind":"stamp","gain":0.35},{"line":3,"word":3,"kind":"horn","gain":0.22},{"line":4,"word":0,"kind":"boom","gain":0.3},{"line":5,"kind":"wind","gain":0.6},{"line":5,"word":3,"kind":"boom","gain":0.45},{"line":6,"word":3,"kind":"stamp","gain":0.45},{"line":6,"word":5,"kind":"stamp","gain":0.5},{"line":7,"word":5,"kind":"boom","gain":0.3},{"line":8,"word":7,"kind":"horn","gain":0.25},{"line":9,"word":1,"kind":"stamp","gain":0.45},{"line":10,"word":10,"kind":"boom","gain":0.4}]}
+{
+ "id": "2026-12-22-christmas-crossing",
+ "voice": "bm_george",
+ "speed": 1.1,
+ "tail": 1.0,
+ "music": {
+  "mood": "epic",
+  "seed": 14,
+  "bpm": 92,
+  "transpose": -2,
+  "gain": 0.5,
+  "drop": 16.63
+ },
+ "lines": [
+  {
+   "text": "250 years ago this Christmas, America was losing the war.",
+   "say": "Two-hundred-and-fifty years ago this Christmas, America was losing the war."
+  },
+  {
+   "text": "George Washington's army was cold, hungry, and shrinking.",
+   "gap": 0.25
+  },
+  {
+   "text": "In one week, many of his men would be free to go home.",
+   "gap": 0.3
+  },
+  {
+   "text": "So on Christmas night, he bet everything on a river full of ice.",
+   "gap": 0.3
+  },
+  {
+   "text": "2,400 men. Horses. Cannons. All of it by boat, in the dark.",
+   "say": "Twenty-four-hundred men. Horses. Cannons. All of it by boat, in the dark.",
+   "gap": 0.25
+  },
+  {
+   "text": "Then the storm hit.",
+   "gap": 0.5
+  },
+  {
+   "text": "Their password was: Victory or Death.",
+   "gap": 0.35
+  },
+  {
+   "text": "They landed hours late, and marched anyway.",
+   "gap": 0.2
+  },
+  {
+   "text": "And out of the snow, they took Trenton by surprise.",
+   "gap": 0.3
+  },
+  {
+   "text": "About 900 enemy soldiers captured, in a single morning.",
+   "say": "About nine-hundred enemy soldiers captured, in a single morning.",
+   "gap": 0.25
+  },
+  {
+   "text": "The war went on for years. But the revolution was still alive.",
+   "gap": 0.1
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "word": 0,
+   "make": "a deep cinematic boom",
+   "gain": 0.6
+  },
+  {
+   "t": 4.2,
+   "make": "mountain wind",
+   "bed": true,
+   "len": 9,
+   "dur": 9,
+   "gain": 0.3
+  },
+  {
+   "line": 2,
+   "at": "end",
+   "offset": -0.3,
+   "make": "footsteps in snow",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.3
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.15,
+   "make": "ice cracking",
+   "gain": 0.55
+  },
+  {
+   "line": 3,
+   "offset": 0,
+   "make": "a river flowing",
+   "bed": true,
+   "len": 9,
+   "dur": 10,
+   "gain": 0.22
+  },
+  {
+   "line": 4,
+   "word": 2,
+   "make": "a horse neighing",
+   "gain": 0.3
+  },
+  {
+   "line": 4,
+   "make": "a splash of water",
+   "gain": 0.5,
+   "sound": "splash/plunge",
+   "at": "end",
+   "offset": 0.1
+  },
+  {
+   "line": 5,
+   "at": "start",
+   "make": "a strong wind gust",
+   "gain": 0.38,
+   "bed": true,
+   "len": 5,
+   "dur": 8,
+   "offset": -0.2
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a thunder clap",
+   "gain": 0.6,
+   "len": 1.0
+  },
+  {
+   "line": 6,
+   "word": 3,
+   "make": "a heavy metal impact",
+   "gain": 0.4,
+   "len": 1.2
+  },
+  {
+   "line": 6,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a deep cinematic boom",
+   "gain": 1.0
+  },
+  {
+   "offset": 0,
+   "make": "footsteps in snow",
+   "gain": 0.45,
+   "seed": 2,
+   "hit": false,
+   "len": 1.2,
+   "t": 26.6
+  },
+  {
+   "line": 8,
+   "at": "end",
+   "offset": 0.15,
+   "make": "a crowd cheering",
+   "gain": 0.4
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a heavy wooden door slamming",
+   "gain": 0.8
+  },
+  {
+   "line": 10,
+   "at": "end",
+   "offset": 0.3,
+   "make": "cloth flapping",
+   "gain": 0.6
+  }
+ ]
+}
