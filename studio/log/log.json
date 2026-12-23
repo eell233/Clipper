@@ -247,6 +247,48 @@
     }
    },
    "asset": "6b2baaad7564093f1fb40225"
+  },
+  {
+   "id": "2026-12-23-oldest-shark",
+   "date": "2026-12-23",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "6b23597c8a19cab1630f481314349cde3fa3a09e8ed86a18e6fecc08229ad035",
+   "seconds": 41.4,
+   "topic": "Greenland shark lifespan may be older than the United States",
+   "title": "The Shark That May Be Older Than America",
+   "style": "atlas",
+   "format": "one long life measured against history",
+   "hook": "a living thing older than a country",
+   "look": "deep blue layered sea, one unbroken dive from surface to dark (long-take camera from Lemo printed-long-take)",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/aMG9oMNiRXg",
+    "https://www.youtube.com/shorts/nPMfBDL6FN8",
+    "https://www.youtube.com/shorts/_ak28Nr7JAU"
+   ],
+   "fact_sources": [
+    "https://oceanservice.noaa.gov/facts/greenland-shark.html",
+    "https://www.bbc.com/news/science-environment-37047168",
+    "https://en.wikipedia.org/wiki/Greenland_shark"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2bac4417fd51e0afd53ad1",
+     "due": "2026-12-24T01:14:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2bac45bb9e79a598ec25d8",
+     "due": "2026-12-24T01:14:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2bac2e7564093f1fb4045e"
   }
  ],
  "errors": [
@@ -270,6 +312,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Why a Whole City Lines Up to See Radishes\" after two tries."
+  },
+  {
+   "at": "2026-12-23T11:11:00.000Z",
+   "video": "2026-12-23-oldest-shark",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Shark That May Be Older Than America\" after two tries."
   }
  ]
 }
