@@ -1,4 +1,4 @@
-{"id": "2026-12-23-night-of-radishes", "voice": "bm_george", "speed": 1.07, "tail": 1.0, "pron": {"Oaxaca": "wəˈhɑːkə"}, "music": {"mood": "sunny", "seed": 77, "bpm": 122, "transpose": 3, "gain": 0.32},
+{"id": "2026-12-23-night-of-radishes", "voice": "gemini:Algieba", "speed": 1.0, "tail": 1.0, "pron": {"Oaxaca": "wəˈhɑːkə"}, "music": {"mood": "sunny", "seed": 77, "bpm": 122, "transpose": 3, "gain": 0.32},
  "lines":[
  {"text": "Once a year, a whole city lines up to look at radishes.", "gap": 0.3},
  {"text": "It's the Night of the Radishes, every December 23rd in Oaxaca, Mexico.", "say": "It's the Night of the Radishes, every December twenty-third in Oaxaca, Mexico.", "gap": 0.25},

@@ -165,8 +165,8 @@
    "date": "2026-12-23",
    "mode": "live",
    "slot": 1,
-   "sha256": "2d309c23f3c43eece894942a14b8c94d959e84cbbb39c2cf9af801191a40221b",
-   "seconds": 39.8,
+   "sha256": "e20a6c49d8a9acb6d2d93a5b19a15c9e4a0ba9a1f9a8f1db98c89fbd51587ba3",
+   "seconds": 38.0,
    "topic": "France's longest land border is with Brazil, French Guiana",
    "title": "Why France's Longest Border Is With Brazil",
    "style": "vox",
@@ -205,15 +205,16 @@
      "tries": 1
     }
    },
-   "asset": "6b2ba9bd3ee53b524e6d0daf"
+   "asset": "6b2bff9973d391743f663202",
+   "voice": "gemini:Sadaltager"
   },
   {
    "id": "2026-12-23-night-of-radishes",
    "date": "2026-12-23",
    "mode": "live",
    "slot": 2,
-   "sha256": "c7b30096115d22f29d010a35c71f6bb31547f56e57153fb90d92f7c862a72b95",
-   "seconds": 40.6,
+   "sha256": "1467d8a2ca55a2a92408ddc160727cef7fe308932f58b5503b5dd94480e36348",
+   "seconds": 38.9,
    "topic": "Night of the Radishes, Oaxaca's carved radish festival on December 23",
    "title": "Why a Whole City Lines Up to See Radishes",
    "style": "mix",
@@ -246,15 +247,16 @@
      "tries": 1
     }
    },
-   "asset": "6b2baaad7564093f1fb40225"
+   "asset": "6b2c000abe6b36ca61a8bed5",
+   "voice": "gemini:Algieba"
   },
   {
    "id": "2026-12-23-oldest-shark",
    "date": "2026-12-23",
    "mode": "live",
    "slot": 3,
-   "sha256": "6b23597c8a19cab1630f481314349cde3fa3a09e8ed86a18e6fecc08229ad035",
-   "seconds": 41.4,
+   "sha256": "33c17231f79d847304b647c6b1c25d13084c3a0924ff323d53d7508c68bc08ae",
+   "seconds": 35.2,
    "topic": "Greenland shark lifespan may be older than the United States",
    "title": "The Shark That May Be Older Than America",
    "style": "atlas",
@@ -288,7 +290,8 @@
      "tries": 1
     }
    },
-   "asset": "6b2bac2e7564093f1fb4045e"
+   "asset": "6b2c00787e51e2f2fd50e7df",
+   "voice": "gemini:Sadaltager"
   }
  ],
  "errors": [

@@ -7,6 +7,7 @@
   autopilot.py seen "<topic>"         has this topic been used already?
   autopilot.py approve <dir> "<note>" record that the finished video's frames were looked at and facts verified
   autopilot.py post <dir> <1|2|3>     schedule one video on all three platforms in today's slot
+  autopilot.py swap <dir>             put a re-made, re-checked file into posts that are still waiting (same times and words)
   autopilot.py test <dir>             test post: YouTube private, TikTok and Instagram as Buffer drafts
   autopilot.py skip <topic> <why>     log an idea that failed its checks twice
   autopilot.py results                update links, errors and view counts; retry a failed post once
@@ -149,6 +150,10 @@ def ready(d):
     return f, h
 
 
+def narrator(d):
+    f = f"{d}/build/timeline.json"; return load(f).get("voice") if os.path.exists(f) else None
+
+
 def inputs(service, cid, p, texts, asset, due, mode):
     v = {"id": asset, "metadata": {"title": p["youtube"]["title"]}}
     if service != "youtube": v["metadata"]["thumbnailOffset"] = int(p.get("cover_ms", 1500))
@@ -186,7 +191,7 @@ def publish(d, mode, n=None):
         if any(v.get("slot") == n for v in same): raise Stop(f"slot {n} is already taken today")
     org, ch = confirmed()
     if not rec:
-        rec = {"id": vid, "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"),
+        rec = {"id": vid, "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
                **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "posts": {}}; log["videos"].append(rec)
     save(LOG, log); asset = rec.get("asset")
     for s in SERVICES:
@@ -207,6 +212,30 @@ def publish(d, mode, n=None):
         save(LOG, log)
     render(log)
     return 0 if all(rec["posts"].get(s, {}).get("id") for s in SERVICES) else 2
+
+
+def swap(d):
+    """Replace the video file inside posts that are still waiting. Edits them in place: no second post, no lost slot."""
+    d = d.rstrip("/"); vid = os.path.basename(d); cfg = load(CONFIG)
+    if paused(): raise Stop("PAUSE is on, so nothing is changed")
+    if not cfg["live"]: raise Stop("the owner has not said go live yet")
+    p, texts = read_post(d); f, h = ready(d); log = load(LOG); rec = next((v for v in log["videos"] if v["id"] == vid and v["mode"] == "live"), None)
+    if not rec: raise Stop(f"{vid} has not been scheduled, so there is nothing to swap")
+    if any(v is not rec and v.get("sha256") == h for v in log["videos"]): raise Stop("this video file was already used")
+    org, ch = confirmed(); asset, bad, done = None, 0, 0
+    for s in SERVICES:
+        x = rec["posts"].get(s, {})
+        if not x.get("id"): continue
+        try:
+            live = gql("query($i:PostInput!){post(input:$i){id status dueAt text}}", {"i": {"id": x["id"]}})["post"]
+            if live["status"] != "scheduled" or when(live["dueAt"]) < now() + timedelta(minutes=5): print(f"{s}: too late to change, left alone"); bad += 1; continue
+            asset = asset or upload(org, f); i = inputs(s, ch[s]["id"], p, texts, asset, when(live["dueAt"]), "live")
+            r = gql("mutation($i:EditPostInput!){editPost(input:$i){__typename ... on PostActionSuccess{post{id dueAt status}} ... on MutationError{message}}}", {"i": {"id": x["id"], **{k: i[k] for k in ("assets", "metadata", "text")}}})["editPost"]
+            if not r.get("post"): raise ApiError(r.get("message", "the change was refused"))
+            x.update(due=r["post"]["dueAt"], status=r["post"]["status"]); done += 1; print(f"{s}: new file in place, {x['status']} for {when(x['due']).astimezone(ZoneInfo(cfg['timezone'])):%a %-I:%M %p}")
+        except ApiError as e: bad += 1; error(log, vid, s, e, f"{s} kept the earlier version of \"{p['title']}\".")
+    if done: rec.update(sha256=h, asset=asset, voice=narrator(d), seconds=load(f"{d}/build/qa.json").get("seconds"))
+    save(LOG, log); render(log); return 2 if bad else 0
 
 
 # ---------- results ----------
@@ -302,6 +331,7 @@ def main(a):
         if len(a) < 3 or len(a[2]) < 30: raise Stop("say what you saw in the frames and how the facts were verified")
         d = a[1].rstrip("/"); save(f"{d}/build/approved.json", {"sha256": sha(f"{d}/build/final.mp4"), "note": a[2]}); print("approved")
     elif cmd == "post": return publish(a[1], "live", int(a[2]))
+    elif cmd == "swap": return swap(a[1])
     elif cmd == "test": return publish(a[1], "test")
     elif cmd == "skip":
         log = load(LOG); t = now(); log["videos"].append({"id": f"skip-{t:%Y%m%d%H%M%S}", "date": t.date().isoformat(), "mode": "skipped", "topic": a[1], "title": a[1], "why": a[2], "trend_sources": [], "fact_sources": [], "posts": {}}); save(LOG, log); render(log)

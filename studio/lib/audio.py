@@ -3,10 +3,10 @@
 
 usage: audio.py <video_dir>     reads video.json, writes build/timeline.json and build/audio.wav
 
-Everything is made here from scratch: the voice is Kokoro (Apache-2.0 model, not a clone of a
-person), the music is synthesised with numpy, and effects are synthesised here or come from lib/sounds.py (free to use, CC0).
+The voice is a Google Gemini stock voice ("voice": "gemini:Sadaltager") or Kokoro ("voice": "bm_george", also the free
+backup when Gemini is unavailable); neither is a clone of a real person. The music is synthesised with numpy, and effects are synthesised here or come from lib/sounds.py (free to use, CC0).
 """
-import json, os, re, subprocess, sys
+import base64, hashlib, io, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
@@ -74,14 +74,97 @@ def proportional(words, dur):
 def phonemes(k, text): return k._prepare(text, "am_michael", 1.0, "en-us", False, .25, .1)[1]
 
 
-def make_voice(v):
-    from kokoro_onnx import Kokoro
-    k = Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
+MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+DIRECTION = "warm, curious, confident documentary storyteller, lively pace"      # sent as a style note, never as words to say
+BACKUP = "bm_george"
+
+
+class NoGemini(Exception): pass
+
+
+def gemini(v, d):
+    """One recording of the whole script (one request, to respect the free quota), kept in build/voice and reused while the
+    words stay the same. The key is added to the request by the cloud environment; it is never read or stored here."""
+    text = "\n\n".join(ln.get("say", ln["text"]) for ln in v["lines"]); style = v.get("direction", DIRECTION); name = v["voice"].split(":", 1)[1]
+    os.makedirs(f"{d}/build/voice", exist_ok=True); f = f"{d}/build/voice/{hashlib.sha256((name + style + text + str(v.get('take', 0))).encode()).hexdigest()[:16]}.wav"
+    body = lambda m: json.dumps({"model": m, "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style}]}]}],
+                                 "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": name}]}}).encode()
+    why = ""
+    for m in () if os.path.exists(f) else MODELS:
+        for attempt in (1, 2):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(GEMINI, body(m), {"Content-Type": "application/json"}), timeout=180) as r: p = json.load(r)
+                p = next(c for st in p["steps"] for c in st.get("content") or [] if c.get("type") == "audio")
+                raw = base64.b64decode(p["data"])
+                if raw[:4] != b"RIFF": w = io.BytesIO(); wavfile.write(w, 24000, np.frombuffer(raw, "<i2")); raw = w.getvalue()
+                open(f + ".part", "wb").write(raw); os.replace(f + ".part", f); print(f"voice: {name} from {m}"); break
+            except urllib.error.HTTPError as e:
+                why = f"{m} answered {e.code}: {e.read()[:300].decode(errors='replace')}"
+                if e.code < 500: break                       # a used-up quota or refusal will not change in seconds
+            except (OSError, ValueError, LookupError, TypeError, StopIteration) as e: why = f"{m}: {e!r}"
+            if attempt == 1: time.sleep(8)
+        if os.path.exists(f): break
+        print("  " + why)
+    if not os.path.exists(f): raise NoGemini(why)
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True)
+    a = np.frombuffer(p.stdout, np.float32).astype(float); return a * .9 / (np.abs(a).max() + 1e-9)
+
+
+def split_lines(a, v):
+    """Cut the recording into the script's lines: cut at every pause, hear each piece with Whisper, and give each line the pieces that say it."""
+    import difflib, sherpa_onnx
+    m = os.environ.get("WHISPER_DIR", "/opt/whisper") + "/base.en-"
+    rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=m + "encoder.int8.onnx", decoder=m + "decoder.int8.onnx", tokens=m + "tokens.txt", num_threads=4)
+    want = [[x for x in (norm(w) for w in ln.get("say", ln["text"]).replace("-", " ").split()) if x] for ln in v["lines"]]
+    lvl = uniform_filter1d(np.abs(a), int(.03 * SR)); loud = np.flatnonzero(lvl > .008)
+    for gap in (.28, .18, .11):                             # shorter pauses only if the longer ones do not explain the script
+        br = np.flatnonzero(np.diff(loud) > gap * SR); segs = list(zip(np.r_[loud[0], loud[br + 1]], np.r_[loud[br], loud[-1]] + 1)); n, L = len(segs), len(want)
+        if n < L: continue
+        heard = []
+        for x, y in segs:
+            st = rec.create_stream(); st.accept_waveform(16000, np.r_[np.zeros(4800), resample_poly(a[x:y], 1, 3), np.zeros(4800)].astype(np.float32)); rec.decode_stream(st)
+            heard.append([q for q in (norm(w) for w in st.result.text.replace("-", " ").split()) if q])
+        best = {(0, k): (-k * .5, []) for k in range(n)}     # (lines done, pieces used) -> score and cuts; anything said before line one is left out
+        for i in range(L):
+            for j in range(i + 1, n + 1):
+                o = [(best[i, k][0] + len(want[i]) * difflib.SequenceMatcher(None, " ".join(want[i]), " ".join(sum(heard[k:j], [])), autojunk=False).ratio(), best[i, k][1] + [(k, j)]) for k in range(i, j) if (i, k) in best]
+                if o: best[i + 1, j] = max(o)
+        score, cuts = best[L, n]; score /= sum(map(len, want))
+        if score > .85: break
+    else: raise NoGemini("the recording could not be matched to the script")
+    out = []
+    for k, j in cuts:
+        x, y = max(0, segs[k][0] - int(.03 * SR)), min(len(a), segs[j - 1][1] + int(.05 * SR)); z = a[x:y].copy(); q = int(.008 * SR); z[:q] *= np.linspace(0, 1, q); z[-q:] *= np.linspace(1, 0, q); out.append(z)
+    for z, ln in zip(out, v["lines"]):
+        if len(z) / SR > 1.5 + len(ln.get("say", ln["text"])) / 8: raise NoGemini(f"extra words were spoken around \"{ln['text']}\"")
+    print(f"voice: {len(out)} lines found, match {score:.2f}"); return out
+
+
+def tempo(a, k):
+    if abs(k - 1) < .005: return a
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={k}", "-f", "f32le", "-"], input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).astype(float)
+
+
+def make_voice(v, d):
+    if not v["voice"].startswith("gemini:"): return speak(v)
+    try: parts = [tempo(x, v.get("speed", 1.0)) for x in split_lines(gemini(v, d), v)]
+    except NoGemini as e:
+        print(f"BACKUP VOICE: Gemini could not be used ({e}); narrating with {BACKUP}. Tell the owner.")
+        return speak({**v, "voice": BACKUP, "speed": v.get("backup_speed", 1.05)})
+    return speak(v, parts)
+
+
+def speak(v, parts=None):
+    if not parts:
+        from kokoro_onnx import Kokoro
+        k = Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
     al = Aligner()
     t, chunks, lines, exact = v.get("lead", 0.12), [], [], 0
-    for ln in v["lines"]:
+    for n, ln in enumerate(v["lines"]):
         text, ph = ln.get("say", ln["text"]), {}
-        fix = {w: p for w, p in v.get("pron", {}).items() if w in text}      # "pron": {"Diomede": "dˈaɪəmiːd"}
+        fix = {} if parts else {w: p for w, p in v.get("pron", {}).items() if w in text}      # "pron": {"Diomede": "dˈaɪəmiːd"}
         if fix:
             text = phonemes(k, text)
             for w, p in fix.items():
@@ -89,9 +172,11 @@ def make_voice(v):
                 if bad not in text: raise SystemExit(f"cannot fix the pronunciation of {w}: {bad} not in {text}")
                 text = text.replace(bad, p)
             ph = {"is_phonemes": True}
-        a, sr = k.create(text, **ph, voice=ln.get("voice", v["voice"]),
-                         speed=ln.get("speed", v.get("speed", 1.0)))
-        a = resample_poly(a, SR // sr, 1)
+        if parts: a = parts[n]
+        else:
+            a, sr = k.create(text, **ph, voice=ln.get("voice", v["voice"]),
+                             speed=ln.get("speed", v.get("speed", 1.0)))
+            a = resample_poly(a, SR // sr, 1)
         dur = len(a) / SR
         shown, said = ln["text"].split(), ln.get("say", ln["text"]).split()
         a16 = (np.clip(resample_poly(a, 1, 3), -1, 1) * 32767).astype(np.int16)
@@ -105,7 +190,7 @@ def make_voice(v):
     out = np.zeros(int(total * SR))
     for s, a in chunks:
         i = int(s * SR); out[i:i + len(a)] += a[:len(out) - i]
-    return out, {"duration": round(total, 3), "lines": lines, "aligned_lines": exact}
+    return out, {"duration": round(total, 3), "lines": lines, "aligned_lines": exact, **({"gemini": True} if parts else {})}
 
 
 # ---------- synth ----------
@@ -264,7 +349,7 @@ def sfx(kind, r):
 def main(d):
     v = json.load(open(f"{d}/video.json")); b = f"{d}/build"; os.makedirs(b, exist_ok=True)
     sounds.prepare(v.get("sfx", []), d)
-    voice, tl = make_voice(v); n = len(voice); r = np.random.default_rng(7)
+    voice, tl = make_voice(v, d); n = len(voice); r = np.random.default_rng(7)
     voice = hp(voice, 70); voice /= np.abs(voice).max() + 1e-9
     fx, cues = np.zeros(n), []
     for c in v.get("sfx", []):
@@ -289,6 +374,7 @@ def main(d):
     wavfile.write(f"{b}/raw.wav", SR, (mix * 32767).astype(np.int16))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{b}/raw.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
                     "-ar", str(SR), f"{b}/audio.wav"], check=True)
+    tl["voice"] = v["voice"] if not v["voice"].startswith("gemini:") or tl.pop("gemini", False) else BACKUP
     json.dump(tl, open(f"{b}/timeline.json", "w"), indent=1)
     print(f"{d}: {tl['duration']}s, {tl['aligned_lines']}/{len(tl['lines'])} lines word-aligned")
 

@@ -1,4 +1,4 @@
-{"id": "2026-12-23-france-brazil", "voice": "bm_george", "speed": 1.07, "tail": 1.0, "pron": {"Guiana": "ɡiˈɑːnə"}, "music": {"mood": "sunny", "seed": 52, "bpm": 108, "transpose": -1, "gain": 0.32},
+{"id": "2026-12-23-france-brazil", "voice": "gemini:Sadaltager", "speed": 1.0, "tail": 1.0, "pron": {"Guiana": "ɡiˈɑːnə"}, "music": {"mood": "sunny", "seed": 52, "bpm": 108, "transpose": -1, "gain": 0.32},
  "lines":[
  {"text": "France's longest border isn't with Spain.", "gap": 0.45},
  {"text": "It's with Brazil.", "gap": 0.45},

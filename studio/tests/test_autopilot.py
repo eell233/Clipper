@@ -18,6 +18,8 @@ class Fake(http.server.BaseHTTPRequestHandler):
                 p = {"id": f"p{len(S.posts)}", "status": "draft" if i.get("saveToDraft") else "scheduled", "text": i["text"], "dueAt": i["dueAt"], "ch": i["channelId"]}; S.posts.append(p)
                 if mode == "lost": self.send_response(502); self.end_headers(); return
                 d = {"createPost": {"post": p}}
+        elif "editPost" in q:
+            i = v["i"]; S.edits.append(i); p = next(p for p in S.posts if p["id"] == i["id"]); d = {"editPost": {"post": p}}
         elif "deletePost" in q: S.posts = [p for p in S.posts if p["id"] != v["i"]["id"]]; d = {"deletePost": {"id": v["i"]["id"]}}
         elif "posts(" in q: d = {"posts": {"edges": [{"node": p} for p in S.posts if p["ch"] in v["i"]["filter"]["channelIds"]], "pageInfo": {"hasNextPage": False, "endCursor": None}}}
         elif "post(" in q: d = {"post": {**next(p for p in S.posts if p["id"] == v["i"]["id"]), **S.after}}
@@ -30,7 +32,7 @@ class T(unittest.TestCase):
         self.d = tempfile.mkdtemp(); self.root = f"{self.d}/repo"; g = lambda *a: subprocess.run(["git", *a], check=True, capture_output=True)
         g("init", "-q", "--bare", "-b", "main", f"{self.d}/o.git"); g("clone", "-q", f"{self.d}/o.git", self.root); self.git = lambda *a: g("-C", self.root, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a)
         self.git("checkout", "-q", "-B", "main"); self.git("commit", "-q", "--allow-empty", "-m", "x"); self.git("push", "-q", "origin", "main")
-        self.s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fake); s = self.s; s.uploads = 0; s.creates, s.posts, s.fail, s.after = [], [], [], {}
+        self.s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fake); s = self.s; s.uploads = 0; s.edits = []; s.creates, s.posts, s.fail, s.after = [], [], [], {}
         s.chans = [dict(id=f"alt-{x}", service=x, type="business", name=f"alt_{x}", displayName="", externalLink="", isDisconnected=False, isLocked=False, isQueuePaused=False) for x in ("youtube", "tiktok", "instagram")] + [dict(id="main-tiktok", service="tiktok", type="business", name="main", displayName="", externalLink="", isDisconnected=False, isLocked=False, isQueuePaused=False)]
         threading.Thread(target=s.serve_forever, daemon=True).start(); os.makedirs(f"{self.d}/log"); self.conf(live=True, accounts={}); json.dump({"videos": [], "errors": []}, open(f"{self.d}/log/log.json", "w"))
     def tearDown(self): self.s.shutdown(); self.s.server_close(); shutil.rmtree(self.d)
@@ -66,6 +68,11 @@ class T(unittest.TestCase):
     def test_pause_local_and_remote(self):
         self.confirm(); d = self.video(); open(f"{self.root}/PAUSE", "w").close(); self.assertEqual(self.run_("post", d, "1")[0], 3); self.git("add", "PAUSE"); self.git("commit", "-qm", "p"); self.git("push", "-q", "origin", "main"); self.git("reset", "-q", "--hard", "HEAD~1")
         self.assertFalse(os.path.exists(f"{self.root}/PAUSE")); self.assertEqual(self.run_("post", d, "1")[0], 3); self.assertFalse(self.s.creates)
+    def test_swap_edits_in_place(self):
+        self.confirm(); d = self.video(); self.assertEqual(self.run_("swap", d)[0], 3); self.run_("post", d, "1"); open(f"{d}/build/final.mp4", "w").write("new")
+        self.assertEqual(self.run_("swap", d)[0], 3); self.assertFalse(self.s.edits); h = hashlib.sha256(b"new").hexdigest(); json.dump({"pass": True, "sha256": h, "seconds": 31}, open(f"{d}/build/qa.json", "w")); self.run_("approve", d, "looked at twenty frames, facts match both sources")
+        rc, out = self.run_("swap", d); self.assertEqual(rc, 0, out); self.assertEqual((len(self.s.creates), len(self.s.edits), len(self.s.posts)), (3, 3, 3)); self.assertEqual({e["assets"][0]["video"]["id"] for e in self.s.edits}, {"asset2"}); self.assertEqual(self.log()["videos"][0]["sha256"], h)
+        self.assertTrue(all(next(iter(e["metadata"].values()))["isAiGenerated"] for e in self.s.edits))
     def test_never_twice(self):
         self.confirm(); d = self.video(); self.run_("post", d, "1"); self.run_("post", d, "1"); self.run_("post", d, "2"); self.assertEqual(len(self.s.creates), 3)
         self.assertEqual(self.run_("post", self.video("v2", "country swaps an island"), "2")[0], 3); self.assertEqual(self.run_("post", self.video("v3", "tallest dune"), "1")[0], 3); self.assertEqual(self.run_("post", self.video("v4", "oldest bridge"), "2")[0], 0)
