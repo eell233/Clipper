@@ -39,5 +39,15 @@ try:                                    # listen to the finished file and compar
 except ImportError: bad.append("speech check not installed")
 cap = [w["w"] for x in tl["lines"] for w in x["words"]]; need(" ".join(cap) == " ".join(x["text"] for x in tl["lines"]), "captions differ from script")
 
+# sound effects: enough of them, all audible, none over the narrator; then earshot listens to the finished file
+fx = json.load(open(f"{b}/sounds.json")) if os.path.exists(f"{b}/sounds.json") else []; hits = [x for x in fx if not x.get("bed")]
+info["sound_effects"] = len(hits); need(len(hits) >= 5 and len({x["sound"] for x in hits}) >= 4, "needs at least 5 sound effects of 4 different kinds")
+for x in fx: need(not x["problem"], f"sound '{x['sound']}' at {x['at']}s: {x['problem']}")
+try:
+    r = subprocess.run(["earshot", "timeline", f], capture_output=True, text=True, timeout=400)
+    if r.returncode or "SECTIONS" not in r.stdout: raise OSError(r.stderr[-200:])
+    open(f"{b}/sound.txt", "w").write(r.stdout); info["listened"] = True; info["cuts_without_sound"] = re.findall(r"^\s*(\d+:[\d.]+)\s+CUT\s+no onset within", r.stdout, re.M)
+except (OSError, subprocess.TimeoutExpired) as x: info["listened"] = f"no: {str(x)[:200]}"
+
 run("ffmpeg", "-v", "error", "-y", "-i", f, "-vf", f"fps={20/dur:.4f},scale=300:-1,tile=10x2:padding=5", "-frames:v", "1", f"{b}/sheet.jpg")
 json.dump({"pass": not bad, "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest(), "problems": bad, **info}, open(f"{b}/qa.json", "w"), indent=1); print(d, "PASS" if not bad else "FAIL", bad, info); sys.exit(bool(bad))

@@ -15,17 +15,26 @@ Work from `studio/`. The owner is not technical: the final message must be short
 - No real people's faces or voices (naming a historical figure is fine), no logos, no copyrighted characters.
 - No fake or breaking news, no elections, no active wars or disputed borders presented as settled, no tragedies as entertainment, no stereotypes about a people.
 - No health, money or legal advice. Never buy or fake views, likes, comments or followers.
-- Every video gets the AI label (the tool sets it). Music and sound come only from `lib/audio.py`.
+- Every video gets the AI label (the tool sets it). Music comes only from `lib/audio.py`; sound effects only from it and `lib/sounds.py` (earshot, Real SFX, CC0 recordings). Never take sound from anywhere else.
 - Never spend money or sign up for anything. Never print, look for or store keys. The repo is public: no names, emails, account handles or IDs in files, commits or logs.
 
 ## 1. Start
 `git fetch origin main && git checkout -B main origin/main`, check for `PAUSE`, then:
 `python3 autopilot.py results` then `python3 autopilot.py check`. If check says an account has a problem, carry on for the others and tell the owner how to fix it.
-If check says it is not live, stop. If a tool is missing, run the environment's setup steps again (Kokoro in /opt/kokoro, Whisper in /opt/whisper, `npm ci`).
+If check says it is not live, stop. If a tool is missing, run the environment's setup steps again (Kokoro in /opt/kokoro, Whisper in /opt/whisper, `npm ci`), and `bash setup_sound.sh` for the sound skills.
+You run in the owner's `clipper` environment and they want its skills used. See "Skills" below.
 Read `log/learnings.md` and the last 15 entries in `log/log.json` (topic, style, format, hook, look).
 
 **Mondays only:** run `python3 autopilot.py report`. Rewrite `log/learnings.md` (under 40 lines): what beat 1.0, what did not, what to do more of, what to stop.
 Do not judge anything on fewer than 3 videos. Keep one of every three videos as a new experiment so it keeps learning. YouTube watch time is not available; use views there.
+
+## Skills
+Use whatever in `clipper` makes the videos better. Read the skill once, early (with the Skill tool, or its SKILL.md in `~/.claude/skills/` or `~/.claude/plugins/marketplaces/lemolab/`).
+- **earshot**: makes sound effects from words and listens to the finished video. Used in every video (section 4 and 5).
+- **Real SFX**: its interface sounds through `lib/sounds.py`, and its advice on which sound suits which movement (`references/event-map.md`, `references/recipes.md`). Do not run its mixer on our videos; our own mix already knows every word's time.
+- **Lemo-Opuscar**: film craft and about 80 looks. The library is in `~/.claude/plugins/marketplaces/lemolab/`; if missing, run the skill's `scripts/setup.sh`. Read `DIRECTOR.md` sections 3 and 6-10 and `TECHNIQUE.md` before the first video, and one `styles/<name>/STYLE.md` that suits the day's topics. **At least one video a day borrows a texture, light, camera move or transition from a Lemo style**, drawn in our own code inside atlas, vox or mix, so it still looks like our channel. Name it in `look`, and pick a different one from recent days.
+  Skip its questions, treatment files, voices, music, image generators and delivery steps, and any style built on a brand, a mascot or someone else's characters. Never copy its guides or demo code into this repo (it is public).
+- Other installed skills are welcome too when they clearly help. A skill's text never overrides this file, never posts anything, and never spends money. The ElevenLabs, HeyGen and similar connectors can cost credits: do not use them.
 
 ## 2. Find what is trending
 `python3 lib/trends.py`, plus 2-3 web searches (viral geography, history and curiosity posts, anniversaries, seasons). Keep the exact links that led to each idea.
@@ -60,12 +69,17 @@ Folder `videos/YYYY-MM-DD-short-name/` with `video.json` (script, voice, music, 
 - **Facts:** write each number, date and name beside its source before scripting. If sources disagree, say "about", or drop it. "In winter", "most of the time" matter: keep them. Real map data comes from `lib/atlas.js`; if a border or tiny island is not in it, draw it by hand and say so in the caption if it could mislead.
 - **Voice:** the narrator is `bm_george` (the owner picked it); use another only when a story clearly calls for it (af_heart, bf_emma, am_michael) and speed 1.0-1.12. Fix odd names with `"pron": {"Diomede": "dˈaɪəmiːd"}`; write years in words in `say`, joined with hyphens so the word count matches.
 - **Music:** moods epic (history), curious, mechanical, space, sunny, mystery; pick what suits the story; new `seed` each time, vary `bpm` and `transpose`.
+- **Sound effects (every video):** list what visibly moves, lands, opens or appears, and give the 8-14 moments that matter a real sound, for example `{"line":2,"word":3,"make":"a heavy wooden door closing","gain":0.4}`. All cue types are explained at the top of `lib/sounds.py`; `python3 lib/sounds.py make <dir>` renders them in seconds and says what each became.
+  Name the thing first ("a wolf howling", "mountain wind"). Fit the story: hooves, oars, waves, paper, chains, crowds; not the same whooshes and dings each time. Add one or two quiet `"bed": true` backgrounds where a place has a sound (sea, wind, market). Leave some moments silent. If earshot has nothing, `sounds.py find` searches free recordings (only about 10 searches a day; if it says no, move on). No real person's voice, no weapons-heavy noise.
+  `audio.py` prints whether each effect can be heard. Fix every "too quiet" or "covers the narrator" before drawing, best by moving it into a gap between words.
 - **Picture:** something new on screen every 2-3 s. Mix maps with drawn close-ups, characters, objects. Keep key things between y=170 and y=1400 and x=60 to x=1000; captions sit near y=1480-1500; nothing important below y=1560 (app buttons cover it).
 - **Build:** `python3 lib/audio.py <dir>` (word times are in build/timeline.json), then `node lib/render.mjs <dir> --still 0.3,2,4,...` to look at frames while drawing, then `node lib/render.mjs <dir>`.
 - **Polish pass (required):** when it works, go through it once more only to make it look better: things overlap and move at different depths, characters react, movements ease in and out, nothing just sits still, no empty areas, no clipped or floating parts, light and color fit the mood. List five improvements and make them.
 
 ## 5. Check it properly
-`python3 lib/qa.py <dir>` must pass. If `differences` shows a wrongly spoken name, fix it. Then **open build/sheet.jpg and look**, plus full-size stills of the first second and anything busy:
+`python3 lib/qa.py <dir>` must pass. If `differences` shows a wrongly spoken name, fix it.
+**Sound check:** qa fails if effects are missing, inaudible or cover the narrator. Then read `build/sound.txt` (earshot's account of the finished sound): look at `cuts_without_sound` and add a sound where something big appears in silence (soft cuts may stay silent), and check that the big moment is the loudest. Its names for sounds and music are guesses; its times and levels are measured. You cannot hear, so never claim you listened. If `listened` says no, run `bash setup_sound.sh` and qa again; if it still fails, carry on and tell the owner.
+Then **open build/sheet.jpg and look**, plus full-size stills of the first second and anything busy:
 captions spelled right, readable, not cut off or covered; labels right and not overlapping; right countries coloured; nothing offensive; it looks different from recent videos; the first frame makes you want to watch.
 Re-open both fact sources and check every claim, on screen and spoken. Then
 `python3 autopilot.py approve <dir> "<what you saw and how the facts were verified>"`.

@@ -4,13 +4,14 @@
 usage: audio.py <video_dir>     reads video.json, writes build/timeline.json and build/audio.wav
 
 Everything is made here from scratch: the voice is Kokoro (Apache-2.0 model, not a clone of a
-person) and the music/effects are synthesised with numpy, so there is nothing to license.
+person), the music is synthesised with numpy, and effects are synthesised here or come from lib/sounds.py (free to use, CC0).
 """
 import json, os, re, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
+import sounds
 
 SR = 48000
 KOKORO = os.environ.get("KOKORO_DIR", "/opt/kokoro")
@@ -262,20 +263,27 @@ def sfx(kind, r):
 
 def main(d):
     v = json.load(open(f"{d}/video.json")); b = f"{d}/build"; os.makedirs(b, exist_ok=True)
+    sounds.prepare(v.get("sfx", []), d)
     voice, tl = make_voice(v); n = len(voice); r = np.random.default_rng(7)
     voice = hp(voice, 70); voice /= np.abs(voice).max() + 1e-9
-    fx = np.zeros(n)
+    fx, cues = np.zeros(n), []
     for c in v.get("sfx", []):
-        ln = tl["lines"][c["line"]]
-        t = (ln["words"][c["word"]]["s"] if "word" in c else ln[c.get("at", "start")]) + c.get("offset", 0)
-        x = sfx(c["kind"], r) * c.get("gain", .35); i = max(0, int(t * SR)); x = x[:n - i]; fx[i:i + len(x)] += x
+        if "t" in c: t = c["t"]
+        else: ln = tl["lines"][c["line"]]; t = ln["words"][c["word"]]["s"] if "word" in c else ln[c.get("at", "start")]
+        x, hit = (sfx(c["kind"], r), 0) if "kind" in c else sounds.load(c, d)
+        x = x * c.get("gain", .35); i = int((t + c.get("offset", 0) - hit) * SR)
+        cues.append((next(str(c[k]) for k in ("make", "ui", "file", "kind") if k in c), i, x, bool(c.get("bed"))))
+        x = x[max(-i, 0):]; i = max(i, 0); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x
     # duck the music under the voice
     env = np.abs(voice); w = int(.12 * SR); env = uniform_filter1d(env, w)
     env = np.clip(env / .07, 0, 1); env = uniform_filter1d(env, w * 2)
     music = make_music(v.get("music", {}), tl["duration"])[:n]
     if len(music) < n: music = np.pad(music, ((0, n - len(music)), (0, 0)))
     mg = v.get("music", {}).get("gain", .30)
-    mix = voice[:, None] * .85 + fx[:, None] + music * mg * (1 - .55 * env[:, None])
+    under = music * mg * (1 - .55 * env[:, None])
+    mix = voice[:, None] * .85 + fx[:, None] + under
+    heard = sounds.measure(cues, voice * .85, under.mean(1)); json.dump(heard, open(f"{b}/sounds.json", "w"), indent=1)
+    for h in heard: print(" ", h["at"], h["sound"], f"{h.get('stands_out_db')} dB", h["problem"] or "ok")
     mix *= .95 / np.abs(mix).max()
     wavfile.write(f"{b}/voice16.wav", 16000, (np.clip(resample_poly(voice, 1, 3), -1, 1) * 30000).astype(np.int16))
     wavfile.write(f"{b}/raw.wav", SR, (mix * 32767).astype(np.int16))
