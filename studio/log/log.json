@@ -206,6 +206,47 @@
     }
    },
    "asset": "6b2ba9bd3ee53b524e6d0daf"
+  },
+  {
+   "id": "2026-12-23-night-of-radishes",
+   "date": "2026-12-23",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "c7b30096115d22f29d010a35c71f6bb31547f56e57153fb90d92f7c862a72b95",
+   "seconds": 40.6,
+   "topic": "Night of the Radishes, Oaxaca's carved radish festival on December 23",
+   "title": "Why a Whole City Lines Up to See Radishes",
+   "style": "mix",
+   "format": "one odd object explains a festival",
+   "hook": "absurd but true question",
+   "look": "hot pink collage that turns into a backlit lantern market with cut-paper bunting (glow from Lemo paper-lantern)",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/ku7gilLtrM8",
+    "https://www.youtube.com/shorts/IanqbL31FhE",
+    "https://www.smithsonianmag.com/travel/why-radish-carving-has-become-popular-holiday-event-oaxaca-180971096/"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Night_of_the_Radishes",
+    "https://www.mentalfloss.com/geography/wanderlust/oaxacas-night-radishes"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2baac3d2c51bc3825e38f6",
+     "due": "2026-12-23T21:29:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2baac4bb9e79a598eb55d0",
+     "due": "2026-12-23T21:29:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2baaad7564093f1fb40225"
   }
  ],
  "errors": [
@@ -222,6 +263,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Christmas Night That Saved America\" after two tries."
+  },
+  {
+   "at": "2026-12-23T11:04:35.000Z",
+   "video": "2026-12-23-night-of-radishes",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"Why a Whole City Lines Up to See Radishes\" after two tries."
   }
  ]
 }
