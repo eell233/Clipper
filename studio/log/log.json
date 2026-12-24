@@ -594,7 +594,7 @@
    "date": "2026-12-24",
    "mode": "live",
    "slot": 1,
-   "sha256": "69491042a548b5ceb027c2dbbbe57bafb38cdc113a17c4dfbf069d362da01d25",
+   "sha256": "d8c361674fba1bad0cd014594862640ad33c06e090da2b39ec186b6824b205d3",
    "seconds": 37.7,
    "voice": "gemini:Algieba",
    "topic": "Mercator map makes Greenland look as big as Africa, which is really 14 times bigger",
@@ -631,7 +631,7 @@
      "tries": 1
     }
    },
-   "asset": "6b2d48c4b82bb738b65e7c49"
+   "asset": "6b2d4aeedf13c6a677efcbed"
   },
   {
    "id": "2026-12-24-ships-over-land",
