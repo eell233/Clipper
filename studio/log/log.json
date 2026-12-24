@@ -550,6 +550,44 @@
     }
    },
    "asset": "6b2cfc5da058d7495b469fe1"
+  },
+  {
+   "id": "2026-12-24-keepers-light",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "b1aefc9d19ec604450aa536240b39f4105d9d816ec56074c44dee8842e365292",
+   "seconds": 44.7,
+   "voice": "gemini:Sadaltager",
+   "topic": "Fictional Christmas Eve story of a lighthouse keeper guided home by candles",
+   "title": "The Lighthouse Keeper's Christmas Eve",
+   "style": "atlas",
+   "format": "short story with a turn",
+   "hook": "a promise about to be broken",
+   "look": "lamp-lit amber cloth screen that goes dark blue when the lighthouse does (light through cloth from Lemo shadow-puppet)",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/Wan3zZ2efH0",
+    "https://www.youtube.com/shorts/nPMfBDL6FN8"
+   ],
+   "fact_sources": [],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2cfd2319ced2050aadda0a",
+     "due": "2026-12-25T03:19:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2cfd24a67e7d5caa89e06a",
+     "due": "2026-12-25T03:19:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2cfd0d2b17905d139e079e"
   }
  ],
  "errors": [
@@ -601,6 +639,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Why Real Snowflakes Have Six Sides\" after two tries."
+  },
+  {
+   "at": "2026-12-24T11:08:19.000Z",
+   "video": "2026-12-24-keepers-light",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Lighthouse Keeper's Christmas Eve\" after two tries."
   }
  ]
 }

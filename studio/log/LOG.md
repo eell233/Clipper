@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | scheduled | scheduled |
 | 2026-12-24 | Why Real Snowflakes Have Six Sides | error | scheduled | scheduled |
 | 2026-12-24 | The Christmas Eve Photo That Showed Us Earth | error | scheduled | scheduled |
 | 2026-12-24 | The Island Called Christmas Gets Christmas First | scheduled | scheduled | scheduled |
@@ -15,6 +16,7 @@
 
 ## Problems
 
+- 2026-12-24 11:08 UTC: youtube did not accept "The Lighthouse Keeper's Christmas Eve" after two tries.
 - 2026-12-24 11:05 UTC: youtube did not accept "Why Real Snowflakes Have Six Sides" after two tries.
 - 2026-12-24 11:01 UTC: youtube did not accept "The Christmas Eve Photo That Showed Us Earth" after two tries.
 - 2026-12-24 04:11 UTC: youtube did not accept "Iceland Has 13 Santas, and They Steal" after two tries.
@@ -25,6 +27,7 @@
 
 ## Sources
 
+- **The Lighthouse Keeper's Christmas Eve**: ideas from https://www.youtube.com/shorts/Wan3zZ2efH0, https://www.youtube.com/shorts/nPMfBDL6FN8; facts from -
 - **Why Real Snowflakes Have Six Sides**: ideas from https://www.youtube.com/shorts/2i-S2N7cENw, https://www.youtube.com/shorts/rL0qEmTRI-I, https://www.npr.org/2009/12/23/121827582/whats-wrong-with-this-snowflake; facts from https://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm, https://en.wikipedia.org/wiki/Snowflake, https://www.scientificamerican.com/blog/observations/accept-no-imitations-chemist-protests-appearance-of-fake-snowflakes/
 - **The Christmas Eve Photo That Showed Us Earth**: ideas from https://www.youtube.com/shorts/EAuscabJPAk, https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/, https://www.youtube.com/shorts/5hmhXdPHfW8; facts from https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/, https://en.wikipedia.org/wiki/Apollo_8, https://en.wikipedia.org/wiki/Earthrise, https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/
 - **The Island Called Christmas Gets Christmas First**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/vBfO8wsmLTs, https://www.maltatoday.com.mt/news/world/138928/kiritimati_island_is_first_to_welcome_2026; facts from https://en.wikipedia.org/wiki/Kiritimati, https://en.wikipedia.org/wiki/Third_voyage_of_James_Cook, https://www.timeanddate.com/time/dateline.html, https://history.co.uk/this-day-in-history/31-december/kiribati-skips-a-day
