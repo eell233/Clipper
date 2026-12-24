@@ -1,4 +1,4 @@
-// DEPTH: the illusion of 3D for flat paper art. Pieces stay flat; the CAMERA and their DISTANCE make the depth. How and when: skills/depth-3d/SKILL.md
+// DEPTH: the illusion of 3D for flat paper art. Pieces stay flat; the CAMERA and their DISTANCE make the depth. How and when: .claude/skills/depth-3d/SKILL.md
 //  1 layer()      whole drawings at a distance: slide, grow and blur by how far away they are          (every scene)
 //  2 tilt/slab()  a flat picture turned in space, and cut-outs with real thickness                    (maps, cards, phones, posters)
 //  3 world        true positions x right, y up, z away; one camera; roads, ground, crowds, solid boxes (hero shots)

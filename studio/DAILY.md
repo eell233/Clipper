@@ -31,6 +31,7 @@ Read `log/learnings.md` and the last 15 entries in `log/log.json` (topic, style,
 Do not judge anything on fewer than 3 videos. Keep one of every three videos as a new experiment so it keeps learning. YouTube watch time is not available; use views there.
 
 ## Skills
+**Read `.claude/skills/depth-3d/SKILL.md` (top of this repo) first, every day.** It is how every video gets its illusion of 3D.
 Use whatever in `clipper` makes the videos better. Read the skill once, early (with the Skill tool, or its SKILL.md in `~/.claude/skills/` or `~/.claude/plugins/marketplaces/lemolab/`).
 - **earshot**: makes sound effects from words and listens to the finished video. Used in every video (section 4 and 5).
 - **Real SFX**: its interface sounds through `lib/sounds.py`, and its advice on which sound suits which movement (`references/event-map.md`, `references/recipes.md`). Do not run its mixer on our videos; our own mix already knows every word's time.
@@ -66,6 +67,11 @@ What each is best at:
 - Make it move: cut-outs slap down on the beat, pens draw, highlighter follows the spoken word, characters walk in 8 poses with `hold()`; build all clips in `setup`. Fill the page with layers; an empty pale page looks unfinished. Change the paper tint, accent color and layout each video.
 - Inspired by the look only: never Vox's name, logo, music, footage, graphics or wording, on screen or in captions.
 
+**Depth in every video (the owner asked for this on 24 December).** Everything has the illusion of 3D: a camera that always moves, near things big and fast, far things small and soft, blurred pieces by the lens, tilted maps with things standing on them, thick cut-outs. Use `lib/depth.js` and follow `.claude/skills/depth-3d/SKILL.md`.
+- Every scene uses layers; each video also has one or two hero shots with a true world or a turned object, best in the first 3 seconds and at the biggest moment.
+- Only if a story clearly looks better flat may a shot, or rarely a whole video, be flat. Say `depth: ...` or `flat because ...` in `look`.
+- Never let perspective distort a size comparison.
+
 **Both styles:**
 - Bend to fit the theme, as the owner asked: palette, light, weather, textures, props, map look, character design. Examples: parchment and torchlight for ancient history, blueprint paper for engineering, deep blue layers for the sea, dark lamp-lit paper for a night story, bold cut shapes for something funny. Say what you changed in `look`.
 - Draw new characters, animals, buildings and props each time; add good reusable ones to your scene, not to `lib/`.
@@ -83,7 +89,7 @@ Folder `videos/YYYY-MM-DD-short-name/` with `video.json` (script, voice, music, 
   `audio.py` prints whether each effect can be heard. Fix every "too quiet" or "covers the narrator" before drawing, best by moving it into a gap between words.
 - **Picture:** something new on screen every 2-3 s. Mix maps with drawn close-ups, characters, objects. Keep key things between y=170 and y=1400 and x=60 to x=1000; captions sit near y=1480-1500; nothing important below y=1560 (app buttons cover it).
 - **Build:** `python3 lib/audio.py <dir>` (word times are in build/timeline.json), then `node lib/render.mjs <dir> --still 0.3,2,4,...` to look at frames while drawing, then `node lib/render.mjs <dir>`.
-- **Polish pass (required):** when it works, go through it once more only to make it look better: things overlap and move at different depths, characters react, movements ease in and out, nothing just sits still, no empty areas, no clipped or floating parts, light and color fit the mood. List five improvements and make them.
+- **Polish pass (required):** when it works, go through it once more only to make it look better: things overlap and move at different depths (run the skill's depth checklist), characters react, movements ease in and out, nothing just sits still, no empty areas, no clipped or floating parts, light and color fit the mood. List five improvements and make them.
 
 ## 5. Check it properly
 `python3 lib/qa.py <dir>` must pass. If `differences` shows a wrongly spoken name, fix it.
