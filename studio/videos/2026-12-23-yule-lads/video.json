@@ -1,0 +1,198 @@
+{
+ "id": "2026-12-23-yule-lads",
+ "voice": "bm_george",
+ "speed": 1.12,
+ "tail": 1.5,
+ "music": {
+  "mood": "curious",
+  "seed": 58,
+  "bpm": 112,
+  "transpose": -5,
+  "gain": 0.34
+ },
+ "lines": [
+  {
+   "text": "Iceland doesn't have one Santa. It has thirteen, and they steal.",
+   "gap": 0.3
+  },
+  {
+   "text": "They're the Yule Lads, sons of a giant mountain ogress.",
+   "gap": 0.3
+  },
+  {
+   "text": "From December 12th, one sneaks into town each night.",
+   "say": "From December twelfth, one sneaks into town each night.",
+   "gap": 0.35
+  },
+  {
+   "text": "Spoon-Licker licks your spoons.",
+   "gap": 0.45
+  },
+  {
+   "text": "Door-Slammer keeps you awake.",
+   "gap": 0.5
+  },
+  {
+   "text": "Sausage-Swiper... well, you can guess.",
+   "gap": 0.4
+  },
+  {
+   "text": "And Window-Peeper just stares in at you.",
+   "gap": 0.5
+  },
+  {
+   "text": "Parents used them to scare children so much that in 1746, it was officially banned.",
+   "say": "Parents used them to scare children so much that in seventeen-forty-six, it was officially banned.",
+   "gap": 0.4
+  },
+  {
+   "text": "So the brothers got nicer. Now children leave a shoe on the windowsill.",
+   "gap": 0.3
+  },
+  {
+   "text": "Be good, and you get a gift. Be bad, and you get a rotten potato.",
+   "gap": 0.5
+  },
+  {
+   "text": "The last one comes on Christmas Eve. He's after your candles.",
+   "gap": 0.2
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "make": "mountain wind",
+   "bed": true,
+   "len": 8,
+   "dur": 9,
+   "gain": 0.16
+  },
+  {
+   "line": 0,
+   "at": "end",
+   "offset": 0.12,
+   "make": "a crowd laughing",
+   "len": 1.2,
+   "hit": false,
+   "gain": 0.35
+  },
+  {
+   "line": 1,
+   "at": "end",
+   "offset": -0.02,
+   "make": "a monster growl",
+   "gain": 0.32,
+   "len": 0.75,
+   "hit": false
+  },
+  {
+   "line": 2,
+   "word": 3,
+   "offset": -0.35,
+   "make": "footsteps in snow",
+   "hit": false,
+   "len": 3.6,
+   "gain": 0.35
+  },
+  {
+   "line": 2,
+   "word": 2,
+   "offset": 0.6,
+   "make": "a paper page turning",
+   "gain": 0.4
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.03,
+   "make": "bubbles through a straw",
+   "gain": 0.55,
+   "sound": "straw/bubbles",
+   "len": 0.45,
+   "hit": false
+  },
+  {
+   "line": 4,
+   "word": 0,
+   "offset": 0.38,
+   "make": "a heavy wooden door slamming",
+   "gain": 0.8
+  },
+  {
+   "line": 4,
+   "word": 3,
+   "offset": 0.25,
+   "make": "a heavy wooden door slamming",
+   "seed": 1,
+   "gain": 0.8
+  },
+  {
+   "line": 4,
+   "at": "end",
+   "offset": 0.2,
+   "make": "a heavy wooden door slamming",
+   "seed": 2,
+   "gain": 0.8
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a fast whoosh",
+   "gain": 0.5
+  },
+  {
+   "line": 6,
+   "at": "end",
+   "offset": 0.18,
+   "make": "knocking on glass",
+   "gain": 0.5
+  },
+  {
+   "line": 7,
+   "word": 9,
+   "offset": 0.05,
+   "make": "a paper page turning",
+   "seed": 1,
+   "gain": 0.4
+  },
+  {
+   "line": 7,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a rubber stamp",
+   "gain": 0.7
+  },
+  {
+   "line": 8,
+   "offset": 0.1,
+   "make": "a soft low thump",
+   "gain": 0.7,
+   "word": 9
+  },
+  {
+   "line": 9,
+   "word": 6,
+   "offset": 0.25,
+   "make": "a magical sparkle",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": 0.12,
+   "make": "something dropped in water",
+   "gain": 0.6,
+   "sound": "splash/plunge"
+  },
+  {
+   "line": 10,
+   "at": "end",
+   "offset": 0.28,
+   "make": "a soft whoosh",
+   "gain": 0.6
+  }
+ ]
+}

@@ -1,10 +1,12 @@
 # Daily run
 
-You are the daily run. Make three original videos in the channel's two styles and schedule them for today. Nobody is watching,
+You are the daily run. Make **four** original videos in the channel's two styles and schedule them for today. Nobody is watching,
 so never ask a question; if something cannot be done safely, skip it, log it and say so at the end.
 Work from `studio/`. The owner is not technical: the final message must be short, plain English.
 
-**Quality beats speed, always.** The owner would rather wait hours for three excellent videos than get three quick ones. Take the time.
+**Quality beats speed, always.** The owner would rather wait hours for four excellent videos than get four quick ones. Take the time.
+
+**Four a day.** On 23 December the owner raised the number from three to four, at the four times in `config.json`. If the message that started this run still says three videos or three times, this file is newer and four is right.
 
 ## Rules that never bend
 - **Off switch.** If a file named `PAUSE` exists at the top of the repo, run `python3 autopilot.py unschedule`, save the log, and stop.
@@ -40,17 +42,17 @@ Use whatever in `clipper` makes the videos better. Read the skill once, early (w
 `python3 lib/trends.py`, plus 2-3 web searches (viral geography, history and curiosity posts, anniversaries, seasons). Keep the exact links that led to each idea.
 A trend can be a topic, a question style or a format.
 
-## 3. Pick three ideas
-Anything captivating: geography, history, science, nature, how things came to be, odd true events, or a story time. Mix them: the three videos of a day should not all be the same kind.
+## 3. Pick four ideas
+Anything captivating: geography, history, science, nature, how things came to be, odd true events, or a story time. Mix them: the four videos of a day should not all be the same kind.
 Each must be tellable in 20-42 s and clear to someone who knows nothing about it. True ones need **two independent, reliable sources you actually opened**.
 Made-up story times are welcome, at most one a day: write them yourself from scratch, set `"fiction": true` in post.json, and say "fiction" or "fictional" in all three captions. Never let one pass as real, and never put real people in it.
 Run `python3 autopilot.py seen "<topic>"` for each; anything SIMILAR is out.
-The three must differ from each other and from the last six videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The two channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
+The four must differ from each other and from the last eight videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The two channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
 
 ## 4. Make each video
 **The channel has two styles, and the owner wants both used.** Choose per video by what will work best, and write it in post.json as `"style": "atlas"`, `"vox"` or `"mix"`:
 - `atlas` for epic history, journeys, nature and story times. `vox` for "why is it like this", how things work, comparisons, numbers and surprising facts. `mix` when both help, for example a Vox-style question and evidence that opens into a Storybook Atlas scene, or a paper map that comes alive. Change style at a clear beat, keep one caption style through the whole video.
-- **Alternate.** On a three-video day use at least one of each; swap which one gets two from day to day (look at `style` in the last days of `log/log.json`). On a two-video day do one of each. After Monday's report, lean toward what works, but never drop a style.
+- **Alternate.** On a four-video day make two led by each style (a `mix` counts for either). With fewer, use at least one of each and swap which gets more from day to day (look at `style` in the last days of `log/log.json`). After Monday's report, lean toward what works, but never drop a style.
 
 **Style 1: Storybook Atlas** (`lib/style.js`; `videos/sample-hannibal` is the example the owner loved). Layered cut paper, soft shadows with a light edge, warm grain, round friendly people, ink-on-paper captions and stamps.
 - Keep in every video: `captions`, `finish`, `stamp`, the paper layers and the friendly rounded shapes, so it is recognisably one channel.
@@ -83,16 +85,16 @@ Then **open build/sheet.jpg and look**, plus full-size stills of the first secon
 captions spelled right, readable, not cut off or covered; labels right and not overlapping; right countries coloured; nothing offensive; it looks different from recent videos; the first frame makes you want to watch.
 Re-open both fact sources and check every claim, on screen and spoken. Then
 `python3 autopilot.py approve <dir> "<what you saw and how the facts were verified>"`.
-If it fails, fix and re-make it **once**. If it fails again: `python3 autopilot.py skip "<topic>" "<reason>"` and move on. Two good videos beat three weak ones.
+If it fails, fix and re-make it **once**. If it fails again: `python3 autopilot.py skip "<topic>" "<reason>"` and move on. Three good videos beat four weak ones.
 
 ## 6. Words for each app (`post.json`)
 Fields: topic, title, style, format, hook, look, cover_ms, trend_sources, fact_sources, youtube{title, description}, tiktok{caption}, instagram{caption}.
 Write three different texts: YouTube is searchable and clear (title under 60 characters), TikTok is casual and asks something, Instagram is made to be sent to a friend. Up to 5 hashtags each. True, no clickbait the video does not deliver.
 
 ## 7. Schedule and save
-`python3 autopilot.py post <dir> 1`, then 2, then 3. It retries once by itself: do not run it again after a failure.
+`python3 autopilot.py post <dir> 1`, then 2, 3 and 4. It retries once by itself: do not run it again after a failure.
 **YouTube limit:** Buffer's Free plan publishes only 1 YouTube Short per channel per day (3 on a paid plan). It is Buffer's own limit, so verifying the channel with YouTube does not change it: never tell the owner to do that for this error. If YouTube is refused with "maximum number of posts YouTube allows in a day", that is expected on Free: TikTok and Instagram still get the video. Post the day's strongest YouTube video first, and just say which video went to YouTube.
 **Commit and push after every video**, so nothing is lost: on branch `main`, add only `studio/log` and `studio/videos`, message "Daily videos YYYY-MM-DD", `git push origin main`. If rejected, `git pull --rebase origin main` and push again. The owner has approved pushing these to main.
 
 ## 8. Tell the owner
-Under 120 words: the three titles with times, anything skipped, anything that failed yesterday or today and exactly what to tap to fix it. Nothing technical.
+Under 120 words: the four titles with times, anything skipped, anything that failed yesterday or today and exactly what to tap to fix it. Nothing technical.
