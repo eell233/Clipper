@@ -507,6 +507,49 @@
     }
    },
    "asset": "6b2cfb8b2b17905d139e0584"
+  },
+  {
+   "id": "2026-12-24-six-sided-snow",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "b002300a8a38eaedbda08a78c20b0bb5b70dc86e730c1325bb0dfcd7a4004f75",
+   "seconds": 33.8,
+   "voice": "gemini:Algieba",
+   "topic": "Why real snowflakes have six sides and never eight",
+   "title": "Why Real Snowflakes Have Six Sides",
+   "style": "vox",
+   "format": "spot the mistake, then zoom in to the cause",
+   "hook": "everyone's decorations are wrong",
+   "look": "blackcurrant velvet and lilac paper with a round lens dive and focus breath (from Lemo microscope)",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/2i-S2N7cENw",
+    "https://www.youtube.com/shorts/rL0qEmTRI-I",
+    "https://www.npr.org/2009/12/23/121827582/whats-wrong-with-this-snowflake"
+   ],
+   "fact_sources": [
+    "https://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm",
+    "https://en.wikipedia.org/wiki/Snowflake",
+    "https://www.scientificamerican.com/blog/observations/accept-no-imitations-chemist-protests-appearance-of-fake-snowflakes/"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2cfc7419ced2050aad905f",
+     "due": "2026-12-25T01:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2cfc75a67e7d5caa89a691",
+     "due": "2026-12-25T01:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2cfc5da058d7495b469fe1"
   }
  ],
  "errors": [
@@ -551,6 +594,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Christmas Eve Photo That Showed Us Earth\" after two tries."
+  },
+  {
+   "at": "2026-12-24T11:05:23.000Z",
+   "video": "2026-12-24-six-sided-snow",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"Why Real Snowflakes Have Six Sides\" after two tries."
   }
  ]
 }
