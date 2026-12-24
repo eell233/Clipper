@@ -150,6 +150,11 @@ def ready(d):
     return f, h
 
 
+def cancelled(v):
+    """Every post of this video was taken back before it went out, so its slot is free again."""
+    x = [p for p in v["posts"].values() if p.get("id")]; return bool(x) and all(p.get("status") == "cancelled" for p in x)
+
+
 def narrator(d):
     f = f"{d}/build/timeline.json"; return load(f).get("voice") if os.path.exists(f) else None
 
@@ -186,7 +191,7 @@ def publish(d, mode, n=None):
         if topic_key(v["topic"]) == topic_key(p["topic"]): raise Stop(f"topic already used in {v['id']}")
     if rec and rec["mode"] != mode: raise Stop(f"{vid} was already used for a {rec['mode']} post; never post the same video twice")
     if mode == "live" and not rec:
-        today = datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(); same = [v for v in log["videos"] if v["mode"] == "live" and v["date"] == today]
+        today = datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(); same = [v for v in log["videos"] if v["mode"] == "live" and v["date"] == today and not cancelled(v)]
         if len(same) >= len(cfg["slots"]): raise Stop(f"{len(same)} videos are already scheduled for today")
         if any(v.get("slot") == n for v in same): raise Stop(f"slot {n} is already taken today")
     org, ch = confirmed()
@@ -243,7 +248,7 @@ def results():
     log = load(LOG); org = ch = None; cfg = load(CONFIG)
     for v in log["videos"]:
         for s, x in v["posts"].items():
-            if not x.get("id") or v["mode"] == "test" and x.get("status") == "draft": continue
+            if not x.get("id") or x.get("status") == "cancelled" or v["mode"] == "test" and x.get("status") == "draft": continue
             old = now() - when(x["due"]) > timedelta(days=35)
             if old or when(x["due"]) > now(): continue
             try: r = gql("query($i:PostInput!){post(input:$i){" + POST + "}}", {"i": {"id": x["id"]}})["post"]

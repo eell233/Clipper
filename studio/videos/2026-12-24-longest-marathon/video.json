@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-24-longest-marathon",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.06,
+ "tail": 1.6,
+ "direction": "warm, amused storyteller, gentle humor, tender ending",
+ "music": {
+  "mood": "sunny",
+  "seed": 58,
+  "bpm": 104,
+  "transpose": -1,
+  "gain": 0.3
+ },
+ "lines": [
+  {
+   "text": "This man ran one marathon. It took him fifty-four years."
+  },
+  {
+   "text": "Stockholm, 1912. Shizo Kanakuri had traveled eighteen days to get there.",
+   "say": "Stockholm, nineteen-twelve. Shee-zoh Kah-nah-koo-ree had traveled eighteen days to get there."
+  },
+  {
+   "text": "The race was brutally hot."
+  },
+  {
+   "text": "So he stumbled into a garden party, and stayed for a drink."
+  },
+  {
+   "text": "Embarrassed, he quietly went home to Japan. And told no one."
+  },
+  {
+   "text": "Sweden listed him as missing. For fifty years."
+  },
+  {
+   "text": "Then, in 1967, they invited him back to finish.",
+   "say": "Then, in nineteen-sixty-seven, they invited him back to finish."
+  },
+  {
+   "text": "His time? 54 years, 8 months, 6 days, 5 hours, 32 minutes, and 20 seconds."
+  },
+  {
+   "text": "\"It was a long trip,\" he said. \"Along the way, I got married, had six children, and ten grandchildren.\""
+  }
+ ],
+ "sfx": []
+}

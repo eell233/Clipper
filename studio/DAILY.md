@@ -50,9 +50,13 @@ Run `python3 autopilot.py seen "<topic>"` for each; anything SIMILAR is out.
 The four must differ from each other and from the last eight videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The two channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
 
 ## 4. Make each video
-**The channel has two styles, and the owner wants both used.** Choose per video by what will work best, and write it in post.json as `"style": "atlas"`, `"vox"` or `"mix"`:
+**The channel has two styles, and the owner wants them blended** (their words, 24 December: a mix like the Mexico video, `videos/2026-12-23-night-of-radishes`). The default is `"style": "mix"` in post.json: every video takes something from both, for example Atlas people, layered paper places, warm light and weather together with Vox cut-outs, torn cards, highlighter, red pen, maps and size comparisons.
+- **Vary the balance.** Some lean Vox (questions, how things work, comparisons, numbers), some lean Atlas (epic history, journeys, nature, story times). Of a day's four, about two lean each way. Start `look` with "leans vox" or "leans atlas", and say what came from the other style.
+- **Occasionally** (at most one a day, and not every day) a video may be purely `"atlas"` or purely `"vox"` when it is clearly better for that story.
+- Blend with care: join them at a clear beat or inside one scene (a paper map that comes alive, an Atlas character pointing at a Vox card), and keep one caption style through the whole video.
+What each is best at:
 - `atlas` for epic history, journeys, nature and story times. `vox` for "why is it like this", how things work, comparisons, numbers and surprising facts. `mix` when both help, for example a Vox-style question and evidence that opens into a Storybook Atlas scene, or a paper map that comes alive. Change style at a clear beat, keep one caption style through the whole video.
-- **Alternate.** On a four-video day make two led by each style (a `mix` counts for either). With fewer, use at least one of each and swap which gets more from day to day (look at `style` in the last days of `log/log.json`). After Monday's report, lean toward what works, but never drop a style.
+- After Monday's report, lean toward the balance that works, but never drop either style.
 
 **Style 1: Storybook Atlas** (`lib/style.js`; `videos/sample-hannibal` is the example the owner loved). Layered cut paper, soft shadows with a light edge, warm grain, round friendly people, ink-on-paper captions and stamps.
 - Keep in every video: `captions`, `finish`, `stamp`, the paper layers and the friendly rounded shapes, so it is recognisably one channel.

@@ -446,19 +446,19 @@
     "youtube": {
      "id": "6b2cf9fa2880381f194f3507",
      "due": "2026-12-24T17:41:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     },
     "tiktok": {
      "id": "6b2cf9fb2880381f194f3525",
      "due": "2026-12-24T17:41:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     },
     "instagram": {
      "id": "6b2cf9fbcf4001168b700e50",
      "due": "2026-12-24T17:41:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     }
    },
@@ -496,13 +496,13 @@
     "tiktok": {
      "id": "6b2cfba2b187c1e57cb6d511",
      "due": "2026-12-24T21:20:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     },
     "instagram": {
      "id": "6b2cfba2f3f624c49fd75d5c",
      "due": "2026-12-24T21:20:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     }
    },
@@ -539,13 +539,13 @@
     "tiktok": {
      "id": "6b2cfc7419ced2050aad905f",
      "due": "2026-12-25T01:20:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     },
     "instagram": {
      "id": "6b2cfc75a67e7d5caa89a691",
      "due": "2026-12-25T01:20:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     }
    },
@@ -577,17 +577,61 @@
     "tiktok": {
      "id": "6b2cfd2319ced2050aadda0a",
      "due": "2026-12-25T03:19:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     },
     "instagram": {
      "id": "6b2cfd24a67e7d5caa89e06a",
      "due": "2026-12-25T03:19:00.000Z",
-     "status": "scheduled",
+     "status": "cancelled",
      "tries": 1
     }
    },
    "asset": "6b2cfd0d2b17905d139e079e"
+  },
+  {
+   "id": "2026-12-24-map-stretch",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "02d9503253fd91c66e2e5f800cbd32f9c6f1794b01d9f2e5a93023c66245fa09",
+   "seconds": 37.7,
+   "voice": "gemini:Algieba",
+   "topic": "Mercator map makes Greenland look as big as Africa, which is really 14 times bigger",
+   "title": "The World Map You Know Is Stretched",
+   "style": "mix",
+   "format": "a map that is wrong and why",
+   "hook": "see it, then watch it shrink",
+   "look": "leans vox: teal classroom wall with a pull-down map, cut-out countries and a yellow Africa filled like a jar; atlas mapmaker's workshop and paper sea",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/v2SCcxmWckI",
+    "https://www.youtube.com/shorts/fkAESEp1ZiA"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Mercator_projection",
+    "https://www.usgs.gov/faqs/how-are-different-map-projections-used"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b2d2b71d256f8ae321cd11f",
+     "due": "2026-12-24T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b2d2b71a2e9933895e75420",
+     "due": "2026-12-24T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2d2b72d256f8ae321cd2b4",
+     "due": "2026-12-24T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2d2b6f78f8b2fc81f7c518"
   }
  ],
  "errors": [

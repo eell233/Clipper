@@ -2,10 +2,11 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | scheduled | scheduled |
-| 2026-12-24 | Why Real Snowflakes Have Six Sides | error | scheduled | scheduled |
-| 2026-12-24 | The Christmas Eve Photo That Showed Us Earth | error | scheduled | scheduled |
-| 2026-12-24 | The Island Called Christmas Gets Christmas First | scheduled | scheduled | scheduled |
+| 2026-12-24 | The World Map You Know Is Stretched | scheduled | scheduled | scheduled |
+| 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | cancelled | cancelled |
+| 2026-12-24 | Why Real Snowflakes Have Six Sides | error | cancelled | cancelled |
+| 2026-12-24 | The Christmas Eve Photo That Showed Us Earth | error | cancelled | cancelled |
+| 2026-12-24 | The Island Called Christmas Gets Christmas First | cancelled | cancelled | cancelled |
 | 2026-12-23 | Iceland Has 13 Santas, and They Steal | error | [sent](https://tiktok.com/@/video/7722727724510350605) | [sent](https://www.instagram.com/reel/DhUYbcQhosi/) |
 | 2026-12-23 | The Shark That May Be Older Than America | error | [sent](https://tiktok.com/@/video/7722672544624561422) | [sent](https://www.instagram.com/reel/DhT_5C-pGd6/) |
 | 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent](https://tiktok.com/@/video/7722614591494065421) | [sent](https://www.instagram.com/reel/DhTmFbfsxhR/) |
@@ -27,6 +28,7 @@
 
 ## Sources
 
+- **The World Map You Know Is Stretched**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/fkAESEp1ZiA; facts from https://en.wikipedia.org/wiki/Mercator_projection, https://www.usgs.gov/faqs/how-are-different-map-projections-used
 - **The Lighthouse Keeper's Christmas Eve**: ideas from https://www.youtube.com/shorts/Wan3zZ2efH0, https://www.youtube.com/shorts/nPMfBDL6FN8; facts from -
 - **Why Real Snowflakes Have Six Sides**: ideas from https://www.youtube.com/shorts/2i-S2N7cENw, https://www.youtube.com/shorts/rL0qEmTRI-I, https://www.npr.org/2009/12/23/121827582/whats-wrong-with-this-snowflake; facts from https://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm, https://en.wikipedia.org/wiki/Snowflake, https://www.scientificamerican.com/blog/observations/accept-no-imitations-chemist-protests-appearance-of-fake-snowflakes/
 - **The Christmas Eve Photo That Showed Us Earth**: ideas from https://www.youtube.com/shorts/EAuscabJPAk, https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/, https://www.youtube.com/shorts/5hmhXdPHfW8; facts from https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/, https://en.wikipedia.org/wiki/Apollo_8, https://en.wikipedia.org/wiki/Earthrise, https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/

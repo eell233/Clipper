@@ -1,0 +1,209 @@
+{
+ "id": "2026-12-24-map-stretch",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 1.2,
+ "music": {
+  "mood": "curious",
+  "seed": 104,
+  "bpm": 108,
+  "transpose": 2,
+  "gain": 0.3
+ },
+ "lines": [
+  {
+   "text": "On this map, Greenland looks as big as Africa."
+  },
+  {
+   "text": "Now slide it down to the equator."
+  },
+  {
+   "text": "That's its real size. Africa is fourteen times bigger."
+  },
+  {
+   "text": "You could pour in the United States, China, and India, and still have room left over."
+  },
+  {
+   "text": "So who stretched the map?"
+  },
+  {
+   "text": "A mapmaker named Mercator, in 1569. And he did it on purpose.",
+   "say": "A mapmaker named Mercator, in fifteen-sixty-nine. And he did it on purpose."
+  },
+  {
+   "text": "It let sailors draw one straight line, and follow it with a compass."
+  },
+  {
+   "text": "But the closer you get to the poles, the bigger everything looks."
+  },
+  {
+   "text": "Alaska looks as big as Australia. Australia is more than four times bigger."
+  },
+  {
+   "text": "And more than four hundred years later, we're still using his map."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "word": 3,
+   "offset": 0.1,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.35,
+   "hit": false
+  },
+  {
+   "line": 0,
+   "word": 8,
+   "offset": 0.45,
+   "make": "a marker pen drawing on paper",
+   "seed": 1,
+   "gain": 0.4,
+   "hit": false
+  },
+  {
+   "line": 1,
+   "word": 1,
+   "make": "a sheet of paper sliding",
+   "gain": 0.45,
+   "hit": false
+  },
+  {
+   "line": 1,
+   "at": "end",
+   "offset": 0.05,
+   "make": "a book put down on a table",
+   "gain": 0.6
+  },
+  {
+   "line": 2,
+   "word": 6,
+   "offset": 0.03,
+   "make": "a rubber stamp",
+   "gain": 0.8
+  },
+  {
+   "line": 2,
+   "word": 7,
+   "offset": -0.3,
+   "make": "soft bubble pops",
+   "gain": 0.35,
+   "hit": false
+  },
+  {
+   "line": 3,
+   "word": 6,
+   "offset": 0.2,
+   "make": "water splash",
+   "gain": 0.6
+  },
+  {
+   "line": 3,
+   "word": 7,
+   "offset": 0.3,
+   "make": "water splash",
+   "seed": 1,
+   "gain": 0.6
+  },
+  {
+   "line": 3,
+   "word": 9,
+   "offset": 0.3,
+   "make": "water splash",
+   "seed": 2,
+   "gain": 0.6
+  },
+  {
+   "line": 3,
+   "offset": 0.1,
+   "make": "a rubber stamp",
+   "seed": 1,
+   "gain": 0.8,
+   "at": "end"
+  },
+  {
+   "line": 4,
+   "at": "start",
+   "offset": 0.05,
+   "make": "a rope creaking under tension",
+   "gain": 0.6,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 5,
+   "word": 5,
+   "offset": 0.05,
+   "make": "a rubber stamp",
+   "seed": 2,
+   "gain": 0.8
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": -0.35,
+   "make": "a long paper tear",
+   "gain": 0.45,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": -0.1,
+   "make": "sea waves",
+   "bed": true,
+   "len": 4.2,
+   "dur": 6,
+   "gain": 0.2
+  },
+  {
+   "line": 6,
+   "at": "end",
+   "offset": 0.02,
+   "make": "a small bell ringing",
+   "gain": 0.35,
+   "len": 1
+  },
+  {
+   "line": 7,
+   "at": "end",
+   "offset": 0.08,
+   "make": "a sheet of paper torn off",
+   "gain": 0.45
+  },
+  {
+   "line": 8,
+   "word": 6,
+   "offset": 0.1,
+   "make": "a fast whoosh",
+   "gain": 0.35,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "line": 8,
+   "word": 10,
+   "offset": 0.3,
+   "make": "a rubber stamp",
+   "seed": 3,
+   "gain": 0.8
+  },
+  {
+   "line": 9,
+   "at": "start",
+   "offset": 0.05,
+   "make": "a phone vibrating",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": 0.15,
+   "make": "a deep soft whoosh",
+   "gain": 0.6
+  }
+ ]
+}

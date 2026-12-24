@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-24-desert-feeds-jungle",
+ "voice": "gemini:Algieba",
+ "speed": 1.05,
+ "tail": 1.2,
+ "music": {
+  "mood": "mystery",
+  "seed": 47,
+  "bpm": 98,
+  "transpose": 3,
+  "gain": 0.32
+ },
+ "lines": [
+  {
+   "text": "The Amazon rainforest is being fed by a desert."
+  },
+  {
+   "text": "Every year, wind lifts a giant cloud of dust off the Sahara."
+  },
+  {
+   "text": "About 182 million tons. Enough to fill almost seven hundred thousand trucks."
+  },
+  {
+   "text": "It drifts across the entire Atlantic Ocean."
+  },
+  {
+   "text": "And about 28 million tons of it falls on the Amazon."
+  },
+  {
+   "text": "Here's the strange part. The jungle needs it."
+  },
+  {
+   "text": "Heavy rain keeps washing away phosphorus, a nutrient every tree has to have."
+  },
+  {
+   "text": "The dust brings back about the same amount."
+  },
+  {
+   "text": "And some of that dust comes from the bed of an ancient lake."
+  },
+  {
+   "text": "So a lake that dried up long ago is still feeding the biggest jungle on Earth."
+  }
+ ],
+ "sfx": []
+}

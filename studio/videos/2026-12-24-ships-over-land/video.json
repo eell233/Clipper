@@ -1,0 +1,209 @@
+{
+ "id": "2026-12-24-ships-over-land",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.05,
+ "tail": 1.2,
+ "direction": "epic documentary storyteller, rising tension, bold",
+ "music": {
+  "mood": "epic",
+  "seed": 71,
+  "bpm": 92,
+  "transpose": -2,
+  "gain": 0.33,
+  "drop": 35.9
+ },
+ "lines": [
+  {
+   "text": "In 1453, an army sailed its ships over a hill.",
+   "say": "In fourteen-fifty-three, an army sailed its ships over a hill."
+  },
+  {
+   "text": "The sultan wanted Constantinople, a city with some of the strongest walls on Earth."
+  },
+  {
+   "text": "And its harbor was sealed by a giant iron chain."
+  },
+  {
+   "text": "His fleet tried to break through. It failed."
+  },
+  {
+   "text": "So he went around it. On land."
+  },
+  {
+   "text": "His men laid a road of greased logs, more than a mile long."
+  },
+  {
+   "text": "Then they dragged dozens of warships out of the sea, and up the hill."
+  },
+  {
+   "text": "On April 22nd, those ships came down the other side, straight into the harbor."
+  },
+  {
+   "text": "The chain had never broken. It just didn't matter anymore."
+  },
+  {
+   "text": "Five weeks later, the city fell."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "make": "mountain wind",
+   "bed": true,
+   "len": 5,
+   "dur": 6,
+   "gain": 0.16
+  },
+  {
+   "line": 0,
+   "word": 1,
+   "offset": 0.7,
+   "make": "a wooden ship creaking",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 0,
+   "at": "end",
+   "offset": 0,
+   "make": "a heavy wooden thud",
+   "gain": 0.6
+  },
+  {
+   "line": 1,
+   "word": 3,
+   "offset": 0.95,
+   "make": "a horn blowing in the distance",
+   "gain": 0.16,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 2,
+   "offset": 0.03,
+   "make": "a heavy iron chain dropping",
+   "gain": 0.6,
+   "at": "end"
+  },
+  {
+   "line": 3,
+   "at": "start",
+   "offset": -0.1,
+   "make": "sea waves",
+   "bed": true,
+   "len": 3,
+   "dur": 5,
+   "gain": 0.22
+  },
+  {
+   "line": 3,
+   "word": 5,
+   "offset": 0.5,
+   "make": "a wooden ship crashing",
+   "gain": 0.7
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.03,
+   "make": "a heavy iron chain dropping",
+   "seed": 1,
+   "gain": 0.5
+  },
+  {
+   "line": 4,
+   "word": 3,
+   "offset": 0.2,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.45,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "line": 4,
+   "at": "end",
+   "offset": 0.06,
+   "make": "a rubber stamp",
+   "gain": 1.3
+  },
+  {
+   "line": 5,
+   "word": 7,
+   "offset": 0.5,
+   "make": "a log hitting wood",
+   "gain": 0.7
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": 0.05,
+   "make": "a log hitting wood",
+   "seed": 1,
+   "gain": 0.7
+  },
+  {
+   "line": 6,
+   "word": 1,
+   "offset": -0.3,
+   "make": "a rope creaking under tension",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 6,
+   "word": 9,
+   "offset": 0.42,
+   "make": "a large splash",
+   "gain": 0.5
+  },
+  {
+   "line": 7,
+   "word": 2,
+   "offset": 0.6,
+   "make": "a deep war drum",
+   "gain": 0.7
+  },
+  {
+   "line": 7,
+   "word": 9,
+   "offset": 0.35,
+   "make": "a large splash",
+   "seed": 1,
+   "gain": 0.8
+  },
+  {
+   "line": 7,
+   "at": "end",
+   "offset": 0.08,
+   "make": "a crowd gasping",
+   "gain": 0.5,
+   "len": 1
+  },
+  {
+   "line": 8,
+   "word": 4,
+   "offset": 0.6,
+   "make": "a seagull calling",
+   "gain": 0.4,
+   "len": 1.1
+  },
+  {
+   "line": 9,
+   "word": 2,
+   "offset": 0.55,
+   "make": "a large church bell",
+   "gain": 0.4,
+   "len": 2
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a deep cinematic boom",
+   "gain": 0.6,
+   "len": 1.6
+  }
+ ]
+}

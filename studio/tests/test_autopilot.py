@@ -104,6 +104,9 @@ class T(unittest.TestCase):
             json.dump(l, open(f"{self.d}/log/log.json", "w"))
         self.s.after = {"status": "error", "error": {"message": "platform hiccup"}}
         age(); self.run_("results"); self.assertEqual(len(self.s.creates), 6); age(); self.run_("results"); self.run_("results"); self.assertEqual(len(self.s.creates), 6); self.assertEqual(len(self.log()["errors"]), 6)
+    def test_cancelled_video_frees_its_slot(self):
+        self.confirm(); self.assertEqual(self.run_("post", self.video(), "1")[0], 0); e = self.video("v2", "tallest dune"); self.assertEqual(self.run_("post", e, "1")[0], 3); self.run_("unschedule")
+        self.assertEqual(self.run_("post", e, "1")[0], 0); self.assertEqual(len(self.s.posts), 3); self.assertEqual(self.run_("post", self.video("v3", "oldest bridge"), "1")[0], 3)
     def test_unschedule(self): self.confirm(); self.run_("post", self.video(), "1"); self.assertIn("3 waiting", self.run_("unschedule")[1]); self.assertFalse(self.s.posts)
     def test_report(self):
         t = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
