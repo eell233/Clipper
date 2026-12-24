@@ -680,7 +680,7 @@
    "date": "2026-12-24",
    "mode": "live",
    "slot": 3,
-   "sha256": "072ea1b5b6ac442bc73e7bc487013a93fb78f4fb08ee294471576c134d87c74e",
+   "sha256": "f60aa2145a35bb17924ae878ba3f9f2ee872f2ed053ab154a66e9afb1caac851",
    "seconds": 37.9,
    "voice": "gemini:Algieba",
    "topic": "Saharan dust carries phosphorus across the Atlantic and feeds the Amazon rainforest",
@@ -714,7 +714,7 @@
      "tries": 1
     }
    },
-   "asset": "6b2d2d6a046e2402d3479cf1"
+   "asset": "6b2d4bd2df13c6a677efcd2e"
   },
   {
    "id": "2026-12-24-longest-marathon",
