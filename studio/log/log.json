@@ -715,6 +715,49 @@
     }
    },
    "asset": "6b2d2d6a046e2402d3479cf1"
+  },
+  {
+   "id": "2026-12-24-longest-marathon",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "403f547bf6836851a3cde0b6228a9fcc82740c78ab4430c5ca422001b0c76eeb",
+   "seconds": 45.9,
+   "voice": "gemini:Sadaltager",
+   "topic": "Shizo Kanakuri, the runner who finished his 1912 marathon in 1967",
+   "title": "The Marathon That Took 54 Years",
+   "style": "mix",
+   "format": "funny true story",
+   "hook": "impossible number about one person",
+   "look": "leans atlas: bright paper Stockholm, a runner who goes grey mid-stride; vox stopwatch, missing poster, scoreboard and photo cards",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/8H_kI3jisUc",
+    "https://www.youtube.com/shorts/l6wc3_g3phc"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Shizo_Kanakuri",
+    "https://www.guinnessworldrecords.com/news/2019/8/longest-marathon-in-history-the-athlete-that-took-more-than-half-a-century",
+    "https://www.tokyoweekender.com/art_and_culture/history/shizo-kanakuris-54-year-marathon-on-this-day/",
+    "https://run.outsideonline.com/news/the-olympic-marathoner-who-went-missing/"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2d2ee99b795f9a8da52e7c",
+     "due": "2026-12-25T03:19:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2d2eea61e424a9f899fecb",
+     "due": "2026-12-25T03:19:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2d2ed2e100abe514838c7c"
   }
  ],
  "errors": [
@@ -787,6 +830,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Jungle That Is Fed by a Desert\" after two tries."
+  },
+  {
+   "at": "2026-12-24T14:40:41.000Z",
+   "video": "2026-12-24-longest-marathon",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Marathon That Took 54 Years\" after two tries."
   }
  ]
 }

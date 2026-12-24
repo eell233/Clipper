@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-24 | The Marathon That Took 54 Years | error | scheduled | scheduled |
 | 2026-12-24 | The Jungle That Is Fed by a Desert | error | scheduled | scheduled |
 | 2026-12-24 | The Army That Sailed Ships Over a Hill | error | scheduled | scheduled |
 | 2026-12-24 | The World Map You Know Is Stretched | scheduled | scheduled | scheduled |
@@ -19,6 +20,7 @@
 
 ## Problems
 
+- 2026-12-24 14:40 UTC: youtube did not accept "The Marathon That Took 54 Years" after two tries.
 - 2026-12-24 14:34 UTC: youtube did not accept "The Jungle That Is Fed by a Desert" after two tries.
 - 2026-12-24 14:31 UTC: youtube did not accept "The Army That Sailed Ships Over a Hill" after two tries.
 - 2026-12-24 11:08 UTC: youtube did not accept "The Lighthouse Keeper's Christmas Eve" after two tries.
@@ -32,6 +34,7 @@
 
 ## Sources
 
+- **The Marathon That Took 54 Years**: ideas from https://www.youtube.com/shorts/8H_kI3jisUc, https://www.youtube.com/shorts/l6wc3_g3phc; facts from https://en.wikipedia.org/wiki/Shizo_Kanakuri, https://www.guinnessworldrecords.com/news/2019/8/longest-marathon-in-history-the-athlete-that-took-more-than-half-a-century, https://www.tokyoweekender.com/art_and_culture/history/shizo-kanakuris-54-year-marathon-on-this-day/, https://run.outsideonline.com/news/the-olympic-marathoner-who-went-missing/
 - **The Jungle That Is Fed by a Desert**: ideas from https://www.youtube.com/shorts/xGmyqt_Ild0, https://www.youtube.com/shorts/iZS0b9U9UPs; facts from https://www.nasa.gov/centers-and-facilities/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/, https://en.wikipedia.org/wiki/Amazon_rainforest
 - **The Army That Sailed Ships Over a Hill**: ideas from https://www.youtube.com/shorts/l6wc3_g3phc, https://www.youtube.com/shorts/iZS0b9U9UPs; facts from https://en.wikipedia.org/wiki/Fall_of_Constantinople, https://en.wikipedia.org/wiki/Golden_Horn, https://en.wikipedia.org/wiki/Mehmed_II
 - **The World Map You Know Is Stretched**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/fkAESEp1ZiA; facts from https://en.wikipedia.org/wiki/Mercator_projection, https://www.usgs.gov/faqs/how-are-different-map-projections-used
