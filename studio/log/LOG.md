@@ -2,15 +2,17 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2026-12-23 | The Shark That May Be Older Than America | error | scheduled | scheduled |
-| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | scheduled | scheduled |
-| 2026-12-23 | Why France's Longest Border Is With Brazil | scheduled | scheduled | scheduled |
-| 2026-12-22 | The Christmas Night That Saved America | error | [sent](https://tiktok.com/@/video/7722301532712013087) | [sent](https://www.instagram.com/reel/DhRbC9hi0K_/) |
-| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent](https://tiktok.com/@/video/7722241234432953631) | [sent](https://www.instagram.com/reel/DhRARQRgvhU/) |
+| 2026-12-23 | Iceland Has 13 Santas, and They Steal | error | scheduled | scheduled |
+| 2026-12-23 | The Shark That May Be Older Than America | error | [sent](https://tiktok.com/@/video/7722672544624561422) | [sent](https://www.instagram.com/reel/DhT_5C-pGd6/) |
+| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent](https://tiktok.com/@/video/7722614591494065421) | [sent](https://www.instagram.com/reel/DhTmFbfsxhR/) |
+| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 628 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent](https://tiktok.com/@/video/7722557388825300237) | [sent](https://www.instagram.com/reel/DhTMryOBzqJ/) |
+| 2026-12-22 | The Christmas Night That Saved America | error | [sent, 239 views](https://tiktok.com/@/video/7722301532712013087) | [sent, 139 views](https://www.instagram.com/reel/DhRbC9hi0K_/) |
+| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 254 views](https://tiktok.com/@/video/7722241234432953631) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
 | 2026-12-22 | The American Island Where You Can See Tomorrow (test) | [sent](https://www.youtube.com/watch?v=G1Xq7mddRv0) | draft | draft |
 
 ## Problems
 
+- 2026-12-24 04:11 UTC: youtube did not accept "Iceland Has 13 Santas, and They Steal" after two tries.
 - 2026-12-23 11:11 UTC: youtube did not accept "The Shark That May Be Older Than America" after two tries.
 - 2026-12-23 11:04 UTC: youtube did not accept "Why a Whole City Lines Up to See Radishes" after two tries.
 - 2026-12-22 19:04 UTC: youtube did not accept "The Christmas Night That Saved America" after two tries.
@@ -18,6 +20,7 @@
 
 ## Sources
 
+- **Iceland Has 13 Santas, and They Steal**: ideas from https://www.youtube.com/shorts/ku7gilLtrM8, https://www.youtube.com/shorts/ARqZeVk9QCg; facts from https://www.smithsonianmag.com/smart-news/meet-the-thirteen-yule-lads-icelands-own-mischievous-santa-clauses-180948162/, https://en.wikipedia.org/wiki/Yule_Lads
 - **The Shark That May Be Older Than America**: ideas from https://www.youtube.com/shorts/aMG9oMNiRXg, https://www.youtube.com/shorts/nPMfBDL6FN8, https://www.youtube.com/shorts/_ak28Nr7JAU; facts from https://oceanservice.noaa.gov/facts/greenland-shark.html, https://www.bbc.com/news/science-environment-37047168, https://en.wikipedia.org/wiki/Greenland_shark
 - **Why a Whole City Lines Up to See Radishes**: ideas from https://www.youtube.com/shorts/ku7gilLtrM8, https://www.youtube.com/shorts/IanqbL31FhE, https://www.smithsonianmag.com/travel/why-radish-carving-has-become-popular-holiday-event-oaxaca-180971096/; facts from https://en.wikipedia.org/wiki/Night_of_the_Radishes, https://www.mentalfloss.com/geography/wanderlust/oaxacas-night-radishes
 - **Why France's Longest Border Is With Brazil**: ideas from https://www.youtube.com/shorts/Mi543mIs5Ks, https://www.youtube.com/shorts/_t8ujQL3xnY, https://www.youtube.com/shorts/FiGk0j2484M; facts from https://www.senat.fr/rap/r22-846/r22-84621.html, https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border, https://en.wikipedia.org/wiki/French_Guiana, https://en.wikipedia.org/wiki/Guiana_Space_Centre, https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe

@@ -6,7 +6,7 @@
   autopilot.py confirm <channelId>..  lock posting to these accounts (only after the owner names them)
   autopilot.py seen "<topic>"         has this topic been used already?
   autopilot.py approve <dir> "<note>" record that the finished video's frames were looked at and facts verified
-  autopilot.py post <dir> <1|2|3>     schedule one video on all three platforms in today's slot
+  autopilot.py post <dir> <1|2|3|4>    schedule one video on all three platforms in today's slot
   autopilot.py swap <dir>             put a re-made, re-checked file into posts that are still waiting (same times and words)
   autopilot.py test <dir>             test post: YouTube private, TikTok and Instagram as Buffer drafts
   autopilot.py skip <topic> <why>     log an idea that failed its checks twice
@@ -187,7 +187,7 @@ def publish(d, mode, n=None):
     if rec and rec["mode"] != mode: raise Stop(f"{vid} was already used for a {rec['mode']} post; never post the same video twice")
     if mode == "live" and not rec:
         today = datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(); same = [v for v in log["videos"] if v["mode"] == "live" and v["date"] == today]
-        if len(same) >= 3: raise Stop("three videos are already scheduled for today")
+        if len(same) >= len(cfg["slots"]): raise Stop(f"{len(same)} videos are already scheduled for today")
         if any(v.get("slot") == n for v in same): raise Stop(f"slot {n} is already taken today")
     org, ch = confirmed()
     if not rec:

@@ -1,5 +1,5 @@
 # Map Mysteries studio
-Makes and schedules three short map videos a day. `DAILY.md` is what the daily run follows; `autopilot.py` posts through Buffer; `log/LOG.md` is the readable log.
+Makes and schedules four short videos a day. `DAILY.md` is what the daily run follows; `autopilot.py` posts through Buffer; `log/LOG.md` is the readable log.
 
 **Off switch:** add a file named `PAUSE` to the top of this repository. Nothing new is posted while it exists, and the next daily run cancels anything still waiting. To stop posts already waiting for today straight away, pause the queue in the Buffer app.
 
