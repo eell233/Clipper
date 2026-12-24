@@ -392,17 +392,77 @@
     "tiktok": {
      "id": "6b2c9b782880381f19327b45",
      "due": "2026-12-24T04:48:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7722727724510350605",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-24T04:11:36.875Z"
     },
     "instagram": {
      "id": "6b2c9b79f3f624c49fb8260e",
      "due": "2026-12-24T04:48:00.000Z",
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhUYbcQhosi/"
+    }
+   },
+   "asset": "6b2c9b62e38776fb6ffd3e19"
+  },
+  {
+   "id": "2026-12-24-christmas-island",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "b1483e3b38e2ef40877aa944b2620a6ab8eff94d5b8eee94a038c4360b5f08d3",
+   "seconds": 38.9,
+   "voice": "gemini:Algieba",
+   "topic": "Kiritimati, the island called Christmas that gets Christmas first after Kiribati moved the date line",
+   "title": "The Island Called Christmas Gets Christmas First",
+   "style": "vox",
+   "format": "how a line got there",
+   "hook": "a coincidence too good to be true",
+   "look": "turquoise and coral island collage with a draggable date line, party-lit palm tree and stacked day-apart clocks",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/v2SCcxmWckI",
+    "https://www.youtube.com/shorts/vBfO8wsmLTs",
+    "https://www.maltatoday.com.mt/news/world/138928/kiritimati_island_is_first_to_welcome_2026"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Kiritimati",
+    "https://en.wikipedia.org/wiki/Third_voyage_of_James_Cook",
+    "https://www.timeanddate.com/time/dateline.html",
+    "https://history.co.uk/this-day-in-history/31-december/kiribati-skips-a-day"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b2cf9fa2880381f194f3507",
+     "due": "2026-12-24T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b2cf9fb2880381f194f3525",
+     "due": "2026-12-24T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2cf9fbcf4001168b700e50",
+     "due": "2026-12-24T17:41:00.000Z",
      "status": "scheduled",
      "tries": 1
     }
    },
-   "asset": "6b2c9b62e38776fb6ffd3e19"
+   "asset": "6b2cf9f9a058d7495b469c51"
   }
  ],
  "errors": [
