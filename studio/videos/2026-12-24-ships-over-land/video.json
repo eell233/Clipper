@@ -83,7 +83,7 @@
    "line": 2,
    "offset": 0.03,
    "make": "a heavy iron chain dropping",
-   "gain": 0.6,
+   "gain": 0.35,
    "at": "end"
   },
   {
@@ -109,7 +109,7 @@
    "offset": 0.03,
    "make": "a heavy iron chain dropping",
    "seed": 1,
-   "gain": 0.5
+   "gain": 0.3
   },
   {
    "line": 4,

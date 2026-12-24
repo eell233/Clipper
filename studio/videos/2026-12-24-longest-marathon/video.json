@@ -42,5 +42,190 @@
    "text": "\"It was a long trip,\" he said. \"Along the way, I got married, had six children, and ten grandchildren.\""
   }
  ],
- "sfx": []
+ "sfx": [
+  {
+   "t": 0,
+   "make": "running footsteps",
+   "bed": true,
+   "len": 5.6,
+   "dur": 6,
+   "gain": 0.3
+  },
+  {
+   "line": 0,
+   "word": 6,
+   "offset": -0.1,
+   "make": "a clock ticking fast",
+   "gain": 0.45,
+   "hit": false,
+   "len": 1.8
+  },
+  {
+   "line": 0,
+   "at": "end",
+   "offset": 0.03,
+   "make": "a small bell ringing",
+   "gain": 0.4,
+   "len": 0.9
+  },
+  {
+   "line": 1,
+   "offset": -0.12,
+   "make": "a fast whoosh",
+   "gain": 0.5,
+   "at": "start",
+   "seed": 2
+  },
+  {
+   "line": 1,
+   "word": 5,
+   "offset": -0.1,
+   "make": "a steam train",
+   "gain": 0.25,
+   "hit": false,
+   "len": 3
+  },
+  {
+   "line": 1,
+   "at": "end",
+   "offset": 0.05,
+   "make": "a fast whoosh",
+   "gain": 0.5
+  },
+  {
+   "line": 2,
+   "at": "end",
+   "offset": 0.02,
+   "make": "a rubber stamp",
+   "seed": 1,
+   "gain": 1.1
+  },
+  {
+   "line": 3,
+   "at": "start",
+   "offset": 0,
+   "make": "birds chirping in a garden",
+   "bed": true,
+   "len": 3,
+   "dur": 4,
+   "gain": 0.24
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.02,
+   "make": "ice cubes in a glass",
+   "gain": 0.6
+  },
+  {
+   "line": 4,
+   "at": "start",
+   "offset": 0,
+   "make": "sea waves",
+   "bed": true,
+   "len": 4.8,
+   "dur": 6,
+   "gain": 0.2
+  },
+  {
+   "line": 4,
+   "word": 5,
+   "offset": 0.3,
+   "make": "slow footsteps on a wooden floor",
+   "gain": 0.35,
+   "hit": false,
+   "len": 2.4
+  },
+  {
+   "line": 5,
+   "at": "start",
+   "offset": -0.1,
+   "make": "a paper sheet slapped on a table",
+   "gain": 0.7
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": 0.05,
+   "make": "a fast whoosh",
+   "seed": 1,
+   "gain": 0.5
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": 0,
+   "make": "a crowd cheering",
+   "bed": true,
+   "len": 3.7,
+   "dur": 6,
+   "gain": 0.16
+  },
+  {
+   "line": 6,
+   "word": 2,
+   "offset": 0.42,
+   "make": "a rubber stamp",
+   "seed": 2,
+   "gain": 1.5
+  },
+  {
+   "line": 7,
+   "word": 2,
+   "offset": 0.25,
+   "make": "a mechanical switch click",
+   "gain": 0.6
+  },
+  {
+   "line": 7,
+   "word": 4,
+   "offset": 0.25,
+   "make": "a mechanical switch click",
+   "seed": 1,
+   "gain": 0.6
+  },
+  {
+   "line": 7,
+   "word": 6,
+   "offset": 0.25,
+   "make": "a mechanical switch click",
+   "seed": 2,
+   "gain": 0.6
+  },
+  {
+   "line": 7,
+   "at": "end",
+   "offset": 0.02,
+   "make": "a crowd cheering",
+   "seed": 1,
+   "gain": 0.4,
+   "hit": false,
+   "len": 2
+  },
+  {
+   "line": 8,
+   "word": 10,
+   "offset": -0.1,
+   "make": "a camera shutter",
+   "gain": 0.5
+  },
+  {
+   "line": 8,
+   "word": 13,
+   "offset": -0.2,
+   "make": "a camera shutter",
+   "seed": 1,
+   "gain": 0.5
+  },
+  {
+   "line": 8,
+   "at": "end",
+   "offset": 0.08,
+   "make": "a crowd cheering",
+   "seed": 2,
+   "gain": 0.4,
+   "hit": false,
+   "len": 1.4
+  }
+ ]
 }

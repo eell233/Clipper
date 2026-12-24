@@ -632,6 +632,89 @@
     }
    },
    "asset": "6b2d2b6f78f8b2fc81f7c518"
+  },
+  {
+   "id": "2026-12-24-ships-over-land",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "94a5b99e81956e0a854d925cfa2f2b1aef335226c8deb5b39f3fb3ac330f4a7f",
+   "seconds": 45.8,
+   "voice": "gemini:Sadaltager",
+   "topic": "Mehmed II hauls warships overland past the chain at Constantinople in 1453",
+   "title": "The Army That Sailed Ships Over a Hill",
+   "style": "mix",
+   "format": "an impossible plan, step by step",
+   "hook": "a ship where a ship cannot be",
+   "look": "leans atlas: violet and copper torchlit night turning to sunrise, big paper galleys and an iron chain; vox field map with red pen for the plan",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/l6wc3_g3phc",
+    "https://www.youtube.com/shorts/iZS0b9U9UPs"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+    "https://en.wikipedia.org/wiki/Golden_Horn",
+    "https://en.wikipedia.org/wiki/Mehmed_II"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2d2cc3780f48bf2a627f57",
+     "due": "2026-12-24T21:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2d2cc4780f48bf2a627f58",
+     "due": "2026-12-24T21:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2d2cad046e2402d3479b95"
+  },
+  {
+   "id": "2026-12-24-desert-feeds-jungle",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "072ea1b5b6ac442bc73e7bc487013a93fb78f4fb08ee294471576c134d87c74e",
+   "seconds": 37.9,
+   "voice": "gemini:Algieba",
+   "topic": "Saharan dust carries phosphorus across the Atlantic and feeds the Amazon rainforest",
+   "title": "The Jungle That Is Fed by a Desert",
+   "style": "mix",
+   "format": "follow one thing across an ocean",
+   "hook": "two opposites secretly connected",
+   "look": "leans vox: rust-orange dust against emerald cut-out trees with hungry faces, truck lanes and a balance; atlas dunes, rain and a vanishing lake",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/xGmyqt_Ild0",
+    "https://www.youtube.com/shorts/iZS0b9U9UPs"
+   ],
+   "fact_sources": [
+    "https://www.nasa.gov/centers-and-facilities/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/",
+    "https://en.wikipedia.org/wiki/Amazon_rainforest"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2d2d8161e424a9f8998645",
+     "due": "2026-12-25T01:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2d2d829b795f9a8da49cc7",
+     "due": "2026-12-25T01:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2d2d6a046e2402d3479cf1"
   }
  ],
  "errors": [
@@ -690,6 +773,20 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Lighthouse Keeper's Christmas Eve\" after two tries."
+  },
+  {
+   "at": "2026-12-24T14:31:31.000Z",
+   "video": "2026-12-24-ships-over-land",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Army That Sailed Ships Over a Hill\" after two tries."
+  },
+  {
+   "at": "2026-12-24T14:34:41.000Z",
+   "video": "2026-12-24-desert-feeds-jungle",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Jungle That Is Fed by a Desert\" after two tries."
   }
  ]
 }

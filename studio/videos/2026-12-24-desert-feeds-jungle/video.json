@@ -42,5 +42,160 @@
    "text": "So a lake that dried up long ago is still feeding the biggest jungle on Earth."
   }
  ],
- "sfx": []
+ "sfx": [
+  {
+   "t": 0.5,
+   "make": "sand pouring",
+   "gain": 0.4,
+   "hit": false,
+   "len": 1.8
+  },
+  {
+   "line": 0,
+   "at": "end",
+   "offset": 0.02,
+   "make": "a hollow pop",
+   "gain": 0.6
+  },
+  {
+   "line": 1,
+   "at": "start",
+   "offset": 0.1,
+   "make": "strong desert wind",
+   "bed": true,
+   "len": 4,
+   "dur": 5,
+   "gain": 0.24
+  },
+  {
+   "line": 1,
+   "at": "end",
+   "offset": 0.1,
+   "make": "a rubber stamp",
+   "gain": 1.4
+  },
+  {
+   "line": 2,
+   "word": 4,
+   "offset": -0.25,
+   "make": "a truck engine driving past",
+   "gain": 0.3,
+   "hit": false,
+   "len": 3
+  },
+  {
+   "line": 2,
+   "word": 3,
+   "offset": 0.32,
+   "make": "a heavy sack dropped on the ground",
+   "gain": 0.6
+  },
+  {
+   "line": 2,
+   "at": "end",
+   "offset": 0.02,
+   "make": "a car horn",
+   "gain": 0.35,
+   "len": 0.7
+  },
+  {
+   "line": 3,
+   "at": "start",
+   "offset": 0,
+   "make": "sea waves",
+   "bed": true,
+   "len": 2.6,
+   "dur": 4,
+   "gain": 0.2
+  },
+  {
+   "line": 3,
+   "at": "end",
+   "offset": 0.05,
+   "make": "a fast whoosh",
+   "gain": 0.5
+  },
+  {
+   "line": 4,
+   "word": 4,
+   "offset": 0.2,
+   "make": "a heavy sack dropped on the ground",
+   "seed": 1,
+   "gain": 0.6
+  },
+  {
+   "line": 5,
+   "at": "start",
+   "offset": 0,
+   "make": "rainforest birds and insects",
+   "bed": true,
+   "len": 2.4,
+   "dur": 4,
+   "gain": 0.24
+  },
+  {
+   "line": 5,
+   "at": "end",
+   "offset": 0.05,
+   "make": "a hollow pop",
+   "seed": 1,
+   "gain": 0.6
+  },
+  {
+   "line": 6,
+   "at": "start",
+   "offset": -0.1,
+   "make": "heavy rain",
+   "bed": true,
+   "len": 4.4,
+   "dur": 6,
+   "gain": 0.2
+  },
+  {
+   "line": 7,
+   "word": 4,
+   "offset": 0.1,
+   "make": "small coins dropping on a metal plate",
+   "gain": 0.35
+  },
+  {
+   "line": 7,
+   "at": "end",
+   "offset": 0.04,
+   "make": "a small bell ringing",
+   "gain": 0.3,
+   "len": 0.9
+  },
+  {
+   "line": 8,
+   "word": 2,
+   "offset": -0.1,
+   "make": "water splash",
+   "gain": 0.4
+  },
+  {
+   "line": 8,
+   "at": "end",
+   "offset": 0.03,
+   "make": "a rubber stamp",
+   "seed": 1,
+   "gain": 0.9
+  },
+  {
+   "line": 9,
+   "word": 8,
+   "offset": -0.2,
+   "make": "a soft wind gust",
+   "gain": 0.4,
+   "hit": false
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "offset": 0.15,
+   "make": "a deep cinematic boom",
+   "gain": 0.5,
+   "len": 1.2
+  }
+ ]
 }
