@@ -594,7 +594,7 @@
    "date": "2026-12-24",
    "mode": "live",
    "slot": 1,
-   "sha256": "02d9503253fd91c66e2e5f800cbd32f9c6f1794b01d9f2e5a93023c66245fa09",
+   "sha256": "69491042a548b5ceb027c2dbbbe57bafb38cdc113a17c4dfbf069d362da01d25",
    "seconds": 37.7,
    "voice": "gemini:Algieba",
    "topic": "Mercator map makes Greenland look as big as Africa, which is really 14 times bigger",
@@ -631,14 +631,14 @@
      "tries": 1
     }
    },
-   "asset": "6b2d2b6f78f8b2fc81f7c518"
+   "asset": "6b2d48c4b82bb738b65e7c49"
   },
   {
    "id": "2026-12-24-ships-over-land",
    "date": "2026-12-24",
    "mode": "live",
    "slot": 2,
-   "sha256": "94a5b99e81956e0a854d925cfa2f2b1aef335226c8deb5b39f3fb3ac330f4a7f",
+   "sha256": "84f76d410ef4948013263907175aa5533c52eb590eaf2269d83657898ebbf4f3",
    "seconds": 45.8,
    "voice": "gemini:Sadaltager",
    "topic": "Mehmed II hauls warships overland past the chain at Constantinople in 1453",
@@ -673,7 +673,7 @@
      "tries": 1
     }
    },
-   "asset": "6b2d2cad046e2402d3479b95"
+   "asset": "6b2d49c010687ba0faffadaa"
   },
   {
    "id": "2026-12-24-desert-feeds-jungle",
