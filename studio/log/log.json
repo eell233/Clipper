@@ -721,7 +721,7 @@
    "date": "2026-12-24",
    "mode": "live",
    "slot": 4,
-   "sha256": "403f547bf6836851a3cde0b6228a9fcc82740c78ab4430c5ca422001b0c76eeb",
+   "sha256": "b5816984c968c3bb2c0e2348f72524c041a21e40fc9598d3221668fc5c6a93a8",
    "seconds": 45.9,
    "voice": "gemini:Sadaltager",
    "topic": "Shizo Kanakuri, the runner who finished his 1912 marathon in 1967",
@@ -757,7 +757,7 @@
      "tries": 1
     }
    },
-   "asset": "6b2d2ed2e100abe514838c7c"
+   "asset": "6b2d4c41046e2402d347ce9b"
   }
  ],
  "errors": [
