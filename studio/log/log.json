@@ -463,6 +463,50 @@
     }
    },
    "asset": "6b2cf9f9a058d7495b469c51"
+  },
+  {
+   "id": "2026-12-24-earthrise",
+   "date": "2026-12-24",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "6ba1b7265f882f2a188d06e83bd97f13f6979dbdd39637d095a136816ce32d6c",
+   "seconds": 40.2,
+   "voice": "gemini:Sadaltager",
+   "topic": "Apollo 8 crew sees Earthrise on Christmas Eve 1968",
+   "title": "The Christmas Eve Photo That Showed Us Earth",
+   "style": "atlas",
+   "format": "one moment, built to a reveal",
+   "hook": "something no human had ever seen",
+   "look": "silver-gray paper Moon and black sky, with color saved only for the Earth",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/EAuscabJPAk",
+    "https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/",
+    "https://www.youtube.com/shorts/5hmhXdPHfW8"
+   ],
+   "fact_sources": [
+    "https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/",
+    "https://en.wikipedia.org/wiki/Apollo_8",
+    "https://en.wikipedia.org/wiki/Earthrise",
+    "https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2cfba2b187c1e57cb6d511",
+     "due": "2026-12-24T21:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2cfba2f3f624c49fd75d5c",
+     "due": "2026-12-24T21:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2cfb8b2b17905d139e0584"
   }
  ],
  "errors": [
@@ -500,6 +544,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Iceland Has 13 Santas, and They Steal\" after two tries."
+  },
+  {
+   "at": "2026-12-24T11:01:54.000Z",
+   "video": "2026-12-24-earthrise",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Christmas Eve Photo That Showed Us Earth\" after two tries."
   }
  ]
 }

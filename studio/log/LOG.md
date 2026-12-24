@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-24 | The Christmas Eve Photo That Showed Us Earth | error | scheduled | scheduled |
 | 2026-12-24 | The Island Called Christmas Gets Christmas First | scheduled | scheduled | scheduled |
 | 2026-12-23 | Iceland Has 13 Santas, and They Steal | error | [sent](https://tiktok.com/@/video/7722727724510350605) | [sent](https://www.instagram.com/reel/DhUYbcQhosi/) |
 | 2026-12-23 | The Shark That May Be Older Than America | error | [sent](https://tiktok.com/@/video/7722672544624561422) | [sent](https://www.instagram.com/reel/DhT_5C-pGd6/) |
@@ -13,6 +14,7 @@
 
 ## Problems
 
+- 2026-12-24 11:01 UTC: youtube did not accept "The Christmas Eve Photo That Showed Us Earth" after two tries.
 - 2026-12-24 04:11 UTC: youtube did not accept "Iceland Has 13 Santas, and They Steal" after two tries.
 - 2026-12-23 11:11 UTC: youtube did not accept "The Shark That May Be Older Than America" after two tries.
 - 2026-12-23 11:04 UTC: youtube did not accept "Why a Whole City Lines Up to See Radishes" after two tries.
@@ -21,6 +23,7 @@
 
 ## Sources
 
+- **The Christmas Eve Photo That Showed Us Earth**: ideas from https://www.youtube.com/shorts/EAuscabJPAk, https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/, https://www.youtube.com/shorts/5hmhXdPHfW8; facts from https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/, https://en.wikipedia.org/wiki/Apollo_8, https://en.wikipedia.org/wiki/Earthrise, https://www.cbsnews.com/news/how-apollo-8-sent-a-timeless-holiday-greeting-from-the-heavens/
 - **The Island Called Christmas Gets Christmas First**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/vBfO8wsmLTs, https://www.maltatoday.com.mt/news/world/138928/kiritimati_island_is_first_to_welcome_2026; facts from https://en.wikipedia.org/wiki/Kiritimati, https://en.wikipedia.org/wiki/Third_voyage_of_James_Cook, https://www.timeanddate.com/time/dateline.html, https://history.co.uk/this-day-in-history/31-december/kiribati-skips-a-day
 - **Iceland Has 13 Santas, and They Steal**: ideas from https://www.youtube.com/shorts/ku7gilLtrM8, https://www.youtube.com/shorts/ARqZeVk9QCg; facts from https://www.smithsonianmag.com/smart-news/meet-the-thirteen-yule-lads-icelands-own-mischievous-santa-clauses-180948162/, https://en.wikipedia.org/wiki/Yule_Lads
 - **The Shark That May Be Older Than America**: ideas from https://www.youtube.com/shorts/aMG9oMNiRXg, https://www.youtube.com/shorts/nPMfBDL6FN8, https://www.youtube.com/shorts/_ak28Nr7JAU; facts from https://oceanservice.noaa.gov/facts/greenland-shark.html, https://www.bbc.com/news/science-environment-37047168, https://en.wikipedia.org/wiki/Greenland_shark

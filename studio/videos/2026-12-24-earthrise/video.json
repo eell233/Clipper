@@ -1,0 +1,22 @@
+{"id": "2026-12-24-earthrise", "voice": "gemini:Sadaltager", "speed": 1.07, "tail": 1.5, "direction": "quiet awe, warm documentary storyteller, building wonder", "music": {"mood": "epic", "seed": 68, "bpm": 76, "transpose": -1, "gain": 0.31, "drop": 22.86},
+ "lines":[
+ {"text": "On Christmas Eve, 1968,", "say": "On Christmas Eve, nineteen-sixty-eight,", "gap": 0.12},
+ {"text": "three people saw something no human had ever seen.", "gap": 0.4},
+ {"text": "They were the crew of Apollo 8, the first humans to orbit the Moon.", "gap": 0.3},
+ {"text": "Below them, everything was gray. Craters. Dust. Silence.", "gap": 0.6},
+ {"text": "Then, on the fourth time around, something blue came up over the edge.", "gap": 0.9},
+ {"text": "It was the Earth, rising.", "gap": 0.6},
+ {"text": "One of them grabbed a color film, and took the picture.", "gap": 0.5},
+ {"text": "Every person alive was down there. Everyone but those three.", "gap": 0.5},
+ {"text": "They had gone to explore the Moon.", "gap": 0.35},
+ {"text": "And what they really discovered, he said later, was the Earth.", "gap": 0.1}],
+ "sfx":[
+ {"line": 0, "offset": 0.0, "make": "a rocket launch", "bed": true, "len": 5, "gain": 0.12},
+ {"line": 1, "at": "end", "offset": 0.2, "make": "a deep cinematic boom", "gain": 0.48999999999999994},
+ {"line": 2, "at": "end", "offset": 0.12, "make": "a switch on a panel flipped", "gain": 0.6},
+ {"line": 3, "at": "end", "offset": 0.2, "make": "a person breathing out a long breath", "gain": 0.45, "sound": "sigh/person", "len": 1.0},
+ {"line": 5, "at": "end", "offset": 0.2, "make": "a sharp gasp of surprise", "gain": 0.4},
+ {"line": 6, "word": 6, "offset": 0.35, "make": "a zipper pulled", "gain": 0.25, "sound": "zipper/jacket", "len": 0.5},
+ {"line": 6, "at": "end", "offset": 0.16, "make": "the shutter of a film camera fired", "gain": 0.55},
+ {"line": 8, "at": "end", "offset": 0.14, "make": "a footstep in fresh snow", "gain": 0.5},
+ {"line": 9, "at": "end", "offset": 0.4, "make": "a deep cinematic boom", "gain": 0.5599999999999999}]}
