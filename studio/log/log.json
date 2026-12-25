@@ -940,6 +940,48 @@
     }
    },
    "asset": "6b2e4e336744d51de744e7c0"
+  },
+  {
+   "id": "2026-12-25-ice-to-india",
+   "date": "2026-12-25",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "a576b5ccb91233120834ee8d201951c5cec8b9e1bca16826d933f6715127370b",
+   "seconds": 45.7,
+   "voice": "gemini:Algieba",
+   "topic": "The brig Tuscany carrying Massachusetts lake ice to Calcutta in 1833",
+   "title": "The Ship That Carried Ice to India",
+   "style": "atlas",
+   "format": "journey along a route with something running out",
+   "hook": "an impossible cargo",
+   "look": "atlas because it is a long sea journey through changing weather: silver-blue winter that turns saffron and copper, with the ice always the one cold blue thing; depth: waves by the lens, tilted chart with the ship standing on it, blocks stacked away into the hold",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/UDFdskPPA6U",
+    "https://www.youtube.com/shorts/xGmyqt_Ild0"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Frederic_Tudor",
+    "https://www.atlasobscura.com/articles/how-did-people-get-ice",
+    "https://www.americanheritage.com/cold-mine"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2e4ea66a8dfd2bf7bd6bda",
+     "due": "2026-12-26T01:18:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2e4ea7b153ef714d212289",
+     "due": "2026-12-26T01:18:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2e4e8f1d8c8e1d2d308338"
   }
  ],
  "errors": [
@@ -1026,6 +1068,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"When Chocolate Was Money\" after two tries."
+  },
+  {
+   "at": "2026-12-25T11:08:22.000Z",
+   "video": "2026-12-25-ice-to-india",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Ship That Carried Ice to India\" after two tries."
   }
  ]
 }

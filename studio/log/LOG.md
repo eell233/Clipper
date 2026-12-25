@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-25 | The Ship That Carried Ice to India | error | scheduled | scheduled |
 | 2026-12-25 | When Chocolate Was Money | error | scheduled | scheduled |
 | 2026-12-25 | The War That Hit the Soup | scheduled | scheduled | scheduled |
 | 2026-12-24 | The Marathon That Took 54 Years | error | [sent](https://tiktok.com/@/video/7723075876618882317) | [sent](https://www.instagram.com/reel/DhWy764hli7/) |
@@ -22,6 +23,7 @@
 
 ## Problems
 
+- 2026-12-25 11:08 UTC: youtube did not accept "The Ship That Carried Ice to India" after two tries.
 - 2026-12-25 11:06 UTC: youtube did not accept "When Chocolate Was Money" after two tries.
 - 2026-12-24 14:40 UTC: youtube did not accept "The Marathon That Took 54 Years" after two tries.
 - 2026-12-24 14:34 UTC: youtube did not accept "The Jungle That Is Fed by a Desert" after two tries.
@@ -37,6 +39,7 @@
 
 ## Sources
 
+- **The Ship That Carried Ice to India**: ideas from https://www.youtube.com/shorts/UDFdskPPA6U, https://www.youtube.com/shorts/xGmyqt_Ild0; facts from https://en.wikipedia.org/wiki/Frederic_Tudor, https://www.atlasobscura.com/articles/how-did-people-get-ice, https://www.americanheritage.com/cold-mine
 - **When Chocolate Was Money**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/rUc_e0wXJPA; facts from https://exhibits.library.cornell.edu/chocolate-food-of-the-gods/feature/when-money-grew-on-trees, https://en.wikipedia.org/wiki/History_of_chocolate, https://en.wikipedia.org/wiki/Hot_chocolate
 - **The War That Hit the Soup**: ideas from https://www.youtube.com/shorts/l6wc3_g3phc, https://www.youtube.com/shorts/_t8ujQL3xnY; facts from https://en.wikipedia.org/wiki/Kettle_War, https://www.amusingplanet.com/2020/03/the-kettle-war.html
 - **The Marathon That Took 54 Years**: ideas from https://www.youtube.com/shorts/8H_kI3jisUc, https://www.youtube.com/shorts/l6wc3_g3phc; facts from https://en.wikipedia.org/wiki/Shizo_Kanakuri, https://www.guinnessworldrecords.com/news/2019/8/longest-marathon-in-history-the-athlete-that-took-more-than-half-a-century, https://www.tokyoweekender.com/art_and_culture/history/shizo-kanakuris-54-year-marathon-on-this-day/, https://run.outsideonline.com/news/the-olympic-marathoner-who-went-missing/
