@@ -137,7 +137,7 @@ def read_post(d):
     for s, t in texts.items():
         need(20 <= len(t) <= {"youtube": 4900}.get(s, 2100), f"{s} caption length"); need(len(re.findall(r"#\w+", t)) <= 5, f"{s} has more than 5 hashtags")
     if fic: need(all(re.search(r"\bfiction(al)?\b", t, re.I) for t in texts.values()), "a made-up story must say fiction in all three captions")
-    need(p.get("style") in ("atlas", "vox", "toon"), "style must be atlas, vox or toon (one per video, never blended)")
+    need(p.get("style") in ("atlas", "vox"), "style must be atlas or vox (one per video, never blended; the owner paused toon)")
     need(len(set(texts.values())) == 3, "each platform needs its own caption")
     if bad: raise Stop("post.json: " + "; ".join(bad))
     return p, texts

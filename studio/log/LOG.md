@@ -5,21 +5,21 @@
 | 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | scheduled | scheduled |
 | 2026-12-25 | The Ship That Carried Ice to India | error | scheduled | scheduled |
 | 2026-12-25 | When Chocolate Was Money | error | scheduled | scheduled |
-| 2026-12-25 | The War That Hit the Soup | scheduled | scheduled | scheduled |
-| 2026-12-24 | The Marathon That Took 54 Years | error | [sent](https://tiktok.com/@/video/7723075876618882317) | [sent](https://www.instagram.com/reel/DhWy764hli7/) |
-| 2026-12-24 | The Jungle That Is Fed by a Desert | error | [sent](https://tiktok.com/@/video/7723045244274625823) | [sent](https://www.instagram.com/reel/DhWlb-UOr6h/) |
-| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent](https://tiktok.com/@/video/7722983390860889358) | [sent](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
-| 2026-12-24 | The World Map You Know Is Stretched | [sent, 987 views](https://www.youtube.com/shorts/5s29rp6QsLQ) | [sent](https://tiktok.com/@/video/7722926966667480350) | [sent](https://www.instagram.com/reel/DhVwzFTK2KG/) |
+| 2026-12-25 | The War That Hit the Soup | [sent](https://www.youtube.com/shorts/VOXTVVHKB9o) | [sent](https://tiktok.com/@/video/7723299058516856077) | [sent](https://www.instagram.com/reel/DhYWD5VK5Ad/) |
+| 2026-12-24 | The Marathon That Took 54 Years | error | [sent, 196 views](https://tiktok.com/@/video/7723075876618882317) | [sent, 237 views](https://www.instagram.com/reel/DhWy764hli7/) |
+| 2026-12-24 | The Jungle That Is Fed by a Desert | error | [sent, 290 views](https://tiktok.com/@/video/7723045244274625823) | [sent, 328 views](https://www.instagram.com/reel/DhWlb-UOr6h/) |
+| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent, 129 views](https://tiktok.com/@/video/7722983390860889358) | [sent, 153 views](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
+| 2026-12-24 | The World Map You Know Is Stretched | [sent, 987 views](https://www.youtube.com/shorts/5s29rp6QsLQ) | [sent, 291 views](https://tiktok.com/@/video/7722926966667480350) | [sent, 139 views](https://www.instagram.com/reel/DhVwzFTK2KG/) |
 | 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | cancelled | cancelled |
 | 2026-12-24 | Why Real Snowflakes Have Six Sides | error | cancelled | cancelled |
 | 2026-12-24 | The Christmas Eve Photo That Showed Us Earth | error | cancelled | cancelled |
 | 2026-12-24 | The Island Called Christmas Gets Christmas First | cancelled | cancelled | cancelled |
 | 2026-12-23 | Iceland Has 13 Santas, and They Steal | error | [sent](https://tiktok.com/@/video/7722727724510350605) | [sent](https://www.instagram.com/reel/DhUYbcQhosi/) |
-| 2026-12-23 | The Shark That May Be Older Than America | error | [sent, 257 views](https://tiktok.com/@/video/7722672544624561422) | [sent, 192 views](https://www.instagram.com/reel/DhT_5C-pGd6/) |
-| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent, 232 views](https://tiktok.com/@/video/7722614591494065421) | [sent, 129 views](https://www.instagram.com/reel/DhTmFbfsxhR/) |
-| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 1,120 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent, 453 views](https://tiktok.com/@/video/7722557388825300237) | [sent, 1,460 views](https://www.instagram.com/reel/DhTMryOBzqJ/) |
-| 2026-12-22 | The Christmas Night That Saved America | error | [sent, 247 views](https://tiktok.com/@/video/7722301532712013087) | [sent, 144 views](https://www.instagram.com/reel/DhRbC9hi0K_/) |
-| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 324 views](https://tiktok.com/@/video/7722241234432953631) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
+| 2026-12-23 | The Shark That May Be Older Than America | error | [sent, 259 views](https://tiktok.com/@/video/7722672544624561422) | [sent, 192 views](https://www.instagram.com/reel/DhT_5C-pGd6/) |
+| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent, 278 views](https://tiktok.com/@/video/7722614591494065421) | [sent, 130 views](https://www.instagram.com/reel/DhTmFbfsxhR/) |
+| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 1,120 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent, 456 views](https://tiktok.com/@/video/7722557388825300237) | [sent, 1,463 views](https://www.instagram.com/reel/DhTMryOBzqJ/) |
+| 2026-12-22 | The Christmas Night That Saved America | error | [sent, 249 views](https://tiktok.com/@/video/7722301532712013087) | [sent, 144 views](https://www.instagram.com/reel/DhRbC9hi0K_/) |
+| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 326 views](https://tiktok.com/@/video/7722241234432953631) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
 | 2026-12-22 | The American Island Where You Can See Tomorrow (test) | [sent](https://www.youtube.com/watch?v=G1Xq7mddRv0) | draft | draft |
 
 ## Problems

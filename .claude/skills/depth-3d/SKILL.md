@@ -6,7 +6,7 @@ description: Give the channel's flat paper-cut animations the illusion of 3D dep
 # Depth: fake 3D for paper art
 
 The owner saw a five-second test (`studio/samples/ships-depth`) and asked for this look in all videos from 24 December 2026 on.
-It applies to all three styles (atlas, vox, toon). Everything stays a flat drawing: never use a real 3D engine or solid 3D models (the owner turned that down on 25 December 2026). **The camera, distance and thickness make the 3D.** The tools are in `studio/lib/depth.js` (`import * as D from '../../lib/depth.js'`).
+It applies to both daily styles (atlas, vox). The toon style is paused by the owner: do not use it. Everything stays a flat drawing: never use a real 3D engine or solid 3D models (the owner turned that down on 25 December 2026). **The camera, distance and thickness make the 3D.** The tools are in `studio/lib/depth.js` (`import * as D from '../../lib/depth.js'`).
 
 Depth is the default. Stay flat only in a shot, or rarely a whole video, where flat truly tells it better (see the end), and say so in `look`.
 
