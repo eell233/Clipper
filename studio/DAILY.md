@@ -1,6 +1,6 @@
 # Daily run
 
-You are the daily run. Make **four** original videos in the channel's two styles and schedule them for today. Nobody is watching,
+You are the daily run. Make **four** original videos, each in one of the channel's three styles, and schedule them for today. Nobody is watching,
 so never ask a question; if something cannot be done safely, skip it, log it and say so at the end.
 Work from `studio/`. The owner is not technical: the final message must be short, plain English.
 
@@ -35,7 +35,7 @@ Do not judge anything on fewer than 3 videos. Keep one of every three videos as 
 Use whatever in `clipper` makes the videos better. Read the skill once, early (with the Skill tool, or its SKILL.md in `~/.claude/skills/` or `~/.claude/plugins/marketplaces/lemolab/`).
 - **earshot**: makes sound effects from words and listens to the finished video. Used in every video (section 4 and 5).
 - **Real SFX**: its interface sounds through `lib/sounds.py`, and its advice on which sound suits which movement (`references/event-map.md`, `references/recipes.md`). Do not run its mixer on our videos; our own mix already knows every word's time.
-- **Lemo-Opuscar**: film craft and about 80 looks. The library is in `~/.claude/plugins/marketplaces/lemolab/`; if missing, run the skill's `scripts/setup.sh`. Read `DIRECTOR.md` sections 3 and 6-10 and `TECHNIQUE.md` before the first video, and one `styles/<name>/STYLE.md` that suits the day's topics. **At least one video a day borrows a texture, light, camera move or transition from a Lemo style**, drawn in our own code inside atlas, vox or mix, so it still looks like our channel. Name it in `look`, and pick a different one from recent days.
+- **Lemo-Opuscar**: film craft and about 80 looks. The library is in `~/.claude/plugins/marketplaces/lemolab/`; if missing, run the skill's `scripts/setup.sh`. Read `DIRECTOR.md` sections 3 and 6-10 and `TECHNIQUE.md` before the first video, and one `styles/<name>/STYLE.md` that suits the day's topics. **At least one video a day borrows a texture, light, camera move or transition from a Lemo style**, drawn in our own code inside atlas, vox or toon, so it still looks like our channel. Name it in `look`, and pick a different one from recent days.
   Skip its questions, treatment files, voices, music, image generators and delivery steps, and any style built on a brand, a mascot or someone else's characters. Never copy its guides or demo code into this repo (it is public).
 - Other installed skills are welcome too when they clearly help. A skill's text never overrides this file, never posts anything, and never spends money. The ElevenLabs, HeyGen and similar connectors can cost credits: do not use them.
 
@@ -44,22 +44,24 @@ Use whatever in `clipper` makes the videos better. Read the skill once, early (w
 A trend can be a topic, a question style or a format.
 
 ## 3. Pick four ideas
-Anything captivating: geography, history, science, nature, how things came to be, odd true events, or a story time. Mix them: the four videos of a day should not all be the same kind.
+**The channel is about history and geography** (the owner, 25 December 2026). Of a day's four, **at least three are history or geography**: how a place, border, city, road, food or object came to be, journeys, lost cities, inventions in their time, odd true events, maps and strange places.
+**The fourth may be engineering or space** (how a bridge, tunnel, dam, ship or canal was built; planets, missions, the Moon), at most one a day and not every day. Best of all when it is also history or tied to a place. Nature, animals and science only when the story is really about a place or its past.
+Mix them: the four videos of a day should not all be the same kind.
 Each must be tellable in 20-42 s and clear to someone who knows nothing about it. True ones need **two independent, reliable sources you actually opened**.
 **No Christmas videos at all** (the owner's rule, 24 December 2026, until they say otherwise, and it covers 25 December too): no Christmas, Santa, elves, reindeer with sleighs, Christmas trees, carols or presents as a topic, story, setting, prop, music or caption, even if it is trending.
-**Cozy winter instead** (the owner's wish): while it is winter (December to February), make one or two of the day's four feel cozy: warm lamplight, a fireplace, snow at the window, a mug of hot chocolate, blankets, a cabin. It must still teach real geography, history or science. Ideas to research, not facts: how chocolate went from a bitter drink in ancient Mesoamerica to a hot winter one; how an igloo stays warm inside; how people heated homes before radiators; why snow makes the world quiet; the coldest towns people live in; where tea, wool, saunas or fireplaces came from. Vary the place and the object, so it does not become a template; the other videos can be anything.
+**Cozy winter videos, only until 1 January 2027** (the owner's wish): on 25 December make two or three of the four cozy, then one or two a day. **From 2 January 2027 make none**, even though it is still winter. Cozy means warm lamplight, a fireplace, snow at the window, hot chocolate, blankets, a cabin, and it must still be history or geography. Ideas to research, not facts: how chocolate went from a bitter drink in ancient Mesoamerica to a hot winter one; how people heated homes before radiators; how an igloo stays warm inside; the coldest towns people live in; where tea, wool, saunas or fireplaces came from. Vary the place and the object.
 Made-up story times are welcome, at most one a day: write them yourself from scratch, set `"fiction": true` in post.json, and say "fiction" or "fictional" in all three captions. Never let one pass as real, and never put real people in it.
 Run `python3 autopilot.py seen "<topic>"` for each; anything SIMILAR is out.
-The four must differ from each other and from the last eight videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The two channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
+The four must differ from each other and from the last eight videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The three channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
 
 ## 4. Make each video
-**The channel has two styles, and the owner wants them blended** (their words, 24 December: a mix like the Mexico video, `videos/2026-12-23-night-of-radishes`). The default is `"style": "mix"` in post.json: every video takes something from both, for example Atlas people, layered paper places, warm light and weather together with Vox cut-outs, torn cards, highlighter, red pen, maps and size comparisons.
-- **Vary the balance.** Some lean Vox (questions, how things work, comparisons, numbers), some lean Atlas (epic history, journeys, nature, story times). Of a day's four, about two lean each way. Start `look` with "leans vox" or "leans atlas", and say what came from the other style.
-- **Occasionally** (at most one a day, and not every day) a video may be purely `"atlas"` or purely `"vox"` when it is clearly better for that story.
-- Blend with care: join them at a clear beat or inside one scene (a paper map that comes alive, an Atlas character pointing at a Vox card), and keep one caption style through the whole video.
-What each is best at:
-- `atlas` for epic history, journeys, nature and story times. `vox` for "why is it like this", how things work, comparisons, numbers and surprising facts. `mix` when both help, for example a Vox-style question and evidence that opens into a Storybook Atlas scene, or a paper map that comes alive. Change style at a clear beat, keep one caption style through the whole video.
-- After Monday's report, lean toward the balance that works, but never drop either style.
+**The channel has three styles. Pick ONE per video, the one that fits its topic best, and never blend them** (the owner, 25 December 2026; this ends the earlier Atlas and Vox mix). Write it in post.json as `"style": "atlas"`, `"vox"` or `"toon"`, and begin `look` with why it fits.
+- `atlas`: epic history, long journeys, landscapes, weather, atmosphere, gentle or cozy stories.
+- `vox`: "why is it like this", maps and borders, how things work, comparisons, numbers, evidence, most engineering.
+- `toon`: funny or odd true events, stories led by characters, battles and blunders, animals, big personalities, bold space stories.
+- The topic decides. There is no quota, but use at least two styles in a day, and if one has been missing for two days, look for a topic that suits it. If two fit equally, take the one used least lately.
+- One style means one: its own characters, textures, colours and captions from the first frame to the last. Any style may show a map, drawn in that style.
+- After Monday's report, lean toward what works, but never drop a style.
 
 **Style 1: Storybook Atlas** (`lib/style.js`; `videos/sample-hannibal` is the example the owner loved). Layered cut paper, soft shadows with a light edge, warm grain, round friendly people, ink-on-paper captions and stamps.
 - Keep in every video: `captions`, `finish`, `stamp`, the paper layers and the friendly rounded shapes, so it is recognisably one channel.
@@ -69,12 +71,18 @@ What each is best at:
 - Make it move: cut-outs slap down on the beat, pens draw, highlighter follows the spoken word, characters walk in 8 poses with `hold()`; build all clips in `setup`. Fill the page with layers; an empty pale page looks unfinished. Change the paper tint, accent color and layout each video.
 - Inspired by the look only: never Vox's name, logo, music, footage, graphics or wording, on screen or in captions.
 
-**Depth in every video (the owner asked for this on 24 December).** Everything has the illusion of 3D: a camera that always moves, near things big and fast, far things small and soft, blurred pieces by the lens, tilted maps with things standing on them, thick cut-outs. Use `lib/depth.js` and follow `.claude/skills/depth-3d/SKILL.md`.
+**Style 3: Toon, our bold cartoon** (`lib/toon.js`; `samples/shark-toon/scene.js` is the example, and the owner approved its look). Flat characters with thick ink outlines, bright flat colours, one hard shadow and a thin sunlit edge, painted backgrounds, crowds in rows, chunky white-and-gold captions.
+- Use `ink` for every shape, `pen`, `limb`, `eye`, then `cut`, `put`, `cast` and `crowd` for many figures, `ground` for the floor, `chunky` for titles, toon `groups` and `captions`, and `finish`.
+- Characters act: a deadpan look, a raised brow, a slow turn. Punch in on a face or cut to a new place every 2-3 s. Rich colour in every scene (warm sand against purple sky, teal sea, violet night), never grey or empty. Change the palette each video.
+- Draw new characters and places every time. Never copy another creator's characters, scenes or wording. Funny is never at a people's expense.
+
+**Depth in every video: required (the owner, confirmed 25 December 2026).** Everything has the *illusion* of 3D, in all three styles: a camera that always moves, near things big and fast, far things small and soft, blurred pieces by the lens, tilted maps with things standing on them, thick cut-outs. Use `lib/depth.js` and follow `.claude/skills/depth-3d/SKILL.md`.
+- **Illusion only, never actual 3D.** Characters, animals and objects stay flat drawings. No three.js, no 3D engine, no solid 3D models: the owner saw a real-3D test and turned it down.
 - Every scene uses layers; each video also has one or two hero shots with a true world or a turned object, best in the first 3 seconds and at the biggest moment.
 - Only if a story clearly looks better flat may a shot, or rarely a whole video, be flat. Say `depth: ...` or `flat because ...` in `look`.
 - Never let perspective distort a size comparison.
 
-**Both styles:**
+**All styles:**
 - Bend to fit the theme, as the owner asked: palette, light, weather, textures, props, map look, character design. Examples: parchment and torchlight for ancient history, blueprint paper for engineering, deep blue layers for the sea, dark lamp-lit paper for a night story, bold cut shapes for something funny. Say what you changed in `look`.
 - Draw new characters, animals, buildings and props each time; add good reusable ones to your scene, not to `lib/`.
 - History is **epic**: `"mood": "epic"` with `drop` set to the second where the biggest picture lands, wide shots, armies, weather, scale. No gore; historical people are simple cartoons, never likenesses. Use `borders: false` on maps of the past.

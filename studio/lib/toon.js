@@ -1,0 +1,41 @@
+// TOON: the channel's third style. Bold flat cartoon: thick ink outlines, flat saturated colour, ONE hard shadow, a thin sunlit edge, chunky white-and-gold captions.
+// Characters are flat 2-D drawings. All depth comes from lib/depth.js (layers, blur, moving camera), never from a real 3-D engine.
+// Example: samples/shark-toon/scene.js. Draw new characters every time.
+import { W, H, DATA, clamp, lerp, prog, easeOut, rng } from './kit.js';
+import * as D from './depth.js';
+export const INK = '#17121f', GOLD = '#ffd23c', WHITE = '#ffffff';
+export const path = f => { const p = new Path2D(); f(p); return p; };
+export const dark = (a, k = .3) => D.mix(a, '#2a0f4a', k), lite = (a, k = .45) => D.mix(a, '#fff3c8', k);   // shadows lean purple, light leans warm
+const ring = (c, p, dx, dy, col) => { const o = new Path2D(); o.rect(-4000, -4000, 8000, 8000); o.addPath(p, new DOMMatrix([1, 0, 0, 1, dx, dy])); c.save(); c.clip(p); c.fillStyle = col; c.fill(o, 'evenodd'); c.restore(); };
+// The look in one call. sx/sy push the shadow (light comes from the opposite side), rx/ry the sunlit edge. inside(c) paints stripes, spots, belly: clipped to the shape.
+export function ink(c, p, col, { lw = 11, sx = -13, sy = -15, rx = 6, ry = 8, sh = .3, rim = .5, line = INK, inside } = {}) {
+  c.fillStyle = col; c.fill(p); if (inside) { c.save(); c.clip(p); inside(c); c.restore(); }
+  if (sh) ring(c, p, sx, sy, inside ? '#2a0f4a4d' : dark(col, sh)); if (rim) ring(c, p, rx, ry, inside ? '#fff3c899' : lite(col, rim));
+  if (lw) { c.strokeStyle = line; c.lineWidth = lw; c.lineJoin = c.lineCap = 'round'; c.stroke(p); }
+}
+// a line through points; a point with 4 numbers is a curve [cx, cy, x, y]
+export const pen = (c, pts, lw = 9, col = INK) => { c.strokeStyle = col; c.lineWidth = lw; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(...pts[0]); for (const q of pts.slice(1)) q.length > 2 ? c.quadraticCurveTo(...q) : c.lineTo(...q); c.stroke(); };
+// arm or leg: shoulder, elbow, hand (works at any bend)
+export const limb = (c, pts, wd, col, lw = 11) => { pen(c, pts, wd + lw * 2); pen(c, pts, wd, dark(col)); c.save(); c.translate(-wd * .06, -wd * .1); pen(c, pts, wd * .8, col); c.restore(); };
+// an eye with attitude: lid 0 open .. 1 shut, look -1..1
+export function eye(c, x, y, r, { lid = .35, look = 0, skin = '#888888', lw = 9 } = {}) { const p = path(p => p.arc(x, y, r, 0, 7)); c.fillStyle = '#fffbe9'; c.fill(p); c.save(); c.clip(p); c.fillStyle = INK; c.beginPath(); c.arc(x + look * r * .4, y + r * .15, r * .42, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x + look * r * .4 + r * .14, y, r * .14, 0, 7); c.fill(); const ly = y - r + lid * r * 2; c.fillStyle = skin; c.fillRect(x - r - 4, y - r - 4, r * 2 + 8, ly - y + r + 4); if (lid > 0) pen(c, [[x - r, ly], [x + r, ly]], lw); c.restore(); c.strokeStyle = INK; c.lineWidth = lw; c.stroke(p); }
+
+// ---------- crowds and shadows. Draw a character once in setup with cut(), then place it many times (fast)
+export const cut = (w, h, foot, f, res = 1) => { const img = D.canvas(w * res, h * res), c = img.getContext('2d'); c.scale(res, res); c.translate(...foot); f(c); return { img, foot, w, h, shade: D.tint(img, '#240a3c') }; };
+export const put = (c, k, x, y, s = 1, { flip = 1, rot = 0 } = {}) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * flip, s); c.drawImage(k.img, -k.foot[0], -k.foot[1], k.w, k.h); c.restore(); };
+// long shadow lying on the ground, from the feet. lean = sideways reach, flat = how squashed. k is a cut()
+export const cast = (c, k, x, y, s = 1, { lean = -1.1, flat = .26, a = .42, flip = 1 } = {}) => { c.save(); c.globalAlpha *= a; c.transform(s * flip, 0, -lean * s * flat * -1, -s * flat * -1 * -1, x, y); c.scale(1, -1); c.drawImage(k.shade, -k.foot[0], -k.foot[1], k.w, k.h); c.restore(); };
+// rows of a crowd, far to near, each row its own depth layer: smaller, softer and slower the farther back. pick(row, i) -> a cut()
+export function crowd(c, t, pick, { rows = 4, per = 9, y = [1000, 1230], s = [.42, .8], z = [1900, 350], gap = [120, 230], bob = 5, shadow = true, soft = [4, 1] } = {}) { for (let r = 0; r < rows; r++) { const u = rows > 1 ? r / (rows - 1) : 1, e = u ** 1.3, Y = lerp(y[0], y[1], e), S = lerp(s[0], s[1], e), G = lerp(gap[0], gap[1], e), n = Math.ceil(per * lerp(1.6, 1, e)); D.layer(c, lerp(z[0], z[1], u), c => { for (const ph of [0, 1]) for (let i = 0; i < n; i++) { const k = pick(r, i), x = 540 + (i - (n - 1) / 2) * G + (r % 2) * G * .5; ph ? put(c, k, x, Y + Math.sin(t * 2.2 + i * 1.7 + r) * bob * S, S, { rot: Math.sin(t * 2 + i + r * 2) * .02 }) : shadow && cast(c, k, x, Y, S); } }, { soft: lerp(soft[0], soft[1], u) }); } }
+// ---------- places
+// ground running back to a horizon: flat colour, streaks and pebbles that shrink and slow down with distance
+export function ground(c, hz, col, { seed = 3, spot = dark(col, .2), glow = lite(col, .35), bands = 7 } = {}) { D.layer(c, 2200, c => { const g = c.createLinearGradient(0, hz, 0, H); g.addColorStop(0, D.mix(col, '#7a4fa0', .35)); g.addColorStop(.3, col); g.addColorStop(1, dark(col, .18)); c.fillStyle = g; c.fillRect(-400, hz, W + 800, H); }, { soft: 0 }); for (let b = 0; b < bands; b++) { const u = (b + .5) / bands, y = lerp(hz, H + 60, u ** 1.7), k = lerp(.12, 1.25, u ** 1.5), r = rng(seed * 31 + b); D.layer(c, lerp(2000, -260, u), c => { for (let i = 0; i < 11; i++) { const x = r() * 1700 - 310, q = (r() - .5) * 150 * k; c.fillStyle = i % 3 ? spot : glow; c.beginPath(); c.ellipse(x, y + q, (60 + r() * 150) * k, (7 + r() * 9) * k, 0, 0, 7); c.fill(); } for (let i = 0; i < 3; i++) { const x = r() * 1500 - 210, q = (r() - .5) * 130 * k, m = (13 + r() * 16) * k; ink(c, path(p => p.ellipse(x, y + q, m * 1.8, m, 0, 0, 7)), lite(col, .3), { lw: 7 * k, sx: -4 * k, sy: -5 * k, rim: 0 }); } }, { soft: Math.abs(u - .55) * 5 }); } }
+// painted scratches that give cliffs, walls and trunks a drawn surface
+export const scratches = (c, seed, n, [x0, y0, x1, y1], col) => { const r = rng(seed); for (let i = 0; i < n; i++) { const x = lerp(x0, x1, r()), y = lerp(y0, y1, r()), l = 40 + r() * 170; pen(c, [[x, y], [x + (r() - .5) * 36, y + l * .5, x + (r() - .5) * 30, y + l]], 3 + r() * 5, col); } };
+// ---------- words
+export function chunky(c, txt, x, y, size, cols = WHITE, { drop = .1, rot = 0, k = 1 } = {}) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(rot); const z = 1 + .35 * (1 - easeOut(clamp(k))); c.scale(z, z); c.font = `900 ${size}px Inter`; c.textAlign = 'left'; c.lineJoin = 'round'; const ws = txt.split(' '), sp = size * .26, wd = ws.map(q => c.measureText(q).width), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); for (const fill of [0, 1]) { let X = -tot / 2; ws.forEach((q, i) => { if (!fill) { c.strokeStyle = INK; c.lineWidth = size * .26; for (let j = 0; j <= 5; j++) c.strokeText(q, X, size * drop * j / 5); } else { c.fillStyle = Array.isArray(cols) ? cols[i % cols.length] : cols; c.fillText(q, X, 0); } X += wd[i] + sp; }); } c.restore(); }
+// caption groups: call once in setup, then captions(c, t, gs) last in draw. Spoken word turns gold.
+export const groups = (c, { size = 92, max = 820, words = 3 } = {}) => { c.font = `900 ${size}px Inter`; const out = [], bad = /[.,!?;:]$/; DATA.lines.forEach(l => { let g = []; for (const q of l.words) { const s = [...g, q].map(a => a.w.toUpperCase()).join(' '); if (g.length && (g.length >= words || c.measureText(s).width > max)) { out.push(g); g = []; } g.push(q); if (bad.test(q.w)) { out.push(g); g = []; } } if (g.length) out.push(g); }); return out; };
+export const captions = (c, t, gs, { size = 92, y = 1480 } = {}) => { const i = gs.findIndex((g, k) => t >= g[0].s - .05 && (k === gs.length - 1 || t < gs[k + 1][0].s - .05)); if (i < 0) return; const g = gs[i]; if (t > g[g.length - 1].e + 1.2) return; chunky(c, g.map(a => a.w.toUpperCase().replace(/[.,;:]+$/, '')).join(' '), 540, y, size, g.map(a => t >= a.s - .03 && t < a.e + .06 ? GOLD : WHITE), { k: .6 + .4 * prog(t, g[0].s - .05, g[0].s + .1) }); };
+// warm light in the middle, purple corners. Call after the picture, before the words
+export const finish = (c, a = 'a8') => D.vignette(c, '#1a0630', a);

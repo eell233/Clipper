@@ -6,7 +6,7 @@ description: Give the channel's flat paper-cut animations the illusion of 3D dep
 # Depth: fake 3D for paper art
 
 The owner saw a five-second test (`studio/samples/ships-depth`) and asked for this look in all videos from 24 December 2026 on.
-Everything stays flat paper. **The camera, distance and thickness make the 3D.** The tools are in `studio/lib/depth.js` (`import * as D from '../../lib/depth.js'`).
+It applies to all three styles (atlas, vox, toon). Everything stays a flat drawing: never use a real 3D engine or solid 3D models (the owner turned that down on 25 December 2026). **The camera, distance and thickness make the 3D.** The tools are in `studio/lib/depth.js` (`import * as D from '../../lib/depth.js'`).
 
 Depth is the default. Stay flat only in a shot, or rarely a whole video, where flat truly tells it better (see the end), and say so in `look`.
 
@@ -55,7 +55,7 @@ Good for: a road or row vanishing at the horizon, an army, a huge number shown a
 Folded objects: list the corner points, make faces, sort them, colour each with `D.lit(D.norm(a, b, c))`.
 
 ## Examples to open (learn from them, never reuse a scene)
-In `studio/videos/`: `2026-12-24-map-stretch` (turned wall map, thick countries, spinning phone) · `2026-12-24-ships-over-land` with `world.js` (folded ship, log road, table map with pop-up city, harbor descent) · `2026-12-24-desert-feeds-jungle` (trucks to the horizon, dust over a map, trees popping up) · `2026-12-24-longest-marathon` (stopwatch, night harbor, swinging poster, scoreboard).
+`studio/samples/shark-toon` (toon: camera sliding past rows of a crowd, a floor running back, plants by the lens). In `studio/videos/`: `2026-12-24-map-stretch` (turned wall map, thick countries, spinning phone) · `2026-12-24-ships-over-land` with `world.js` (folded ship, log road, table map with pop-up city, harbor descent) · `2026-12-24-desert-feeds-jungle` (trucks to the horizon, dust over a map, trees popping up) · `2026-12-24-longest-marathon` (stopwatch, night harbor, swinging poster, scoreboard).
 
 ## Vary it
 Each day's four videos should not share the same move. Rotate: slide past, push in, pull back to reveal, rise over the ground, descend, circle a turned object, look down on a table, follow a runner. Change what is in the foreground: leaves, helmets, candles, reeds, rope, grass, books.
