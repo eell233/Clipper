@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | scheduled | scheduled |
 | 2026-12-25 | The Ship That Carried Ice to India | error | scheduled | scheduled |
 | 2026-12-25 | When Chocolate Was Money | error | scheduled | scheduled |
 | 2026-12-25 | The War That Hit the Soup | scheduled | scheduled | scheduled |
@@ -23,6 +24,7 @@
 
 ## Problems
 
+- 2026-12-25 11:13 UTC: youtube did not accept "Why Anyone Lives in the Coldest Town on Earth" after two tries.
 - 2026-12-25 11:08 UTC: youtube did not accept "The Ship That Carried Ice to India" after two tries.
 - 2026-12-25 11:06 UTC: youtube did not accept "When Chocolate Was Money" after two tries.
 - 2026-12-24 14:40 UTC: youtube did not accept "The Marathon That Took 54 Years" after two tries.
@@ -39,6 +41,7 @@
 
 ## Sources
 
+- **Why Anyone Lives in the Coldest Town on Earth**: ideas from https://www.youtube.com/shorts/iaeYlPNeZio, https://www.youtube.com/shorts/jW0QR07SykY; facts from https://en.wikipedia.org/wiki/Oymyakon, https://weather.com/news/news/earths-coldest-town-siberia-20130123, https://dailygalaxy.com/2026/12/oymyakon-siberia-worlds-coldest-village/
 - **The Ship That Carried Ice to India**: ideas from https://www.youtube.com/shorts/UDFdskPPA6U, https://www.youtube.com/shorts/xGmyqt_Ild0; facts from https://en.wikipedia.org/wiki/Frederic_Tudor, https://www.atlasobscura.com/articles/how-did-people-get-ice, https://www.americanheritage.com/cold-mine
 - **When Chocolate Was Money**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/rUc_e0wXJPA; facts from https://exhibits.library.cornell.edu/chocolate-food-of-the-gods/feature/when-money-grew-on-trees, https://en.wikipedia.org/wiki/History_of_chocolate, https://en.wikipedia.org/wiki/Hot_chocolate
 - **The War That Hit the Soup**: ideas from https://www.youtube.com/shorts/l6wc3_g3phc, https://www.youtube.com/shorts/_t8ujQL3xnY; facts from https://en.wikipedia.org/wiki/Kettle_War, https://www.amusingplanet.com/2020/03/the-kettle-war.html

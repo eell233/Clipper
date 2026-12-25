@@ -982,6 +982,48 @@
     }
    },
    "asset": "6b2e4e8f1d8c8e1d2d308338"
+  },
+  {
+   "id": "2026-12-25-coldest-town",
+   "date": "2026-12-25",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "00414f6c599d50fe1ae95747577a3c09278f6b555e26d71cd734e76aff3cdc42",
+   "seconds": 45.0,
+   "voice": "gemini:Sadaltager",
+   "topic": "Oymyakon in Siberia, the coldest town, and the warm spring that explains it",
+   "title": "Why Anyone Lives in the Coldest Town on Earth",
+   "style": "atlas",
+   "format": "a mystery with a late answer",
+   "hook": "ordinary life at an impossible temperature",
+   "look": "atlas because it is about weather, landscape and a warm room: violet polar dusk, frost and amber windows, a tilt-shift village like a tabletop model (blur band from Lemo tilt-shift); cozy; depth: snow at every distance, valley shown as a real bowl",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/iaeYlPNeZio",
+    "https://www.youtube.com/shorts/jW0QR07SykY"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Oymyakon",
+    "https://weather.com/news/news/earths-coldest-town-siberia-20130123",
+    "https://dailygalaxy.com/2026/12/oymyakon-siberia-worlds-coldest-village/"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2e4fca20526577bb4f6991",
+     "due": "2026-12-26T03:15:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2e4fcb3b7750b7ea84f663",
+     "due": "2026-12-26T03:15:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2e4fb47a06cb8c397fd00c"
   }
  ],
  "errors": [
@@ -1075,6 +1117,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Ship That Carried Ice to India\" after two tries."
+  },
+  {
+   "at": "2026-12-25T11:13:14.000Z",
+   "video": "2026-12-25-coldest-town",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"Why Anyone Lives in the Coldest Town on Earth\" after two tries."
   }
  ]
 }
