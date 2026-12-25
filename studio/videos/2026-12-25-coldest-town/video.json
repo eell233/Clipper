@@ -1,0 +1,178 @@
+{
+ "id": "2026-12-25-coldest-town",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.1,
+ "tail": 1.2,
+ "direction": "hushed wonder, gentle fireside storyteller",
+ "music": {
+  "mood": "mystery",
+  "seed": 251,
+  "bpm": 80,
+  "transpose": 0,
+  "gain": 0.28
+ },
+ "lines": [
+  {
+   "text": "Here, kids still go to school at minus sixty."
+  },
+  {
+   "text": "This is Oymyakon, in Siberia, the coldest town on Earth.",
+   "say": "This is Oy-mya-kon, in Siberia, the coldest town on Earth."
+  },
+  {
+   "text": "In 1933, it hit almost minus ninety Fahrenheit.",
+   "say": "In nineteen-thirty-three, it hit almost minus ninety Fahrenheit."
+  },
+  {
+   "text": "The mountains trap the cold air, like water in a bowl."
+  },
+  {
+   "text": "Turn your car off outside, and it may not start again."
+  },
+  {
+   "text": "Nothing grows in the frozen ground. So dinner is hot soup, with reindeer or fish."
+  },
+  {
+   "text": "But why would anyone settle here?"
+  },
+  {
+   "text": "Because of one warm spring, that never froze."
+  },
+  {
+   "text": "Reindeer herders stopped there, so their animals could drink."
+  },
+  {
+   "text": "And the town's name is often translated as: water that doesn't freeze."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "mountain wind",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 9,
+   "dur": 10,
+   "seed": 2
+  },
+  {
+   "line": 0,
+   "make": "footsteps in snow",
+   "gain": 0.5,
+   "word": 1,
+   "offset": 0.1,
+   "hit": false,
+   "len": 2
+  },
+  {
+   "line": 0,
+   "make": "a small bell ringing",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.05,
+   "len": 1
+  },
+  {
+   "line": 2,
+   "make": "ice cracking",
+   "gain": 0.6,
+   "word": 5,
+   "offset": 0.05,
+   "seed": 4
+  },
+  {
+   "line": 3,
+   "make": "wind gust",
+   "gain": 0.22,
+   "at": "start",
+   "offset": -0.2,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 4,
+   "make": "a car engine failing to start",
+   "gain": 0.3,
+   "at": "end",
+   "offset": -0.05,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "line": 5,
+   "make": "a hammer hitting stone",
+   "gain": 0.5,
+   "word": 1,
+   "offset": 0.1
+  },
+  {
+   "line": 5,
+   "make": "a crackling fire",
+   "gain": 0.24,
+   "word": 6,
+   "bed": true,
+   "len": 5,
+   "dur": 6
+  },
+  {
+   "line": 5,
+   "make": "liquid pouring into a cup",
+   "gain": 0.45,
+   "word": 10,
+   "offset": 0.05,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 6,
+   "make": "an owl hooting",
+   "gain": 0.3,
+   "at": "end",
+   "offset": 0.1
+  },
+  {
+   "line": 7,
+   "make": "water bubbling",
+   "gain": 0.45,
+   "word": 4,
+   "hit": false,
+   "len": 2
+  },
+  {
+   "line": 8,
+   "make": "footsteps in snow",
+   "gain": 0.25,
+   "word": 1,
+   "hit": false,
+   "len": 1.6
+  },
+  {
+   "line": 8,
+   "make": "an animal drinking water",
+   "gain": 0.45,
+   "at": "end",
+   "offset": -0.1,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 9,
+   "make": "a stream flowing",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 5,
+   "dur": 7
+  },
+  {
+   "line": 9,
+   "make": "a soft chime",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.1
+  }
+ ]
+}

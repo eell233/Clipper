@@ -1,0 +1,187 @@
+{
+ "id": "2026-12-25-chocolate-money",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.04,
+ "tail": 1.5,
+ "direction": "warm, curious, cozy evening storyteller, a little playful",
+ "music": {
+  "mood": "curious",
+  "seed": 223,
+  "bpm": 96,
+  "transpose": -2,
+  "gain": 0.28
+ },
+ "lines": [
+  {
+   "text": "You could once buy a turkey with chocolate."
+  },
+  {
+   "text": "In Mexico, in 1545, one good hen cost a hundred cacao beans.",
+   "say": "In Mexico, in fifteen-forty-five, one good hen cost a hundred cacao beans."
+  },
+  {
+   "text": "A small rabbit was thirty. A big tomato, just one."
+  },
+  {
+   "text": "People even made fake beans, out of wax and avocado pits."
+  },
+  {
+   "text": "And the richest Aztecs? They drank their money."
+  },
+  {
+   "text": "It was bitter, spicy, and covered in foam."
+  },
+  {
+   "text": "At first, many Spaniards couldn't stand it."
+  },
+  {
+   "text": "Then sugar and cinnamon went in, and Europe fell in love."
+  },
+  {
+   "text": "So tonight, hold that mug a little closer."
+  },
+  {
+   "text": "You're sipping on old money."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "soft bubble pops",
+   "gain": 0.4,
+   "word": 5,
+   "offset": 0.1
+  },
+  {
+   "line": 0,
+   "make": "coins pouring into a bag",
+   "gain": 1.3,
+   "at": "end",
+   "offset": 0.02,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 1,
+   "make": "a rubber stamp",
+   "gain": 2.2,
+   "word": 3,
+   "offset": 1.3
+  },
+  {
+   "line": 1,
+   "make": "coins pouring into a bag",
+   "gain": 0.9,
+   "at": "end",
+   "hit": false,
+   "len": 1,
+   "seed": 1
+  },
+  {
+   "line": 2,
+   "make": "a sheet of paper sliding",
+   "gain": 0.45,
+   "word": 2,
+   "hit": false
+  },
+  {
+   "line": 2,
+   "make": "a rubber stamp",
+   "gain": 0.9,
+   "word": 4,
+   "offset": 0.62,
+   "seed": 1
+  },
+  {
+   "line": 2,
+   "make": "a single coin dropped on a table",
+   "gain": 1.4,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 3,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.4,
+   "word": 3,
+   "offset": 0.05,
+   "hit": false
+  },
+  {
+   "line": 3,
+   "make": "a finger snap",
+   "gain": 0.6,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 4,
+   "make": "liquid pouring into a cup",
+   "gain": 0.5,
+   "at": "end",
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "line": 5,
+   "make": "a crackling fire",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 4,
+   "dur": 6
+  },
+  {
+   "line": 6,
+   "make": "a glass set down on a wooden table",
+   "gain": 0.6,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 7,
+   "make": "a spoon stirring a cup",
+   "gain": 0.5,
+   "word": 4,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 7,
+   "make": "a sheet of paper torn off",
+   "gain": 0.4,
+   "word": 7,
+   "offset": 0.05
+  },
+  {
+   "line": 8,
+   "make": "a crackling fire",
+   "gain": 0.24,
+   "at": "start",
+   "offset": -0.2,
+   "bed": true,
+   "len": 6,
+   "dur": 8,
+   "seed": 1
+  },
+  {
+   "line": 8,
+   "make": "mountain wind",
+   "gain": 0.12,
+   "at": "start",
+   "offset": -0.2,
+   "bed": true,
+   "len": 6,
+   "dur": 8
+  },
+  {
+   "line": 9,
+   "make": "a single coin dropped on a table",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.1,
+   "seed": 1
+  }
+ ]
+}

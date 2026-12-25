@@ -1,0 +1,174 @@
+{
+ "id": "2026-12-25-kettle-war",
+ "voice": "gemini:Algieba",
+ "speed": 1.04,
+ "tail": 1.2,
+ "direction": "dry, amused storyteller, deadpan comedy, brisk",
+ "music": {
+  "mood": "epic",
+  "seed": 211,
+  "bpm": 104,
+  "transpose": 1,
+  "gain": 0.3,
+  "drop": 21.9
+ },
+ "lines": [
+  {
+   "text": "This entire war had one shot. And it hit the soup."
+  },
+  {
+   "text": "It's 1784. The Dutch are blocking the river to Antwerp.",
+   "say": "It's seventeen-eighty-four. The Dutch are blocking the river to Antwerp."
+  },
+  {
+   "text": "No trade ships, for almost two hundred years."
+  },
+  {
+   "text": "Emperor Joseph is sick of it. So he sends ships to sail right through."
+  },
+  {
+   "text": "He's sure the Dutch won't dare to stop him."
+  },
+  {
+   "text": "The Dutch send one ship. It's called the Dolphin."
+  },
+  {
+   "text": "As the story goes, it fires a single shot, and smashes a kettle of soup."
+  },
+  {
+   "text": "The emperor's ship surrenders on the spot."
+  },
+  {
+   "text": "In the end, the Dutch paid him millions, and kept the river closed."
+  },
+  {
+   "text": "History still calls it the Kettle War."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "sea waves",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 4.5,
+   "dur": 6
+  },
+  {
+   "line": 0,
+   "make": "a cannon firing",
+   "gain": 0.7,
+   "word": 5,
+   "offset": 0.05
+  },
+  {
+   "line": 0,
+   "make": "a metal pot clanging",
+   "gain": 0.7,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 1,
+   "make": "a metal chain rattling",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.1
+  },
+  {
+   "line": 2,
+   "make": "a heavy wooden door closing",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 3,
+   "make": "a fist hitting a wooden table",
+   "gain": 0.6,
+   "word": 4,
+   "offset": 0.2
+  },
+  {
+   "line": 3,
+   "make": "cloth flapping",
+   "gain": 0.6,
+   "word": 10,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 5,
+   "make": "a rope creaking under tension",
+   "gain": 0.45,
+   "word": 2,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 5,
+   "make": "a small bell ringing",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.1
+  },
+  {
+   "line": 6,
+   "make": "a cannon firing",
+   "gain": 0.75,
+   "word": 8,
+   "offset": 0.38,
+   "seed": 2
+  },
+  {
+   "line": 6,
+   "make": "a metal pot clanging",
+   "gain": 0.8,
+   "word": 11,
+   "offset": 0.1,
+   "seed": 1
+  },
+  {
+   "line": 6,
+   "make": "water splash",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.1
+  },
+  {
+   "line": 7,
+   "make": "cloth flapping",
+   "gain": 0.5,
+   "word": 3,
+   "offset": 0.1,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 8,
+   "make": "coins pouring into a bag",
+   "gain": 0.5,
+   "word": 7,
+   "offset": 0.05,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 8,
+   "make": "a metal chain rattling",
+   "gain": 0.5,
+   "at": "end",
+   "seed": 2
+  },
+  {
+   "line": 9,
+   "make": "a metal pot clanging",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.2,
+   "seed": 3
+  }
+ ]
+}

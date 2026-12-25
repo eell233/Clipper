@@ -33,7 +33,7 @@
       "engagementRate": 0,
       "views": 0
      },
-     "metrics_at": "2026-12-23T20:29:03.732Z",
+     "metrics_at": "2026-12-25T00:42:07.066Z",
      "link": "https://www.youtube.com/watch?v=G1Xq7mddRv0"
     },
     "tiktok": {
@@ -84,16 +84,16 @@
      "tries": 1,
      "link": "https://tiktok.com/@/video/7722241234432953631",
      "metrics": {
-      "reactions": 18,
+      "reactions": 23,
       "comments": 0,
-      "engagementRate": 17.72,
-      "views": 254,
+      "engagementRate": 15.43,
+      "views": 324,
       "shares": 27,
-      "reach": 0,
-      "totalTimeWatched": 46.93,
-      "averageTimeWatched": 10.17
+      "reach": 132,
+      "totalTimeWatched": 61.8,
+      "averageTimeWatched": 10.25
      },
-     "metrics_at": "2026-12-23T15:35:51.999Z"
+     "metrics_at": "2026-12-24T14:38:03.824Z"
     },
     "instagram": {
      "id": "6b2ac792411dac8c342f9924",
@@ -112,7 +112,7 @@
       "averageTimeWatched": 14.39,
       "reach": 108
      },
-     "metrics_at": "2026-12-23T16:34:37.073Z"
+     "metrics_at": "2026-12-24T16:36:42.084Z"
     }
    },
    "asset": "6b2ac77bbc5960febcf581c9"
@@ -151,16 +151,16 @@
      "tries": 1,
      "link": "https://tiktok.com/@/video/7722301532712013087",
      "metrics": {
-      "reactions": 21,
+      "reactions": 24,
       "comments": 0,
-      "engagementRate": 13.81,
-      "views": 239,
+      "engagementRate": 14.57,
+      "views": 247,
       "shares": 12,
       "reach": 0,
-      "totalTimeWatched": 54.38,
-      "averageTimeWatched": 12.46
+      "totalTimeWatched": 55.93,
+      "averageTimeWatched": 11.9
      },
-     "metrics_at": "2026-12-23T15:35:51.999Z"
+     "metrics_at": "2026-12-24T14:38:03.824Z"
     },
     "instagram": {
      "id": "6b2b17f8a7f3c17585a5b484",
@@ -171,15 +171,15 @@
      "metrics": {
       "reactions": 2,
       "comments": 0,
-      "engagementRate": 2.65,
-      "views": 139,
+      "engagementRate": 2.56,
+      "views": 144,
       "shares": 0,
       "saves": 1,
-      "totalTimeWatched": 19.57,
+      "totalTimeWatched": 20.24,
       "averageTimeWatched": 10.21,
-      "reach": 113
+      "reach": 117
      },
-     "metrics_at": "2026-12-23T16:34:37.084Z"
+     "metrics_at": "2026-12-24T16:36:42.097Z"
     }
    },
    "asset": "6b2b17f5a5ba76874b6a5865"
@@ -219,10 +219,10 @@
      "metrics": {
       "reactions": 11,
       "comments": 0,
-      "engagementRate": 1.75,
-      "views": 628
+      "engagementRate": 0.98,
+      "views": 1120
      },
-     "metrics_at": "2026-12-23T20:29:03.731Z"
+     "metrics_at": "2026-12-25T00:42:07.066Z"
     },
     "tiktok": {
      "id": "6b2ba9dcf246ed45ed138de6",
@@ -231,23 +231,35 @@
      "tries": 1,
      "link": "https://tiktok.com/@/video/7722557388825300237",
      "metrics": {
-      "reactions": 0,
+      "reactions": 22,
       "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
-      "shares": 0,
+      "engagementRate": 5.52,
+      "views": 453,
+      "shares": 3,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 127.53,
+      "averageTimeWatched": 15.21
      },
-     "metrics_at": "2026-12-23T11:00:46.049Z"
+     "metrics_at": "2026-12-24T14:38:03.824Z"
     },
     "instagram": {
      "id": "6b2ba9eabb9e79a598ead482",
      "due": "2026-12-23T17:47:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhTMryOBzqJ/"
+     "link": "https://www.instagram.com/reel/DhTMryOBzqJ/",
+     "metrics": {
+      "reactions": 21,
+      "comments": 0,
+      "engagementRate": 2.22,
+      "views": 1460,
+      "shares": 0,
+      "saves": 2,
+      "totalTimeWatched": 315.97,
+      "averageTimeWatched": 17.44,
+      "reach": 1079
+     },
+     "metrics_at": "2026-12-24T16:36:42.086Z"
     }
    },
    "asset": "6b2bff9973d391743f663202",
@@ -286,23 +298,35 @@
      "tries": 1,
      "link": "https://tiktok.com/@/video/7722614591494065421",
      "metrics": {
-      "reactions": 0,
-      "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
-      "shares": 0,
+      "reactions": 18,
+      "comments": 1,
+      "engagementRate": 12.93,
+      "views": 232,
+      "shares": 11,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 32.65,
+      "averageTimeWatched": 7.74
      },
-     "metrics_at": "2026-12-23T11:04:35.772Z"
+     "metrics_at": "2026-12-24T14:38:03.824Z"
     },
     "instagram": {
      "id": "6b2baac4bb9e79a598eb55d0",
      "due": "2026-12-23T21:29:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhTmFbfsxhR/"
+     "link": "https://www.instagram.com/reel/DhTmFbfsxhR/",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 129,
+      "shares": 0,
+      "saves": 0,
+      "totalTimeWatched": 18.17,
+      "averageTimeWatched": 9.82,
+      "reach": 111
+     },
+     "metrics_at": "2026-12-24T16:36:42.110Z"
     }
    },
    "asset": "6b2c000abe6b36ca61a8bed5",
@@ -342,23 +366,35 @@
      "tries": 1,
      "link": "https://tiktok.com/@/video/7722672544624561422",
      "metrics": {
-      "reactions": 0,
+      "reactions": 22,
       "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
+      "engagementRate": 8.56,
+      "views": 257,
       "shares": 0,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 51,
+      "averageTimeWatched": 10.78
      },
-     "metrics_at": "2026-12-23T11:11:00.680Z"
+     "metrics_at": "2026-12-24T14:38:03.824Z"
     },
     "instagram": {
      "id": "6b2bac45bb9e79a598ec25d8",
      "due": "2026-12-24T01:14:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhT_5C-pGd6/"
+     "link": "https://www.instagram.com/reel/DhT_5C-pGd6/",
+     "metrics": {
+      "reactions": 4,
+      "comments": 0,
+      "engagementRate": 4.2,
+      "views": 192,
+      "shares": 1,
+      "saves": 0,
+      "totalTimeWatched": 40.29,
+      "averageTimeWatched": 16.45,
+      "reach": 143
+     },
+     "metrics_at": "2026-12-24T16:36:42.076Z"
     }
    },
    "asset": "6b2c00787e51e2f2fd50e7df",
@@ -615,20 +651,41 @@
     "youtube": {
      "id": "6b2d2b71d256f8ae321cd11f",
      "due": "2026-12-24T17:41:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.youtube.com/shorts/5s29rp6QsLQ",
+     "metrics": {
+      "reactions": 11,
+      "comments": 0,
+      "engagementRate": 1.11,
+      "views": 987
+     },
+     "metrics_at": "2026-12-25T00:42:07.066Z"
     },
     "tiktok": {
      "id": "6b2d2b71a2e9933895e75420",
      "due": "2026-12-24T17:41:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7722926966667480350",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-24T14:25:53.884Z"
     },
     "instagram": {
      "id": "6b2d2b72d256f8ae321cd2b4",
      "due": "2026-12-24T17:41:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhVwzFTK2KG/"
     }
    },
    "asset": "6b2d4aeedf13c6a677efcbed"
@@ -663,14 +720,27 @@
     "tiktok": {
      "id": "6b2d2cc3780f48bf2a627f57",
      "due": "2026-12-24T21:20:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7722983390860889358",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-24T14:31:32.046Z"
     },
     "instagram": {
      "id": "6b2d2cc4780f48bf2a627f58",
      "due": "2026-12-24T21:20:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhWJ2f_B8-H/"
     }
    },
    "asset": "6b2d49c010687ba0faffadaa"
@@ -704,14 +774,27 @@
     "tiktok": {
      "id": "6b2d2d8161e424a9f8998645",
      "due": "2026-12-25T01:20:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723045244274625823",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-24T14:34:41.729Z"
     },
     "instagram": {
      "id": "6b2d2d829b795f9a8da49cc7",
      "due": "2026-12-25T01:20:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhWlb-UOr6h/"
     }
    },
    "asset": "6b2d4bd2df13c6a677efcd2e"
@@ -747,17 +830,116 @@
     "tiktok": {
      "id": "6b2d2ee99b795f9a8da52e7c",
      "due": "2026-12-25T03:19:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723075876618882317",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-24T14:40:41.506Z"
     },
     "instagram": {
      "id": "6b2d2eea61e424a9f899fecb",
      "due": "2026-12-25T03:19:00.000Z",
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhWy764hli7/"
+    }
+   },
+   "asset": "6b2d4cd6af692e3df91408cc"
+  },
+  {
+   "id": "2026-12-25-kettle-war",
+   "date": "2026-12-25",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "d059f09214a214c7e885337a80dc493532d9ea63413e05a1871124004d86d525",
+   "seconds": 33.8,
+   "voice": "gemini:Algieba",
+   "topic": "The Kettle War of 1784, when one shot hit a soup kettle on the Scheldt",
+   "title": "The War That Hit the Soup",
+   "style": "toon",
+   "format": "one absurd incident, start to finish",
+   "hook": "a whole war shrunk to one ridiculous detail",
+   "look": "toon because it is a true farce with big characters: copper evening river, violet shadows, flying soup and a museum spotlight; depth: slow-motion cannonball past rows of sailors, map laid back like a table",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/l6wc3_g3phc",
+    "https://www.youtube.com/shorts/_t8ujQL3xnY"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Kettle_War",
+    "https://www.amusingplanet.com/2020/03/the-kettle-war.html"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b2e4d8b20526577bb4e69b8",
+     "due": "2026-12-25T17:45:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b2e4d8b1190b2fe848d8bd1",
+     "due": "2026-12-25T17:45:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2e4d8c3b7750b7ea843cff",
+     "due": "2026-12-25T17:45:00.000Z",
      "status": "scheduled",
      "tries": 1
     }
    },
-   "asset": "6b2d4cd6af692e3df91408cc"
+   "asset": "6b2e4d8a1f019993af95ced2"
+  },
+  {
+   "id": "2026-12-25-chocolate-money",
+   "date": "2026-12-25",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "2451abb5d10c6095757eb799089476f76b2002121a471dded86c84f374b821c8",
+   "seconds": 37.5,
+   "voice": "gemini:Sadaltager",
+   "topic": "Cacao beans used as money in 1545 Mexico and how hot chocolate changed",
+   "title": "When Chocolate Was Money",
+   "style": "vox",
+   "format": "one object that explains a place, told as a price list",
+   "hook": "an everyday treat that was once cash",
+   "look": "vox because it is prices, evidence and a map: coral, teal and cocoa paper cut-outs, bean piles counted out, ending at a snowy window with firelight; cozy; depth: beans by the lens, layered window with snow at three distances",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/jW0QR07SykY",
+    "https://www.youtube.com/shorts/rUc_e0wXJPA"
+   ],
+   "fact_sources": [
+    "https://exhibits.library.cornell.edu/chocolate-food-of-the-gods/feature/when-money-grew-on-trees",
+    "https://en.wikipedia.org/wiki/History_of_chocolate",
+    "https://en.wikipedia.org/wiki/Hot_chocolate"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2e4e491190b2fe848de19d",
+     "due": "2026-12-25T21:28:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2e4e496a8dfd2bf7bd4da3",
+     "due": "2026-12-25T21:28:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2e4e336744d51de744e7c0"
   }
  ],
  "errors": [
@@ -837,6 +1019,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Marathon That Took 54 Years\" after two tries."
+  },
+  {
+   "at": "2026-12-25T11:06:48.000Z",
+   "video": "2026-12-25-chocolate-money",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"When Chocolate Was Money\" after two tries."
   }
  ]
 }

@@ -2,24 +2,27 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2026-12-24 | The Marathon That Took 54 Years | error | scheduled | scheduled |
-| 2026-12-24 | The Jungle That Is Fed by a Desert | error | scheduled | scheduled |
-| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | scheduled | scheduled |
-| 2026-12-24 | The World Map You Know Is Stretched | scheduled | scheduled | scheduled |
+| 2026-12-25 | When Chocolate Was Money | error | scheduled | scheduled |
+| 2026-12-25 | The War That Hit the Soup | scheduled | scheduled | scheduled |
+| 2026-12-24 | The Marathon That Took 54 Years | error | [sent](https://tiktok.com/@/video/7723075876618882317) | [sent](https://www.instagram.com/reel/DhWy764hli7/) |
+| 2026-12-24 | The Jungle That Is Fed by a Desert | error | [sent](https://tiktok.com/@/video/7723045244274625823) | [sent](https://www.instagram.com/reel/DhWlb-UOr6h/) |
+| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent](https://tiktok.com/@/video/7722983390860889358) | [sent](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
+| 2026-12-24 | The World Map You Know Is Stretched | [sent, 987 views](https://www.youtube.com/shorts/5s29rp6QsLQ) | [sent](https://tiktok.com/@/video/7722926966667480350) | [sent](https://www.instagram.com/reel/DhVwzFTK2KG/) |
 | 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | cancelled | cancelled |
 | 2026-12-24 | Why Real Snowflakes Have Six Sides | error | cancelled | cancelled |
 | 2026-12-24 | The Christmas Eve Photo That Showed Us Earth | error | cancelled | cancelled |
 | 2026-12-24 | The Island Called Christmas Gets Christmas First | cancelled | cancelled | cancelled |
 | 2026-12-23 | Iceland Has 13 Santas, and They Steal | error | [sent](https://tiktok.com/@/video/7722727724510350605) | [sent](https://www.instagram.com/reel/DhUYbcQhosi/) |
-| 2026-12-23 | The Shark That May Be Older Than America | error | [sent](https://tiktok.com/@/video/7722672544624561422) | [sent](https://www.instagram.com/reel/DhT_5C-pGd6/) |
-| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent](https://tiktok.com/@/video/7722614591494065421) | [sent](https://www.instagram.com/reel/DhTmFbfsxhR/) |
-| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 628 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent](https://tiktok.com/@/video/7722557388825300237) | [sent](https://www.instagram.com/reel/DhTMryOBzqJ/) |
-| 2026-12-22 | The Christmas Night That Saved America | error | [sent, 239 views](https://tiktok.com/@/video/7722301532712013087) | [sent, 139 views](https://www.instagram.com/reel/DhRbC9hi0K_/) |
-| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 254 views](https://tiktok.com/@/video/7722241234432953631) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
+| 2026-12-23 | The Shark That May Be Older Than America | error | [sent, 257 views](https://tiktok.com/@/video/7722672544624561422) | [sent, 192 views](https://www.instagram.com/reel/DhT_5C-pGd6/) |
+| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent, 232 views](https://tiktok.com/@/video/7722614591494065421) | [sent, 129 views](https://www.instagram.com/reel/DhTmFbfsxhR/) |
+| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 1,120 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent, 453 views](https://tiktok.com/@/video/7722557388825300237) | [sent, 1,460 views](https://www.instagram.com/reel/DhTMryOBzqJ/) |
+| 2026-12-22 | The Christmas Night That Saved America | error | [sent, 247 views](https://tiktok.com/@/video/7722301532712013087) | [sent, 144 views](https://www.instagram.com/reel/DhRbC9hi0K_/) |
+| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 324 views](https://tiktok.com/@/video/7722241234432953631) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
 | 2026-12-22 | The American Island Where You Can See Tomorrow (test) | [sent](https://www.youtube.com/watch?v=G1Xq7mddRv0) | draft | draft |
 
 ## Problems
 
+- 2026-12-25 11:06 UTC: youtube did not accept "When Chocolate Was Money" after two tries.
 - 2026-12-24 14:40 UTC: youtube did not accept "The Marathon That Took 54 Years" after two tries.
 - 2026-12-24 14:34 UTC: youtube did not accept "The Jungle That Is Fed by a Desert" after two tries.
 - 2026-12-24 14:31 UTC: youtube did not accept "The Army That Sailed Ships Over a Hill" after two tries.
@@ -34,6 +37,8 @@
 
 ## Sources
 
+- **When Chocolate Was Money**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/rUc_e0wXJPA; facts from https://exhibits.library.cornell.edu/chocolate-food-of-the-gods/feature/when-money-grew-on-trees, https://en.wikipedia.org/wiki/History_of_chocolate, https://en.wikipedia.org/wiki/Hot_chocolate
+- **The War That Hit the Soup**: ideas from https://www.youtube.com/shorts/l6wc3_g3phc, https://www.youtube.com/shorts/_t8ujQL3xnY; facts from https://en.wikipedia.org/wiki/Kettle_War, https://www.amusingplanet.com/2020/03/the-kettle-war.html
 - **The Marathon That Took 54 Years**: ideas from https://www.youtube.com/shorts/8H_kI3jisUc, https://www.youtube.com/shorts/l6wc3_g3phc; facts from https://en.wikipedia.org/wiki/Shizo_Kanakuri, https://www.guinnessworldrecords.com/news/2019/8/longest-marathon-in-history-the-athlete-that-took-more-than-half-a-century, https://www.tokyoweekender.com/art_and_culture/history/shizo-kanakuris-54-year-marathon-on-this-day/, https://run.outsideonline.com/news/the-olympic-marathoner-who-went-missing/
 - **The Jungle That Is Fed by a Desert**: ideas from https://www.youtube.com/shorts/xGmyqt_Ild0, https://www.youtube.com/shorts/iZS0b9U9UPs; facts from https://www.nasa.gov/centers-and-facilities/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/, https://en.wikipedia.org/wiki/Amazon_rainforest
 - **The Army That Sailed Ships Over a Hill**: ideas from https://www.youtube.com/shorts/l6wc3_g3phc, https://www.youtube.com/shorts/iZS0b9U9UPs; facts from https://en.wikipedia.org/wiki/Fall_of_Constantinople, https://en.wikipedia.org/wiki/Golden_Horn, https://en.wikipedia.org/wiki/Mehmed_II
