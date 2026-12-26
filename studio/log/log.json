@@ -1219,6 +1219,48 @@
     }
    },
    "asset": "6b2f9ed0065091f2aa002194"
+  },
+  {
+   "id": "2026-12-26-temple-in-pieces",
+   "date": "2026-12-26",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "9dbffefd2e3dde7209d924aeb9d09b968342157eaf560bfd55e05bb6acfe626d",
+   "seconds": 45.7,
+   "voice": "gemini:Algieba",
+   "topic": "Moving the Abu Simbel temples block by block in the 1960s",
+   "title": "They Sawed a Temple Into Pieces to Save It",
+   "style": "atlas",
+   "format": "a rescue against the clock",
+   "hook": "something shocking done for a good reason",
+   "look": "atlas because it is an epic rescue in a huge landscape: sun-bleached sandstone, lapis sky and teal water, giant stone faces and tiny workers; depth: saw and scaffolding by the lens, blocks flying apart, a corridor to the lit statues, a dive below the lake",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/Jm-7lPQZbeo",
+    "https://www.youtube.com/shorts/tO8NK8uN-eY"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Abu_Simbel",
+    "https://whc.unesco.org/en/story-abu-simbel",
+    "https://www.nationalgeographic.com/history/history-magazine/article/egyptian-temples-excavation-abu-simbel"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2f9fb76a8dfd2bf72e663b",
+     "due": "2026-12-27T01:14:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2f9fb82b0a87107438c83e",
+     "due": "2026-12-27T01:14:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2f9fa1065091f2aa0022cc"
   }
  ],
  "errors": [
@@ -1326,6 +1368,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"He Found a City Behind His Wall\" after two tries."
+  },
+  {
+   "at": "2026-12-26T11:06:31.000Z",
+   "video": "2026-12-26-temple-in-pieces",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"They Sawed a Temple Into Pieces to Save It\" after two tries."
   }
  ]
 }
