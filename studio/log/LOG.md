@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-26 | He Found a City Behind His Wall | error | scheduled | scheduled |
 | 2026-12-26 | Your Front Door Decides Your Country | scheduled | scheduled | scheduled |
 | 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | [sent](https://tiktok.com/@/video/7723445919479368974) | [sent](https://www.instagram.com/reel/DhZXV3UBhKp/) |
 | 2026-12-25 | The Ship That Carried Ice to India | error | [sent](https://tiktok.com/@/video/7723415767936552206) | [sent](https://www.instagram.com/reel/DhZJ4sFAjL_/) |
@@ -25,6 +26,7 @@
 
 ## Problems
 
+- 2026-12-26 11:03 UTC: youtube did not accept "He Found a City Behind His Wall" after two tries.
 - 2026-12-25 11:13 UTC: youtube did not accept "Why Anyone Lives in the Coldest Town on Earth" after two tries.
 - 2026-12-25 11:08 UTC: youtube did not accept "The Ship That Carried Ice to India" after two tries.
 - 2026-12-25 11:06 UTC: youtube did not accept "When Chocolate Was Money" after two tries.
@@ -42,6 +44,7 @@
 
 ## Sources
 
+- **He Found a City Behind His Wall**: ideas from https://www.youtube.com/shorts/4RxqoOgs25Y, https://www.youtube.com/shorts/bxVmMexAjII; facts from https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people, https://en.wikipedia.org/wiki/Derinkuyu_underground_city, https://www.history.com/articles/derinkuyu-turkey-underground-city
 - **Your Front Door Decides Your Country**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/Mi543mIs5Ks; facts from https://www.bbc.com/travel/article/20171210-europes-strange-border-anomaly, https://en.wikipedia.org/wiki/Baarle-Hertog, https://focusonbelgium.be/en/facts/beer-bar-belgium-toilet-netherlands
 - **Why Anyone Lives in the Coldest Town on Earth**: ideas from https://www.youtube.com/shorts/iaeYlPNeZio, https://www.youtube.com/shorts/jW0QR07SykY; facts from https://en.wikipedia.org/wiki/Oymyakon, https://weather.com/news/news/earths-coldest-town-siberia-20130123, https://dailygalaxy.com/2026/12/oymyakon-siberia-worlds-coldest-village/
 - **The Ship That Carried Ice to India**: ideas from https://www.youtube.com/shorts/UDFdskPPA6U, https://www.youtube.com/shorts/xGmyqt_Ild0; facts from https://en.wikipedia.org/wiki/Frederic_Tudor, https://www.atlasobscura.com/articles/how-did-people-get-ice, https://www.americanheritage.com/cold-mine

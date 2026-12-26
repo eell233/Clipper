@@ -1177,6 +1177,48 @@
     }
    },
    "asset": "6b2f9e921f019993af974fe1"
+  },
+  {
+   "id": "2026-12-26-city-behind-wall",
+   "date": "2026-12-26",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "2cd31a97faa757e3092696e3a933fddc0b9ebbcc597a13fa9d5f5d963a3285ca",
+   "seconds": 39.3,
+   "voice": "gemini:Sadaltager",
+   "topic": "Derinkuyu, the underground city found behind a house wall in 1963",
+   "title": "He Found a City Behind His Wall",
+   "style": "atlas",
+   "format": "a discovery that keeps getting bigger",
+   "hook": "a huge secret one wall away",
+   "look": "atlas because it is an adventure by lamplight: ink-blue rock, honey-coloured rooms and one white hen, with light bursting through a breaking wall (light that crosses gold, idea from Lemo gilded-illumination); cozy lamp glow; depth: tunnel rings, rooms scrolling past, the whole city pulled back into view",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/4RxqoOgs25Y",
+    "https://www.youtube.com/shorts/bxVmMexAjII"
+   ],
+   "fact_sources": [
+    "https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people",
+    "https://en.wikipedia.org/wiki/Derinkuyu_underground_city",
+    "https://www.history.com/articles/derinkuyu-turkey-underground-city"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2f9ee76a8dfd2bf72e0f05",
+     "due": "2026-12-26T21:25:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2f9ee82b0a8710743873ac",
+     "due": "2026-12-26T21:25:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2f9ed0065091f2aa002194"
   }
  ],
  "errors": [
@@ -1277,6 +1319,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Why Anyone Lives in the Coldest Town on Earth\" after two tries."
+  },
+  {
+   "at": "2026-12-26T11:03:02.000Z",
+   "video": "2026-12-26-city-behind-wall",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"He Found a City Behind His Wall\" after two tries."
   }
  ]
 }
