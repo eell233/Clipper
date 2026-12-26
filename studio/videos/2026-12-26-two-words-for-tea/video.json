@@ -1,0 +1,177 @@
+{
+ "id": "2026-12-26-two-words-for-tea",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.05,
+ "tail": 1.6,
+ "direction": "warm, cozy, curious storyteller by the fire",
+ "music": {
+  "mood": "curious",
+  "seed": 349,
+  "bpm": 94,
+  "transpose": -3,
+  "gain": 0.27
+ },
+ "lines": [
+  {
+   "text": "Almost the whole world has only two words for this drink."
+  },
+  {
+   "text": "One is tea. The other is cha, or chai."
+  },
+  {
+   "text": "Both come from China. It's the same character, said two ways."
+  },
+  {
+   "text": "Most of China says cha."
+  },
+  {
+   "text": "That word went by land, with traders on the Silk Road."
+  },
+  {
+   "text": "Chay in Persian. Shay in Arabic. Chai in Swahili.",
+   "say": "Chai in Persian. Shy in Arabic. Chai in Swahili."
+  },
+  {
+   "text": "But on the coast, in Fujian, people said te.",
+   "say": "But on the coast, in Foo-jyen, people said teh."
+  },
+  {
+   "text": "Dutch ships loaded up there, and carried that word to Europe."
+  },
+  {
+   "text": "Thé. Tee. Tea.",
+   "say": "Tay. Tay. Tea."
+  },
+  {
+   "text": "So the word in your cup is usually a map. Cha came by land. Tea came by sea."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "liquid pouring into a cup",
+   "gain": 0.17,
+   "word": 1,
+   "hit": false,
+   "len": 1.6
+  },
+  {
+   "line": 0,
+   "make": "a glass set down on a wooden table",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 1,
+   "make": "a rubber stamp",
+   "gain": 0.9,
+   "word": 2,
+   "offset": 0.55
+  },
+  {
+   "line": 1,
+   "make": "a rubber stamp",
+   "gain": 0.7,
+   "at": "end",
+   "offset": 0.05,
+   "seed": 1
+  },
+  {
+   "line": 2,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "word": 4,
+   "offset": 0.1,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 3,
+   "make": "a sheet of paper sliding",
+   "gain": 0.5,
+   "at": "end",
+   "hit": false
+  },
+  {
+   "line": 4,
+   "make": "mountain wind",
+   "gain": 0.16,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 8,
+   "dur": 9
+  },
+  {
+   "line": 4,
+   "make": "small bells ringing",
+   "gain": 0.35,
+   "word": 6,
+   "offset": 0.1,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 4,
+   "make": "a horse trotting",
+   "gain": 0.35,
+   "at": "end",
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 6,
+   "make": "sea waves",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 8,
+   "dur": 9
+  },
+  {
+   "line": 7,
+   "make": "a wooden ship creaking",
+   "gain": 0.9,
+   "word": 2,
+   "hit": false,
+   "len": 1.3
+  },
+  {
+   "line": 7,
+   "make": "cloth flapping",
+   "gain": 0.5,
+   "at": "end",
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 8,
+   "make": "a glass set down on a wooden table",
+   "gain": 0.6,
+   "at": "end",
+   "offset": 0.05,
+   "seed": 1
+  },
+  {
+   "line": 9,
+   "make": "a crackling fire",
+   "gain": 0.24,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 8,
+   "dur": 9
+  },
+  {
+   "line": 9,
+   "make": "a spoon stirring a cup",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.1,
+   "hit": false,
+   "len": 1
+  }
+ ]
+}

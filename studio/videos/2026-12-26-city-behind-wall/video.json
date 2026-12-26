@@ -1,0 +1,172 @@
+{
+ "id": "2026-12-26-city-behind-wall",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.04,
+ "tail": 1.1,
+ "direction": "wide-eyed adventure storyteller, brisk and lively, quick pace, short pauses",
+ "music": {
+  "mood": "mystery",
+  "seed": 323,
+  "bpm": 84,
+  "transpose": -2,
+  "gain": 0.29
+ },
+ "lines": [
+  {
+   "text": "Behind this wall, a man found a city for 20,000 people."
+  },
+  {
+   "text": "It was 1963, in Turkey. The story goes, his chickens kept vanishing through a crack.",
+   "say": "It was nineteen-sixty-three, in Turkey. The story goes, his chickens kept vanishing through a crack."
+  },
+  {
+   "text": "So he started digging, and found a dark tunnel."
+  },
+  {
+   "text": "Then a room. Then stairs. Then another floor, and another."
+  },
+  {
+   "text": "Eighteen levels, more than 85 meters deep."
+  },
+  {
+   "text": "There were stables, kitchens, wine presses, even a chapel."
+  },
+  {
+   "text": "When enemies came, families hid down here, and rolled giant stones across the doors."
+  },
+  {
+   "text": "People used it for thousands of years. Then, in 1923, it was left empty, and forgotten."
+  },
+  {
+   "text": "Until a few lost chickens led the way back."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "a hammer hitting stone",
+   "gain": 0.6,
+   "word": 2,
+   "offset": 0.1
+  },
+  {
+   "line": 0,
+   "make": "rocks falling",
+   "gain": 0.32,
+   "at": "end",
+   "offset": 0.05,
+   "len": 1.4
+  },
+  {
+   "line": 1,
+   "make": "a chicken clucking",
+   "gain": 0.5,
+   "word": 9,
+   "offset": 0.1,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 1,
+   "make": "wind gust",
+   "gain": 0.3,
+   "at": "end",
+   "offset": -0.1,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 2,
+   "make": "a hammer hitting stone",
+   "gain": 0.5,
+   "word": 3,
+   "offset": 0.1
+  },
+  {
+   "line": 2,
+   "make": "rocks falling",
+   "gain": 0.22,
+   "at": "end",
+   "len": 1,
+   "seed": 2
+  },
+  {
+   "line": 3,
+   "make": "footsteps in a cave",
+   "gain": 1.2,
+   "word": 2,
+   "offset": 0.35,
+   "hit": false,
+   "len": 1.8
+  },
+  {
+   "line": 4,
+   "make": "a deep cinematic boom",
+   "gain": 0.7,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 5,
+   "make": "a crackling fire",
+   "gain": 0.22,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 5,
+   "dur": 7
+  },
+  {
+   "line": 5,
+   "make": "a small bell ringing",
+   "gain": 0.18,
+   "at": "end",
+   "len": 0.7
+  },
+  {
+   "line": 6,
+   "make": "horses galloping",
+   "gain": 0.7,
+   "word": 2,
+   "offset": 0.05,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 6,
+   "make": "a heavy stone sliding on stone",
+   "gain": 0.7,
+   "at": "end",
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 7,
+   "make": "mountain wind",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 7,
+   "dur": 9
+  },
+  {
+   "line": 7,
+   "make": "water dripping in a cave",
+   "gain": 0.5,
+   "at": "end",
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 8,
+   "make": "a chicken clucking",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.1,
+   "hit": false,
+   "len": 1.1,
+   "seed": 1
+  }
+ ]
+}

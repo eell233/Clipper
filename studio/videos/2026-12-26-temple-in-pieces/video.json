@@ -1,0 +1,164 @@
+{
+ "id": "2026-12-26-temple-in-pieces",
+ "voice": "gemini:Algieba",
+ "speed": 1.1,
+ "tail": 0.9,
+ "direction": "grand, tense documentary storyteller",
+ "music": {
+  "mood": "epic",
+  "seed": 337,
+  "bpm": 92,
+  "transpose": -1,
+  "gain": 0.31,
+  "drop": 25
+ },
+ "lines": [
+  {
+   "text": "They sawed a 3,000-year-old temple into pieces."
+  },
+  {
+   "text": "To save it."
+  },
+  {
+   "text": "This is Abu Simbel, carved into a cliff for the pharaoh Ramses the Second."
+  },
+  {
+   "text": "In the 1960s, Egypt built a giant dam, and the Nile started to rise."
+  },
+  {
+   "text": "The temple was going to drown."
+  },
+  {
+   "text": "So workers cut it apart, into more than a thousand blocks."
+  },
+  {
+   "text": "Some weighed about thirty tons."
+  },
+  {
+   "text": "Piece by piece, they moved it uphill, more than sixty meters higher."
+  },
+  {
+   "text": "Then they built a fake mountain to hold it."
+  },
+  {
+   "text": "And it still works. Twice a year, the sun reaches the statues deep inside."
+  },
+  {
+   "text": "The old cliff? It's at the bottom of a lake."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "a hand saw cutting wood",
+   "gain": 0.6,
+   "word": 1,
+   "offset": 0.05,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 0,
+   "make": "a heavy stone sliding on stone",
+   "gain": 0.6,
+   "at": "end",
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 2,
+   "make": "desert wind",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 5,
+   "dur": 7
+  },
+  {
+   "line": 3,
+   "make": "water splash",
+   "gain": 0.5,
+   "word": 8,
+   "offset": 0.1
+  },
+  {
+   "line": 3,
+   "make": "sea waves",
+   "gain": 0.2,
+   "word": 9,
+   "bed": true,
+   "len": 6,
+   "dur": 8
+  },
+  {
+   "line": 4,
+   "make": "thunder rumbling",
+   "gain": 0.22,
+   "at": "end",
+   "len": 1.3
+  },
+  {
+   "line": 5,
+   "make": "a hand saw cutting wood",
+   "gain": 0.5,
+   "word": 2,
+   "offset": 0.1,
+   "hit": false,
+   "len": 1.2,
+   "seed": 1
+  },
+  {
+   "line": 5,
+   "make": "a hammer hitting stone",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.03
+  },
+  {
+   "line": 6,
+   "make": "a fist hitting a wooden table",
+   "gain": 0.6,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 7,
+   "make": "a car engine starting",
+   "gain": 0.3,
+   "word": 4,
+   "hit": false,
+   "len": 1.6
+  },
+  {
+   "line": 7,
+   "make": "a deep cinematic boom",
+   "gain": 0.7,
+   "at": "end",
+   "offset": 0.05
+  },
+  {
+   "line": 8,
+   "make": "rocks falling",
+   "gain": 0.45,
+   "at": "end",
+   "len": 1.2
+  },
+  {
+   "line": 9,
+   "make": "a soft chime",
+   "gain": 0.4,
+   "word": 6,
+   "offset": 0.45
+  },
+  {
+   "line": 10,
+   "make": "water bubbling",
+   "gain": 0.5,
+   "at": "end",
+   "offset": 0.05,
+   "hit": false,
+   "len": 1.4
+  }
+ ]
+}

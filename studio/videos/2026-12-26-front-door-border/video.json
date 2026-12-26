@@ -1,0 +1,182 @@
+{
+ "id": "2026-12-26-front-door-border",
+ "voice": "gemini:Algieba",
+ "speed": 1.05,
+ "tail": 1.3,
+ "direction": "playful, amused explainer, brisk",
+ "music": {
+  "mood": "sunny",
+  "seed": 311,
+  "bpm": 112,
+  "transpose": 0,
+  "gain": 0.27
+ },
+ "lines": [
+  {
+   "text": "In this town, your front door decides your country."
+  },
+  {
+   "text": "The border runs straight through some of the houses."
+  },
+  {
+   "text": "So you can share a bed, and sleep in two countries."
+  },
+  {
+   "text": "This is Baarle. Part of it is Belgium. The rest is the Netherlands.",
+   "say": "This is Bar-luh. Part of it is Belgium. The rest is the Netherlands."
+  },
+  {
+   "text": "There are 22 pieces of Belgium here. And inside two of them, more pieces of the Netherlands.",
+   "say": "There are twenty-two pieces of Belgium here. And inside two of them, more pieces of the Netherlands."
+  },
+  {
+   "text": "Blame the Middle Ages. Dukes and lords kept trading the land."
+  },
+  {
+   "text": "Dutch restaurants once had to close earlier. So some customers just moved to a Belgian table."
+  },
+  {
+   "text": "One owner couldn't get a Dutch building permit. So he added a second front door, in Belgium."
+  },
+  {
+   "text": "Same building. New country."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "a heavy wooden door closing",
+   "gain": 0.6,
+   "word": 5,
+   "offset": 0.1
+  },
+  {
+   "line": 0,
+   "make": "a small bell ringing",
+   "gain": 0.2,
+   "at": "end",
+   "offset": 0.02,
+   "len": 0.6
+  },
+  {
+   "line": 1,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "word": 2,
+   "hit": false
+  },
+  {
+   "line": 1,
+   "make": "a long paper tear",
+   "gain": 0.4,
+   "at": "end",
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "line": 2,
+   "make": "a rubber stamp",
+   "gain": 0.9,
+   "word": 5,
+   "offset": 0.5
+  },
+  {
+   "line": 3,
+   "make": "a rubber stamp",
+   "gain": 0.9,
+   "word": 2,
+   "offset": 0.6,
+   "seed": 1
+  },
+  {
+   "line": 3,
+   "make": "a sheet of paper sliding",
+   "gain": 0.5,
+   "word": 7,
+   "offset": 0.35,
+   "hit": false
+  },
+  {
+   "line": 4,
+   "make": "soft bubble pops",
+   "gain": 0.4,
+   "word": 3,
+   "hit": false
+  },
+  {
+   "line": 4,
+   "make": "soft bubble pops",
+   "gain": 0.4,
+   "word": 13,
+   "hit": false,
+   "seed": 1
+  },
+  {
+   "line": 5,
+   "make": "a horse trotting",
+   "gain": 0.4,
+   "word": 2,
+   "offset": 0.35,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "line": 5,
+   "make": "a long paper tear",
+   "gain": 0.4,
+   "at": "end",
+   "hit": false,
+   "len": 0.7,
+   "seed": 1
+  },
+  {
+   "line": 6,
+   "make": "a crowd murmuring",
+   "gain": 0.14,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 6,
+   "dur": 7
+  },
+  {
+   "line": 6,
+   "make": "a chair scraping on the floor",
+   "gain": 0.5,
+   "word": 11,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "line": 7,
+   "make": "a rubber stamp",
+   "gain": 0.7,
+   "word": 7,
+   "offset": 0.35,
+   "seed": 2
+  },
+  {
+   "line": 7,
+   "make": "a hammer hitting stone",
+   "gain": 0.4,
+   "word": 12
+  },
+  {
+   "line": 7,
+   "make": "a small bell ringing",
+   "gain": 0.35,
+   "at": "end",
+   "len": 0.8,
+   "seed": 2
+  },
+  {
+   "line": 8,
+   "make": "a small bell ringing",
+   "gain": 0.35,
+   "at": "end",
+   "offset": 0.1,
+   "len": 1,
+   "seed": 1
+  }
+ ]
+}

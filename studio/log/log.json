@@ -33,7 +33,7 @@
       "engagementRate": 0,
       "views": 0
      },
-     "metrics_at": "2026-12-25T00:42:07.066Z",
+     "metrics_at": "2026-12-26T05:16:05.667Z",
      "link": "https://www.youtube.com/watch?v=G1Xq7mddRv0"
     },
     "tiktok": {
@@ -219,10 +219,10 @@
      "metrics": {
       "reactions": 11,
       "comments": 0,
-      "engagementRate": 0.98,
-      "views": 1120
+      "engagementRate": 0.94,
+      "views": 1169
      },
-     "metrics_at": "2026-12-25T00:42:07.066Z"
+     "metrics_at": "2026-12-26T05:16:05.666Z"
     },
     "tiktok": {
      "id": "6b2ba9dcf246ed45ed138de6",
@@ -657,10 +657,10 @@
      "metrics": {
       "reactions": 11,
       "comments": 0,
-      "engagementRate": 1.11,
-      "views": 987
+      "engagementRate": 1.09,
+      "views": 1010
      },
-     "metrics_at": "2026-12-25T00:42:07.066Z"
+     "metrics_at": "2026-12-26T05:16:05.666Z"
     },
     "tiktok": {
      "id": "6b2d2b71a2e9933895e75420",
@@ -933,12 +933,12 @@
      "tries": 1,
      "link": "https://www.youtube.com/shorts/VOXTVVHKB9o",
      "metrics": {
-      "reactions": 0,
+      "reactions": 4,
       "comments": 0,
-      "engagementRate": 0,
-      "views": 0
+      "engagementRate": 0.4,
+      "views": 1006
      },
-     "metrics_at": "2026-12-25T17:46:27.276Z"
+     "metrics_at": "2026-12-26T05:16:05.666Z"
     },
     "tiktok": {
      "id": "6b2e4d8b1190b2fe848d8bd1",
@@ -998,14 +998,27 @@
     "tiktok": {
      "id": "6b2e4e491190b2fe848de19d",
      "due": "2026-12-25T21:28:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723356474000428302",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-25T11:06:49.201Z"
     },
     "instagram": {
      "id": "6b2e4e496a8dfd2bf7bd4da3",
      "due": "2026-12-25T21:28:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhYvp0tBQ9b/"
     }
    },
    "asset": "6b2e4e336744d51de744e7c0"
@@ -1040,14 +1053,27 @@
     "tiktok": {
      "id": "6b2e4ea66a8dfd2bf7bd6bda",
      "due": "2026-12-26T01:18:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723415767936552206",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-25T11:08:22.744Z"
     },
     "instagram": {
      "id": "6b2e4ea7b153ef714d212289",
      "due": "2026-12-26T01:18:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhZJ4sFAjL_/"
     }
    },
    "asset": "6b2e4e8f1d8c8e1d2d308338"
@@ -1082,17 +1108,75 @@
     "tiktok": {
      "id": "6b2e4fca20526577bb4f6991",
      "due": "2026-12-26T03:15:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723445919479368974",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-25T11:13:14.596Z"
     },
     "instagram": {
      "id": "6b2e4fcb3b7750b7ea84f663",
      "due": "2026-12-26T03:15:00.000Z",
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhZXV3UBhKp/"
+    }
+   },
+   "asset": "6b2e4fb47a06cb8c397fd00c"
+  },
+  {
+   "id": "2026-12-26-front-door-border",
+   "date": "2026-12-26",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "eea999d3f31c96c26ae57085e2625759a3633f03a4f0f2b8680562ecc1b8db5f",
+   "seconds": 33.0,
+   "voice": "gemini:Algieba",
+   "topic": "Baarle, where the Belgian-Dutch border runs through houses and the front door decides the country",
+   "title": "Your Front Door Decides Your Country",
+   "style": "vox",
+   "format": "a strange rule, then why it exists",
+   "hook": "an everyday object with an absurd power",
+   "look": "vox because it is a border puzzle with maps and funny evidence: cornflower blue, brick red and lime cut-outs, yellow for Belgium and orange for the Netherlands throughout; depth: street layers, white border crosses running to the horizon, thick map pieces on a tilted table",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/v2SCcxmWckI",
+    "https://www.youtube.com/shorts/Mi543mIs5Ks"
+   ],
+   "fact_sources": [
+    "https://www.bbc.com/travel/article/20171210-europes-strange-border-anomaly",
+    "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "https://focusonbelgium.be/en/facts/beer-bar-belgium-toilet-netherlands"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b2f9e936a8dfd2bf72ddbda",
+     "due": "2026-12-26T17:46:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b2f9e9420526577bbbf94c9",
+     "due": "2026-12-26T17:46:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2f9e953b7750b7eaf3aa00",
+     "due": "2026-12-26T17:46:00.000Z",
      "status": "scheduled",
      "tries": 1
     }
    },
-   "asset": "6b2e4fb47a06cb8c397fd00c"
+   "asset": "6b2f9e921f019993af974fe1"
   }
  ],
  "errors": [
