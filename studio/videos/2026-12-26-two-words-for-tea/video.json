@@ -3,7 +3,7 @@
  "voice": "gemini:Sadaltager",
  "speed": 1.05,
  "tail": 1.6,
- "direction": "warm, cozy, curious storyteller by the fire",
+ "direction": "warm, cozy, curious storyteller by the fire, unhurried and very clear on every foreign word; chah rhymes with spa, shy starts with a soft sh",
  "music": {
   "mood": "curious",
   "seed": 349,
@@ -16,13 +16,15 @@
    "text": "Almost the whole world has only two words for this drink."
   },
   {
-   "text": "One is tea. The other is cha, or chai."
+   "text": "One is tea. The other is cha, or chai.",
+   "say": "One is tea. The other is chah, or chai."
   },
   {
    "text": "Both come from China. It's the same character, said two ways."
   },
   {
-   "text": "Most of China says cha."
+   "text": "Most of China says cha.",
+   "say": "Most of China says chah."
   },
   {
    "text": "That word went by land, with traders on the Silk Road."
@@ -36,14 +38,15 @@
    "say": "But on the coast, in Foo-jyen, people said teh."
   },
   {
-   "text": "Dutch ships loaded up there, and carried that word to Europe."
+   "text": "Dutch ships loaded up there, and took that word to Europe."
   },
   {
-   "text": "Thé. Tee. Tea.",
-   "say": "Tay. Tay. Tea."
+   "text": "Thé in French. Tee in German. Tea in English.",
+   "say": "Tay in French. Tay in German. Tea in English."
   },
   {
-   "text": "So the word in your cup is usually a map. Cha came by land. Tea came by sea."
+   "text": "So the word in your cup is usually a map. Cha came by land. Tea came by sea.",
+   "say": "So the word in your cup is usually a map. Chah came by land. Tea came by sea."
   }
  ],
  "sfx": [
@@ -106,9 +109,9 @@
   {
    "line": 4,
    "make": "small bells ringing",
-   "gain": 0.35,
+   "gain": 0.2,
    "word": 6,
-   "offset": 0.1,
+   "offset": 0.4,
    "hit": false,
    "len": 1.4
   },
@@ -133,7 +136,7 @@
   {
    "line": 7,
    "make": "a wooden ship creaking",
-   "gain": 0.9,
+   "gain": 0.8,
    "word": 2,
    "hit": false,
    "len": 1.3
