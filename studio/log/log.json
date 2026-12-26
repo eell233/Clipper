@@ -1261,6 +1261,48 @@
     }
    },
    "asset": "6b2f9fa1065091f2aa0022cc"
+  },
+  {
+   "id": "2026-12-26-two-words-for-tea",
+   "date": "2026-12-26",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "0bc901d6c0209adc836bc358a71db284df2613cde6927277af66c1f9838e9503",
+   "seconds": 42.6,
+   "voice": "gemini:Sadaltager",
+   "topic": "Why most languages say either tea or cha",
+   "title": "Why the World Has Two Words for Tea",
+   "style": "vox",
+   "format": "two routes compared",
+   "hook": "a surprising pattern hiding in an ordinary cup",
+   "look": "vox because it is words, maps and evidence: plum, saffron and jade paper with word cards, a red land route and a blue sea route, ending with two cups by a snowy window; cozy; depth: steam and cups by the lens, tilted map with camels and ships standing on it",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/uHjkkrlJHXM",
+    "https://www.youtube.com/shorts/rUc_e0wXJPA"
+   ],
+   "fact_sources": [
+    "https://wals.info/chapter/138",
+    "https://en.wikipedia.org/wiki/Etymology_of_tea",
+    "https://qz.com/1176962/map-how-the-word-tea-spread-over-land-and-sea-to-conquer-the-world"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b2fa1f873b72b98a414a58d",
+     "due": "2026-12-27T03:16:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b2fa1f8b240e18b87e7ae14",
+     "due": "2026-12-27T03:16:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b2fa1e2065091f2aa002606"
   }
  ],
  "errors": [
@@ -1375,6 +1417,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"They Sawed a Temple Into Pieces to Save It\" after two tries."
+  },
+  {
+   "at": "2026-12-26T11:16:07.000Z",
+   "video": "2026-12-26-two-words-for-tea",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"Why the World Has Two Words for Tea\" after two tries."
   }
  ]
 }

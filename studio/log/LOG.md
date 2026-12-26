@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-26 | Why the World Has Two Words for Tea | error | scheduled | scheduled |
 | 2026-12-26 | They Sawed a Temple Into Pieces to Save It | error | scheduled | scheduled |
 | 2026-12-26 | He Found a City Behind His Wall | error | scheduled | scheduled |
 | 2026-12-26 | Your Front Door Decides Your Country | scheduled | scheduled | scheduled |
@@ -27,6 +28,7 @@
 
 ## Problems
 
+- 2026-12-26 11:16 UTC: youtube did not accept "Why the World Has Two Words for Tea" after two tries.
 - 2026-12-26 11:06 UTC: youtube did not accept "They Sawed a Temple Into Pieces to Save It" after two tries.
 - 2026-12-26 11:03 UTC: youtube did not accept "He Found a City Behind His Wall" after two tries.
 - 2026-12-25 11:13 UTC: youtube did not accept "Why Anyone Lives in the Coldest Town on Earth" after two tries.
@@ -46,6 +48,7 @@
 
 ## Sources
 
+- **Why the World Has Two Words for Tea**: ideas from https://www.youtube.com/shorts/uHjkkrlJHXM, https://www.youtube.com/shorts/rUc_e0wXJPA; facts from https://wals.info/chapter/138, https://en.wikipedia.org/wiki/Etymology_of_tea, https://qz.com/1176962/map-how-the-word-tea-spread-over-land-and-sea-to-conquer-the-world
 - **They Sawed a Temple Into Pieces to Save It**: ideas from https://www.youtube.com/shorts/Jm-7lPQZbeo, https://www.youtube.com/shorts/tO8NK8uN-eY; facts from https://en.wikipedia.org/wiki/Abu_Simbel, https://whc.unesco.org/en/story-abu-simbel, https://www.nationalgeographic.com/history/history-magazine/article/egyptian-temples-excavation-abu-simbel
 - **He Found a City Behind His Wall**: ideas from https://www.youtube.com/shorts/4RxqoOgs25Y, https://www.youtube.com/shorts/bxVmMexAjII; facts from https://www.bbc.com/travel/article/20220810-derinkuyu-turkeys-underground-city-of-20000-people, https://en.wikipedia.org/wiki/Derinkuyu_underground_city, https://www.history.com/articles/derinkuyu-turkey-underground-city
 - **Your Front Door Decides Your Country**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/Mi543mIs5Ks; facts from https://www.bbc.com/travel/article/20171210-europes-strange-border-anomaly, https://en.wikipedia.org/wiki/Baarle-Hertog, https://focusonbelgium.be/en/facts/beer-bar-belgium-toilet-netherlands
