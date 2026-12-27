@@ -11,7 +11,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
-import sounds
+import clubbeat, sounds
 
 SR = 48000
 KOKORO = os.environ.get("KOKORO_DIR", "/opt/kokoro")
@@ -297,6 +297,7 @@ def make_epic(cfg, total):
 
 
 def make_music(cfg, total):
+    if cfg.get("mood", "club") == "club": return clubbeat.beat(total)      # the owner's choice for every video
     if cfg.get("mood") == "epic": return make_epic(cfg, total)
 
     r = np.random.default_rng(cfg.get("seed", 1)); m = MOODS[cfg.get("mood", "curious")]
@@ -365,7 +366,7 @@ def main(d):
     music = make_music(v.get("music", {}), tl["duration"])[:n]
     if len(music) < n: music = np.pad(music, ((0, n - len(music)), (0, 0)))
     mg = v.get("music", {}).get("gain", .30)
-    under = music * mg * (1 - .55 * env[:, None])
+    under = music * mg * (1 - (.52 if v.get("music", {}).get("mood", "club") == "club" else .55) * env[:, None])
     mix = voice[:, None] * .85 + fx[:, None] + under
     heard = sounds.measure(cues, voice * .85, under.mean(1)); json.dump(heard, open(f"{b}/sounds.json", "w"), indent=1)
     for h in heard: print(" ", h["at"], h["sound"], f"{h.get('stands_out_db')} dB", h["problem"] or "ok")

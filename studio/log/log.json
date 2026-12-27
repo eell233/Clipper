@@ -1417,7 +1417,7 @@
    "date": "2026-12-27",
    "mode": "live",
    "slot": 1,
-   "sha256": "1476fd771ea7662ec95bc27306d8ac0398ccd0cb8b22b8789719d3a8e7be0382",
+   "sha256": "5ef28c2c2c30e48354c4dfe6bf57fa1fa39de4dcdec19fb2af42fbd12eeb8652",
    "seconds": 39.2,
    "voice": "gemini:Algieba",
    "topic": "Raising of Chicago with jackscrews in the 1850s and 1860s",
@@ -1455,14 +1455,14 @@
      "tries": 1
     }
    },
-   "asset": "6b30ef70974f2de7a8f99202"
+   "asset": "6b31377fc2cd4dec1cd756e1"
   },
   {
    "id": "2026-12-27-hedge-across-india",
    "date": "2026-12-27",
    "mode": "live",
    "slot": 2,
-   "sha256": "25d14a0b82cd7933296fe29bbb36fa2167f5406a0db820ca172ef2119edd7fa1",
+   "sha256": "640f6a544aafe96da13afe3fe22fb25e5481f9fcd1c5f662a201118e21fa5d5c",
    "seconds": 36.5,
    "voice": "gemini:Sadaltager",
    "topic": "The Great Hedge of India and the British salt tax",
@@ -1498,14 +1498,14 @@
      "tries": 1
     }
    },
-   "asset": "6b30f013a4282a85cc7984e0"
+   "asset": "6b3137845f8e78542d8eda8b"
   },
   {
    "id": "2026-12-27-coin-under-the-sea",
    "date": "2026-12-27",
    "mode": "live",
    "slot": 3,
-   "sha256": "d4757e3ece6069fa419ae5c9c5699543644ed246cbea86fdee591f818a3c8bdc",
+   "sha256": "025beb4984d669183dc926e571c1a6b59d4c5d72b4d67e9e4070671af57199c4",
    "seconds": 40.0,
    "voice": "gemini:Algieba",
    "topic": "Yap rai stone money, including a stone at the bottom of the sea",
@@ -1540,14 +1540,14 @@
      "tries": 1
     }
    },
-   "asset": "6b30f11fd30e6972f311fc58"
+   "asset": "6b3137888ecc7cccc5619b52"
   },
   {
    "id": "2026-12-27-elephant-on-the-thames",
    "date": "2026-12-27",
    "mode": "live",
    "slot": 4,
-   "sha256": "53fc59904041d9a81b674733b07faec6338aa14a05f5cb24d4012c41c1fb953d",
+   "sha256": "5f3c69b35d88f6b85897993143b1466d4b96f7b06bafa7699e696d85fd1f1902",
    "seconds": 38.9,
    "voice": "gemini:Sadaltager",
    "topic": "The last Thames frost fair in 1814, when an elephant crossed the ice",
@@ -1581,7 +1581,7 @@
      "tries": 1
     }
    },
-   "asset": "6b30f198974f2de7a8f9956b"
+   "asset": "6b31378cf18b2803f4dbe586"
   }
  ],
  "errors": [

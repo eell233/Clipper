@@ -5,11 +5,8 @@
  "tail": 1.1,
  "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, warm, cheerful fireside storyteller",
  "music": {
-  "mood": "curious",
-  "seed": 419,
-  "bpm": 106,
-  "transpose": -3,
-  "gain": 0.26
+  "mood": "club",
+  "gain": 0.3
  },
  "lines": [
   {

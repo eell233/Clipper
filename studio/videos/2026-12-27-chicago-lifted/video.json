@@ -5,11 +5,8 @@
  "tail": 1.1,
  "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amazed storyteller with a smile",
  "music": {
-  "mood": "mechanical",
-  "seed": 401,
-  "bpm": 116,
-  "transpose": 0,
-  "gain": 0.27
+  "mood": "club",
+  "gain": 0.3
  },
  "lines": [
   {

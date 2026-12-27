@@ -5,11 +5,8 @@
  "tail": 1.2,
  "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, warm and full of wonder, a little playful",
  "music": {
-  "mood": "sunny",
-  "seed": 411,
-  "bpm": 104,
-  "transpose": 2,
-  "gain": 0.26
+  "mood": "club",
+  "gain": 0.3
  },
  "lines": [
   {
