@@ -1505,7 +1505,7 @@
    "date": "2026-12-27",
    "mode": "live",
    "slot": 3,
-   "sha256": "025beb4984d669183dc926e571c1a6b59d4c5d72b4d67e9e4070671af57199c4",
+   "sha256": "74eec618104f30538cb64aa43cc8a67933be8a4e2a82fa6ee92c2d481bfd28df",
    "seconds": 40.0,
    "voice": "gemini:Algieba",
    "topic": "Yap rai stone money, including a stone at the bottom of the sea",
@@ -1540,15 +1540,15 @@
      "tries": 1
     }
    },
-   "asset": "6b3137888ecc7cccc5619b52"
+   "asset": "6b31449f8ecc7cccc561b304"
   },
   {
    "id": "2026-12-27-elephant-on-the-thames",
    "date": "2026-12-27",
    "mode": "live",
    "slot": 4,
-   "sha256": "5f3c69b35d88f6b85897993143b1466d4b96f7b06bafa7699e696d85fd1f1902",
-   "seconds": 38.9,
+   "sha256": "e379dffd721cef56122a16f4c1a1182b045b25f17e78a85c45c0baefee4f7465",
+   "seconds": 39.0,
    "voice": "gemini:Sadaltager",
    "topic": "The last Thames frost fair in 1814, when an elephant crossed the ice",
    "title": "The Elephant That Walked Across the Thames",
@@ -1581,7 +1581,7 @@
      "tries": 1
     }
    },
-   "asset": "6b31378cf18b2803f4dbe586"
+   "asset": "6b31456d31d7481c3e97421b"
   }
  ],
  "errors": [
