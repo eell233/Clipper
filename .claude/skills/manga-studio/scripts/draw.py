@@ -49,7 +49,7 @@ def main():
     pipe.set_progress_bar_config(disable=True)
     for j in jobs:
         t = time.time()
-        refs = [ref(r) for r in j.get("refs", [])]
+        refs = [ref(r, j.get("refPixels", 512 * 512)) for r in j.get("refs", [])]
         img = pipe(image=refs or None, prompt_embeds=text[j["prompt"]], width=j["width"], height=j["height"],
                    num_inference_steps=STEPS, guidance_scale=1.0,
                    generator=torch.Generator().manual_seed(j["seed"])).images[0]

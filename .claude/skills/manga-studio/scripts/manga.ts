@@ -4,6 +4,7 @@
  *
  *   manga.sh sheet   DIR [--only Name] [--seed N]    character sheets
  *   manga.sh draw    DIR [--only 1.2,1.3] [--seed N] panel art (needs the sheets)
+ *   manga.sh fix     DIR --only 1.4 --say "remove the bandage from her cheek"   change one detail, keep the rest
  *   manga.sh page    DIR                             finished manga pages + PDF
  *   manga.sh webtoon DIR                             finished vertical strip(s)
  *
@@ -53,7 +54,7 @@ const args = process.argv.slice(2)
 const [cmd, dirArg] = args
 const opt = (n: string) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args[i + 1] }
 const die = (m: string): never => { console.error(`error: ${m}`); process.exit(1) }
-if (!cmd || !dirArg || !['sheet', 'draw', 'page', 'webtoon'].includes(cmd)) die('usage: manga.sh sheet|draw|page|webtoon DIR')
+if (!cmd || !dirArg || !['sheet', 'draw', 'fix', 'page', 'webtoon'].includes(cmd)) die('usage: manga.sh sheet|draw|fix|page|webtoon DIR')
 const dir = path.resolve(dirArg!)
 const story: Story = JSON.parse(fs.readFileSync(path.join(dir, 'story.json'), 'utf8'))
 const webtoon = fs.existsSync(path.join(dir, 'story.json')) && story.direction !== 'rtl' && story.pages.some((p) => p.panels.some((x) => x.tall))
@@ -102,7 +103,7 @@ function size(ratio: number): [number, number] {
   return [r(Math.sqrt(PIXELS * ratio)), r(Math.sqrt(PIXELS / ratio))]
 }
 
-interface Job { prompt: string; out: string; width: number; height: number; seed: number; refs: string[] }
+interface Job { prompt: string; out: string; width: number; height: number; seed: number; refs: string[]; /** Largest reference size; edits need the full picture. */ refPixels?: number }
 
 /** Draws every picture in one go, so the model is loaded once. */
 function render(jobs: Job[]) {
@@ -170,6 +171,21 @@ if (cmd === 'draw') {
     jobs.push(job(promptFor(p, chars), f, size(slot.w / slot.h), Number(opt('seed') ?? story.pages[pi]!.panels[i]!.seed ?? 100 + i), refs))
   }))
   render(jobs)
+}
+if (cmd === 'fix') {
+  // Edits the finished picture instead of drawing a new one, so the pose and background stay.
+  const say = opt('say') ?? die('say what to change: --say "..."')
+  if (only?.length !== 1) die('name one panel, for example --only 1.4')
+  const [a, b] = only![0]!.split('.').map(Number) as [number, number]
+  const p = pages[a - 1]?.panels[b - 1] ?? die(`there is no panel ${only![0]}`)
+  const f = at('art', `${p.id}.png`), src = at('art', `${p.id}.before.png`)
+  if (!fs.existsSync(f)) die(`missing ${f}: run "draw" first`)
+  fs.copyFileSync(f, src)
+  const png = fs.readFileSync(f)
+  keepOld(f)
+  render([{ refPixels: 1_000_000, ...job(`Edit reference image 1: ${say}. Keep everything else in the picture exactly the same: same person, pose, face, clothes, background, lighting, line art and framing. ${NO_TEXT}`,
+    f, [png.readUInt32BE(16), png.readUInt32BE(20)], Number(opt('seed') ?? 1), [src]) }])
+  fs.rmSync(src)
 }
 
 // ---- finishing: tone, effects, lettering ----
@@ -291,8 +307,8 @@ function panelSvg(p: Panel, src: StoryPanel, s: PxRect, bw: boolean): string {
     return { ...q, x: fit(q.x, w, ox, s.w), y: fit(q.y, h, oy, s.h), box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } }
   })
   if (bw && story.screentone) png = screentone(png, Math.round(w * k))
-  // Panelsmith letters at 38 px; a little larger reads better on a phone.
-  const placed = placeBubbles({ ...p, bubbles: p.bubbles.map((b) => ({ ...b, fontSize: b.fontSize ?? (b.kind === 'sfx' ? 130 : b.kind === 'shout' ? 66 : 50) })) },
+  // Panelsmith letters at 38 px; a little larger reads better on a phone, and a strip is shown at phone width.
+  const placed = placeBubbles({ ...p, bubbles: p.bubbles.map((b) => ({ ...b, fontSize: b.fontSize ?? (b.kind === 'sfx' ? 130 : b.kind === 'shout' ? 66 : 50) * (webtoon ? 1.5 : 1) })) },
     s, { dir: story.direction ?? 'ltr', upper: true })
   const id = `c-${p.id}`
   return `<clipPath id="${id}"><rect ${box(s)}/></clipPath><g clip-path="url(#${id})">` +

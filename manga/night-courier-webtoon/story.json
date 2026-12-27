@@ -10,7 +10,7 @@
       "build": "young woman aged 19, slim, sharp eyes",
       "outfit": "dark bomber jacket with a white lightning bolt on the chest, white hooded sweatshirt, cargo trousers, messenger bag strap across the chest",
       "colours": "black hair with one pure white lock, amber eyes, dark navy blue jacket with a yellow lightning bolt, white hood, olive green trousers",
-      "mark": "one thick pure white lock in the front of her black hair, a small white bandage across her nose, and a black messenger bag strap crossing her chest diagonally, and a yellow lightning bolt on her navy jacket",
+      "mark": "one thick pure white lock in the front of her black hair, two matching amber eyes, a small white bandage across the bridge of her nose, and a black messenger bag strap crossing her chest diagonally",
       "reference": "../night-courier/sheets/rei-face.png"
     }
   ],
@@ -19,7 +19,7 @@
       "panels": [
         {
           "shot": "wide",
-          "description": "Rei stands alone on a rain-soaked rooftop at night, seen full body from behind, a messenger bag on her back with its strap over her shoulder, looking out over a huge city of glowing towers. Heavy rain, puddles.",
+          "description": "Rei stands alone on a rain-soaked rooftop at night, seen full body from behind, the back of her navy jacket is plain with no symbol, a messenger bag on her back with its strap over her shoulder, looking out over a huge city of glowing towers. Heavy rain, puddles.",
           "characters": [
             "Rei"
           ],
@@ -28,11 +28,30 @@
           "bubbles": [
             {
               "kind": "caption",
-              "text": "2:47 a.m. One last delivery."
+              "text": "2:47 a.m."
+            },
+            {
+              "kind": "caption",
+              "text": "One last delivery.",
+              "box": [
+                0.62,
+                0.84,
+                0.33,
+                0.12
+              ]
             }
           ],
           "tall": "3:4",
-          "gap": 80
+          "gap": 80,
+          "seed": 300,
+          "heads": {
+            "Rei": [
+              0.41,
+              0.08,
+              0.2,
+              0.13
+            ]
+          }
         },
         {
           "shot": "close-up",
@@ -50,29 +69,52 @@
             }
           ],
           "tall": "3:4",
-          "gap": 220
+          "gap": 220,
+          "heads": {
+            "Rei": [
+              0.27,
+              0.03,
+              0.46,
+              0.43
+            ]
+          }
         },
         {
           "shot": "extreme-close-up",
-          "description": "Extreme close-up of Rei's face, eyes wide with shock, wet hair, rain drops, mouth slightly open.",
+          "description": "Extreme close-up of Rei's face, eyes wide with shock, wet hair, rain drops, mouth slightly open. Both of her eyes are the same amber orange colour.",
           "characters": [
             "Rei"
           ],
           "camera": "tilted dutch angle",
-          "light": "orange light from one side, the other half of her face in deep blue shadow",
+          "light": "orange light from one side, soft blue shadow on the other side of her face, both eyes clearly amber",
           "effect": "focus-lines",
           "bubbles": [
             {
               "kind": "sfx",
-              "text": "Ba-dump"
+              "text": "Ba-dump",
+              "box": [
+                0.12,
+                0.82,
+                0.76,
+                0.15
+              ]
             }
           ],
           "tall": "1:1",
-          "gap": 260
+          "gap": 260,
+          "seed": 302,
+          "heads": {
+            "Rei": [
+              0.06,
+              0,
+              0.88,
+              0.78
+            ]
+          }
         },
         {
-          "shot": "wide",
-          "description": "Rei leaps off the rooftop toward the viewer, mouth open in a shout, arms spread, a single bandage across the bridge of her nose and clean bare cheeks, bag strap across her chest, jacket flying behind her, the city far below.",
+          "shot": "medium",
+          "description": "Rei leaps off the rooftop toward the viewer, mouth open in a shout, both amber eyes wide open, arms spread, bag strap across her chest, jacket flying behind her, the city far below.",
           "characters": [
             "Rei"
           ],
@@ -87,7 +129,16 @@
             }
           ],
           "tall": "2:3",
-          "gap": 120
+          "gap": 120,
+          "seed": 303,
+          "heads": {
+            "Rei": [
+              0.35,
+              0.12,
+              0.32,
+              0.24
+            ]
+          }
         }
       ]
     }

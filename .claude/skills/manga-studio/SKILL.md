@@ -20,6 +20,8 @@ The user is on an iPhone and has no computer. Do every step yourself, and send t
 3. **Characters**: `scripts/manga.sh sheet manga/<title>` draws a face and a full body for each. Look at both. If one is wrong, fix the words or redraw with `--only Name --seed 21`. Do not go on until the face, hair and outfit are right: every panel copies them.
 4. **Panels**: `scripts/manga.sh draw manga/<title>`. Allow about 2 minutes a panel at full size. Run more than 3 panels in the background.
 5. **Check every panel** against the sheet: hair, face marks, each part of the outfit, hands, and that nobody appears twice. Redraw the wrong ones: `draw manga/<title> --only 1.3 --seed 55`. If one detail keeps going missing, name it in that panel's `description` too. Old versions are kept in `old/`.
+   - **One small thing wrong** in a good picture: `fix manga/<title> --only 1.4 --say "erase the patch on her cheek, leaving clean skin. She is still shouting with her mouth wide open"`. It keeps the pose and background. Say which expression to keep, or the face may go neutral.
+   - Do not write "no scar" or "clean cheeks" in a description: naming a thing tends to draw it. If one eye takes the colour of the light, write "both eyes amber".
 6. **Head positions**: look at each panel and write `heads` into story.json. Balloons then keep off faces and tails point at mouths.
 7. **Finish**: `scripts/manga.sh page manga/<title>` (pages and a PDF), or `scripts/manga.sh webtoon manga/<title>` (strips 1080 px wide). Both take seconds, so words can be changed without redrawing.
 8. **Look at the result** at full size: spelling, tails, faces covered, reading order. Then send it, and commit the story folder.
