@@ -29,7 +29,17 @@
           "bubbles": [
             {
               "kind": "caption",
-              "text": "2:47 a.m. One last delivery."
+              "text": "2:47 a.m."
+            },
+            {
+              "kind": "caption",
+              "text": "One last delivery.",
+              "box": [
+                0.03,
+                0.72,
+                0.2,
+                0.2
+              ]
             }
           ]
         },
@@ -45,9 +55,23 @@
             {
               "kind": "speech",
               "speaker": "Rei",
-              "text": "Why is it... warm?"
+              "text": "Why is it... warm?",
+              "box": [
+                0.03,
+                0.17,
+                0.27,
+                0.24
+              ]
             }
-          ]
+          ],
+          "heads": {
+            "Rei": [
+              0.26,
+              0.01,
+              0.48,
+              0.45
+            ]
+          }
         },
         {
           "shot": "extreme-close-up",
@@ -61,13 +85,24 @@
           "bubbles": [
             {
               "kind": "sfx",
-              "text": "Ba-dump"
+              "text": "Ba-dump",
+              "box": [
+                0.3,
+                0.83,
+                0.66,
+                0.14
+              ],
+              "size": 170
             }
+          ],
+          "effectAt": [
+            0.5,
+            0.5
           ]
         },
         {
           "shot": "wide",
-          "description": "Rei leaps off the rooftop toward the viewer, mouth open in a shout, one arm reaching forward, white bandage clearly visible on her nose, bag strap across her chest, jacket flying behind her, the city far below.",
+          "description": "Rei leaps off the rooftop toward the viewer, mouth open in a shout, arms spread, a single bandage across the bridge of her nose and clean bare cheeks, bag strap across her chest, jacket flying behind her, the city far below.",
           "characters": [
             "Rei"
           ],
@@ -80,6 +115,18 @@
               "speaker": "Rei",
               "text": "It's alive!"
             }
+          ],
+          "heads": {
+            "Rei": [
+              0.41,
+              0.03,
+              0.22,
+              0.4
+            ]
+          },
+          "effectAt": [
+            0.5,
+            0.45
           ]
         }
       ]

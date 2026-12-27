@@ -17,7 +17,7 @@ import type { Aspect, Bubble, Character, Panel, Project } from '../vendor/panels
 import { exportPng } from '../vendor/panelsmith/src/export/png'
 import { assignTemplate } from '../vendor/panelsmith/src/layout/assign'
 import { BORDER, getTemplate, nearestAspect, PAGE_H, PAGE_W, slotRects, type PxRect } from '../vendor/panelsmith/src/layout/templates'
-import { LINE_HEIGHT, loadFont, textPath, textWidth } from '../vendor/panelsmith/src/lettering/fonts'
+import { LINE_HEIGHT, loadFont, textWidth } from '../vendor/panelsmith/src/lettering/fonts'
 import { placeBubbles, type PlacedBubble } from '../vendor/panelsmith/src/lettering/placement'
 import { forStyle } from '../vendor/panelsmith/src/pipeline/monochrome'
 import { stylePrompt } from '../vendor/panelsmith/src/pipeline/styles'
@@ -225,7 +225,7 @@ function effectSvg(p: StoryPanel, s: PxRect, bw: boolean): string {
     for (let i = 0; i < 70; i++) {
       const v = r(), y = s.y + s.h * v
       if (Math.abs(v - ey) < 0.22) continue
-      const len = s.w * (0.25 + r() * 0.6), left = r() < 0.5, t = 1 + r() * 5
+      const len = s.w * (0.08 + r() * 0.24), left = r() < 0.5, t = 1 + r() * 5
       const x0 = left ? s.x : s.x + s.w, x1 = left ? x0 + len : x0 - len
       d += `M${n1(x0)} ${n1(y - t)}L${n1(x1)} ${n1(y)}L${n1(x0)} ${n1(y + t)}Z`
     }
@@ -233,17 +233,29 @@ function effectSvg(p: StoryPanel, s: PxRect, bw: boolean): string {
   return `<path d="${d}" fill="${fill}" fill-opacity="${bw ? 1 : 0.75}"/>`
 }
 
+/** One line of lettering as path data. opentype.js's own toPathData can print "NaN" for tiny numbers, which silently drops the rest of the line. */
+function textPath(font: ReturnType<typeof loadFont>, text: string, x: number, y: number, size: number): string {
+  const d = font.getPath(text, x, y, size).commands.map((c) => {
+    if (c.type === 'Z') return 'Z'
+    const end = `${n1(c.x)} ${n1(c.y)}`
+    if (c.type === 'C') return `C${n1(c.x1)} ${n1(c.y1)} ${n1(c.x2)} ${n1(c.y2)} ${end}`
+    return c.type === 'Q' ? `Q${n1(c.x1)} ${n1(c.y1)} ${end}` : `${c.type}${end}`
+  }).join('')
+  if (d.includes('NaN')) die(`could not letter "${text}"`)
+  return d
+}
+
 function bubbleSvg(b: PlacedBubble, bw: boolean): string {
   if (b.overflow) console.error(`warning: "${b.bubble.text}" does not fit; shorten it or give it a "box"`)
-  const font = loadFont(b.font)
+  const font = loadFont(b.font === 'dialogue' ? 'dialogueBold' : b.font) // bold reads better on a phone
   const lh = b.fontSize * LINE_HEIGHT
   const cx = b.boxPx.x + b.boxPx.w / 2, top = b.boxPx.y + b.boxPx.h / 2 - (b.lines.length * lh) / 2
   const shift = ((font.ascender + font.descender) / 2 / font.unitsPerEm) * b.fontSize
   const d = b.lines.map((l, i) => textPath(font, l, cx - textWidth(font, l, b.fontSize) / 2, top + lh * (i + 0.5) + shift, b.fontSize)).join('')
   if (b.bubble.kind === 'sfx') {
     const tilt = `transform="rotate(-8 ${n1(cx)} ${n1(top + lh / 2)})"`
-    return `<g ${tilt}><path d="${d}" fill="none" stroke="#fff" stroke-width="${n1(b.fontSize * 0.2)}" stroke-linejoin="round"/>` +
-      `<path d="${d}" fill="${bw ? '#000' : '#ffd23c'}" stroke="#000" stroke-width="${n1(b.fontSize * 0.05)}" stroke-linejoin="round"/></g>`
+    return `<g ${tilt}><path d="${d}" fill="none" stroke="#000" stroke-width="${n1(b.fontSize * 0.24)}" stroke-linejoin="round"/>` +
+      `<path d="${d}" fill="${bw ? '#fff' : '#ffd23c'}" /></g>`
   }
   let paths = b.paths
   if (b.bubble.kind === 'shout') paths = [burst(b)]
