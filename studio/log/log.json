@@ -1499,6 +1499,89 @@
     }
    },
    "asset": "6b30f013a4282a85cc7984e0"
+  },
+  {
+   "id": "2026-12-27-coin-under-the-sea",
+   "date": "2026-12-27",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "d4757e3ece6069fa419ae5c9c5699543644ed246cbea86fdee591f818a3c8bdc",
+   "seconds": 40.0,
+   "voice": "gemini:Algieba",
+   "topic": "Yap rai stone money, including a stone at the bottom of the sea",
+   "title": "The Coin at the Bottom of the Ocean",
+   "style": "atlas",
+   "format": "one object that explains a place",
+   "hook": "money nobody can reach that still counts",
+   "look": "atlas because it is an ocean voyage and island life: lagoon turquoise, coral pink sky and pale moon-like stone; depth: a dive through light and fish to the sunken stone, a line of carriers, rafts on layered waves",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/jW0QR07SykY",
+    "https://www.youtube.com/shorts/PUcfZLXOYQY"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Rai_stones",
+    "https://www.bbc.com/travel/article/20180502-the-tiny-island-with-human-sized-money",
+    "https://chass.ncsu.edu/?p=29"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b30f1357b4f623d92627736",
+     "due": "2026-12-28T01:15:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b30f136e1a66c0620b6ffbf",
+     "due": "2026-12-28T01:15:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b30f11fd30e6972f311fc58"
+  },
+  {
+   "id": "2026-12-27-elephant-on-the-thames",
+   "date": "2026-12-27",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "53fc59904041d9a81b674733b07faec6338aa14a05f5cb24d4012c41c1fb953d",
+   "seconds": 38.9,
+   "voice": "gemini:Sadaltager",
+   "topic": "The last Thames frost fair in 1814, when an elephant crossed the ice",
+   "title": "The Elephant That Walked Across the Thames",
+   "style": "atlas",
+   "format": "one short event from start to finish",
+   "hook": "a huge animal where it cannot be",
+   "look": "atlas because it is a cozy winter scene full of people: pale mint ice, plum evening and amber lanterns, tents of patched sails; cozy; depth: elephant walking toward us past stalls, lanterns by the lens, snow at every distance",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/McBnkBSAxFM",
+    "https://www.youtube.com/shorts/X4xOSvcREyI"
+   ],
+   "fact_sources": [
+    "https://www.bbc.com/news/magazine-25862141",
+    "https://en.wikipedia.org/wiki/River_Thames_frost_fairs"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b30f1aed0309689437804ff",
+     "due": "2026-12-28T03:18:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b30f1af099bea9d03f9c197",
+     "due": "2026-12-28T03:18:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b30f198974f2de7a8f9956b"
   }
  ],
  "errors": [
@@ -1627,6 +1710,20 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Giant Hedge the British Grew Across India\" after two tries."
+  },
+  {
+   "at": "2026-12-27T11:06:29.000Z",
+   "video": "2026-12-27-coin-under-the-sea",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Coin at the Bottom of the Ocean\" after two tries."
+  },
+  {
+   "at": "2026-12-27T11:08:30.000Z",
+   "video": "2026-12-27-elephant-on-the-thames",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Elephant That Walked Across the Thames\" after two tries."
   }
  ]
 }

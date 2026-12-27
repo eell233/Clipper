@@ -2,6 +2,8 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-27 | The Elephant That Walked Across the Thames | error | scheduled | scheduled |
+| 2026-12-27 | The Coin at the Bottom of the Ocean | error | scheduled | scheduled |
 | 2026-12-27 | The Giant Hedge the British Grew Across India | error | scheduled | scheduled |
 | 2026-12-27 | They Lifted Chicago With People Inside | scheduled | scheduled | scheduled |
 | 2026-12-26 | Why the World Has Two Words for Tea | error | [sent](https://tiktok.com/@/video/7723817273563024654) | [sent](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
@@ -30,6 +32,8 @@
 
 ## Problems
 
+- 2026-12-27 11:08 UTC: youtube did not accept "The Elephant That Walked Across the Thames" after two tries.
+- 2026-12-27 11:06 UTC: youtube did not accept "The Coin at the Bottom of the Ocean" after two tries.
 - 2026-12-27 11:02 UTC: youtube did not accept "The Giant Hedge the British Grew Across India" after two tries.
 - 2026-12-26 11:16 UTC: youtube did not accept "Why the World Has Two Words for Tea" after two tries.
 - 2026-12-26 11:06 UTC: youtube did not accept "They Sawed a Temple Into Pieces to Save It" after two tries.
@@ -51,6 +55,8 @@
 
 ## Sources
 
+- **The Elephant That Walked Across the Thames**: ideas from https://www.youtube.com/shorts/McBnkBSAxFM, https://www.youtube.com/shorts/X4xOSvcREyI; facts from https://www.bbc.com/news/magazine-25862141, https://en.wikipedia.org/wiki/River_Thames_frost_fairs
+- **The Coin at the Bottom of the Ocean**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/PUcfZLXOYQY; facts from https://en.wikipedia.org/wiki/Rai_stones, https://www.bbc.com/travel/article/20180502-the-tiny-island-with-human-sized-money, https://chass.ncsu.edu/?p=29
 - **The Giant Hedge the British Grew Across India**: ideas from https://www.youtube.com/shorts/iZS0b9U9UPs, https://www.youtube.com/shorts/_t8ujQL3xnY; facts from https://en.wikipedia.org/wiki/Inland_Customs_Line, https://www.irishtimes.com/news/hedging-their-bets-1.279706, https://everything-everywhere.com/the-great-hedge-of-india/, https://thefridaytimes.com/17-Jul-2020/great-wall-of-colonial-greed
 - **They Lifted Chicago With People Inside**: ideas from https://www.youtube.com/shorts/uHjkkrlJHXM, https://www.youtube.com/shorts/iaeYlPNeZio; facts from https://en.wikipedia.org/wiki/Raising_of_Chicago, https://www.enjoyillinois.com/illinois-200/raising-chicago/, https://nike-of-samothrace.net/lch.html
 - **Why the World Has Two Words for Tea**: ideas from https://www.youtube.com/shorts/uHjkkrlJHXM, https://www.youtube.com/shorts/rUc_e0wXJPA; facts from https://wals.info/chapter/138, https://en.wikipedia.org/wiki/Etymology_of_tea, https://qz.com/1176962/map-how-the-word-tea-spread-over-land-and-sea-to-conquer-the-world
