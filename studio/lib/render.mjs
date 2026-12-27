@@ -1,4 +1,4 @@
-// usage: node render.mjs <video_dir> [--still 1.2,5,9] [--fps 30] [--workers 4]
+// usage: node render.mjs <video_dir> [--still 1.2,5,9] [--fps 30] [--smooth] [--workers 4]
 // Renders scene.js frame by frame in headless Chromium, then muxes build/audio.wav -> build/final.mp4
 import { build } from 'esbuild';
 import { createRequire } from 'module';
@@ -7,7 +7,7 @@ import fs from 'fs'; import path from 'path';
 const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright')); }
 const dir = process.argv[2].replace(/\/$/, ''), arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; };
-const fps = +arg('fps', 30), still = arg('still'), B = `${dir}/build`;
+const smooth = process.argv.includes('--smooth'), fps = smooth ? 120 : +arg('fps', 30)     /* --smooth: 120 pictures a second blended into 30, real motion blur */, still = arg('still'), B = `${dir}/build`;
 const data = JSON.parse(fs.readFileSync(`${B}/timeline.json`));
 fs.writeFileSync(`${B}/entry.js`, `import s from '../scene.js';
 const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;document.body.append(cv);const ctx=cv.getContext('2d');
@@ -38,7 +38,7 @@ try {
       ff.stdin.end(); await new Promise((r, j) => ff.on('close', c => c ? j(Error('ffmpeg ' + c)) : r()));
     }));
     fs.writeFileSync(`${B}/segs.txt`, [...Array(n)].map((_, k) => `file seg${k}.mp4`).join('\n'));
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-i', `${B}/segs.txt`, '-i', `${B}/audio.wav`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', `${B}/final.mp4`]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-i', `${B}/segs.txt`, '-i', `${B}/audio.wav`, ...(smooth ? ['-vf', "tmix=frames=3:weights='1 1 1',fps=30"] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', `${B}/final.mp4`]);
     console.log('done', ((Date.now() - t0) / 1000).toFixed(0) + 's', (fs.statSync(`${B}/final.mp4`).size / 1e6).toFixed(1) + 'MB');
   }
 } finally { await browser.close(); }

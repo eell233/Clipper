@@ -1,6 +1,7 @@
 # What we have learned
 **Owner's rules, 25 December 2026** (full text in DAILY.md; keep these lines when this file is rewritten):
 - Style chosen by topic: atlas, vox, or a mix of both when that makes the video better (owner, 26 December 2026). The cartoon style (toon) is paused until the owner says otherwise.
+- Animation: the `flying-camera` skill in every video (long takes, acting characters, motion blur; owner, 27 December 2026).
 - Depth illusion (depth-3d skill) in every video. Never actual 3D models or characters.
 - History and geography first; engineering or space at most one a day.
 - Every video opens with a strong, true hook in the first 3 seconds.

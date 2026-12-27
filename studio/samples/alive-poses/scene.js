@@ -1,0 +1,6 @@
+// Pose sheet for lib/alive.js: heave, jump, walk, run, gasp. Look at it before animating people; run: node lib/render.mjs samples/alive-poses --still 0,0.2,0.4,0.6
+import { W, H, at } from '../../lib/kit.js';
+import * as S from '../../lib/style.js';
+import { actor, blink, heavePose, jumpPose, walkPose, runPose, gaspPose } from '../../lib/alive.js';
+const ROWS = [['HEAVE', t => heavePose((t / .87) % 1), { hat: 'cap', moust: 1, robe: '#d9a441' }], ['JUMP', t => jumpPose(t % 1.2, .4), { hat: 'top', robe: '#6a5a8a', hatCol: '#2b2233' }], ['WALK', t => walkPose(t * 7), { hat: 'bonnet', dress: 1, robe: '#a83f4a', hatCol: '#3f7f8a' }], ['RUN', t => runPose(t * 15), { hat: 'cap', robe: '#3f7f8a', skin: '#b87a52' }], ['GASP', t => gaspPose(t % 1.2, .3), { hat: 'night', robe: '#5a7fa8' }]];
+export default { draw(c, t) { c.fillStyle = '#f3dfb4'; c.fillRect(0, 0, W, H); ROWS.forEach(([n, f, look], j) => { c.fillStyle = '#c9a56a'; c.fillRect(0, 372 + j * 370, W, 10); c.fillStyle = S.INK; c.font = S.HEAVY(40); c.textAlign = 'left'; c.fillText(n, 24, 90 + j * 370); for (let i = 0; i < 6; i++) { const u = t + i * .145; at(c, 120 + i * 170, 372 + j * 370, 1.0, 0, c => actor(c, { ...look, t: u, ...f(u) })); } }); } };
