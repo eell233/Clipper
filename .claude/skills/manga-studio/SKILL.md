@@ -76,3 +76,4 @@ Tell the user honestly what is still off in a picture. Never call a character co
 - Letters are Latin only (Comic Neue and Bangers fonts). For other scripts use `../webtoon-manga-claude/scripts/letter.py`.
 - Each character adds two reference pictures, so panels with two people take longer. Not tested with three.
 - Signs and logos inside the art come out garbled. Ask for none.
+- Each new session downloads the model again (about 15 GB). Hugging Face warns that heavy downloads without a login may be slowed or blocked. If setup.sh fails with 429 or 403 from huggingface.co: the user makes a free Hugging Face account and a "Read" token, then saves it through `request_credential` (host `huggingface.co`, bearer). Never put the token in the repo or the chat. This route is not tested yet. Making several pages in one session avoids repeat downloads.
