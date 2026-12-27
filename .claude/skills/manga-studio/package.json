@@ -1,0 +1,12 @@
+{
+  "name": "manga-studio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "2.0.0",
+    "pdf-lib": "1.17.1",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  }
+}

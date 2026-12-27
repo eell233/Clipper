@@ -1,0 +1,96 @@
+{
+  "title": "The Night Courier",
+  "style": "webtoon-soft",
+  "styleExtra": "full colour Korean webtoon, dramatic cinematic lighting, deep night blues against warm orange glow, crisp clean linework",
+  "characters": [
+    {
+      "name": "Rei",
+      "role": "19 year old courier, young woman",
+      "hair": "short choppy black bob, with one thick pure white lock of hair in the front bangs",
+      "build": "young woman aged 19, slim, sharp eyes",
+      "outfit": "dark bomber jacket with a white lightning bolt on the chest, white hooded sweatshirt, cargo trousers, messenger bag strap across the chest",
+      "colours": "black hair with one pure white lock, amber eyes, dark navy blue jacket with a yellow lightning bolt, white hood, olive green trousers",
+      "mark": "one thick pure white lock in the front of her black hair, a small white bandage across her nose, and a black messenger bag strap crossing her chest diagonally, and a yellow lightning bolt on her navy jacket",
+      "reference": "../night-courier/sheets/rei-face.png"
+    }
+  ],
+  "pages": [
+    {
+      "panels": [
+        {
+          "shot": "wide",
+          "description": "Rei stands alone on a rain-soaked rooftop at night, seen full body from behind, a messenger bag on her back with its strap over her shoulder, looking out over a huge city of glowing towers. Heavy rain, puddles.",
+          "characters": [
+            "Rei"
+          ],
+          "camera": "low angle, wide lens",
+          "light": "cold blue moonlight from behind making a bright rim light around her",
+          "bubbles": [
+            {
+              "kind": "caption",
+              "text": "2:47 a.m. One last delivery."
+            }
+          ],
+          "tall": "3:4",
+          "gap": 80
+        },
+        {
+          "shot": "close-up",
+          "description": "Rei looks down at a small box held in both hands. Bright light leaks out of the cracks of the box. Her face is worried.",
+          "characters": [
+            "Rei"
+          ],
+          "camera": "slightly high angle",
+          "light": "the only light is the warm orange glow from the box, lighting her face from below, deep blue-black background",
+          "bubbles": [
+            {
+              "kind": "speech",
+              "speaker": "Rei",
+              "text": "Why is it... warm?"
+            }
+          ],
+          "tall": "3:4",
+          "gap": 220
+        },
+        {
+          "shot": "extreme-close-up",
+          "description": "Extreme close-up of Rei's face, eyes wide with shock, wet hair, rain drops, mouth slightly open.",
+          "characters": [
+            "Rei"
+          ],
+          "camera": "tilted dutch angle",
+          "light": "orange light from one side, the other half of her face in deep blue shadow",
+          "effect": "focus-lines",
+          "bubbles": [
+            {
+              "kind": "sfx",
+              "text": "Ba-dump"
+            }
+          ],
+          "tall": "1:1",
+          "gap": 260
+        },
+        {
+          "shot": "wide",
+          "description": "Rei leaps off the rooftop toward the viewer, mouth open in a shout, one arm reaching forward, white bandage clearly visible on her nose, bag strap across her chest, jacket flying behind her, the city far below.",
+          "characters": [
+            "Rei"
+          ],
+          "camera": "dynamic low angle with strong foreshortening",
+          "light": "a white and violet lightning flash behind her, orange glow from below, strong rim light",
+          "effect": "speed-lines",
+          "bubbles": [
+            {
+              "kind": "shout",
+              "speaker": "Rei",
+              "text": "It's alive!"
+            }
+          ],
+          "tall": "2:3",
+          "gap": 120
+        }
+      ]
+    }
+  ],
+  "background": "#0b0d18"
+}

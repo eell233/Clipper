@@ -1,0 +1,2 @@
+Unmodified files from https://github.com/RamyAkin/panelsmith at commit 9327933012e6a433727f1362e66ec00f5a1935c1 (Apache-2.0).
+Only the layout, lettering, page-render and prompt code is kept. The web app and the paid-API providers were left out.
