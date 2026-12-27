@@ -1456,6 +1456,49 @@
     }
    },
    "asset": "6b30ef70974f2de7a8f99202"
+  },
+  {
+   "id": "2026-12-27-hedge-across-india",
+   "date": "2026-12-27",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "25d14a0b82cd7933296fe29bbb36fa2167f5406a0db820ca172ef2119edd7fa1",
+   "seconds": 36.5,
+   "voice": "gemini:Sadaltager",
+   "topic": "The Great Hedge of India and the British salt tax",
+   "title": "The Giant Hedge the British Grew Across India",
+   "style": "vox",
+   "format": "a forgotten giant thing, then why it existed",
+   "hook": "something ordinary at an absurd size",
+   "look": "vox because it is an odd true fact with a map, numbers and evidence: rose and turquoise paper, thorn green cut-outs and pure white salt; depth: a hedge snaking to the horizon, rows of guards, camels at three distances",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/iZS0b9U9UPs",
+    "https://www.youtube.com/shorts/_t8ujQL3xnY"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Inland_Customs_Line",
+    "https://www.irishtimes.com/news/hedging-their-bets-1.279706",
+    "https://everything-everywhere.com/the-great-hedge-of-india/",
+    "https://thefridaytimes.com/17-Jul-2020/great-wall-of-colonial-greed"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b30f02abdeb193644a93190",
+     "due": "2026-12-27T21:27:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b30f02be1a66c0620b682d1",
+     "due": "2026-12-27T21:27:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b30f013a4282a85cc7984e0"
   }
  ],
  "errors": [
@@ -1577,6 +1620,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Why the World Has Two Words for Tea\" after two tries."
+  },
+  {
+   "at": "2026-12-27T11:02:01.000Z",
+   "video": "2026-12-27-hedge-across-india",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Giant Hedge the British Grew Across India\" after two tries."
   }
  ]
 }

@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-27 | The Giant Hedge the British Grew Across India | error | scheduled | scheduled |
 | 2026-12-27 | They Lifted Chicago With People Inside | scheduled | scheduled | scheduled |
 | 2026-12-26 | Why the World Has Two Words for Tea | error | [sent](https://tiktok.com/@/video/7723817273563024654) | [sent](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
 | 2026-12-26 | They Sawed a Temple Into Pieces to Save It | error | [sent](https://tiktok.com/@/video/7723785798977408269) | [sent](https://www.instagram.com/reel/DhbuTwhStzE/) |
@@ -29,6 +30,7 @@
 
 ## Problems
 
+- 2026-12-27 11:02 UTC: youtube did not accept "The Giant Hedge the British Grew Across India" after two tries.
 - 2026-12-26 11:16 UTC: youtube did not accept "Why the World Has Two Words for Tea" after two tries.
 - 2026-12-26 11:06 UTC: youtube did not accept "They Sawed a Temple Into Pieces to Save It" after two tries.
 - 2026-12-26 11:03 UTC: youtube did not accept "He Found a City Behind His Wall" after two tries.
@@ -49,6 +51,7 @@
 
 ## Sources
 
+- **The Giant Hedge the British Grew Across India**: ideas from https://www.youtube.com/shorts/iZS0b9U9UPs, https://www.youtube.com/shorts/_t8ujQL3xnY; facts from https://en.wikipedia.org/wiki/Inland_Customs_Line, https://www.irishtimes.com/news/hedging-their-bets-1.279706, https://everything-everywhere.com/the-great-hedge-of-india/, https://thefridaytimes.com/17-Jul-2020/great-wall-of-colonial-greed
 - **They Lifted Chicago With People Inside**: ideas from https://www.youtube.com/shorts/uHjkkrlJHXM, https://www.youtube.com/shorts/iaeYlPNeZio; facts from https://en.wikipedia.org/wiki/Raising_of_Chicago, https://www.enjoyillinois.com/illinois-200/raising-chicago/, https://nike-of-samothrace.net/lch.html
 - **Why the World Has Two Words for Tea**: ideas from https://www.youtube.com/shorts/uHjkkrlJHXM, https://www.youtube.com/shorts/rUc_e0wXJPA; facts from https://wals.info/chapter/138, https://en.wikipedia.org/wiki/Etymology_of_tea, https://qz.com/1176962/map-how-the-word-tea-spread-over-land-and-sea-to-conquer-the-world
 - **They Sawed a Temple Into Pieces to Save It**: ideas from https://www.youtube.com/shorts/Jm-7lPQZbeo, https://www.youtube.com/shorts/tO8NK8uN-eY; facts from https://en.wikipedia.org/wiki/Abu_Simbel, https://whc.unesco.org/en/story-abu-simbel, https://www.nationalgeographic.com/history/history-magazine/article/egyptian-temples-excavation-abu-simbel
