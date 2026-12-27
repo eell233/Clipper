@@ -83,9 +83,11 @@ class T(unittest.TestCase):
     def test_needs_checks(self):
         self.confirm(); d = self.video(approve=False); self.assertEqual(self.run_("post", d, "1")[0], 3); d = self.video("v2", "b c"); open(f"{d}/build/final.mp4", "a").write("changed"); self.assertEqual(self.run_("post", d, "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v4s", "x y", style="box"), "1")[0], 3)
-        self.assertEqual(self.run_("post", self.video("v4m", "x y", style="mix"), "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v4t", "x y", style="toon"), "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v5", "d e", fact_sources=["https://a.b"]), "1")[0], 3); self.assertEqual(self.run_("post", self.video("v6", "f g", tiktok={"caption": "words words words words #a #b #c #d #e #f"}), "1")[0], 3); self.assertFalse(self.s.creates)
+    def test_all_owner_styles_post(self):
+        self.confirm()
+        for i, st in enumerate(("atlas", "vox", "mix"), 1): self.assertEqual(self.run_("post", self.video(f"ok{i}", f"{st} topic{i}", style=st), str(i))[0], 0, st)
     def test_fiction_must_say_so(self):
         self.confirm(); self.assertEqual(self.run_("post", self.video("s1", "lamp keeper", fiction=True, fact_sources=[]), "1")[0], 3); self.assertFalse(self.s.creates)
         w = {"youtube": {"title": "The Lamp Keeper", "description": "A short fictional story."}, "tiktok": {"caption": "A little fiction for tonight."}, "instagram": {"caption": "Fiction to send to a friend."}}

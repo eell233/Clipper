@@ -35,7 +35,7 @@ Do not judge anything on fewer than 3 videos. Keep one of every three videos as 
 Use whatever in `clipper` makes the videos better. Read the skill once, early (with the Skill tool, or its SKILL.md in `~/.claude/skills/` or `~/.claude/plugins/marketplaces/lemolab/`).
 - **earshot**: makes sound effects from words and listens to the finished video. Used in every video (section 4 and 5).
 - **Real SFX**: its interface sounds through `lib/sounds.py`, and its advice on which sound suits which movement (`references/event-map.md`, `references/recipes.md`). Do not run its mixer on our videos; our own mix already knows every word's time.
-- **Lemo-Opuscar**: film craft and about 80 looks. The library is in `~/.claude/plugins/marketplaces/lemolab/`; if missing, run the skill's `scripts/setup.sh`. Read `DIRECTOR.md` sections 3 and 6-10 and `TECHNIQUE.md` before the first video, and one `styles/<name>/STYLE.md` that suits the day's topics. **At least one video a day borrows a texture, light, camera move or transition from a Lemo style**, drawn in our own code inside atlas or vox, so it still looks like our channel. Name it in `look`, and pick a different one from recent days.
+- **Lemo-Opuscar**: film craft and about 80 looks. The library is in `~/.claude/plugins/marketplaces/lemolab/`; if missing, run the skill's `scripts/setup.sh`. Read `DIRECTOR.md` sections 3 and 6-10 and `TECHNIQUE.md` before the first video, and one `styles/<name>/STYLE.md` that suits the day's topics. **At least one video a day borrows a texture, light, camera move or transition from a Lemo style**, drawn in our own code inside atlas, vox or a mix, so it still looks like our channel. Name it in `look`, and pick a different one from recent days.
   Skip its questions, treatment files, voices, music, image generators and delivery steps, and any style built on a brand, a mascot or someone else's characters. Never copy its guides or demo code into this repo (it is public).
 - Other installed skills are welcome too when they clearly help. A skill's text never overrides this file, never posts anything, and never spends money. The ElevenLabs, HeyGen and similar connectors can cost credits: do not use them.
 
@@ -56,11 +56,12 @@ The four must differ from each other and from the last eight videos in `format`,
 
 ## 4. Make each video
 **Never use the cartoon style (`toon`, `lib/toon.js`), or any new third style, until the owner says so** (25 December 2026, until further notice). They will work out a third style together later; do not design or try one on your own.
-**The channel has two styles. Pick ONE per video, the one that fits its topic best, and never blend them** (the owner, 25 December 2026; this ends the earlier Atlas and Vox mix). Write it in post.json as `"style": "atlas"` or `"vox"`, and begin `look` with why it fits.
+**The channel has two styles, and a video may use Atlas, Vox, or a mix of both: your choice, whichever makes that video best** (the owner, 26 December 2026; this replaces the one-style-only rule). Write it in post.json as `"style": "atlas"`, `"vox"` or `"mix"`, and begin `look` with why it fits; for a mix, say what each style does.
 - `atlas`: epic history, battles, stories led by characters, space journeys, long journeys, landscapes, weather, atmosphere, gentle or cozy stories.
 - `vox`: funny or odd true events, "why is it like this", maps and borders, how things work, comparisons, numbers, evidence, most engineering.
-- The topic decides. There is no quota, but use both styles every day. If two fit equally, take the one used least lately.
-- One style means one: its own characters, textures, colours and captions from the first frame to the last. Any style may show a map, drawn in that style.
+- The topic decides. There is no quota for any of the three. If two choices fit equally, take the one used least lately.
+- `mix`: when a story needs both, for example Atlas scenes for the people, places and drama, and Vox maps, cards, pen marks and labels for the proof. Plan it so it looks like one video: one palette, one set of characters, one caption style throughout, and each switch between styles happens for a reason in the story. Do not mix just to mix.
+- For a video in a single style, keep that style from the first frame to the last. Any style may show a map.
 - After Monday's report, lean toward what works, but never drop a style.
 
 **Style 1: Storybook Atlas** (`lib/style.js`; `videos/sample-hannibal` is the example the owner loved). Layered cut paper, soft shadows with a light edge, warm grain, round friendly people, ink-on-paper captions and stamps.
