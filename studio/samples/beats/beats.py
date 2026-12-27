@@ -125,14 +125,18 @@ def treasure_map(bars=16):
     return m.done(.05, 4)
 BEATS = [("1", "Whistle Walk", whistle_walk), ("2", "Cozy Lo-Fi", cozy_lofi), ("3", "Marimba Bounce", marimba_bounce), ("4", "Funky Detective", funky_detective), ("5", "Treasure Map", treasure_map)]
 
-if __name__ == "__main__":
-    d, out = sys.argv[1].rstrip("/"), sys.argv[2]; os.makedirs(out, exist_ok=True); cut, tail = 13.9, 9.0
-    v = json.load(open(f"{d}/video.json")); voice, tl = A.make_voice(v, d); voice = hp(voice, 70); voice /= np.abs(voice).max(); n = int((cut + tail) * SR); voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]; voice[int(cut * SR):] = 0
+def one(job):
+    num, name, f, d, out, voice, env, lift, n, secs = job
+    y = f(); y = np.tile(y, (int(np.ceil(n / len(y))), 1))[:n]; y *= .11 / np.sqrt((y ** 2).mean()); fade = np.clip((n - np.arange(n)) / (1.2 * SR), 0, 1)
+    mix = voice[:, None] * .85 + y * ((1 - .42 * env) * lift * fade)[:, None]; mix *= .95 / np.abs(mix).max()
+    w = f"{out}/{num}.wav"; wavfile.write(w, SR, (mix * 32767).astype(np.int16)); o = f"{out}/Sample {num} - {name}.mp4"
+    font = subprocess.run(["fc-match", "-f", "%{file}", "Inter:weight=210"], capture_output=True, text=True).stdout
+    box = f"drawtext=fontfile={font}:text='{num}. {name}':fontsize=62:fontcolor=white:box=1:boxcolor=black@0.85:boxborderw=24:x=(w-tw)/2:y=1640"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{d}/build/final.mp4", "-i", w, "-t", str(secs), "-map", "0:v", "-map", "1:a", "-vf", box + ",scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", o], check=True); os.remove(w); return o
+def export(beats, d, out, cut=13.9, tail=9.0):
+    from concurrent.futures import ProcessPoolExecutor
+    d = d.rstrip("/"); os.makedirs(out, exist_ok=True); v = json.load(open(f"{d}/video.json")); voice, tl = A.make_voice(v, d); voice = hp(voice, 70); voice /= np.abs(voice).max(); n = int((cut + tail) * SR); voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]; voice[int(cut * SR):] = 0
     env = uniform_filter1d(np.clip(uniform_filter1d(np.abs(voice), int(.12 * SR)) / .07, 0, 1), int(.24 * SR)); lift = np.interp(np.arange(n) / SR, [cut - .2, cut + .5], [1, 1.75])
-    for num, name, f in BEATS:
-        y = f(); y = np.tile(y, (int(np.ceil(n / len(y))), 1))[:n]; y *= .11 / np.sqrt((y ** 2).mean()); fade = np.clip((n - np.arange(n)) / (1.2 * SR), 0, 1)
-        mix = voice[:, None] * .85 + y * ((1 - .42 * env) * lift * fade)[:, None]; mix *= .95 / np.abs(mix).max()
-        wavfile.write(f"{out}/solo{num}.wav", SR, (y * 3 / max(1, np.abs(y).max() * 3.2) * 32767).astype(np.int16)); w = f"{out}/{num}.wav"; wavfile.write(w, SR, (mix * 32767).astype(np.int16)); o = f"{out}/Sample {num} - {name}.mp4"
-        font = subprocess.run(["fc-match", "-f", "%{file}", "Inter:weight=210"], capture_output=True, text=True).stdout
-        box = f"drawtext=fontfile={font}:text='{num}. {name}':fontsize=62:fontcolor=white:box=1:boxcolor=black@0.85:boxborderw=24:x=(w-tw)/2:y=1640"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{d}/build/final.mp4", "-i", w, "-t", str(cut + tail), "-map", "0:v", "-map", "1:a", "-vf", box + ",scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", o], check=True); os.remove(w); print(o)
+    with ProcessPoolExecutor(3) as ex:
+        for o in ex.map(one, [(*b, d, out, voice, env, lift, n, cut + tail) for b in beats]): print(o)
+if __name__ == "__main__": export(BEATS, sys.argv[1], sys.argv[2])
