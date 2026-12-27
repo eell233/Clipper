@@ -33,7 +33,7 @@
       "engagementRate": 0,
       "views": 0
      },
-     "metrics_at": "2026-12-26T05:16:05.667Z",
+     "metrics_at": "2026-12-27T10:10:06.537Z",
      "link": "https://www.youtube.com/watch?v=G1Xq7mddRv0"
     },
     "tiktok": {
@@ -82,18 +82,18 @@
      "due": "2026-12-22T21:20:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722241234432953631",
+     "link": "https://www.tiktok.com/@/video/7722241234432953631?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 23,
+      "reactions": 24,
       "comments": 0,
-      "engagementRate": 15.34,
-      "views": 326,
+      "engagementRate": 15.6,
+      "views": 327,
       "shares": 27,
       "reach": 320,
-      "totalTimeWatched": 61.82,
-      "averageTimeWatched": 10.19
+      "totalTimeWatched": 61.87,
+      "averageTimeWatched": 10.12
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.906Z"
     },
     "instagram": {
      "id": "6b2ac792411dac8c342f9924",
@@ -112,7 +112,7 @@
       "averageTimeWatched": 14.35,
       "reach": 108
      },
-     "metrics_at": "2026-12-25T16:37:38.250Z"
+     "metrics_at": "2026-12-26T16:38:25.602Z"
     }
    },
    "asset": "6b2ac77bbc5960febcf581c9"
@@ -149,18 +149,18 @@
      "due": "2026-12-23T01:14:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722301532712013087",
+     "link": "https://www.tiktok.com/@/video/7722301532712013087?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 24,
+      "reactions": 25,
       "comments": 0,
-      "engagementRate": 14.46,
-      "views": 249,
+      "engagementRate": 14.51,
+      "views": 255,
       "shares": 12,
       "reach": 240,
-      "totalTimeWatched": 55.97,
-      "averageTimeWatched": 11.83
+      "totalTimeWatched": 57.02,
+      "averageTimeWatched": 11.72
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.910Z"
     },
     "instagram": {
      "id": "6b2b17f8a7f3c17585a5b484",
@@ -179,7 +179,7 @@
       "averageTimeWatched": 10.24,
       "reach": 117
      },
-     "metrics_at": "2026-12-25T16:37:38.225Z"
+     "metrics_at": "2026-12-26T16:38:25.606Z"
     }
    },
    "asset": "6b2b17f5a5ba76874b6a5865"
@@ -222,25 +222,25 @@
       "engagementRate": 0.94,
       "views": 1169
      },
-     "metrics_at": "2026-12-26T05:16:05.666Z"
+     "metrics_at": "2026-12-27T10:10:06.537Z"
     },
     "tiktok": {
      "id": "6b2ba9dcf246ed45ed138de6",
      "due": "2026-12-23T17:47:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722557388825300237",
+     "link": "https://www.tiktok.com/@/video/7722557388825300237?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
       "reactions": 23,
       "comments": 0,
-      "engagementRate": 5.7,
-      "views": 456,
+      "engagementRate": 5.68,
+      "views": 458,
       "shares": 3,
-      "reach": 416,
-      "totalTimeWatched": 128.92,
-      "averageTimeWatched": 14.71
+      "reach": 448,
+      "totalTimeWatched": 128.98,
+      "averageTimeWatched": 14.6
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.902Z"
     },
     "instagram": {
      "id": "6b2ba9eabb9e79a598ead482",
@@ -259,7 +259,7 @@
       "averageTimeWatched": 17.4,
       "reach": 1086
      },
-     "metrics_at": "2026-12-25T16:37:38.209Z"
+     "metrics_at": "2026-12-26T16:38:25.533Z"
     }
    },
    "asset": "6b2bff9973d391743f663202",
@@ -296,18 +296,18 @@
      "due": "2026-12-23T21:29:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722614591494065421",
+     "link": "https://www.tiktok.com/@/video/7722614591494065421?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
       "reactions": 20,
       "comments": 1,
-      "engagementRate": 11.87,
-      "views": 278,
+      "engagementRate": 11.42,
+      "views": 289,
       "shares": 12,
-      "reach": 62,
-      "totalTimeWatched": 42.75,
-      "averageTimeWatched": 8.25
+      "reach": 259,
+      "totalTimeWatched": 43.63,
+      "averageTimeWatched": 8.08
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.957Z"
     },
     "instagram": {
      "id": "6b2baac4bb9e79a598eb55d0",
@@ -326,7 +326,7 @@
       "averageTimeWatched": 9.71,
       "reach": 111
      },
-     "metrics_at": "2026-12-25T16:37:38.232Z"
+     "metrics_at": "2026-12-26T16:38:25.449Z"
     }
    },
    "asset": "6b2c000abe6b36ca61a8bed5",
@@ -364,18 +364,18 @@
      "due": "2026-12-24T01:14:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722672544624561422",
+     "link": "https://www.tiktok.com/@/video/7722672544624561422?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
       "reactions": 22,
       "comments": 0,
-      "engagementRate": 8.49,
-      "views": 259,
+      "engagementRate": 8.46,
+      "views": 260,
       "shares": 0,
-      "reach": 0,
-      "totalTimeWatched": 51.78,
-      "averageTimeWatched": 10.57
+      "reach": 253,
+      "totalTimeWatched": 51.92,
+      "averageTimeWatched": 10.49
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.964Z"
     },
     "instagram": {
      "id": "6b2bac45bb9e79a598ec25d8",
@@ -394,7 +394,7 @@
       "averageTimeWatched": 16.39,
       "reach": 143
      },
-     "metrics_at": "2026-12-25T16:37:38.257Z"
+     "metrics_at": "2026-12-26T16:38:25.508Z"
     }
    },
    "asset": "6b2c00787e51e2f2fd50e7df",
@@ -658,27 +658,27 @@
       "reactions": 11,
       "comments": 0,
       "engagementRate": 1.09,
-      "views": 1010
+      "views": 1012
      },
-     "metrics_at": "2026-12-26T05:16:05.666Z"
+     "metrics_at": "2026-12-27T10:10:06.537Z"
     },
     "tiktok": {
      "id": "6b2d2b71a2e9933895e75420",
      "due": "2026-12-24T17:41:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722926966667480350",
+     "link": "https://www.tiktok.com/@/video/7722926966667480350?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
       "reactions": 17,
       "comments": 1,
-      "engagementRate": 6.19,
-      "views": 291,
+      "engagementRate": 6.14,
+      "views": 293,
       "shares": 0,
-      "reach": 0,
-      "totalTimeWatched": 75.05,
-      "averageTimeWatched": 13.65
+      "reach": 282,
+      "totalTimeWatched": 75.38,
+      "averageTimeWatched": 13.5
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.929Z"
     },
     "instagram": {
      "id": "6b2d2b72d256f8ae321cd2b4",
@@ -697,7 +697,7 @@
       "averageTimeWatched": 12.7,
       "reach": 113
      },
-     "metrics_at": "2026-12-25T16:37:38.219Z"
+     "metrics_at": "2026-12-26T16:38:25.600Z"
     }
    },
    "asset": "6b2d4aeedf13c6a677efcbed"
@@ -734,18 +734,18 @@
      "due": "2026-12-24T21:20:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7722983390860889358",
+     "link": "https://www.tiktok.com/@/video/7722983390860889358?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 6,
+      "reactions": 9,
       "comments": 0,
-      "engagementRate": 5.43,
-      "views": 129,
+      "engagementRate": 6.62,
+      "views": 151,
       "shares": 1,
-      "reach": 0,
-      "totalTimeWatched": 24.77,
-      "averageTimeWatched": 8.9
+      "reach": 51,
+      "totalTimeWatched": 26.15,
+      "averageTimeWatched": 7.97
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.908Z"
     },
     "instagram": {
      "id": "6b2d2cc4780f48bf2a627f58",
@@ -754,17 +754,17 @@
      "tries": 1,
      "link": "https://www.instagram.com/reel/DhWJ2f_B8-H/",
      "metrics": {
-      "reactions": 1,
+      "reactions": 2,
       "comments": 0,
-      "engagementRate": 1.48,
-      "views": 153,
+      "engagementRate": 2.16,
+      "views": 159,
       "shares": 0,
       "saves": 0,
-      "totalTimeWatched": 23.58,
+      "totalTimeWatched": 24.44,
       "averageTimeWatched": 10.25,
-      "reach": 135
+      "reach": 139
      },
-     "metrics_at": "2026-12-25T16:37:38.235Z"
+     "metrics_at": "2026-12-26T16:38:25.529Z"
     }
    },
    "asset": "6b2d49c010687ba0faffadaa"
@@ -800,18 +800,18 @@
      "due": "2026-12-25T01:20:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7723045244274625823",
+     "link": "https://www.tiktok.com/@/video/7723045244274625823?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 28,
+      "reactions": 29,
       "comments": 0,
-      "engagementRate": 12.76,
-      "views": 290,
+      "engagementRate": 12.93,
+      "views": 294,
       "shares": 9,
       "reach": 0,
-      "totalTimeWatched": 58.45,
-      "averageTimeWatched": 11.46
+      "totalTimeWatched": 59.38,
+      "averageTimeWatched": 11.35
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.927Z"
     },
     "instagram": {
      "id": "6b2d2d829b795f9a8da49cc7",
@@ -822,15 +822,15 @@
      "metrics": {
       "reactions": 4,
       "comments": 0,
-      "engagementRate": 1.82,
-      "views": 328,
+      "engagementRate": 1.79,
+      "views": 334,
       "shares": 0,
       "saves": 0,
-      "totalTimeWatched": 61.31,
-      "averageTimeWatched": 13.62,
-      "reach": 274
+      "totalTimeWatched": 62.25,
+      "averageTimeWatched": 13.48,
+      "reach": 280
      },
-     "metrics_at": "2026-12-25T16:37:38.234Z"
+     "metrics_at": "2026-12-26T16:38:25.537Z"
     }
    },
    "asset": "6b2d4bd2df13c6a677efcd2e"
@@ -868,18 +868,18 @@
      "due": "2026-12-25T03:19:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7723075876618882317",
+     "link": "https://www.tiktok.com/@/video/7723075876618882317?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 16,
+      "reactions": 27,
       "comments": 0,
-      "engagementRate": 8.16,
-      "views": 196,
+      "engagementRate": 10.84,
+      "views": 249,
       "shares": 0,
       "reach": 0,
-      "totalTimeWatched": 57.53,
-      "averageTimeWatched": 16.28
+      "totalTimeWatched": 76.5,
+      "averageTimeWatched": 16.69
      },
-     "metrics_at": "2026-12-25T13:39:26.039Z"
+     "metrics_at": "2026-12-26T21:40:01.920Z"
     },
     "instagram": {
      "id": "6b2d2eea61e424a9f899fecb",
@@ -888,17 +888,17 @@
      "tries": 1,
      "link": "https://www.instagram.com/reel/DhWy764hli7/",
      "metrics": {
-      "reactions": 3,
+      "reactions": 4,
       "comments": 0,
-      "engagementRate": 2.11,
-      "views": 237,
+      "engagementRate": 2.16,
+      "views": 288,
       "shares": 0,
       "saves": 0,
-      "totalTimeWatched": 53.02,
-      "averageTimeWatched": 16.65,
-      "reach": 190
+      "totalTimeWatched": 62.54,
+      "averageTimeWatched": 16.1,
+      "reach": 232
      },
-     "metrics_at": "2026-12-25T16:37:38.228Z"
+     "metrics_at": "2026-12-26T16:38:25.557Z"
     }
    },
    "asset": "6b2d4cd6af692e3df91408cc"
@@ -935,35 +935,47 @@
      "metrics": {
       "reactions": 4,
       "comments": 0,
-      "engagementRate": 0.4,
-      "views": 1006
+      "engagementRate": 0.35,
+      "views": 1134
      },
-     "metrics_at": "2026-12-26T05:16:05.666Z"
+     "metrics_at": "2026-12-27T10:10:06.537Z"
     },
     "tiktok": {
      "id": "6b2e4d8b1190b2fe848d8bd1",
      "due": "2026-12-25T17:45:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7723299058516856077",
+     "link": "https://www.tiktok.com/@/video/7723299058516856077?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 0,
+      "reactions": 8,
       "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
+      "engagementRate": 3.65,
+      "views": 219,
       "shares": 0,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 37.85,
+      "averageTimeWatched": 9.09
      },
-     "metrics_at": "2026-12-25T11:03:39.698Z"
+     "metrics_at": "2026-12-26T21:40:01.912Z"
     },
     "instagram": {
      "id": "6b2e4d8c3b7750b7ea843cff",
      "due": "2026-12-25T17:45:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhYWD5VK5Ad/"
+     "link": "https://www.instagram.com/reel/DhYWD5VK5Ad/",
+     "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 1.08,
+      "views": 325,
+      "shares": 0,
+      "saves": 0,
+      "totalTimeWatched": 48.9,
+      "averageTimeWatched": 10.55,
+      "reach": 278
+     },
+     "metrics_at": "2026-12-26T16:38:25.506Z"
     }
    },
    "asset": "6b2e4d8a1f019993af95ced2"
@@ -1000,25 +1012,37 @@
      "due": "2026-12-25T21:28:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7723356474000428302",
+     "link": "https://www.tiktok.com/@/video/7723356474000428302?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 0,
+      "reactions": 18,
       "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
+      "engagementRate": 6.92,
+      "views": 260,
       "shares": 0,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 43.8,
+      "averageTimeWatched": 9.13
      },
-     "metrics_at": "2026-12-25T11:06:49.201Z"
+     "metrics_at": "2026-12-26T21:40:01.892Z"
     },
     "instagram": {
      "id": "6b2e4e496a8dfd2bf7bd4da3",
      "due": "2026-12-25T21:28:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhYvp0tBQ9b/"
+     "link": "https://www.instagram.com/reel/DhYvp0tBQ9b/",
+     "metrics": {
+      "reactions": 3,
+      "comments": 0,
+      "engagementRate": 2.44,
+      "views": 134,
+      "shares": 0,
+      "saves": 0,
+      "totalTimeWatched": 16.72,
+      "averageTimeWatched": 8.22,
+      "reach": 123
+     },
+     "metrics_at": "2026-12-26T16:38:25.598Z"
     }
    },
    "asset": "6b2e4e336744d51de744e7c0"
@@ -1055,25 +1079,37 @@
      "due": "2026-12-26T01:18:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7723415767936552206",
+     "link": "https://www.tiktok.com/@/video/7723415767936552206?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 0,
+      "reactions": 14,
       "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
+      "engagementRate": 5.11,
+      "views": 274,
       "shares": 0,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 54.52,
+      "averageTimeWatched": 10.94
      },
-     "metrics_at": "2026-12-25T11:08:22.744Z"
+     "metrics_at": "2026-12-26T21:40:01.898Z"
     },
     "instagram": {
      "id": "6b2e4ea7b153ef714d212289",
      "due": "2026-12-26T01:18:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhZJ4sFAjL_/"
+     "link": "https://www.instagram.com/reel/DhZJ4sFAjL_/",
+     "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 2.17,
+      "views": 117,
+      "shares": 0,
+      "saves": 0,
+      "totalTimeWatched": 20.49,
+      "averageTimeWatched": 13.22,
+      "reach": 92
+     },
+     "metrics_at": "2026-12-26T16:38:25.670Z"
     }
    },
    "asset": "6b2e4e8f1d8c8e1d2d308338"
@@ -1110,25 +1146,37 @@
      "due": "2026-12-26T03:15:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://tiktok.com/@/video/7723445919479368974",
+     "link": "https://www.tiktok.com/@/video/7723445919479368974?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
      "metrics": {
-      "reactions": 0,
-      "comments": 0,
-      "engagementRate": 0,
-      "views": 0,
+      "reactions": 19,
+      "comments": 1,
+      "engagementRate": 6.85,
+      "views": 292,
       "shares": 0,
       "reach": 0,
-      "totalTimeWatched": 0,
-      "averageTimeWatched": 0
+      "totalTimeWatched": 54.35,
+      "averageTimeWatched": 10
      },
-     "metrics_at": "2026-12-25T11:13:14.596Z"
+     "metrics_at": "2026-12-26T21:40:01.879Z"
     },
     "instagram": {
      "id": "6b2e4fcb3b7750b7ea84f663",
      "due": "2026-12-26T03:15:00.000Z",
      "status": "sent",
      "tries": 1,
-     "link": "https://www.instagram.com/reel/DhZXV3UBhKp/"
+     "link": "https://www.instagram.com/reel/DhZXV3UBhKp/",
+     "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 1.74,
+      "views": 135,
+      "shares": 0,
+      "saves": 0,
+      "totalTimeWatched": 18.49,
+      "averageTimeWatched": 9.73,
+      "reach": 115
+     },
+     "metrics_at": "2026-12-26T16:38:25.532Z"
     }
    },
    "asset": "6b2e4fb47a06cb8c397fd00c"
@@ -1160,20 +1208,41 @@
     "youtube": {
      "id": "6b2f9e936a8dfd2bf72ddbda",
      "due": "2026-12-26T17:46:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.youtube.com/shorts/2TjAW-KGy0E",
+     "metrics": {
+      "reactions": 6,
+      "comments": 0,
+      "engagementRate": 0.46,
+      "views": 1306
+     },
+     "metrics_at": "2026-12-27T10:10:06.537Z"
     },
     "tiktok": {
      "id": "6b2f9e9420526577bbbf94c9",
      "due": "2026-12-26T17:46:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.tiktok.com/@/video/7723670314546203917?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+     "metrics": {
+      "reactions": 2,
+      "comments": 0,
+      "engagementRate": 4.08,
+      "views": 49,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 8.7,
+      "averageTimeWatched": 11.12
+     },
+     "metrics_at": "2026-12-26T21:40:01.885Z"
     },
     "instagram": {
      "id": "6b2f9e953b7750b7eaf3aa00",
      "due": "2026-12-26T17:46:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/Dha68uapJqH/"
     }
    },
    "asset": "6b2f9e921f019993af974fe1"
@@ -1208,14 +1277,27 @@
     "tiktok": {
      "id": "6b2f9ee76a8dfd2bf72e0f05",
      "due": "2026-12-26T21:25:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.tiktok.com/@/video/7723726812441791758?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+     "metrics": {
+      "reactions": 1,
+      "comments": 0,
+      "engagementRate": 50,
+      "views": 2,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0.15,
+      "averageTimeWatched": 4.83
+     },
+     "metrics_at": "2026-12-26T21:40:01.931Z"
     },
     "instagram": {
      "id": "6b2f9ee82b0a8710743873ac",
      "due": "2026-12-26T21:25:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhbUGZvhF2l/"
     }
    },
    "asset": "6b2f9ed0065091f2aa002194"
@@ -1250,14 +1332,27 @@
     "tiktok": {
      "id": "6b2f9fb76a8dfd2bf72e663b",
      "due": "2026-12-27T01:14:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723785798977408269",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-26T11:06:31.601Z"
     },
     "instagram": {
      "id": "6b2f9fb82b0a87107438c83e",
      "due": "2026-12-27T01:14:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/DhbuTwhStzE/"
     }
    },
    "asset": "6b2f9fa1065091f2aa0022cc"
@@ -1292,17 +1387,75 @@
     "tiktok": {
      "id": "6b2fa1f873b72b98a414a58d",
      "due": "2026-12-27T03:16:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7723817273563024654",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2026-12-26T11:16:08.235Z"
     },
     "instagram": {
      "id": "6b2fa1f8b240e18b87e7ae14",
      "due": "2026-12-27T03:16:00.000Z",
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/Dhb8R9ggcc6/"
+    }
+   },
+   "asset": "6b2fa1e2065091f2aa002606"
+  },
+  {
+   "id": "2026-12-27-chicago-lifted",
+   "date": "2026-12-27",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "1476fd771ea7662ec95bc27306d8ac0398ccd0cb8b22b8789719d3a8e7be0382",
+   "seconds": 39.2,
+   "voice": "gemini:Algieba",
+   "topic": "Raising of Chicago with jackscrews in the 1850s and 1860s",
+   "title": "They Lifted Chicago With People Inside",
+   "style": "mix",
+   "format": "a crazy engineering job, step by step",
+   "hook": "a whole city off the ground while people carry on",
+   "look": "mix because it is lively street scenes that need explaining: atlas for the paper streets, people and moving houses, vox for the printed labels, red pen and the street pulled apart in layers (layer lift idea from Lemo teardown); butter sky, brick red and bottle green; depth: a row of giant screws vanishing under the block, a street of rolling houses",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/uHjkkrlJHXM",
+    "https://www.youtube.com/shorts/iaeYlPNeZio"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Raising_of_Chicago",
+    "https://www.enjoyillinois.com/illinois-200/raising-chicago/",
+    "https://nike-of-samothrace.net/lch.html"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b30ef72e1a66c0620b6056c",
+     "due": "2026-12-27T17:44:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b30ef72e1a66c0620b6057b",
+     "due": "2026-12-27T17:44:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b30ef737ef1858d850d269b",
+     "due": "2026-12-27T17:44:00.000Z",
      "status": "scheduled",
      "tries": 1
     }
    },
-   "asset": "6b2fa1e2065091f2aa002606"
+   "asset": "6b30ef70974f2de7a8f99202"
   }
  ],
  "errors": [

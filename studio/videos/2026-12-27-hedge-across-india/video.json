@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-27-hedge-across-india",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.08,
+ "tail": 1.1,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amused and curious, a little playful",
+ "music": {
+  "mood": "epic",
+  "seed": 407,
+  "bpm": 108,
+  "transpose": -2,
+  "gain": 0.21
+ },
+ "lines": [
+  {
+   "text": "The British once grew a giant hedge across India."
+  },
+  {
+   "text": "Thorns up to twelve feet tall, in a line over 1,000 miles long.",
+   "say": "Thorns up to twelve feet tall, in a line over a-thousand miles long."
+  },
+  {
+   "text": "Not to guard gold. To guard salt."
+  },
+  {
+   "text": "Britain taxed salt hard on one side. On the other, it was cheap."
+  },
+  {
+   "text": "So smugglers rushed across, with camels loaded with salt."
+  },
+  {
+   "text": "Britain answered with thorn bushes, cactus, and up to 14,000 men.",
+   "say": "Britain answered with thorn bushes, cactus, and up to fourteen-thousand men."
+  },
+  {
+   "text": "Smugglers just threw the salt over the top."
+  },
+  {
+   "text": "Ants ate the hedge. Storms flattened it. Fires burned it."
+  },
+  {
+   "text": "In 1879, they taxed salt where it was made instead, and gave up on the hedge.",
+   "say": "In eighteen-seventy-nine, they taxed salt where it was made instead, and gave up on the hedge."
+  },
+  {
+   "text": "A century later, a man searched India for it. He found barely a trace."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "leaves rustling",
+   "gain": 0.6,
+   "word": 4,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 1,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "word": 8,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 2,
+   "make": "footsteps on gravel",
+   "gain": 0.5,
+   "at": "end",
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 3,
+   "make": "a heavy sack landing on the ground",
+   "gain": 0.8,
+   "word": 6,
+   "offset": 0.3
+  },
+  {
+   "line": 3,
+   "make": "coins dropping on a table",
+   "gain": 0.8,
+   "at": "end",
+   "len": 0.8
+  },
+  {
+   "line": 4,
+   "make": "a horse trotting",
+   "gain": 0.4,
+   "at": "end",
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "line": 5,
+   "make": "heavy footsteps on gravel",
+   "gain": 0.4,
+   "at": "end",
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "line": 6,
+   "make": "a heavy sack landing on the ground",
+   "gain": 0.7,
+   "at": "end"
+  },
+  {
+   "line": 7,
+   "make": "insects chirping",
+   "gain": 0.3,
+   "word": 4,
+   "hit": false,
+   "len": 0.6
+  },
+  {
+   "line": 7,
+   "make": "mountain wind",
+   "gain": 0.8,
+   "word": 7,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "line": 7,
+   "make": "a crackling fire",
+   "gain": 0.5,
+   "at": "end",
+   "hit": false,
+   "len": 1
+  },
+  {
+   "line": 8,
+   "make": "a rubber stamp",
+   "gain": 1.5,
+   "at": "end",
+   "offset": 0.05,
+   "seed": 1
+  },
+  {
+   "line": 9,
+   "make": "crickets at night",
+   "gain": 0.16,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 6,
+   "dur": 7
+  }
+ ]
+}

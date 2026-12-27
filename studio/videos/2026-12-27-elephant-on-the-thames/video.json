@@ -1,0 +1,146 @@
+{
+ "id": "2026-12-27-elephant-on-the-thames",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.08,
+ "tail": 1.1,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, warm, cheerful fireside storyteller",
+ "music": {
+  "mood": "curious",
+  "seed": 419,
+  "bpm": 106,
+  "transpose": -3,
+  "gain": 0.26
+ },
+ "lines": [
+  {
+   "text": "An elephant once walked across the River Thames. On the ice."
+  },
+  {
+   "text": "It was February 1814, and London had been freezing for weeks.",
+   "say": "It was February eighteen-fourteen, and London had been freezing for weeks."
+  },
+  {
+   "text": "The river froze so thick that the whole city came out to play."
+  },
+  {
+   "text": "Boatmen couldn't row. So they charged people to walk on instead."
+  },
+  {
+   "text": "Pubs went up overnight, made of sails and oars."
+  },
+  {
+   "text": "There was gingerbread, hot chocolate, and meat roasting over fires. On the ice."
+  },
+  {
+   "text": "One printer even made a whole book out there."
+  },
+  {
+   "text": "Then, after about four days, the ice began to crack."
+  },
+  {
+   "text": "London never had another one. A new bridge let the river run faster, and winters got milder."
+  },
+  {
+   "text": "So the last great party on the Thames had an elephant."
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "make": "heavy footsteps in snow",
+   "gain": 0.35,
+   "word": 3,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "line": 0,
+   "make": "an elephant trumpeting",
+   "gain": 0.4,
+   "at": "end",
+   "len": 1
+  },
+  {
+   "line": 1,
+   "make": "mountain wind",
+   "gain": 0.2,
+   "at": "start",
+   "offset": -0.1,
+   "bed": true,
+   "len": 4,
+   "dur": 5
+  },
+  {
+   "line": 2,
+   "make": "a crowd murmuring",
+   "gain": 0.15,
+   "at": "start",
+   "bed": true,
+   "len": 14,
+   "dur": 15
+  },
+  {
+   "line": 3,
+   "make": "coins dropping on a table",
+   "gain": 0.5,
+   "at": "end",
+   "len": 0.7
+  },
+  {
+   "line": 4,
+   "make": "cloth flapping",
+   "gain": 0.6,
+   "at": "end",
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "line": 5,
+   "make": "a crackling fire",
+   "gain": 0.3,
+   "at": "start",
+   "bed": true,
+   "len": 6,
+   "dur": 7
+  },
+  {
+   "line": 5,
+   "make": "a pan sizzling",
+   "gain": 0.4,
+   "at": "end",
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "line": 6,
+   "make": "a heavy wooden door closing",
+   "gain": 0.7,
+   "at": "end"
+  },
+  {
+   "line": 7,
+   "make": "ice cracking",
+   "gain": 0.7,
+   "at": "end",
+   "len": 1.2
+  },
+  {
+   "line": 8,
+   "make": "flowing river water",
+   "gain": 0.14,
+   "word": 9,
+   "bed": true,
+   "len": 4,
+   "dur": 5
+  },
+  {
+   "line": 9,
+   "make": "an elephant trumpeting",
+   "gain": 0.4,
+   "at": "end",
+   "offset": 0.05,
+   "len": 1,
+   "seed": 1
+  }
+ ]
+}
