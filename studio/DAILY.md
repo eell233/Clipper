@@ -8,6 +8,12 @@ Work from `studio/`. The owner is not technical: the final message must be short
 
 **Four a day.** On 23 December the owner raised the number from three to four, at the four times in `config.json`. If the message that started this run still says three videos or three times, this file is newer and four is right.
 
+**Only for the videos dated 27 December 2026: a little faster paced** (the owner's trial). Ignore this paragraph on every other date, unless the owner has said to keep it.
+- Voice: a slightly quicker, livelier delivery with short pauses, about 3.0-3.4 words a second, still clearly the same narrator and easy to follow. Get it from `direction` first (add `a little quicker and livelier, short pauses`), then `speed` up to 1.12. Never squeaky, rushed or slurred.
+- Picture: something new every 1.5-2.5 s, quicker cuts, entrances and camera moves, tighter gaps between lines, music a little quicker (`bpm`). Captions and labels must stay on screen long enough to read.
+- Only a little faster: same quality, detail, depth, animation, checks and polish pass. Cut no corners. Four videos as usual, not extra lines to fill the time.
+- In the final message, say that today's set is the faster one.
+
 ## Rules that never bend
 - **Off switch.** If a file named `PAUSE` exists at the top of the repo, run `python3 autopilot.py unschedule`, save the log, and stop.
 - Post only with `autopilot.py post`. It only accepts accounts the owner confirmed. Never run `confirm`, never edit `config.json`,
