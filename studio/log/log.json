@@ -1417,7 +1417,7 @@
    "date": "2026-12-27",
    "mode": "live",
    "slot": 1,
-   "sha256": "5ef28c2c2c30e48354c4dfe6bf57fa1fa39de4dcdec19fb2af42fbd12eeb8652",
+   "sha256": "77f1897f861c222dc0f1e6f73c19d16d1233939e7a619e18149e04e718ff8bfd",
    "seconds": 39.2,
    "voice": "gemini:Algieba",
    "topic": "Raising of Chicago with jackscrews in the 1850s and 1860s",
@@ -1455,14 +1455,14 @@
      "tries": 1
     }
    },
-   "asset": "6b31377fc2cd4dec1cd756e1"
+   "asset": "6b31422b31be2c2330810c9e"
   },
   {
    "id": "2026-12-27-hedge-across-india",
    "date": "2026-12-27",
    "mode": "live",
    "slot": 2,
-   "sha256": "640f6a544aafe96da13afe3fe22fb25e5481f9fcd1c5f662a201118e21fa5d5c",
+   "sha256": "73d027e6e2faf674bff184c960ee43dd9b6c0bc3c8917f043a6fd979aaa4e7d8",
    "seconds": 36.5,
    "voice": "gemini:Sadaltager",
    "topic": "The Great Hedge of India and the British salt tax",
@@ -1498,7 +1498,7 @@
      "tries": 1
     }
    },
-   "asset": "6b3137845f8e78542d8eda8b"
+   "asset": "6b31435e3f34ab12282fa8b4"
   },
   {
    "id": "2026-12-27-coin-under-the-sea",
