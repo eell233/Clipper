@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-28-maine-to-africa",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright, amused and curious, like sharing a secret with a friend",
+ "lines": [
+  {
+   "text": "The closest U.S. state to Africa isn't Florida. It's Maine."
+  },
+  {
+   "text": "That sounds wrong. Florida sits right across from the Sahara."
+  },
+  {
+   "text": "But from Florida, the nearest bit of Africa is about 4,000 miles away.",
+   "say": "But from Florida, the nearest bit of Africa is about four-thousand miles away."
+  },
+  {
+   "text": "Now try Maine. It pokes much farther east than Florida does."
+  },
+  {
+   "text": "And Africa reaches up to meet it. This bit of Morocco is level with South Carolina."
+  },
+  {
+   "text": "From a rocky point in Maine to Morocco, it's only about 3,150 miles.",
+   "say": "From a rocky point in Maine to Morocco, it's only about thirty-one-hundred-fifty miles."
+  },
+  {
+   "text": "Flat maps hide it. The shortest way across a round world looks like a curve."
+  },
+  {
+   "text": "But pull the string tight on a globe, and it runs straight."
+  },
+  {
+   "text": "So stand by this little striped lighthouse, and you're closer to Africa than anyone in Florida."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.25,
+   "make": "a fast whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 2.44,
+   "make": "a wrong answer buzzer",
+   "gain": 0.3
+  },
+  {
+   "t": 3.5,
+   "make": "a small bell ringing",
+   "gain": 0.4,
+   "len": 1
+  },
+  {
+   "t": 8.5,
+   "make": "a metal ratchet",
+   "gain": 0.4,
+   "hit": false,
+   "len": 1.6
+  },
+  {
+   "t": 10.36,
+   "make": "a heavy sack landing on the ground",
+   "gain": 0.6
+  },
+  {
+   "t": 14.3,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 19.2,
+   "make": "a small bell ringing",
+   "gain": 0.35,
+   "len": 0.7
+  },
+  {
+   "t": 21.17,
+   "make": "a sword swing",
+   "gain": 0.5
+  },
+  {
+   "t": 22.92,
+   "make": "water splashing",
+   "gain": 0.4,
+   "len": 0.8
+  },
+  {
+   "t": 25.1,
+   "make": "a page turning",
+   "gain": 0.5
+  },
+  {
+   "t": 25.92,
+   "make": "a marker pen drawing on paper",
+   "gain": 1.0,
+   "hit": false,
+   "len": 1.6,
+   "seed": 1
+  },
+  {
+   "t": 29.98,
+   "make": "a cork popping",
+   "gain": 0.6
+  },
+  {
+   "t": 34.5,
+   "make": "a foghorn",
+   "gain": 0.3,
+   "len": 1.0,
+   "hit": false
+  },
+  {
+   "t": 37.75,
+   "make": "seagulls calling",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "t": 0,
+   "make": "sea waves",
+   "gain": 0.2,
+   "bed": true,
+   "len": 14.8,
+   "dur": 15
+  },
+  {
+   "t": 14,
+   "make": "sea waves",
+   "gain": 0.2,
+   "bed": true,
+   "len": 11,
+   "dur": 12,
+   "seed": 1
+  },
+  {
+   "t": 24.4,
+   "make": "soft wind",
+   "gain": 0.3,
+   "bed": true,
+   "len": 8.6,
+   "dur": 9.6
+  },
+  {
+   "t": 32.2,
+   "make": "sea waves",
+   "gain": 0.24,
+   "bed": true,
+   "len": 6.5,
+   "dur": 7.5,
+   "seed": 2
+  }
+ ]
+}

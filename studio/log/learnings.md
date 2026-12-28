@@ -7,11 +7,17 @@
 - Every video opens with a strong, true hook in the first 3 seconds.
 - No background music in any video: voice, sound effects and quiet place sounds only (owner, 27 December 2026).
 - Faster pace in every video, about 3.0-3.4 words a second (owner kept it after the 27 December trial).
-- From the first inspections (28 December 2026): put a quiet place sound under **every** scene from the first second (without music, pauses fell to dead silence), and a real effect in the first second.
-- From the first inspections: count the shots before rendering; over 8 fails.
-- From the first inspections: check that no card, coin, prop or flame ever crosses a face, and that nothing has a flat cut-off bottom or a shadow in mid-air.
 - Cozy winter videos end after 1 January 2027. No Christmas videos.
 
-Nothing measured yet. Starting points from research (22 Dec 2026):
-- Map stories that ask "why is it like that?" do best on the biggest channel in the niche; odd borders and islands are its top performers.
-- "You can see tomorrow from America" is doing about twice a small map channel's normal views.
+**From the inspector (check these before the full render):**
+- A quiet place sound under **every** scene from the first second, and a real effect in the first second.
+- Count the shots; over 8 fails.
+- No card, coin, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
+- Lines, ropes and rods start at the thing that holds them. Big maps fade into haze at the edges, no hard cut.
+
+**Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):
+- Did better: `vox` 2.4 (3 videos), `mix` 1.2 (5), `atlas` 0.9 (5). Most of vox's lead is one map video (France's longest border is with Brazil, 4.3 and watched longest, 42%).
+- Do more: map surprises ("a fact that sounds wrong", then the proof), two far places secretly linked, funny true stories with one absurd detail. Aim for one map surprise a day, in vox, in slot 1.
+- Did worse: long step-by-step tales (ships over land 0.8, watched 20%), price-list and route formats (0.95). Get to the odd part sooner; epic stories need a twist at the end.
+- Watched longest: one clear question or number that keeps growing. Watched least: many steps with names and dates.
+- Experiment: keep one of every three videos a new format. Under test since 28 December: no music, faster voice, flying camera, longer single takes.

@@ -1,0 +1,170 @@
+{
+ "id": "2026-12-28-bottle-war-island",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.06,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amused, dry and playful, telling a funny true story",
+ "lines": [
+  {
+   "text": "Canada and Denmark fought over this rock. With bottles of liquor."
+  },
+  {
+   "text": "This is Hans Island, half a square mile of nothing, high in the Arctic."
+  },
+  {
+   "text": "It sits right between Canada and Greenland, which is part of the Danish kingdom."
+  },
+  {
+   "text": "In 1973, they drew a border through the sea, and skipped the island.",
+   "say": "In nineteen-seventy-three, they drew a border through the sea, and skipped the island."
+  },
+  {
+   "text": "Because both of them wanted it."
+  },
+  {
+   "text": "So when the Danes landed, they planted a flag, and left a bottle of schnapps."
+  },
+  {
+   "text": "When the Canadians landed, they swapped the flag, and left whisky."
+  },
+  {
+   "text": "This went on for decades. Nobody got hurt."
+  },
+  {
+   "text": "Then in 2022, they cut the island in two, and swapped bottles one last time.",
+   "say": "Then in twenty-twenty-two, they cut the island in two, and swapped bottles one last time."
+  },
+  {
+   "text": "So now Canada and Denmark share a land border. On a rock."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.1,
+   "make": "footsteps on gravel",
+   "gain": 0.6,
+   "hit": false,
+   "len": 1.0
+  },
+  {
+   "t": 3.42,
+   "make": "glasses clinking",
+   "gain": 0.4
+  },
+  {
+   "t": 9.3,
+   "make": "a page turning",
+   "gain": 0.5
+  },
+  {
+   "t": 13.5,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.6,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "t": 16.2,
+   "make": "stone grinding on stone",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1
+  },
+  {
+   "t": 18.45,
+   "make": "helicopter",
+   "gain": 0.9,
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "t": 19.4,
+   "make": "a heavy stone block dropped",
+   "gain": 0.5
+  },
+  {
+   "t": 20.45,
+   "make": "a glass bottle set down on stone",
+   "gain": 0.7
+  },
+  {
+   "t": 22.2,
+   "make": "a cork popping",
+   "gain": 0.5
+  },
+  {
+   "t": 23.0,
+   "make": "a heavy stone block dropped",
+   "gain": 0.5,
+   "seed": 1
+  },
+  {
+   "t": 23.88,
+   "make": "a glass bottle set down on stone",
+   "gain": 0.7,
+   "seed": 1
+  },
+  {
+   "t": 27.75,
+   "make": "scissors cutting paper",
+   "gain": 0.6,
+   "hit": false,
+   "len": 1.0
+  },
+  {
+   "t": 28.87,
+   "make": "ice cracking",
+   "gain": 0.5
+  },
+  {
+   "t": 29.85,
+   "make": "glasses clinking",
+   "gain": 0.4,
+   "seed": 1
+  },
+  {
+   "t": 31.05,
+   "make": "a gate closing",
+   "gain": 0.5
+  },
+  {
+   "t": 34.2,
+   "make": "a seal barking",
+   "gain": 0.4
+  },
+  {
+   "t": 0,
+   "make": "arctic wind",
+   "gain": 0.17,
+   "bed": true,
+   "len": 14.8,
+   "dur": 15
+  },
+  {
+   "t": 14,
+   "make": "arctic wind",
+   "gain": 0.17,
+   "bed": true,
+   "len": 13.4,
+   "dur": 14.4,
+   "seed": 1
+  },
+  {
+   "t": 26.7,
+   "make": "sea waves",
+   "gain": 0.22,
+   "bed": true,
+   "len": 8.5,
+   "dur": 9.5,
+   "seed": 2
+  },
+  {
+   "t": 4.2,
+   "make": "sea waves",
+   "gain": 0.18,
+   "bed": true,
+   "len": 5,
+   "dur": 6
+  }
+ ]
+}
