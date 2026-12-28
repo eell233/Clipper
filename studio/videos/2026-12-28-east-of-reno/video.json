@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-28-east-of-reno",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright and cheeky, enjoying each wrong guess",
+ "lines": [
+  {
+   "text": "Los Angeles is farther east than Reno, Nevada."
+  },
+  {
+   "text": "Yes, the beach city. And Reno is way up past the mountains."
+  },
+  {
+   "text": "Drop a line straight down from Reno, and it lands in the Pacific Ocean."
+  },
+  {
+   "text": "Because California doesn't run straight down. It slants, far to the east."
+  },
+  {
+   "text": "Next trick. Stand in Detroit and head due south. You land in Canada."
+  },
+  {
+   "text": "And the Panama Canal? You sail from the Atlantic to the Pacific."
+  },
+  {
+   "text": "So you're going west, right? Wrong. You come out farther east."
+  },
+  {
+   "text": "The land twists there, so the canal runs northwest to southeast."
+  },
+  {
+   "text": "So trust the map, not the one in your head."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.1,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.3
+  },
+  {
+   "t": 3.5,
+   "make": "an object flying past",
+   "gain": 0.35
+  },
+  {
+   "t": 4.75,
+   "make": "a cork popping",
+   "gain": 0.4
+  },
+  {
+   "t": 6.2,
+   "make": "a heavy stone block dropped",
+   "gain": 0.95
+  },
+  {
+   "t": 9.95,
+   "make": "a splash of water",
+   "gain": 0.6
+  },
+  {
+   "t": 11.55,
+   "make": "a page turning",
+   "gain": 0.5
+  },
+  {
+   "t": 13.45,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.4,
+   "seed": 1
+  },
+  {
+   "t": 17.8,
+   "make": "a splash of water",
+   "gain": 0.4,
+   "seed": 2
+  },
+  {
+   "t": 19.68,
+   "make": "a goose honking",
+   "gain": 0.35,
+   "hit": false,
+   "len": 0.45
+  },
+  {
+   "t": 21.0,
+   "make": "a page turning",
+   "gain": 0.5,
+   "seed": 2
+  },
+  {
+   "t": 25.55,
+   "make": "a hard knock on a wooden crate",
+   "gain": 0.9
+  },
+  {
+   "t": 27.95,
+   "make": "a heavy stone block dropped",
+   "gain": 0.4,
+   "seed": 2
+  },
+  {
+   "t": 32.05,
+   "make": "a page turning",
+   "gain": 0.6,
+   "seed": 3
+  },
+  {
+   "t": 33.45,
+   "make": "a balloon popping",
+   "gain": 0.45
+  },
+  {
+   "t": 0,
+   "make": "sea waves",
+   "gain": 0.17,
+   "bed": true,
+   "len": 15.4,
+   "dur": 16.4
+  },
+  {
+   "t": 15.1,
+   "make": "river water",
+   "gain": 0.16,
+   "bed": true,
+   "len": 5,
+   "dur": 6
+  },
+  {
+   "t": 19.8,
+   "make": "sea waves",
+   "gain": 0.24,
+   "bed": true,
+   "len": 11.5,
+   "dur": 12.5,
+   "seed": 3
+  },
+  {
+   "t": 31.0,
+   "make": "soft wind",
+   "gain": 0.2,
+   "bed": true,
+   "len": 4.0,
+   "dur": 5
+  }
+ ]
+}
