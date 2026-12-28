@@ -1796,6 +1796,17 @@
     }
    },
    "asset": "6b325015d1b0069b8e1a8ed5"
+  },
+  {
+   "id": "skip-20261228121406",
+   "date": "2026-12-28",
+   "mode": "skipped",
+   "topic": "videos/2026-12-28-knocker-upper",
+   "title": "videos/2026-12-28-knocker-upper",
+   "why": "Failed the inspector twice: at 0:12-0:15 the street does not visibly wake up, and she shoots in one fixed pose for about 10 seconds",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
