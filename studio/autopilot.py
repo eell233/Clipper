@@ -6,6 +6,10 @@
   autopilot.py confirm <channelId>..  lock posting to these accounts (only after the owner names them)
   autopilot.py seen "<topic>"         has this topic been used already?
   autopilot.py approve <dir> "<note>" record that the finished video's frames were looked at and facts verified
+  autopilot.py measure <dir> <out>    numbers and full-size frames from the finished video, for the inspector (changes nothing in <dir>)
+  autopilot.py examples <out>         pictures of the three videos the owner approved, for the inspector to compare with
+  autopilot.py inspected <dir>        put the inspector's result in log/inspections (the inspector runs this)
+  autopilot.py morning                read-only: did today's run happen, and did yesterday's videos go out?
   autopilot.py post <dir> <1|2|3|4>    schedule one video on all three platforms in today's slot
   autopilot.py swap <dir>             put a re-made, re-checked file into posts that are still waiting (same times and words)
   autopilot.py test <dir>             test post: YouTube private, TikTok and Instagram as Buffer drafts
@@ -17,7 +21,7 @@
 The API key is added to requests by the cloud environment. It is never read, printed or stored here.
 Accounts are stored as fingerprints because this repository is public.
 """
-import base64, hashlib, json, os, re, statistics, subprocess, sys, time, urllib.error, urllib.request
+import base64, hashlib, json, os, re, shutil, statistics, subprocess, sys, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -26,7 +30,9 @@ DATA = os.environ.get("CLIPPER_DATA", HERE)
 API = os.environ.get("BUFFER_API", "https://api.buffer.com"); UP = os.environ.get("BUFFER_UPLOADS", "https://uploads.buffer.com/uploads")
 WAIT = float(os.environ.get("CLIPPER_WAIT", "20")); SERVICES = ("youtube", "tiktok", "instagram")
 VIDEOS = os.environ.get("CLIPPER_VIDEOS", f"{HERE}/videos")
-CONFIG, LOG, LOGMD = f"{DATA}/config.json", f"{DATA}/log/log.json", f"{DATA}/log/LOG.md"
+CONFIG, LOG, LOGMD, INSPECTED = f"{DATA}/config.json", f"{DATA}/log/log.json", f"{DATA}/log/LOG.md", f"{DATA}/log/inspections"
+SCORES = ("hook", "picture", "movement", "depth", "story", "sound")
+CHECKS = ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic")
 
 
 class Stop(Exception): pass
@@ -147,7 +153,144 @@ def ready(d):
     f = f"{d}/build/final.mp4"; h = sha(f); qa = load(f"{d}/build/qa.json"); ap = f"{d}/build/approved.json"
     if not qa.get("pass") or qa.get("sha256") != h: raise Stop("this exact video file has not passed qa.py")
     if not os.path.exists(ap) or load(ap)["sha256"] != h: raise Stop("this exact video file has not been looked at and approved")
+    x = inspection(d, h)
+    if x["verdict"] != "PASS": raise Stop("the independent inspector did not pass this video: " + "; ".join(str(p.get("problem")) for p in x["problems"])[:600])
     return f, h
+
+
+# ---------- the independent inspector (.claude/agents/video-inspector.md) ----------
+def inspection(d, h):
+    """The inspector's result for exactly this file. Refuses a missing, incomplete, stale or contradictory one. Only the inspector may write it."""
+    p = f"{d}/build/inspection.json"
+    if not os.path.exists(p): raise Stop("this video has not been checked by the independent inspector")
+    try: x = load(p)
+    except ValueError: raise Stop("the inspection file cannot be read; use a new inspector")
+    if not isinstance(x, dict) or x.get("sha256") != h: raise Stop("the inspection is for a different video file; use a new inspector")
+    sc, pr, ok = x.get("scores"), x.get("problems"), lambda v, *k: isinstance(v, dict) and all(str(v.get(q) if v.get(q) is not None else "").strip() for q in k)
+    if x.get("verdict") not in ("PASS", "FAIL") or not isinstance(pr, list) or not all(ok(q, "time", "problem", "rule", "fix") for q in pr) or not ok(x.get("weakest"), "time", "saw"): raise Stop("the inspection is incomplete: it needs a verdict, a list of problems and the weakest moment")
+    if not isinstance(sc, dict) or not all(ok(sc.get(k), "score", "time", "saw") and type(sc[k]["score"]) in (int, float) and 1 <= sc[k]["score"] <= 5 for k in SCORES): raise Stop("the inspection is incomplete: it needs six scores from 1 to 5, each with a time and what was seen")
+    ck = x.get("checks")
+    if not isinstance(ck, dict) or not all(ok(ck.get(k), "found", "rule") and type(ck[k].get("ok")) is bool for k in CHECKS): raise Stop("the inspection is incomplete: every one of these needs found, rule and ok (true or false): " + ", ".join(CHECKS))
+    if x["verdict"] == "PASS" and not all(ck[k]["ok"] for k in CHECKS): raise Stop("the inspection contradicts itself: a PASS cannot have a check that is not ok")
+    if x["verdict"] == "PASS" and (pr or min(sc[k]["score"] for k in SCORES) < 4): raise Stop("the inspection contradicts itself: a PASS cannot have problems or a score below 4")
+    if x["verdict"] == "FAIL" and not pr: raise Stop("the inspection is incomplete: a FAIL must list its problems")
+    return x
+
+
+def clean(t):
+    """The log is public: no handles, addresses, links or table breaks."""
+    return re.sub(r"\s+", " ", re.sub(r"https?://\S+|\S+@\S+|@\w+", "", str(t)).replace("|", "/")).strip()
+
+
+def record(d):
+    """Add this inspection to the day's public log, once per video file and verdict."""
+    d = d.rstrip("/"); vid = os.path.basename(d); h = sha(f"{d}/build/final.mp4"); x = inspection(d, h); m = x.get("measured") or {}
+    day = datetime.now(ZoneInfo(load(CONFIG)["timezone"])).date().isoformat(); p = f"{INSPECTED}/{day}.md"; os.makedirs(INSPECTED, exist_ok=True)
+    old = open(p).read() if os.path.exists(p) else f"# Inspections {day}\n"; tag = f"<!-- {vid} {h[:12]} {x['verdict']} -->"
+    if tag in old: return x
+    w = x["weakest"]; out = [f"\n## {vid}: {x['verdict']}", tag, "Scores: " + ", ".join(f"{k} {x['scores'][k]['score']:g}" for k in SCORES), f"Weakest moment: {clean(w['time'])}, {clean(w['saw'])}"]
+    out += [f"{i}. {clean(q['time'])}: {clean(q['problem'])} (rule: {clean(q['rule'])}) Fix: {clean(q['fix'])}" for i, q in enumerate(x["problems"], 1)]
+    if m.get("narrator") and m.get("pitch_hz"): out.append(f"Narrator: {clean(m['narrator'])}, pitch {m['pitch_hz']} Hz, pace {m.get('words_per_second')} words a second")
+    open(p, "w").write(old + "\n".join(out) + "\n"); return x
+
+
+def narrators():
+    """{narrator: [(video, pitch, pace)]} from every saved inspection, oldest first."""
+    out = {}
+    for f in sorted(os.listdir(INSPECTED)) if os.path.isdir(INSPECTED) else []:
+        vid = None
+        for l in open(f"{INSPECTED}/{f}"):
+            if l.startswith("## "): vid = l[3:].split(":")[0].strip()
+            m = re.match(r"Narrator: (\S+), pitch ([\d.]+) Hz, pace ([\d.]+)", l)
+            if m and vid: out.setdefault(m[1], {})[vid] = (float(m[2]), float(m[3]))
+    return {k: [(i, *v) for i, v in x.items()] for k, x in out.items()}
+
+
+def measure(d, out):
+    """Measure the finished file and save frames from it. Only facts: which numbers are allowed is written in DAILY.md, not here."""
+    import numpy as np
+    from scipy.signal import fftconvolve, stft
+    d = d.rstrip("/"); b, vid, f = f"{d}/build", os.path.basename(d), f"{d}/build/final.mp4"; os.makedirs(out, exist_ok=True); vj, tl = load(f"{d}/video.json"), load(f"{b}/timeline.json"); L = tl["lines"]; SR = 16000
+    ff = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True, capture_output=True).stdout
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, check=True).stdout)
+    n = [len(l["words"]) for l in L]; talk = L[-1]["end"] - L[0]["start"]; who = tl.get("voice") or vj.get("voice")
+    r = {"video": vid, "sha256": sha(f), "seconds": round(dur, 1), "lines": len(L), "hook": L[0]["text"], "hook_words": n[0], "words": sum(n), "words_per_second": round(sum(n) / talk, 2), "pace_note": "words in the captions, from the first word to the last, pauses included",
+         "script": [{"line": i + 1, "start": l["start"], "end": l["end"], "text": l["text"]} for i, l in enumerate(L)], "narrator": who}
+    all_ = load(LOG)["videos"]; k = next((i for i, v in enumerate(all_) if v["id"] == vid), len(all_)); prev = [v for v in all_[:k] if str(v.get("voice")).startswith("gemini:")]; r["narrator_of_previous_logged_video"] = {"id": prev[-1]["id"], "voice": prev[-1]["voice"]} if prev else None
+    # sound of the finished file, and the same sound with the narrator taken out
+    a = np.frombuffer(ff("-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"), np.float32).astype(float); v = np.frombuffer(ff("-i", f"{b}/voice16.wav", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"), np.float32).astype(float)
+    m = min(len(a), len(v)); a, v = a[:m], v[:m]; c = fftconvolve(a, v[::-1]); lag = int(np.argmax(c[m - 1 - 1600:m + 1600])) - 1600; v = np.roll(v, lag)
+    w = SR // 5; g = np.array([np.dot(a[i:i + w], v[i:i + w]) / (np.dot(v[i:i + w], v[i:i + w]) + 1e-6) for i in range(0, m, w)]); loud = np.array([np.sqrt(np.mean(v[i:i + w] ** 2)) for i in range(0, m, w)]) > .02
+    gain = np.interp(np.arange(m), (np.flatnonzero(loud) + .5) * w, g[loud]) if loud.any() else np.ones(m); rest = a - v * gain
+    said = np.concatenate([a[int(l["start"] * SR):int(l["end"] * SR)] for l in L]); vs = np.concatenate([v[int(l["start"] * SR):int(l["end"] * SR)] for l in L]); r["voice_track_found_in_finished_file"] = round(float(np.corrcoef(said, vs)[0, 1]), 2)
+    # pitch: median of the voiced moments
+    F, H, p = 800, 320, []
+    for i in range(0, m - F, H):
+        x = v[i:i + F] - v[i:i + F].mean()
+        if np.sqrt(np.mean(x ** 2)) < .02: continue
+        q = np.fft.irfft(np.abs(np.fft.rfft(x * np.hanning(F), 2048)) ** 2)[:SR // 60]; k = SR // 300 + int(np.argmax(q[SR // 300:]))
+        if q[k] > .45 * q[0]: p.append(SR / k)
+    r["pitch_hz"] = round(float(np.median(p)), 1) if p else None; past = [x for x in narrators().get(who, []) if x[0] != vid]
+    r["this_narrator_before"] = {"videos": len(past), "typical_pitch_hz": round(statistics.median(x[1] for x in past), 1), "pitch_range_hz": [min(x[1] for x in past), max(x[1] for x in past)], "typical_words_per_second": round(statistics.median(x[2] for x in past), 2), "pitch_difference_percent": round(100 * (r["pitch_hz"] / statistics.median(x[1] for x in past) - 1), 1)} if past and p else "no earlier measurements"
+    # music: with the narrator taken out, does something repeat in time, or never go quiet?
+    tot = np.sqrt(np.mean(a ** 2)); S = np.log(np.abs(stft(rest, SR, nperseg=512, noverlap=352)[2]) / tot + 1e-3); fl = np.clip(np.diff(S, axis=1), 0, None).mean(0); fl -= fl.mean()
+    q = np.correlate(fl, fl, "full")[len(fl) - 1:]; q = q / (q[0] + 1e-9) * len(fl) / (len(fl) - np.arange(len(fl))); hop = lambda x: int(round(x * 100)); span = min(12, m / SR * .6)
+    beat, T = max((float(np.mean([q[hop(k * x) - 1:hop(k * x) + 2].max() for k in range(1, int(span / x))])), float(x)) for x in np.arange(.3, 1, .0025))
+    lv = 20 * np.log10(np.array([np.sqrt(np.mean(rest[i:i + w] ** 2)) for i in range(0, m - w, w)]) / tot + 1e-6)
+    r["music"] = {"setting_in_video.json": vj.get("music", "none written"), "steady_beat_strength": round(beat, 3), "beat_every_seconds": round(T, 2) if beat > .1 else None, "quietest_moments_without_narrator_db": round(float(np.percentile(lv, 10)), 1),
+                  "note": "Measured on this channel: videos with a drum beat score a strength of 0.2 or more, videos without music under 0.05. Soft tunes have little beat but never go quiet: about -10 to -22 dB with music, below -40 dB with voice and effects only. A place sound (wind, sea) through the whole video can also raise the second number."}
+    # picture: cuts, and how often something clearly changes
+    px = np.frombuffer(ff("-i", f, "-vf", "fps=30,scale=54:96,format=gray", "-f", "rawvideo", "-"), np.uint8).reshape(-1, 96, 54).astype(float); df = np.abs(np.diff(px, axis=0)).mean((1, 2)); med = np.array([np.median(np.r_[df[max(0, i - 6):max(0, i - 1)], df[i + 2:i + 7], 0]) for i in range(len(df))])
+    hist = np.array([np.histogram(x, 32, (0, 256))[0] for x in px]) / px[0].size; hd = np.array([np.abs(hist[min(i + 4, len(hist) - 1)] - hist[max(i - 3, 0)]).sum() for i in range(len(df))]); cuts = []
+    for i in np.flatnonzero((df > 14) & (df > 2.2 * med) & (hd > .35)):
+        if not cuts or i / 30 - cuts[-1] > .5: cuts.append(round((i + 1) / 30, 2))
+    r["shots"] = len(cuts) + 1; r["cuts_at"] = cuts; r["shots_note"] = "estimate: confirm by looking, a whip move or a flash can hide or imitate a cut"; still = [round(i / 30, 1) for i in range(0, len(df) - 45, 15) if df[i:i + 45].max() < .25]; r["almost_no_movement_at"] = still
+    # pictures to look at, all from the finished file
+    def frame(t, name): ff("-ss", f"{max(0, min(t, dur - .06)):.3f}", "-i", f, "-frames:v", "1", "-q:v", "2", f"{out}/{name}"); return f"{out}/{name}"
+    r["frames"] = [frame(t, f"start_{t}s.jpg") for t in (0, 1, 2, 3)] + [frame((l["start"] + l["end"]) / 2, f"line{i + 1:02d}_{(l['start'] + l['end']) / 2:05.2f}s.jpg") for i, l in enumerate(L)]
+    for k, (y, hh) in {"captions": (1400, 180), "labels": (170, 420)}.items():      # every half second, so no text is missed
+        ff("-i", f, "-vf", f"fps=2,crop=1080:{hh}:0:{y},scale=540:-1,tile=3x{int(dur * 2 // 3) + 1 if k == 'captions' else 10}:padding=6:color=magenta", f"{out}/{k}_%d.jpg")
+    r["text_strips"] = sorted(f"{out}/{x}" for x in os.listdir(out) if x.startswith(("captions_", "labels_"))); r["text_strips_note"] = "read left to right, one picture every 0.5 s, full width of the screen; captions = y 1400-1580, labels = y 170-590"
+    save(f"{out}/measured.json", r); print(json.dumps(r, indent=1, ensure_ascii=False)); return 0
+
+
+def examples(out):
+    """Draw the owner's approved examples as strips. Works on a copy; uses the free offline voice only for their word times."""
+    out = os.path.abspath(out); os.makedirs(out, exist_ok=True); w = f"{out}/copy"
+    for name, src, ts in (("sample-hannibal", "videos", "0.3,1,2.2,4,8,12,16,19,22,25,28,30"), ("sample-vox", "videos", "0.3,1,2,3.5,5,6.5,8,9.5,11,12.5,14,15.5"), ("chicago-acting", "samples", "0.3,1.3,2.2,2.6,3.2,3.35,5,8,11.65,12,14,15.75")):
+        if os.path.exists(f"{out}/{name}.jpg"): print(f"{out}/{name}.jpg"); continue
+        d = f"{w}/{src}/{name}"; os.makedirs(f"{d}/build", exist_ok=True)
+        for x in ("lib", "node_modules"):
+            if not os.path.exists(f"{w}/{x}"): os.symlink(f"{HERE}/{x}", f"{w}/{x}")
+        for x in ("scene.js", "video.json"):
+            if os.path.exists(f"{HERE}/{src}/{name}/{x}"): shutil.copy(f"{HERE}/{src}/{name}/{x}", d)
+        if os.path.exists(f"{d}/video.json"): subprocess.run([sys.executable, f"{HERE}/lib/audio.py", d], check=True, capture_output=True, cwd=w)
+        else:
+            L = [("They lifted Chicago off the ground, with people still inside.", .12, 4.0), ("Under one row of shops, 600 men turned 6,000 giant screws. Up went 35,000 tons, almost five feet, in about five days.", 4.27, 14.6), ("And the shops stayed open.", 14.8, 16.1)]; tl = []
+            for t, a, z in L: ws = t.split(); q = (z - a) / len(ws); tl.append({"text": t, "start": a, "end": z, "words": [{"w": x, "s": a + i * q, "e": a + (i + 1) * q} for i, x in enumerate(ws)]})
+            save(f"{d}/build/timeline.json", {"duration": 17.3, "lines": tl})
+        subprocess.run(["node", f"{HERE}/lib/render.mjs", d, "--still", ts], check=True, capture_output=True, cwd=w)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", f"{d}/build/still_*.jpg", "-vf", "scale=360:-1,tile=6x2:padding=6", "-frames:v", "1", f"{out}/{name}.jpg"], check=True); print(f"{out}/{name}.jpg")
+    return 0
+
+
+def morning():
+    """One line for the morning safety check. Reads files only: no Buffer, no changes."""
+    if os.path.exists(f"{ROOT}/PAUSE"): print("QUIET: PAUSE is on"); return 0
+    cfg, log = load(CONFIG), load(LOG); t = datetime.now(ZoneInfo(cfg["timezone"])).date(); of = lambda day: [v for v in log["videos"] if v["date"] == day.isoformat() and v["mode"] == "live" and not cancelled(v)]
+    names, bad = {"tiktok": "TikTok", "instagram": "Instagram"}, []; today, want = of(t), len(cfg["slots"])
+    if not today: bad.append("today's videos were not made")
+    elif len(today) < want: bad.append(f"only {len(today)} of today's {want} videos are ready")
+    for v in today:
+        if v.get("inspection") != "PASS": bad.append(f"\"{v['title']}\" has no inspector PASS")
+        for s, nm in names.items():
+            if v["posts"].get(s, {}).get("status") not in ("scheduled", "sending", "sent"): bad.append(f"\"{v['title']}\" is not scheduled on {nm}")
+    y = of(t - timedelta(days=1))
+    if not y: bad.append("no videos are logged for yesterday")
+    for v in y:
+        for s, nm in names.items():
+            if today and v["posts"].get(s, {}).get("status") != "sent": bad.append(f"yesterday's \"{v['title']}\" did not go out on {nm}")
+    print("PROBLEM: " + "; ".join(bad) if bad else "OK"); return 2 if bad else 0
 
 
 def cancelled(v):
@@ -195,8 +338,9 @@ def publish(d, mode, n=None):
         if len(same) >= len(cfg["slots"]): raise Stop(f"{len(same)} videos are already scheduled for today")
         if any(v.get("slot") == n for v in same): raise Stop(f"slot {n} is already taken today")
     org, ch = confirmed()
+    record(d)
     if not rec:
-        rec = {"id": vid, "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
+        rec = {"id": vid, "inspection": "PASS", "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
                **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "posts": {}}; log["videos"].append(rec)
     save(LOG, log); asset = rec.get("asset")
     for s in SERVICES:
@@ -239,7 +383,8 @@ def swap(d):
             if not r.get("post"): raise ApiError(r.get("message", "the change was refused"))
             x.update(due=r["post"]["dueAt"], status=r["post"]["status"]); done += 1; print(f"{s}: new file in place, {x['status']} for {when(x['due']).astimezone(ZoneInfo(cfg['timezone'])):%a %-I:%M %p}")
         except ApiError as e: bad += 1; error(log, vid, s, e, f"{s} kept the earlier version of \"{p['title']}\".")
-    if done: rec.update(sha256=h, asset=asset, voice=narrator(d), seconds=load(f"{d}/build/qa.json").get("seconds"))
+    record(d)
+    if done: rec.update(sha256=h, inspection="PASS", asset=asset, voice=narrator(d), seconds=load(f"{d}/build/qa.json").get("seconds"))
     save(LOG, log); render(log); return 2 if bad else 0
 
 
@@ -335,6 +480,10 @@ def main(a):
     elif cmd == "approve":
         if len(a) < 3 or len(a[2]) < 30: raise Stop("say what you saw in the frames and how the facts were verified")
         d = a[1].rstrip("/"); save(f"{d}/build/approved.json", {"sha256": sha(f"{d}/build/final.mp4"), "note": a[2]}); print("approved")
+    elif cmd == "measure": return measure(a[1], a[2])
+    elif cmd == "examples": return examples(a[1])
+    elif cmd == "inspected": print("saved:", record(a[1])["verdict"])
+    elif cmd == "morning": return morning()
     elif cmd == "post": return publish(a[1], "live", int(a[2]))
     elif cmd == "swap": return swap(a[1])
     elif cmd == "test": return publish(a[1], "test")

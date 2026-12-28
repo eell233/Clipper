@@ -115,18 +115,27 @@ Folder `videos/YYYY-MM-DD-short-name/` with `video.json` (script, voice, music, 
 **Sound check:** qa fails if effects are missing, inaudible or cover the narrator. Then read `build/sound.txt` (earshot's account of the finished sound): look at `cuts_without_sound` and add a sound where something big appears in silence (soft cuts may stay silent), and check that the big moment is the loudest. Its names for sounds and music are guesses; its times and levels are measured. You cannot hear, so never claim you listened. If `listened` says no, run `bash setup_sound.sh` and qa again; if it still fails, carry on and tell the owner.
 Then **open build/sheet.jpg and look**, plus full-size stills of the first second and anything busy:
 captions spelled right, readable, not cut off or covered; labels right and not overlapping; right countries coloured; nothing offensive; it looks different from recent videos; the first frame makes you want to watch. Look at stills at 0, 1, 2 and 3 seconds: if the hook is weak, fix it before approving.
-Re-open both fact sources and check every claim, on screen and spoken. Then
-`python3 autopilot.py approve <dir> "<what you saw and how the facts were verified>"`.
-If it fails, fix and re-make it **once**. If it fails again: `python3 autopilot.py skip "<topic>" "<reason>"` and move on. Three good videos beat four weak ones.
+Re-open both fact sources and check every claim, on screen and spoken.
+
+**Then the independent inspector (every video, no exceptions; the owner, 28 December 2026).** After qa.py passes and before `approve`, a second agent that did not make the video checks it. `post` and `swap` refuse any file without its PASS.
+- Start a **fresh** agent for each video, and a new one after a re-make, with the Agent tool: type `video-inspector`. If that type is not offered (this chat may be older than the agent), use type `general-purpose` with exactly this message: `Read .claude/agents/video-inspector.md at the top of the repo (full path: <path>) and follow it exactly. The video folder is <full path>.` With type `video-inspector` the message is only the full folder path.
+- Never tell it anything else: not your notes, your opinion, what you fixed or what you are unsure about. It works about 5-15 minutes; meanwhile you may write or draw the next video, but do not run a full render and do not touch the video being checked.
+- It writes `build/inspection.json` for that exact file. **You may never write, edit, copy or delete that file**, or talk the inspector into another verdict. If `autopilot.py` says the inspection is missing, incomplete or for another file, use a new inspector.
+- **PASS:** `python3 autopilot.py approve <dir> "<what you saw and how the facts were verified>"`.
+- **FAIL:** fix **everything** on its list, re-make the video, run qa.py again, then a new inspector.
+- If no inspector can run at all, do not post that video: skip it and tell the owner.
+
+If a video fails qa.py or the inspector, fix and re-make it **once**, in total. If it fails again: `python3 autopilot.py skip "<topic>" "<reason>"` and move on. Three good videos beat four weak ones.
+**Results are kept** in `log/inspections/YYYY-MM-DD.md` (verdict, scores, problems, narrator's pitch and pace); the tools write it, not you. At the end of the day read today's file: if the same problem appears in two or more videos, add **one** line to `log/learnings.md` saying what to do instead (or sharpen the line that is already there).
 
 ## 6. Words for each app (`post.json`)
 Fields: topic, title, style, format, hook, look, cover_ms, trend_sources, fact_sources, youtube{title, description}, tiktok{caption}, instagram{caption}.
 Write three different texts: YouTube is searchable and clear (title under 60 characters), TikTok is casual and asks something, Instagram is made to be sent to a friend. Up to 5 hashtags each. True, no clickbait the video does not deliver.
 
 ## 7. Schedule and save
-`python3 autopilot.py post <dir> 1`, then 2, 3 and 4. (If a waiting video must be re-made, check and approve the new file, then `python3 autopilot.py swap <dir>`; never post it again.) It retries once by itself: do not run it again after a failure.
+`python3 autopilot.py post <dir> 1`, then 2, 3 and 4. (If a waiting video must be re-made: qa.py, a new inspector and approve for the new file, then `python3 autopilot.py swap <dir>`; never post it again.) It retries once by itself: do not run it again after a failure.
 **YouTube limit:** Buffer's Free plan publishes only 1 YouTube Short per channel per day (3 on a paid plan). It is Buffer's own limit, so verifying the channel with YouTube does not change it: never tell the owner to do that for this error. If YouTube is refused with "maximum number of posts YouTube allows in a day", that is expected on Free: TikTok and Instagram still get the video. Post the day's strongest YouTube video first, and just say which video went to YouTube.
 **Commit and push after every video**, so nothing is lost: on branch `main`, add only `studio/log` and `studio/videos`, message "Daily videos YYYY-MM-DD", `git push origin main`. If rejected, `git pull --rebase origin main` and push again. The owner has approved pushing these to main.
 
 ## 8. Tell the owner
-Under 120 words: the four titles with times, anything skipped, any video that used the backup voice, anything that failed yesterday or today and exactly what to tap to fix it. Nothing technical.
+Under 120 words: the four titles with times, each with the inspector's result in a few words (passed, fixed, or skipped and why), anything else skipped, any video that used the backup voice, anything that failed yesterday or today and exactly what to tap to fix it. Nothing technical.

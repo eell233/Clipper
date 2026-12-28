@@ -7,6 +7,9 @@
 - Every video opens with a strong, true hook in the first 3 seconds.
 - No background music in any video: voice, sound effects and quiet place sounds only (owner, 27 December 2026).
 - Faster pace in every video, about 3.0-3.4 words a second (owner kept it after the 27 December trial).
+- From the first inspections (28 December 2026): put a quiet place sound under **every** scene from the first second (without music, pauses fell to dead silence), and a real effect in the first second.
+- From the first inspections: count the shots before rendering; over 8 fails.
+- From the first inspections: check that no card, coin, prop or flame ever crosses a face, and that nothing has a flat cut-off bottom or a shadow in mid-air.
 - Cozy winter videos end after 1 January 2027. No Christmas videos.
 
 Nothing measured yet. Starting points from research (22 Dec 2026):

@@ -43,11 +43,17 @@ class T(unittest.TestCase):
         h = datetime.datetime.now(datetime.timezone.utc).hour; z = -(h - 6); self.c["timezone"] = "Etc/GMT" + (f"{-z:+d}" if z else ""); json.dump({**json.load(open(f"{self.d}/config.json")), "timezone": self.c["timezone"]}, open(f"{self.d}/config.json", "w"))
         r = subprocess.run([sys.executable, APP, *a], env=e, capture_output=True, text=True); self.assertEqual(r.stderr, ""); return r.returncode, r.stdout
     def confirm(self): return self.run_("confirm", "alt-youtube", "alt-tiktok", "alt-instagram")
-    def video(self, name="v1", topic="island swaps country", approve=True, **over):
+    def checks(self, **bad): return {k: {"found": "x", "rule": "y", "ok": bad.get(k, True)} for k in ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic")}
+    def inspect(self, d, verdict="PASS", score=5, problems=None, **over):
+        x = {"sha256": hashlib.sha256(open(f"{d}/build/final.mp4", "rb").read()).hexdigest(), "verdict": verdict, "scores": {k: {"score": score, "time": "0:01", "saw": "seen"} for k in ("hook", "picture", "movement", "depth", "story", "sound")},
+             "problems": problems if problems is not None else [] if verdict == "PASS" else [{"time": "0:05", "problem": "caption cut off", "rule": "captions readable", "fix": "move it"}], "weakest": {"time": "0:09", "saw": "a slow moment"}, "checks": self.checks(), "measured": {"narrator": "gemini:Algieba", "pitch_hz": 120.5, "words_per_second": 3.1}, **over}
+        json.dump({k: v for k, v in x.items() if v is not None}, open(f"{d}/build/inspection.json", "w"))
+    def video(self, name="v1", topic="island swaps country", approve=True, inspect=True, **over):
         d = f"{self.d}/{name}"; os.makedirs(f"{d}/build"); open(f"{d}/build/final.mp4", "w").write(name); h = hashlib.sha256(name.encode()).hexdigest()
         json.dump({"pass": True, "sha256": h, "seconds": 30}, open(f"{d}/build/qa.json", "w"))
         p = {"topic": topic, "title": topic, "style": "atlas", "format": "f", "hook": "h", "look": "l", "trend_sources": ["https://a.b"], "fact_sources": ["https://a.b", "https://c.d"], "youtube": {"title": topic, "description": f"youtube words for {name} here"}, "tiktok": {"caption": f"tiktok words for {name} here #a"}, "instagram": {"caption": f"instagram words for {name} here #a"}, **over}
         json.dump(p, open(f"{d}/post.json", "w"))
+        if inspect: self.inspect(d)
         if approve: self.run_("approve", d, "looked at twenty frames, facts match both sources")
         return d
     def log(self): return json.load(open(f"{self.d}/log/log.json"))
@@ -71,6 +77,7 @@ class T(unittest.TestCase):
     def test_swap_edits_in_place(self):
         self.confirm(); d = self.video(); self.assertEqual(self.run_("swap", d)[0], 3); self.run_("post", d, "1"); open(f"{d}/build/final.mp4", "w").write("new")
         self.assertEqual(self.run_("swap", d)[0], 3); self.assertFalse(self.s.edits); h = hashlib.sha256(b"new").hexdigest(); json.dump({"pass": True, "sha256": h, "seconds": 31}, open(f"{d}/build/qa.json", "w")); self.run_("approve", d, "looked at twenty frames, facts match both sources")
+        rc, out = self.run_("swap", d); self.assertEqual(rc, 3); self.assertIn("different video file", out); self.inspect(d, "FAIL"); self.assertEqual(self.run_("swap", d)[0], 3); os.remove(f"{d}/build/inspection.json"); self.assertEqual(self.run_("swap", d)[0], 3); self.assertFalse(self.s.edits); self.inspect(d)
         rc, out = self.run_("swap", d); self.assertEqual(rc, 0, out); self.assertEqual((len(self.s.creates), len(self.s.edits), len(self.s.posts)), (3, 3, 3)); self.assertEqual({e["assets"][0]["video"]["id"] for e in self.s.edits}, {"asset2"}); self.assertEqual(self.log()["videos"][0]["sha256"], h)
         self.assertTrue(all(next(iter(e["metadata"].values()))["isAiGenerated"] for e in self.s.edits))
     def test_never_twice(self):
@@ -85,6 +92,32 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_("post", self.video("v4s", "x y", style="box"), "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v4t", "x y", style="toon"), "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v5", "d e", fact_sources=["https://a.b"]), "1")[0], 3); self.assertEqual(self.run_("post", self.video("v6", "f g", tiktok={"caption": "words words words words #a #b #c #d #e #f"}), "1")[0], 3); self.assertFalse(self.s.creates)
+    def test_no_inspection_is_refused(self):
+        self.confirm(); d = self.video(inspect=False); rc, out = self.run_("post", d, "1"); self.assertEqual(rc, 3); self.assertIn("not been checked by the independent inspector", out); self.assertFalse(self.s.creates or self.s.uploads)
+        self.inspect(d); self.assertEqual(self.run_("post", d, "1")[0], 0)
+    def test_failed_inspection_is_refused(self):
+        self.confirm(); d = self.video(); self.inspect(d, "FAIL"); rc, out = self.run_("post", d, "1"); self.assertEqual(rc, 3); self.assertIn("caption cut off", out); self.assertFalse(self.s.creates or self.s.uploads)
+    def test_pass_for_another_file_is_refused(self):
+        self.confirm(); d = self.video(); e = self.video("v2", "tallest dune", inspect=False); shutil.copy(f"{d}/build/inspection.json", f"{e}/build/inspection.json"); rc, out = self.run_("post", e, "1"); self.assertEqual(rc, 3); self.assertIn("different video file", out); self.assertFalse(self.s.creates or self.s.uploads)
+    def test_half_or_contradictory_inspection_is_refused(self):
+        self.confirm(); d = self.video(); sc = {k: {"score": 5, "time": "0:01", "saw": "seen"} for k in ("hook", "picture", "movement", "depth", "story", "sound")}
+        for k in ({"score": 3}, {"scores": {**sc, "sound": None}}, {"scores": {**sc, "hook": {**sc["hook"], "score": 3.9}}}, {"scores": {**sc, "hook": {**sc["hook"], "score": 9}}}, {"scores": None}, {"weakest": None}, {"problems": [{"time": "0:01", "problem": "x", "rule": "y", "fix": "z"}]}, {"problems": "none"}, {"verdict": "pass"}, {"sha256": None}, {"checks": None}, {"checks": self.checks(shots=False)}, {"checks": self.checks(music=None)}, {"checks": {k: v for k, v in self.checks().items() if k != "facts"}}):
+            self.inspect(d, **k); self.assertEqual(self.run_("post", d, "1")[0], 3, k)
+        for t in ("", "[]", "null", "{}"): open(f"{d}/build/inspection.json", "w").write(t); self.assertEqual(self.run_("post", d, "1")[0], 3, t)
+        self.assertFalse(self.s.creates or self.s.uploads)
+    def test_inspections_are_logged_without_handles(self):
+        self.confirm(); d = self.video(); self.inspect(d, "FAIL", problems=[{"time": "0:05", "problem": "says @somebody at https://x.y/z", "rule": "r", "fix": "f"}]); self.assertEqual(self.run_("inspected", d)[0], 0); self.assertEqual(self.run_("inspected", d)[0], 0); self.inspect(d); self.assertEqual(self.run_("post", d, "1")[0], 0)
+        t = "".join(open(f"{self.d}/log/inspections/{f}").read() for f in os.listdir(f"{self.d}/log/inspections")); self.assertEqual((t.count("## v1: FAIL"), t.count("## v1: PASS")), (1, 1)); self.assertNotIn("somebody", t); self.assertNotIn("x.y", t); self.assertIn("pitch 120.5 Hz", t); self.assertEqual(self.log()["videos"][0]["inspection"], "PASS")
+    def test_morning_check(self):
+        self.confirm(); self.assertEqual(self.run_("morning")[0], 2); d = [self.video(f"m{i}", t) for i, t in enumerate(("tallest dune", "oldest bridge", "salt road"), 1)]
+        for i, x in enumerate(d, 1): self.assertEqual(self.run_("post", x, str(i))[0], 0)
+        l = self.log(); day = (datetime.date.fromisoformat(l["videos"][0]["date"]) - datetime.timedelta(days=1)).isoformat(); old = json.loads(json.dumps(l["videos"][0])); old.update(id="old", date=day, title="Old one"); old["posts"]["youtube"] = {"status": "error"}
+        for s in ("tiktok", "instagram"): old["posts"][s]["status"] = "sent"
+        def put(*v): json.dump({**l, "videos": list(v)}, open(f"{self.d}/log/log.json", "w"))
+        T = l["videos"]; put(old, *T); n = (len(self.s.posts), open(f"{self.d}/log/log.json").read()); self.assertEqual(self.run_("morning"), (0, "OK\n")); self.assertEqual(n, (len(self.s.posts), open(f"{self.d}/log/log.json").read()))
+        put(old, *T[:2]); self.assertIn("only 2 of today's 3", self.run_("morning")[1]); put(*T); self.assertIn("yesterday", self.run_("morning")[1]); put(old, *T[:2], {**T[2], "inspection": None}); self.assertIn("no inspector PASS", self.run_("morning")[1])
+        bad = json.loads(json.dumps(T[2])); bad["posts"]["instagram"] = {"status": "error"}; put(old, *T[:2], bad); self.assertIn("not scheduled on Instagram", self.run_("morning")[1]); bad = json.loads(json.dumps(old)); bad["posts"]["tiktok"]["status"] = "error"; put(bad, *T); self.assertIn("did not go out on TikTok", self.run_("morning")[1])
+        open(f"{self.root}/PAUSE", "w").close(); rc, out = self.run_("morning"); self.assertEqual(rc, 0); self.assertIn("QUIET", out)
     def test_all_owner_styles_post(self):
         self.confirm()
         for i, st in enumerate(("atlas", "vox", "mix"), 1): self.assertEqual(self.run_("post", self.video(f"ok{i}", f"{st} topic{i}", style=st), str(i))[0], 0, st)
