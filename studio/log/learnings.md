@@ -13,7 +13,11 @@
 - A quiet place sound under **every** scene from the first second, and a real effect in the first second.
 - Count the shots; over 8 fails.
 - No card, coin, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
-- Lines, ropes and rods start at the thing that holds them. Big maps fade into haze at the edges, no hard cut.
+- Lines, ropes and rods start at the thing that holds them. Draw maps far bigger than the screen so no straight edge ever shows (failed 3 videos on 28 December).
+- Anyone standing on a box, step or podium: draw the box first, then feet and a shadow on top of it. Rocks, islands and dunes need an uneven foot with a shadow. Arms and legs start inside the body.
+- Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests.
+- At most 14 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
+- What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds.
 
 **Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):
 - Did better: `vox` 2.4 (3 videos), `mix` 1.2 (5), `atlas` 0.9 (5). Most of vox's lead is one map video (France's longest border is with Brazil, 4.3 and watched longest, 42%).
