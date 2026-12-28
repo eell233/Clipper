@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-28 | videos/2026-12-28-bottle-war-island (skipped: Failed the inspector twice: a boulder with a flat cut-off bottom, a snow line that floats off the mountains, and a straight brown edge under the island) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-knocker-upper (skipped: Failed the inspector twice: at 0:12-0:15 the street does not visibly wake up, and she shoots in one fixed pose for about 10 seconds) | - | - | - |
 | 2026-12-28 | The King Who Made Gold Cheaper | scheduled | scheduled | scheduled |
 | 2026-12-28 | Maine is the closest US state to Africa, not Florida (skipped: failed the inspector twice: a lighthouse rock and a dune with flat bottoms over the sea, a sleeve across a face) | - | - | - |
@@ -58,6 +59,7 @@
 
 ## Sources
 
+- **videos/2026-12-28-bottle-war-island**: ideas from -; facts from -
 - **videos/2026-12-28-knocker-upper**: ideas from -; facts from -
 - **The King Who Made Gold Cheaper**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/tREVHtIQRJU; facts from https://worldhistorycommons.org/al-umaris-account-mansa-musas-visit-cairo, https://www.bbc.com/news/world-africa-47379458, https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/, https://en.wikipedia.org/wiki/Mansa_Musa
 - **Maine is the closest US state to Africa, not Florida**: ideas from -; facts from -

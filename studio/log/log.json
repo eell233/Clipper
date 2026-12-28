@@ -1807,6 +1807,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261228124217",
+   "date": "2026-12-28",
+   "mode": "skipped",
+   "topic": "videos/2026-12-28-bottle-war-island",
+   "title": "videos/2026-12-28-bottle-war-island",
+   "why": "Failed the inspector twice: a boulder with a flat cut-off bottom, a snow line that floats off the mountains, and a straight brown edge under the island",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
