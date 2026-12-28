@@ -1882,6 +1882,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261228141755",
+   "date": "2026-12-28",
+   "mode": "skipped",
+   "topic": "videos/2026-12-28-east-of-reno",
+   "title": "videos/2026-12-28-east-of-reno",
+   "why": "Failed the inspector twice: first arrows cut by the screen edge and a boat drawn over a pier (fixed), then a sign sliding under a card for half a second and the compass's face too small in two reactions",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

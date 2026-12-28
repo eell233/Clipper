@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-28 | videos/2026-12-28-east-of-reno (skipped: Failed the inspector twice: first arrows cut by the screen edge and a boat drawn over a pier (fixed), then a sign sliding under a card for half a second and the compass's face too small in two reactions) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-ninety-second-flight (skipped: Failed the inspector twice: first people holding one pose and pupils arriving late (fixed), then an almost silent ending and flames cut flat) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-easternmost-state (skipped: Failed the inspector twice: first missing feet and loose arms (fixed), then a short fanfare sound that counts as music. Everything else passed) | - | - | - |
 | 2026-12-28 | They Slept in a Cupboard | error | scheduled | scheduled |
@@ -63,6 +64,7 @@
 
 ## Sources
 
+- **videos/2026-12-28-east-of-reno**: ideas from -; facts from -
 - **videos/2026-12-28-ninety-second-flight**: ideas from -; facts from -
 - **videos/2026-12-28-easternmost-state**: ideas from -; facts from -
 - **They Slept in a Cupboard**: ideas from https://www.youtube.com/shorts/0Ghw5gthNbw, https://www.youtube.com/shorts/5TW1YfQyewM; facts from https://en.wikipedia.org/wiki/Box-bed, https://www.amusingplanet.com/2019/11/why-mediaeval-europeans-slept-inside.html

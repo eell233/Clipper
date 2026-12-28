@@ -15,7 +15,9 @@
 - No card, coin, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
 - Lines, ropes and rods start at the thing that holds them. Draw maps far bigger than the screen so no straight edge ever shows (failed 3 videos on 28 December).
 - Anyone standing on a box, step or podium: draw the box first, then feet and a shadow on top of it. Rocks, islands and dunes need an uneven foot with a shadow. Arms and legs start inside the body.
+- When a face reacts, make it at least 200 pixels wide. No sign may slide under a title card when the camera moves: take the card away first. Arrows start and end at least 60 pixels inside the screen.
 - Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests.
+- Measure the sound in every pause and in the last second (louder than about -42 dB). Flames need an uneven foot with stones in front. The TikTok caption asks a question.
 - At most 14 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
 - What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds.
 
