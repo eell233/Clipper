@@ -64,13 +64,6 @@
    "len": 1.2
   },
   {
-   "t": 16.2,
-   "make": "stone grinding on stone",
-   "gain": 0.5,
-   "hit": false,
-   "len": 1
-  },
-  {
    "t": 18.45,
    "make": "helicopter",
    "gain": 0.9,
@@ -115,12 +108,6 @@
    "t": 28.87,
    "make": "ice cracking",
    "gain": 0.5
-  },
-  {
-   "t": 29.85,
-   "make": "glasses clinking",
-   "gain": 0.4,
-   "seed": 1
   },
   {
    "t": 31.05,

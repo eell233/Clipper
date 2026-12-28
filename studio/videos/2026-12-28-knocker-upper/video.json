@@ -80,14 +80,6 @@
    "len": 1.4
   },
   {
-   "t": 11.85,
-   "make": "footsteps in snow",
-   "gain": 0.28,
-   "hit": false,
-   "len": 1.2,
-   "seed": 1
-  },
-  {
    "t": 17.25,
    "make": "a door knock",
    "gain": 0.35
@@ -103,13 +95,6 @@
    "make": "a rattle shaking",
    "gain": 0.5,
    "len": 0.9
-  },
-  {
-   "t": 22.72,
-   "make": "tapping on glass",
-   "gain": 0.6,
-   "len": 0.5,
-   "seed": 2
   },
   {
    "t": 23.8,

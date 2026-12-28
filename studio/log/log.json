@@ -1738,6 +1738,17 @@
     }
    },
    "asset": "6b31456d31d7481c3e97421b"
+  },
+  {
+   "id": "skip-20261228113253",
+   "date": "2026-12-28",
+   "mode": "skipped",
+   "topic": "Maine is the closest US state to Africa, not Florida",
+   "title": "Maine is the closest US state to Africa, not Florida",
+   "why": "failed the inspector twice: a lighthouse rock and a dune with flat bottoms over the sea, a sleeve across a face",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

@@ -1,0 +1,170 @@
+{
+ "id": "2026-12-28-easternmost-state",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright, amused and curious, like sharing a secret with a friend",
+ "lines": [
+  {
+   "text": "America's easternmost state isn't Maine. It's Alaska."
+  },
+  {
+   "text": "Sounds backwards, right? Alaska is way out west."
+  },
+  {
+   "text": "But its islands, the Aleutians, stretch west for about 1,200 miles.",
+   "say": "But its islands, the uh-Lootians, stretch west for about twelve-hundred miles."
+  },
+  {
+   "text": "So far west that they cross this line: the 180th meridian.",
+   "say": "So far west that they cross this line: the hundred-and-eightieth meridian."
+  },
+  {
+   "text": "It's halfway around the world from London, and it's where west turns into east."
+  },
+  {
+   "text": "On one side sits America's westernmost point."
+  },
+  {
+   "text": "On the other side, its easternmost."
+  },
+  {
+   "text": "They're only about 70 miles apart. That's closer than New York is to Philadelphia.",
+   "say": "They're only about seventy miles apart. That's closer than New York is to Philadelphia."
+  },
+  {
+   "text": "Alaska is the northernmost state too. So it wins three out of four."
+  },
+  {
+   "text": "The fourth one? Hawaii."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.08,
+   "make": "a short victory fanfare",
+   "gain": 0.5,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 2.5,
+   "make": "a slide whistle falling",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.4
+  },
+  {
+   "t": 2.84,
+   "make": "a heavy stone block dropped",
+   "gain": 0.55
+  },
+  {
+   "t": 3.46,
+   "make": "coin spinning",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.6
+  },
+  {
+   "t": 7.7,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.6
+  },
+  {
+   "t": 11.7,
+   "make": "a zipper",
+   "gain": 0.5,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 17.0,
+   "make": "a page turning",
+   "gain": 0.5
+  },
+  {
+   "t": 19.5,
+   "make": "a judge's gavel struck on its block",
+   "gain": 0.5
+  },
+  {
+   "t": 21.72,
+   "make": "a judge's gavel struck on its block",
+   "gain": 0.5,
+   "seed": 1
+  },
+  {
+   "t": 23.2,
+   "make": "scissors cutting paper",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "t": 25.0,
+   "make": "a page turning",
+   "gain": 0.5,
+   "seed": 2
+  },
+  {
+   "t": 28.02,
+   "make": "coin spinning",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.6,
+   "seed": 1
+  },
+  {
+   "t": 29.85,
+   "make": "a short victory fanfare",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.8,
+   "seed": 1
+  },
+  {
+   "t": 31.72,
+   "make": "coin spinning",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.6,
+   "seed": 2
+  },
+  {
+   "t": 0,
+   "make": "crowd murmur",
+   "gain": 0.16,
+   "bed": true,
+   "len": 6.3,
+   "dur": 7
+  },
+  {
+   "t": 6.1,
+   "make": "wind",
+   "gain": 0.16,
+   "bed": true,
+   "len": 12.2,
+   "dur": 13
+  },
+  {
+   "t": 18.1,
+   "make": "sea waves",
+   "gain": 0.24,
+   "bed": true,
+   "len": 9,
+   "dur": 10
+  },
+  {
+   "t": 26.9,
+   "make": "crowd murmur",
+   "gain": 0.16,
+   "bed": true,
+   "len": 6.8,
+   "dur": 8,
+   "seed": 1
+  }
+ ]
+}

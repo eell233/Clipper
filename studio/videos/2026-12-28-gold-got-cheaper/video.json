@@ -60,11 +60,6 @@
    "len": 1.2
   },
   {
-   "t": 8.8,
-   "make": "a horse neighing",
-   "gain": 0.2
-  },
-  {
    "t": 12.65,
    "make": "a heavy wooden door closing",
    "gain": 0.4
@@ -109,12 +104,6 @@
    "t": 26.55,
    "make": "a coin spinning",
    "gain": 0.5
-  },
-  {
-   "t": 28.88,
-   "make": "a coin spinning",
-   "gain": 0.3,
-   "seed": 1
   },
   {
    "t": 31.4,

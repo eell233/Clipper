@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-28 | Maine is the closest US state to Africa, not Florida (skipped: failed the inspector twice: a lighthouse rock and a dune with flat bottoms over the sea, a sleeve across a face) | - | - | - |
 | 2026-12-27 | The Elephant That Walked Across the Thames | error | [sent](https://tiktok.com/@/video/7724188858476285198) | [sent, 312 views](https://www.instagram.com/reel/DhehUUfJvCp/) |
 | 2026-12-27 | The Coin at the Bottom of the Ocean | error | [sent](https://tiktok.com/@/video/7724157232429976845) | [sent, 1,507 views](https://www.instagram.com/reel/DheTJ1mCiRB/) |
 | 2026-12-27 | The Giant Hedge the British Grew Across India | error | [sent](https://tiktok.com/@/video/7724098391881370893) | [sent, 1,649 views](https://www.instagram.com/reel/Dhd5CQDxYag/) |
@@ -55,6 +56,7 @@
 
 ## Sources
 
+- **Maine is the closest US state to Africa, not Florida**: ideas from -; facts from -
 - **The Elephant That Walked Across the Thames**: ideas from https://www.youtube.com/shorts/McBnkBSAxFM, https://www.youtube.com/shorts/X4xOSvcREyI; facts from https://www.bbc.com/news/magazine-25862141, https://en.wikipedia.org/wiki/River_Thames_frost_fairs
 - **The Coin at the Bottom of the Ocean**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/PUcfZLXOYQY; facts from https://en.wikipedia.org/wiki/Rai_stones, https://www.bbc.com/travel/article/20180502-the-tiny-island-with-human-sized-money, https://chass.ncsu.edu/?p=29
 - **The Giant Hedge the British Grew Across India**: ideas from https://www.youtube.com/shorts/iZS0b9U9UPs, https://www.youtube.com/shorts/_t8ujQL3xnY; facts from https://en.wikipedia.org/wiki/Inland_Customs_Line, https://www.irishtimes.com/news/hedging-their-bets-1.279706, https://everything-everywhere.com/the-great-hedge-of-india/, https://thefridaytimes.com/17-Jul-2020/great-wall-of-colonial-greed
