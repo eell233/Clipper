@@ -161,12 +161,12 @@
   },
   {
    "t": 29.5,
-   "make": "fireplace crackling",
-   "gain": 0.06,
+   "make": "winter wind",
+   "gain": 0.2,
    "bed": true,
-   "len": 4.1,
-   "dur": 5,
-   "seed": 2
+   "len": 4.4,
+   "dur": 5.4,
+   "seed": 4
   }
  ]
 }
