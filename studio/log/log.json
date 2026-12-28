@@ -1941,6 +1941,50 @@
     }
    },
    "asset": "6b3295b238c905d7d8494407"
+  },
+  {
+   "id": "2026-12-28-easternmost-state",
+   "inspection": "PASS",
+   "date": "2026-12-28",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "dc043ab91465843e3d444eb29f676011d444b605fe1faf93ea842fe46235669b",
+   "seconds": 34.6,
+   "voice": "gemini:Sadaltager",
+   "topic": "Why Alaska is the easternmost US state",
+   "title": "The Easternmost State Is Alaska",
+   "style": "vox",
+   "format": "a geography prize handed to the wrong winner",
+   "hook": "the answer everyone gives is wrong, and the right one sounds backwards",
+   "look": "vox because it is a map surprise: the real outlines of the states are the characters, in lilac, tangerine and ice blue paper; flying camera: Alaska crashes onto the podium, a globe spin to the 180th meridian and round over the pole to London, a sweep between two islands, a run past Hawaii; depth: podium and floor to the horizon, turning globe, rows of waves and buoys",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/v2SCcxmWckI",
+    "https://www.youtube.com/shorts/FiGk0j2484M"
+   ],
+   "fact_sources": [
+    "https://www.mentalfloss.com/geography/states/why-alaska-is-americas-easternmost-point",
+    "https://en.wikipedia.org/wiki/Semisopochnoi_Island",
+    "https://en.wikipedia.org/wiki/Extreme_points_of_the_United_States",
+    "https://en.wikipedia.org/wiki/Aleutian_Islands"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b329a5efc98c371423dc0d1",
+     "due": "2026-12-29T03:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b329a5eb3ada339867204b1",
+     "due": "2026-12-29T03:20:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b329a484fa709dd83876f95"
   }
  ],
  "errors": [
@@ -2097,6 +2141,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"Los Angeles Is East of Reno\" after two tries."
+  },
+  {
+   "at": "2026-12-28T17:20:29.000Z",
+   "video": "2026-12-28-easternmost-state",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"The Easternmost State Is Alaska\" after two tries."
   }
  ]
 }
