@@ -23,7 +23,7 @@ Borrow the movement only: never copy the reel's characters, scenes, jokes or loo
 3. **World:** add everything to a `D.Stage` with `D.stand` (people, trees), `S1.add(z, ...)` and `D.pj` (buildings, objects), floor and ceiling as strips of `D.poly`. Skip anything nearer than about 130. Copy the clipping idea (`clipIn`) from the sample when flying through an opening.
 4. **People:** `actor(c, { ...look, ...pose })`. Ready poses: `heavePose(h)`, `jumpPose(t, t0)`, `walkPose(t*7)`, `runPose(t*15)`, `gaspPose(t, t0)`. Look at `samples/alive-poses` for what they look like. Mix in your own numbers with `key`, `damp` and `pulse`, and write new poses for each story (rowing, digging, sewing, falling). New clothes, hats, hair and props every time, drawn in `prop` and `front`; a nightcap or red hat must not look like Santa's.
    Animals, carts and machines get the same treatment: wind-up, snap, settle, reaction.
-5. **Hits:** list the big moments (`SNAP = [...]`), best on the word that names them (there is no music). Use the same list for the action, the camera shake, `dust`, `chip` and the sound effects.
+5. **Hits:** list the big moments (`SNAP = [...]`), best on the word that names them, and on a strong beat of the music when that is easy. Use the same list for the action, the camera shake, `dust`, `chip` and the sound effects.
 6. **Vox parts:** pages, maps and cards can be flown over, through or into. A cut-out person who must act: draw the `actor`, or make 8-12 `clip` poses and step through them.
 7. **Render:** stills first, at the start, middle and end of each action and each fast move. Then `node lib/render.mjs <dir> --smooth`. A 40-second video takes about 7 minutes: run it in the background, one video at a time.
 
