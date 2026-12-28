@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-28 | Los Angeles Is East of Reno | error | scheduled | scheduled |
 | 2026-12-28 | videos/2026-12-28-east-of-reno (skipped: Failed the inspector twice: first arrows cut by the screen edge and a boat drawn over a pier (fixed), then a sign sliding under a card for half a second and the compass's face too small in two reactions) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-ninety-second-flight (skipped: Failed the inspector twice: first people holding one pose and pupils arriving late (fixed), then an almost silent ending and flames cut flat) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-easternmost-state (skipped: Failed the inspector twice: first missing feet and loose arms (fixed), then a short fanfare sound that counts as music. Everything else passed) | - | - | - |
@@ -40,6 +41,7 @@
 
 ## Problems
 
+- 2026-12-28 17:00 UTC: youtube did not accept "Los Angeles Is East of Reno" after two tries.
 - 2026-12-28 13:14 UTC: youtube did not accept "They Slept in a Cupboard" after two tries.
 - 2026-12-27 11:08 UTC: youtube did not accept "The Elephant That Walked Across the Thames" after two tries.
 - 2026-12-27 11:06 UTC: youtube did not accept "The Coin at the Bottom of the Ocean" after two tries.
@@ -64,6 +66,7 @@
 
 ## Sources
 
+- **Los Angeles Is East of Reno**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/fkAESEp1ZiA; facts from https://en.wikipedia.org/wiki/Reno,_Nevada, https://en.wikipedia.org/wiki/Los_Angeles, https://en.wikipedia.org/wiki/Detroit, https://en.wikipedia.org/wiki/Windsor,_Ontario, https://en.wikipedia.org/wiki/Panama_Canal, https://funfactz.com/places/check-your-map-the-pacific-entrance-of, https://en.wikipedia.org/wiki/Balboa,_Panama, https://en.wikipedia.org/wiki/Col%C3%B3n,_Panama
 - **videos/2026-12-28-east-of-reno**: ideas from -; facts from -
 - **videos/2026-12-28-ninety-second-flight**: ideas from -; facts from -
 - **videos/2026-12-28-easternmost-state**: ideas from -; facts from -

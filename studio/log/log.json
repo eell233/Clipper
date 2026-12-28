@@ -1893,6 +1893,54 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "2026-12-28-east-of-reno",
+   "inspection": "PASS",
+   "date": "2026-12-28",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "c3600012298e10856bbc725e3633a5d6d65c1a942af1e70c94379119d04aacc8",
+   "seconds": 31.7,
+   "voice": "gemini:Algieba",
+   "topic": "Los Angeles is east of Reno, Canada south of Detroit, and the canal that runs the wrong way",
+   "title": "Los Angeles Is East of Reno",
+   "style": "vox",
+   "format": "three wrong guesses in a row",
+   "hook": "two famous cities the wrong way round",
+   "look": "vox because it is three map surprises that need proof: real outlines as cut paper, labels, a plumb line and red arrows in peacock blue, tangerine and raspberry, with one overconfident brass compass acting it all out; flying camera: gliding over a tilted map from Reno to the sea, straight across a river, down a canal and out to the whole twist of Panama; depth: tilted maps with signs, palms and mountains standing on them, states that lift off the page, a waterfront with lamps by the lens and a skyline far behind",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/v2SCcxmWckI",
+    "https://www.youtube.com/shorts/fkAESEp1ZiA"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Reno,_Nevada",
+    "https://en.wikipedia.org/wiki/Los_Angeles",
+    "https://en.wikipedia.org/wiki/Detroit",
+    "https://en.wikipedia.org/wiki/Windsor,_Ontario",
+    "https://en.wikipedia.org/wiki/Panama_Canal",
+    "https://funfactz.com/places/check-your-map-the-pacific-entrance-of",
+    "https://en.wikipedia.org/wiki/Balboa,_Panama",
+    "https://en.wikipedia.org/wiki/Col%C3%B3n,_Panama"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b3295d6342c77b8813ae3de",
+     "due": "2026-12-29T01:11:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3295dd26472f34b86b308d",
+     "due": "2026-12-29T01:11:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b3295b238c905d7d8494407"
   }
  ],
  "errors": [
@@ -2042,6 +2090,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"They Slept in a Cupboard\" after two tries."
+  },
+  {
+   "at": "2026-12-28T17:00:59.000Z",
+   "video": "2026-12-28-east-of-reno",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"Los Angeles Is East of Reno\" after two tries."
   }
  ]
 }

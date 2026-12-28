@@ -1,9 +1,9 @@
 {
  "id": "2026-12-28-east-of-reno",
  "voice": "gemini:Algieba",
- "speed": 1.06,
+ "speed": 1.02,
  "tail": 1.0,
- "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright and cheeky, enjoying each wrong guess",
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright and cheeky, every word crisp and easy to understand",
  "lines": [
   {
    "text": "Los Angeles is farther east than Reno, Nevada."
@@ -42,115 +42,117 @@
    "len": 1.3
   },
   {
-   "t": 3.5,
+   "t": 2.92,
    "make": "an object flying past",
    "gain": 0.35
   },
   {
-   "t": 4.75,
+   "t": 4.0,
    "make": "a cork popping",
    "gain": 0.4
   },
   {
-   "t": 6.2,
+   "t": 5.75,
    "make": "a heavy stone block dropped",
    "gain": 0.95
   },
   {
-   "t": 9.95,
+   "t": 9.46,
    "make": "a splash of water",
    "gain": 0.6
   },
   {
-   "t": 11.55,
+   "t": 10.84,
    "make": "a page turning",
    "gain": 0.5
   },
   {
-   "t": 13.45,
+   "t": 12.38,
    "make": "a marker pen drawing on paper",
-   "gain": 0.5,
+   "gain": 0.8,
    "hit": false,
    "len": 1.4,
    "seed": 1
   },
   {
-   "t": 17.8,
+   "t": 16.62,
    "make": "a splash of water",
    "gain": 0.4,
    "seed": 2
   },
   {
-   "t": 19.68,
+   "t": 18.03,
    "make": "a goose honking",
-   "gain": 0.35,
+   "gain": 0.28,
    "hit": false,
    "len": 0.45
   },
   {
-   "t": 21.0,
+   "t": 19.29,
    "make": "a page turning",
-   "gain": 0.5,
+   "gain": 0.28,
    "seed": 2
   },
   {
-   "t": 25.55,
+   "t": 22.66,
    "make": "a hard knock on a wooden crate",
    "gain": 0.9
   },
   {
-   "t": 27.95,
+   "t": 25.39,
    "make": "a heavy stone block dropped",
    "gain": 0.4,
    "seed": 2
   },
   {
-   "t": 31.4,
+   "t": 28.59,
    "make": "a page turning",
    "gain": 0.4,
    "seed": 3
   },
   {
-   "t": 33.93,
+   "t": 30.59,
    "make": "a balloon popping",
    "gain": 0.35
   },
   {
    "t": 0,
    "make": "sea waves",
-   "gain": 0.17,
+   "gain": 0.119,
    "bed": true,
-   "len": 15.4,
-   "dur": 16.4
+   "len": 14.51,
+   "dur": 15.5
   },
   {
-   "t": 15.1,
+   "t": 14.16,
    "make": "river water",
-   "gain": 0.16,
+   "gain": 0.112,
    "bed": true,
-   "len": 5,
-   "dur": 6
+   "len": 4.21,
+   "dur": 5.2
   },
   {
-   "t": 19.8,
+   "t": 18.13,
    "make": "sea waves",
-   "gain": 0.24,
+   "gain": 0.168,
    "bed": true,
-   "len": 11.5,
-   "dur": 12.5,
+   "len": 10.46,
+   "dur": 11.5,
    "seed": 3
   },
   {
-   "t": 31.0,
+   "t": 28.32,
    "make": "soft wind",
-   "gain": 0.2,
+   "gain": 0.14,
    "bed": true,
-   "len": 4.0,
-   "dur": 5
+   "len": 3.35,
+   "dur": 4.3
   }
  ],
  "music": {
   "mood": "club",
-  "gain": 0.24
- }
+  "gain": 0.26,
+  "duck": 0.6
+ },
+ "take": 1
 }
