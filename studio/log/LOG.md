@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-28 | They Slept in a Cupboard | error | scheduled | scheduled |
 | 2026-12-28 | videos/2026-12-28-bottle-war-island (skipped: Failed the inspector twice: a boulder with a flat cut-off bottom, a snow line that floats off the mountains, and a straight brown edge under the island) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-knocker-upper (skipped: Failed the inspector twice: at 0:12-0:15 the street does not visibly wake up, and she shoots in one fixed pose for about 10 seconds) | - | - | - |
 | 2026-12-28 | The King Who Made Gold Cheaper | scheduled | scheduled | scheduled |
@@ -36,6 +37,7 @@
 
 ## Problems
 
+- 2026-12-28 13:14 UTC: youtube did not accept "They Slept in a Cupboard" after two tries.
 - 2026-12-27 11:08 UTC: youtube did not accept "The Elephant That Walked Across the Thames" after two tries.
 - 2026-12-27 11:06 UTC: youtube did not accept "The Coin at the Bottom of the Ocean" after two tries.
 - 2026-12-27 11:02 UTC: youtube did not accept "The Giant Hedge the British Grew Across India" after two tries.
@@ -59,6 +61,7 @@
 
 ## Sources
 
+- **They Slept in a Cupboard**: ideas from https://www.youtube.com/shorts/0Ghw5gthNbw, https://www.youtube.com/shorts/5TW1YfQyewM; facts from https://en.wikipedia.org/wiki/Box-bed, https://www.amusingplanet.com/2019/11/why-mediaeval-europeans-slept-inside.html
 - **videos/2026-12-28-bottle-war-island**: ideas from -; facts from -
 - **videos/2026-12-28-knocker-upper**: ideas from -; facts from -
 - **The King Who Made Gold Cheaper**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.youtube.com/shorts/tREVHtIQRJU; facts from https://worldhistorycommons.org/al-umaris-account-mansa-musas-visit-cairo, https://www.bbc.com/news/world-africa-47379458, https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/, https://en.wikipedia.org/wiki/Mansa_Musa

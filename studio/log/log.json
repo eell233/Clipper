@@ -1818,6 +1818,48 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "2026-12-28-bed-in-a-cupboard",
+   "inspection": "PASS",
+   "date": "2026-12-28",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "8ecf3928cb35051dc89b86c921b1c98308925896d75d91b70aa9b909dd724980",
+   "seconds": 33.7,
+   "voice": "gemini:Sadaltager",
+   "topic": "Box beds: why people slept in cupboards",
+   "title": "They Slept in a Cupboard",
+   "style": "atlas",
+   "format": "one winter night inside one piece of furniture",
+   "hook": "an everyday thing done in a ridiculous place, on purpose",
+   "look": "atlas because it is a cozy farmhouse night with characters: honey oak, wool blue and one amber fire; cozy; the cupboard is a little stage whose doors slide open and shut, idea from Lemo storybook pop-up; flying camera: out of the cupboard, over a map, through a snowy farmhouse window, across one crowded room, up to a second bunk; depth: carved front, chest and hen by the lens, a deep bed behind the doors, a farm in layered snow",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/0Ghw5gthNbw",
+    "https://www.youtube.com/shorts/5TW1YfQyewM"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Box-bed",
+    "https://www.amusingplanet.com/2019/11/why-mediaeval-europeans-slept-inside.html"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b3260a30ccd8b28dfbe0d6d",
+     "due": "2026-12-28T21:21:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3260a408cb2b40c1157f6e",
+     "due": "2026-12-28T21:21:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b32608ce2716c27a6e77274"
   }
  ],
  "errors": [
@@ -1960,6 +2002,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Elephant That Walked Across the Thames\" after two tries."
+  },
+  {
+   "at": "2026-12-28T13:14:10.000Z",
+   "video": "2026-12-28-bed-in-a-cupboard",
+   "platform": "youtube",
+   "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
+   "plain": "youtube did not accept \"They Slept in a Cupboard\" after two tries."
   }
  ]
 }
