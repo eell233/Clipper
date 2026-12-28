@@ -105,15 +105,15 @@
    "seed": 2
   },
   {
-   "t": 32.05,
+   "t": 31.4,
    "make": "a page turning",
-   "gain": 0.6,
+   "gain": 0.4,
    "seed": 3
   },
   {
-   "t": 33.45,
+   "t": 33.93,
    "make": "a balloon popping",
-   "gain": 0.45
+   "gain": 0.35
   },
   {
    "t": 0,
@@ -151,6 +151,6 @@
  ],
  "music": {
   "mood": "club",
-  "gain": 0.3
+  "gain": 0.24
  }
 }
