@@ -2,21 +2,21 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2026-12-27 | The Elephant That Walked Across the Thames | error | scheduled | scheduled |
-| 2026-12-27 | The Coin at the Bottom of the Ocean | error | scheduled | scheduled |
-| 2026-12-27 | The Giant Hedge the British Grew Across India | error | scheduled | scheduled |
-| 2026-12-27 | They Lifted Chicago With People Inside | scheduled | scheduled | scheduled |
-| 2026-12-26 | Why the World Has Two Words for Tea | error | [sent](https://tiktok.com/@/video/7723817273563024654) | [sent](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
-| 2026-12-26 | They Sawed a Temple Into Pieces to Save It | error | [sent](https://tiktok.com/@/video/7723785798977408269) | [sent](https://www.instagram.com/reel/DhbuTwhStzE/) |
-| 2026-12-26 | He Found a City Behind His Wall | error | [sent, 2 views](https://www.tiktok.com/@/video/7723726812441791758?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent](https://www.instagram.com/reel/DhbUGZvhF2l/) |
-| 2026-12-26 | Your Front Door Decides Your Country | [sent, 1,306 views](https://www.youtube.com/shorts/2TjAW-KGy0E) | [sent, 49 views](https://www.tiktok.com/@/video/7723670314546203917?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent](https://www.instagram.com/reel/Dha68uapJqH/) |
-| 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | [sent, 292 views](https://www.tiktok.com/@/video/7723445919479368974?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 135 views](https://www.instagram.com/reel/DhZXV3UBhKp/) |
-| 2026-12-25 | The Ship That Carried Ice to India | error | [sent, 274 views](https://www.tiktok.com/@/video/7723415767936552206?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 117 views](https://www.instagram.com/reel/DhZJ4sFAjL_/) |
-| 2026-12-25 | When Chocolate Was Money | error | [sent, 260 views](https://www.tiktok.com/@/video/7723356474000428302?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 134 views](https://www.instagram.com/reel/DhYvp0tBQ9b/) |
+| 2026-12-27 | The Elephant That Walked Across the Thames | error | [sent](https://tiktok.com/@/video/7724188858476285198) | [sent](https://www.instagram.com/reel/DhehUUfJvCp/) |
+| 2026-12-27 | The Coin at the Bottom of the Ocean | error | [sent](https://tiktok.com/@/video/7724157232429976845) | [sent](https://www.instagram.com/reel/DheTJ1mCiRB/) |
+| 2026-12-27 | The Giant Hedge the British Grew Across India | error | [sent](https://tiktok.com/@/video/7724098391881370893) | [sent](https://www.instagram.com/reel/Dhd5CQDxYag/) |
+| 2026-12-27 | They Lifted Chicago With People Inside | [sent](https://www.youtube.com/shorts/xiWXs1jFERc) | [sent](https://tiktok.com/@/video/7724040923469860109) | [sent](https://www.instagram.com/reel/DhdfnTDMhu6/) |
+| 2026-12-26 | Why the World Has Two Words for Tea | error | [sent, 258 views](https://tiktok.com/@/video/7723817273563024654) | [sent, 1,416 views](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
+| 2026-12-26 | They Sawed a Temple Into Pieces to Save It | error | [sent, 114 views](https://tiktok.com/@/video/7723785798977408269) | [sent, 1,419 views](https://www.instagram.com/reel/DhbuTwhStzE/) |
+| 2026-12-26 | He Found a City Behind His Wall | error | [sent, 143 views](https://www.tiktok.com/@/video/7723726812441791758?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,439 views](https://www.instagram.com/reel/DhbUGZvhF2l/) |
+| 2026-12-26 | Your Front Door Decides Your Country | [sent, 1,306 views](https://www.youtube.com/shorts/2TjAW-KGy0E) | [sent, 267 views](https://www.tiktok.com/@/video/7723670314546203917?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 850 views](https://www.instagram.com/reel/Dha68uapJqH/) |
+| 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | [sent, 299 views](https://www.tiktok.com/@/video/7723445919479368974?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 136 views](https://www.instagram.com/reel/DhZXV3UBhKp/) |
+| 2026-12-25 | The Ship That Carried Ice to India | error | [sent, 277 views](https://www.tiktok.com/@/video/7723415767936552206?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 128 views](https://www.instagram.com/reel/DhZJ4sFAjL_/) |
+| 2026-12-25 | When Chocolate Was Money | error | [sent, 261 views](https://www.tiktok.com/@/video/7723356474000428302?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 134 views](https://www.instagram.com/reel/DhYvp0tBQ9b/) |
 | 2026-12-25 | The War That Hit the Soup | [sent, 1,134 views](https://www.youtube.com/shorts/VOXTVVHKB9o) | [sent, 219 views](https://www.tiktok.com/@/video/7723299058516856077?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 325 views](https://www.instagram.com/reel/DhYWD5VK5Ad/) |
 | 2026-12-24 | The Marathon That Took 54 Years | error | [sent, 249 views](https://www.tiktok.com/@/video/7723075876618882317?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 288 views](https://www.instagram.com/reel/DhWy764hli7/) |
 | 2026-12-24 | The Jungle That Is Fed by a Desert | error | [sent, 294 views](https://www.tiktok.com/@/video/7723045244274625823?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 334 views](https://www.instagram.com/reel/DhWlb-UOr6h/) |
-| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent, 151 views](https://www.tiktok.com/@/video/7722983390860889358?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 159 views](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
+| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent, 153 views](https://www.tiktok.com/@/video/7722983390860889358?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 159 views](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
 | 2026-12-24 | The World Map You Know Is Stretched | [sent, 1,012 views](https://www.youtube.com/shorts/5s29rp6QsLQ) | [sent, 293 views](https://www.tiktok.com/@/video/7722926966667480350?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 139 views](https://www.instagram.com/reel/DhVwzFTK2KG/) |
 | 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | cancelled | cancelled |
 | 2026-12-24 | Why Real Snowflakes Have Six Sides | error | cancelled | cancelled |
@@ -24,10 +24,10 @@
 | 2026-12-24 | The Island Called Christmas Gets Christmas First | cancelled | cancelled | cancelled |
 | 2026-12-23 | Iceland Has 13 Santas, and They Steal | error | [sent](https://tiktok.com/@/video/7722727724510350605) | [sent](https://www.instagram.com/reel/DhUYbcQhosi/) |
 | 2026-12-23 | The Shark That May Be Older Than America | error | [sent, 260 views](https://www.tiktok.com/@/video/7722672544624561422?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 192 views](https://www.instagram.com/reel/DhT_5C-pGd6/) |
-| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent, 289 views](https://www.tiktok.com/@/video/7722614591494065421?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 130 views](https://www.instagram.com/reel/DhTmFbfsxhR/) |
-| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 1,169 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent, 458 views](https://www.tiktok.com/@/video/7722557388825300237?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,463 views](https://www.instagram.com/reel/DhTMryOBzqJ/) |
+| 2026-12-23 | Why a Whole City Lines Up to See Radishes | error | [sent, 292 views](https://www.tiktok.com/@/video/7722614591494065421?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 130 views](https://www.instagram.com/reel/DhTmFbfsxhR/) |
+| 2026-12-23 | Why France's Longest Border Is With Brazil | [sent, 1,169 views](https://www.youtube.com/shorts/7LKvot7pzdg) | [sent, 458 views](https://www.tiktok.com/@/video/7722557388825300237?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,464 views](https://www.instagram.com/reel/DhTMryOBzqJ/) |
 | 2026-12-22 | The Christmas Night That Saved America | error | [sent, 255 views](https://www.tiktok.com/@/video/7722301532712013087?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 144 views](https://www.instagram.com/reel/DhRbC9hi0K_/) |
-| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 327 views](https://www.tiktok.com/@/video/7722241234432953631?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
+| 2026-12-22 | Why Reindeer Eyes Turn Blue in Winter | error | [sent, 328 views](https://www.tiktok.com/@/video/7722241234432953631?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 135 views](https://www.instagram.com/reel/DhRARQRgvhU/) |
 | 2026-12-22 | The American Island Where You Can See Tomorrow (test) | [sent](https://www.youtube.com/watch?v=G1Xq7mddRv0) | draft | draft |
 
 ## Problems
