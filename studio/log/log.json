@@ -1749,6 +1749,53 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "2026-12-28-gold-got-cheaper",
+   "inspection": "PASS",
+   "date": "2026-12-28",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "23a11ee70de0d5a171a9577c11a0d246ba5cd2aae842d057a2d81d85dd53e21d",
+   "seconds": 35.2,
+   "voice": "gemini:Algieba",
+   "topic": "Mansa Musa's 1324 pilgrimage and the falling gold price in Cairo",
+   "title": "The King Who Made Gold Cheaper",
+   "style": "atlas",
+   "format": "a generous act with an unexpected result",
+   "hook": "giving away so much that it loses its value",
+   "look": "atlas because it is an epic journey led by a king: indigo, terracotta and amber paper, and only the gold shines (gold glints, idea from Lemo gilded-illumination); flying camera: off the steps over the crowd, up over a switchback caravan, one long walk through Cairo, a coin down twelve steps; depth: five rows of camels to the horizon, coins past the lens, street layers",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/jW0QR07SykY",
+    "https://www.youtube.com/shorts/tREVHtIQRJU"
+   ],
+   "fact_sources": [
+    "https://worldhistorycommons.org/al-umaris-account-mansa-musas-visit-cairo",
+    "https://www.bbc.com/news/world-africa-47379458",
+    "https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/",
+    "https://en.wikipedia.org/wiki/Mansa_Musa"
+   ],
+   "posts": {
+    "youtube": {
+     "id": "6b32501b2947d604205accfc",
+     "due": "2026-12-28T17:44:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "tiktok": {
+     "id": "6b325027f6a868c2c9304277",
+     "due": "2026-12-28T17:44:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b32502cd281bb90e85a73ae",
+     "due": "2026-12-28T17:44:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b325015d1b0069b8e1a8ed5"
   }
  ],
  "errors": [
