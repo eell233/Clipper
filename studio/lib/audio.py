@@ -368,7 +368,7 @@ def main(d):
     music = make_music(v.get("music", {}), tl["duration"])[:n]
     if len(music) < n: music = np.pad(music, ((0, n - len(music)), (0, 0)))
     mg = v.get("music", {}).get("gain", .30)
-    under = music * mg * (1 - (.52 if v.get("music", {}).get("mood", "none") == "club" else .55) * env[:, None])
+    under = music * mg * (1 - v.get("music", {}).get("duck", .52 if v.get("music", {}).get("mood", "none") == "club" else .55) * env[:, None])      # "duck": how far the beat dips while the narrator speaks
     mix = voice[:, None] * .85 + fx[:, None] + under
     heard = sounds.measure(cues, voice * .85, under.mean(1)); json.dump(heard, open(f"{b}/sounds.json", "w"), indent=1)
     for h in heard: print(" ", h["at"], h["sound"], f"{h.get('stands_out_db')} dB", h["problem"] or "ok")
