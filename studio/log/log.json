@@ -1860,6 +1860,17 @@
     }
    },
    "asset": "6b32608ce2716c27a6e77274"
+  },
+  {
+   "id": "skip-20261228133017",
+   "date": "2026-12-28",
+   "mode": "skipped",
+   "topic": "videos/2026-12-28-easternmost-state",
+   "title": "videos/2026-12-28-easternmost-state",
+   "why": "Failed the inspector twice: first missing feet and loose arms (fixed), then a short fanfare sound that counts as music. Everything else passed",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

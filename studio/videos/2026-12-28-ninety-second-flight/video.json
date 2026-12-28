@@ -1,6 +1,6 @@
 {
  "id": "2026-12-28-ninety-second-flight",
- "voice": "gemini:Sadaltager",
+ "voice": "gemini:Algieba",
  "speed": 1.06,
  "tail": 1.0,
  "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amused, bright and curious, enjoying how silly and wonderful it is",
@@ -46,68 +46,68 @@
    "len": 0.45
   },
   {
-   "t": 2.62,
+   "t": 2.75,
    "make": "tires screeching",
    "gain": 0.35,
    "hit": false,
    "len": 0.4
   },
   {
-   "t": 3.2,
+   "t": 3.32,
    "make": "a sheep bleating",
    "gain": 0.4
   },
   {
-   "t": 5.0,
+   "t": 5.4,
    "make": "a marker pen drawing on paper",
    "gain": 0.45,
    "hit": false,
    "len": 1.3
   },
   {
-   "t": 7.35,
+   "t": 7.89,
    "make": "a page turning",
    "gain": 0.45
   },
   {
-   "t": 9.95,
+   "t": 10.72,
    "make": "a page turning",
    "gain": 0.5,
    "seed": 1
   },
   {
-   "t": 13.0,
+   "t": 13.3,
    "make": "a crisp packet rustling",
-   "gain": 0.5,
+   "gain": 1.1,
    "hit": false,
    "len": 0.5
   },
   {
-   "t": 13.56,
+   "t": 14.4,
    "make": "a heavy stone block dropped",
    "gain": 0.5
   },
   {
-   "t": 17.0,
-   "make": "small bell ringing",
-   "gain": 0.2
+   "t": 18.06,
+   "make": "a light switch click",
+   "gain": 0.6
   },
   {
-   "t": 18.45,
+   "t": 19.39,
    "make": "footsteps on gravel",
    "gain": 0.5,
    "hit": false,
    "len": 1.8
   },
   {
-   "t": 24.35,
+   "t": 25.78,
    "make": "stone grinding on stone",
    "gain": 0.45,
    "hit": false,
    "len": 0.6
   },
   {
-   "t": 25.8,
+   "t": 26.99,
    "make": "footsteps on gravel",
    "gain": 0.4,
    "hit": false,
@@ -115,7 +115,7 @@
    "seed": 1
   },
   {
-   "t": 28.75,
+   "t": 30.22,
    "make": "cloth flapping",
    "gain": 0.3
   },
@@ -124,41 +124,41 @@
    "make": "sea waves",
    "gain": 0.16,
    "bed": true,
-   "len": 7.4,
-   "dur": 8.2
+   "len": 7.95,
+   "dur": 8.9
   },
   {
-   "t": 7.2,
+   "t": 7.75,
    "make": "wind",
    "gain": 0.08,
    "bed": true,
-   "len": 3,
-   "dur": 4
+   "len": 3.23,
+   "dur": 4.2
   },
   {
-   "t": 10.0,
+   "t": 10.77,
    "make": "wind",
    "gain": 0.1,
    "bed": true,
-   "len": 4.1,
-   "dur": 5,
+   "len": 4.21,
+   "dur": 5.2,
    "seed": 3
   },
   {
-   "t": 13.9,
+   "t": 14.74,
    "make": "sea wind",
    "gain": 0.15,
    "bed": true,
-   "len": 13.3,
-   "dur": 14
+   "len": 13.5,
+   "dur": 14.5
   },
   {
-   "t": 27.1,
+   "t": 28.12,
    "make": "fireplace crackling",
    "gain": 0.16,
    "bed": true,
-   "len": 4.5,
-   "dur": 5.5
+   "len": 5.04,
+   "dur": 6.0
   }
  ]
 }
