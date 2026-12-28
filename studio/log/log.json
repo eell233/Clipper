@@ -1900,7 +1900,7 @@
    "date": "2026-12-28",
    "mode": "live",
    "slot": 3,
-   "sha256": "c3600012298e10856bbc725e3633a5d6d65c1a942af1e70c94379119d04aacc8",
+   "sha256": "154b3e8851e86b9f543954dd9359a49958c30182b08691a19600e0c9cb5bfab1",
    "seconds": 31.7,
    "voice": "gemini:Algieba",
    "topic": "Los Angeles is east of Reno, Canada south of Detroit, and the canal that runs the wrong way",
@@ -1940,7 +1940,7 @@
      "tries": 1
     }
    },
-   "asset": "6b3295b238c905d7d8494407"
+   "asset": "6b32a56b78da8b23802341da"
   },
   {
    "id": "2026-12-28-easternmost-state",
