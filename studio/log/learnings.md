@@ -5,7 +5,7 @@
 - Depth illusion (depth-3d skill) in every video. Never actual 3D models or characters.
 - History and geography first; engineering or space at most one a day.
 - Every video opens with a strong, true hook in the first 3 seconds.
-- Music: the "Club Classic" beat (mood "club", gain 0.3) under every video, back since 28 December 2026 (owner). Voice first, then sound effects and quiet place sounds.
+- No background music in any video: voice, sound effects and quiet place sounds only (owner, 28 December 2026, midday).
 - Faster pace in every video, about 3.0-3.4 words a second (owner kept it after the 27 December trial).
 - Cozy winter videos end after 1 January 2027. No Christmas videos.
 
@@ -18,7 +18,7 @@
 - When a face reacts, make it at least 200 pixels wide. No sign may slide under a title card when the camera moves: take the card away first. Arrows start and end at least 60 pixels inside the screen.
 - Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests.
 - Measure the sound in every pause and in the last second (louder than about -42 dB). Flames need an uneven foot with stones in front. The TikTok caption asks a question.
-- At most 14 sound effects, and never a fanfare, jingle or second tune. Check that the voice is not the one the newest logged video used.
+- At most 14 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
 - What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds.
 
 **Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):
@@ -26,4 +26,4 @@
 - Do more: map surprises ("a fact that sounds wrong", then the proof), two far places secretly linked, funny true stories with one absurd detail. Aim for one map surprise a day, in vox, in slot 1.
 - Did worse: long step-by-step tales (ships over land 0.8, watched 20%), price-list and route formats (0.95). Get to the odd part sooner; epic stories need a twist at the end.
 - Watched longest: one clear question or number that keeps growing. Watched least: many steps with names and dates.
-- Experiment: keep one of every three videos a new format. Under test since 28 December: faster voice, flying camera, longer single takes.
+- Experiment: keep one of every three videos a new format. Under test since 28 December: no music, faster voice, flying camera, longer single takes.

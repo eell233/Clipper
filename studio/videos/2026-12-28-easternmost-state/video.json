@@ -137,7 +137,7 @@
   {
    "t": 0,
    "make": "crowd murmur",
-   "gain": 0.058,
+   "gain": 0.104,
    "bed": true,
    "len": 6.64,
    "dur": 7.6
@@ -145,7 +145,7 @@
   {
    "t": 6.45,
    "make": "wind",
-   "gain": 0.047,
+   "gain": 0.085,
    "bed": true,
    "len": 13.09,
    "dur": 14.1
@@ -153,7 +153,7 @@
   {
    "t": 19.33,
    "make": "sea waves",
-   "gain": 0.068,
+   "gain": 0.122,
    "bed": true,
    "len": 8.91,
    "dur": 9.9
@@ -161,7 +161,7 @@
   {
    "t": 28.08,
    "make": "crowd murmur",
-   "gain": 0.058,
+   "gain": 0.104,
    "bed": true,
    "len": 6.49,
    "dur": 7.5,
@@ -169,7 +169,6 @@
   }
  ],
  "music": {
-  "mood": "club",
-  "gain": 0.24
+  "mood": "none"
  }
 }
