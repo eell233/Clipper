@@ -5,7 +5,8 @@
 - Depth illusion (depth-3d skill) in every video. Never actual 3D models or characters.
 - History and geography first; engineering or space at most one a day.
 - Every video opens with a strong, true hook in the first 3 seconds.
-- Music: the "Club Classic" beat (mood "club") in every video.
+- No background music in any video: voice, sound effects and quiet place sounds only (owner, 27 December 2026).
+- Faster pace in every video, about 3.0-3.4 words a second (owner kept it after the 27 December trial).
 - Cozy winter videos end after 1 January 2027. No Christmas videos.
 
 Nothing measured yet. Starting points from research (22 Dec 2026):
