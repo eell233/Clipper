@@ -56,7 +56,7 @@ function hook(c, t) {
   pan(S1, [-20, 0, 80], t, 0, { crew: 5, yi: 1, rot: -.05 * pulse(t, 3.66, .5), face: { look: [lerp(.7, .2, sl(t, 1.9)), lerp(-.1, .2, sl(t, 1.9))], eye: 1 + .25 * sl(t, .4, .15) * (1 - sl(t, 1.9, .15)), brow: .7, mouth: .6 * sl(t, .5, .2) * (1 - sl(t, 1.7, .2)) } }); for (let i = 0; i < 12; i++) pan(S1, [(i % 6 - 2.5) * 250 + (i > 5 ? 90 : 0), 0, i < 6 ? 560 : 800], t, i + 1, { s: .5, crew: 0 });
   JAM.forEach((p, i) => inv(S1, [p[0] * 1.05, 0, p[1] - 60 - t * 30 + Math.max(0, t - 3.6) * 190], t, i, { rot: t > 3.6 ? .14 * Math.sin(i * 7) * prog(t, 3.6, 4) : 0 }));
   if (t > 3.6) for (let i = 0; i < 6; i++) spray(S1, t, 3.66 + i * .1, [(i - 2.5) * 260, 0, 380 + (i % 3) * 220], 1.4); mist(S1, t, 40, [2600]); D.motes(S1, t, 24, { x: [cx - 900, cx + 900], y: [60, 1000], z: [cz + 260, cz + 2400], col: '#fff3e0', wind: 60 }); S1.draw(c);
-  stamp(c, '13', 250, 330, prog(t, .1, .3) * (t < 2.5 ? 1 : 0), BLUE, -.06, 170); if (t < 2.5) stamp(c, '100+', 770, 340, prog(t, 1.72, 1.92), PERS, .04, 170);
+  stamp(c, '13', 250, 330, prog(t, -.3, -.1) * (t < 2.5 ? 1 : 0), BLUE, -.06, 170); if (t < 2.5) stamp(c, '100+', 770, 340, prog(t, 1.72, 1.92), PERS, .04, 170);
 }
 // slides from one pose to another, so nobody ever changes in a single frame
 const DEF = { fl: [-16, 0], fr: [16, 0], hl: [-56, -70], hr: [58, -70], look: [0, 0], eye: 1, smile: .5 };
@@ -138,14 +138,16 @@ function last(c, t) {
   S1.add(-10, c => { const a = D.pj([-1400, 0, 0]), b = D.pj([1400, 0, 0]), s = a[2], y = v => D.pj([0, v, 0])[1], x = v => D.pj([v, 0, 0])[0]; sheet(c, c => { c.moveTo(x(-330), y(226)); c.lineTo(x(330), y(226)); c.lineTo(x(270), y(10)); for (let i = 0; i <= 14; i++) c.lineTo(x(lerp(270, -270, i / 14)), y(-6 + 7 * Math.sin(i * 1.5 + t * 4))); c.lineTo(x(-270), y(10)); }, '#8a5638', { y0: y(226), y1: y(0), sh: 20 }); for (let i = 1; i < 5; i++) st(c, '#6d4029', 6 * s, [x(-326 + i * 11), y(226 - i * 44)], [x(326 - i * 11), y(226 - i * 44)]); for (let i = 0; i < 7; i++) { sheet(c, c => c.rect(x(-322 + i * 93), y(262), 84 * s, 84 * s), i % 2 ? '#3f7d6a' : PERS, { y0: y(262), y1: y(170), sh: 8 }); F(c, GOLD, c => c.arc(x(-280 + i * 93), y(220), 12 * s, 0, 7)); } F(c, '#6d4029', c => { c.rect(x(-346), y(278), 692 * s, 20 * s); c.rect(x(-340), y(184), 680 * s, 14 * s); }); c.strokeStyle = '#e9f4f2'; c.lineWidth = 15 * s; c.lineCap = 'round'; c.beginPath(); for (let i = 0; i <= 22; i++) c.lineTo(x(lerp(-300, 300, i / 22)), y(4 + 9 * Math.sin(i * 1.3 + t * 5))); c.stroke(); });
   D.motes(S1, t, 30, { x: [cx - 700, cx + 700], y: [40, 900], z: [cz + 200, cz + 1900], col: '#fff6d8', wind: -50 }); S1.draw(c);
 }
+const WARP = path([[-1, -0.95], [0, 0], [2.17, 1.77], [4.93, 4.62], [7.99, 7.68], [10.36, 9.62], [12.18, 11.29], [14.29, 13.43], [16.3, 15.53], [18.59, 17.57], [19.77, 18.93], [21.75, 21.47], [23.04, 22.51], [25.55, 24.87], [26.97, 26.59], [28.88, 28.57], [30.09, 29.72], [31.4, 30.9], [33.02, 33.28], [34.78, 34.42], [35.5, 35.16], [38.213, 37.837], [39.4, 39.0]]); // voice time -> scene time
 export default {
   setup({ ctx }) {
     gs = groups(ctx, S.CAPTION.font, 880, 4); B.sheet = D.canvas(W + 2 * MM, NN + 1500); const all = A.countries(A.fine); B.kor = all.filter(f => ['South Korea', 'North Korea'].includes(f.properties.name)); B.lands = all.filter(f => ['China', 'Japan', 'Russia'].includes(f.properties.name)); B.panB = mk(660, 740, 60, c => panok(c, 1), 1.3); B.panS = mk(660, 740, 60, c => panok(c, 0), 1.3); B.sek = [0, 1, 2, 3].map(i => mk(460, 640, 50, c => seki(c, i)));
   },
-  draw(c, t) {
+  draw(c, tr) {
+    const t = WARP(tr)[0];
     const T = [[4.55, hook], [9.55, mapShot], [17.45, straitShot], [21.35, deckShot], [30.82, battle], [34.35, tally], [99, last]]; T.find(q => t < q[0])[1](c, t); for (const s of [4.55, 9.55, 17.45, 21.35, 30.82, 34.35]) { const q = 1 - Math.abs(t - s) / .1; if (q > 0) { c.globalAlpha = q * .95; c.fillStyle = PAPER; c.fillRect(0, 0, W, H); c.globalAlpha = 1; } }
     const P = (txt, a, b, col = INK, size = 104) => { if (t >= a && t < b) stamp(c, txt, 540, 330, prog(t, a, a + .2), col, -.03, size); };
     P('ABOUT 300 METERS', 12.1, 13.3, INK, 88); P('THE SCREAMING SEA', 16.25, 17.35, PERS, 84); P('ALONE', 20.75, 21.3, PERS, 140); P('NO ROOM', 23.6, 24.75, INK, 120); P('THE TIDE TURNS', 25.35, 26.4, PERS, 100);
-    D.vignette(c, '#1b1626', '66'); S.finish(c, .8); S.captions(c, t, gs);
+    D.vignette(c, '#1b1626', '66'); S.finish(c, .8); S.captions(c, tr, gs);
   },
 };

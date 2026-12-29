@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-29 | The battle the sun stopped (585 BC) (skipped: failed inspection twice: hammer covered part of the date for a second, eyebrows poked outside two heads) | - | - | - |
 | 2026-12-29 | The wives of Weinsberg carried their husbands out (1140) (skipped: failed inspection twice: background walkers jumped back, king changed pose in one frame, one caption too certain) | - | - | - |
 | 2026-12-29 | 2,000 oxen fooled the Roman army (217 BC) (skipped: failed inspection twice: floating oxen, map valley misplaced, modern outline of Italy, arm across a face) | - | - | - |
 | 2026-12-29 | Horses captured a navy fleet (Den Helder 1795) (skipped: failed inspection twice: 'at night' and exact 14 ships disputed by sources, 15 sound effects) | - | - | - |
@@ -72,6 +73,7 @@
 
 ## Sources
 
+- **The battle the sun stopped (585 BC)**: ideas from -; facts from -
 - **The wives of Weinsberg carried their husbands out (1140)**: ideas from -; facts from -
 - **2,000 oxen fooled the Roman army (217 BC)**: ideas from -; facts from -
 - **Horses captured a navy fleet (Den Helder 1795)**: ideas from -; facts from -
