@@ -1,9 +1,9 @@
 {
  "id": "2026-12-29-sea-switched-sides",
  "voice": "gemini:Algieba",
- "speed": 1.06,
+ "speed": 1.1,
  "tail": 1.0,
- "direction": "your own natural bright voice and pitch, lively and excited with a smile, telling a friend an amazing true story, very short pauses, crisp words",
+ "direction": "your own natural bright voice and pitch, lively, a fast-moving adventure story told with a smile, very short pauses, every word clearly pronounced",
  "lines": [
   {
    "text": "Thirteen ships faced more than a hundred. Then the sea switched sides."
@@ -31,7 +31,8 @@
    "text": "Their ships drift backwards and crash into each other."
   },
   {
-   "text": "About thirty are lost. Yi doesn't lose a single ship."
+   "text": "About thirty are lost. Yi doesn't lose a single ship.",
+   "say": "About thirty are lost. Yee doesn't lose a single ship."
   },
   {
    "text": "He didn't just read his enemy. He read the water."
@@ -39,12 +40,12 @@
  ],
  "sfx": [
   {
-   "t": 0.12,
+   "t": 0.1,
    "make": "a big splash of water",
    "gain": 0.4
   },
   {
-   "t": 2.78,
+   "t": 2.35,
    "make": "a cloth flag flapping",
    "gain": 1.0,
    "sound": "cloth/flag",
@@ -52,54 +53,54 @@
    "len": 0.9
   },
   {
-   "t": 4.77,
+   "t": 4.29,
    "make": "a big splash of water",
    "gain": 0.45,
    "seed": 2
   },
   {
-   "t": 6.76,
+   "t": 6.12,
    "make": "a cork popping",
    "gain": 0.35
   },
   {
-   "t": 10.03,
+   "t": 8.88,
    "make": "a heavy stone block dropped",
    "gain": 0.35,
    "sound": "heavy_drop/floor"
   },
   {
-   "t": 13.82,
+   "t": 12.36,
    "make": "a page turning",
    "gain": 0.35
   },
   {
-   "t": 18.29,
+   "t": 16.57,
    "make": "a big splash of water",
    "gain": 0.3,
    "seed": 3
   },
   {
-   "t": 20.18,
+   "t": 18.6,
    "make": "a wooden floor creaking",
    "gain": 0.5,
    "sound": "floor/creak"
   },
   {
-   "t": 21.66,
+   "t": 20.34,
    "make": "a deep drum hit",
    "gain": 0.5,
    "sound": "bass_drum/orchestral",
    "len": 1.1
   },
   {
-   "t": 23.65,
+   "t": 22.04,
    "make": "a big splash of water",
    "gain": 0.4,
    "seed": 5
   },
   {
-   "t": 26.65,
+   "t": 25.06,
    "make": "a gull calling",
    "gain": 0.4,
    "sound": "geese/honk",
@@ -107,69 +108,69 @@
    "len": 0.5
   },
   {
-   "t": 29.96,
+   "t": 28.33,
    "make": "a wooden crate smashing and splintering",
    "gain": 0.55,
    "sound": "break/crate"
   },
   {
-   "t": 31.23,
+   "t": 29.53,
    "make": "a wooden crate smashing and splintering",
    "gain": 0.42,
    "sound": "break/crate",
    "seed": 2
   },
   {
-   "t": 32.42,
+   "t": 30.77,
    "make": "a crowd cheering",
    "gain": 0.3,
    "hit": false,
    "len": 1.4
   },
   {
-   "t": 0.0,
+   "t": 0,
    "make": "sea waves",
    "gain": 0.14,
    "bed": true,
-   "len": 14.26,
-   "dur": 15.26
+   "len": 12.77,
+   "dur": 13.77
   },
   {
-   "t": 13.87,
+   "t": 12.4,
    "make": "a river flowing fast",
    "gain": 0.07,
    "sound": "stream/river",
    "bed": true,
-   "len": 5.01,
-   "dur": 6.01
+   "len": 4.74,
+   "dur": 5.74
   },
   {
-   "t": 18.29,
+   "t": 16.57,
    "make": "sea waves",
    "gain": 0.14,
    "bed": true,
-   "len": 8.11,
-   "dur": 9.11,
+   "len": 8.18,
+   "dur": 9.18,
    "seed": 2
   },
   {
-   "t": 26.07,
+   "t": 24.34,
    "make": "a river flowing fast",
    "gain": 0.07,
    "sound": "stream/river",
    "bed": true,
-   "len": 5.47,
-   "dur": 6.47,
+   "len": 5.49,
+   "dur": 6.49,
    "seed": 2
   },
   {
-   "t": 31.07,
+   "t": 29.37,
    "make": "small waves breaking on a sandy beach",
    "gain": 0.28,
    "sound": "waves/sand",
    "bed": true,
-   "len": 7.11,
-   "dur": 8.11
+   "len": 6.32,
+   "dur": 7.32
   }
  ],
  "music": {
