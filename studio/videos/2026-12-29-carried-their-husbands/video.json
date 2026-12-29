@@ -1,0 +1,193 @@
+{
+ "id": "2026-12-29-carried-their-husbands",
+ "voice": "gemini:Algieba",
+ "speed": 1.09,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, quick, playful and curious, telling a clever trick to a friend, very short pauses, a smile, crisp words",
+ "lines": [
+  {
+   "text": "This might be the best loophole in history."
+  },
+  {
+   "text": "It's 1140. A German king has won the battle, and this castle has to give up.",
+   "say": "It's eleven-forty. A German king has won the battle, and this castle has to give up."
+  },
+  {
+   "text": "An old chronicle says he let the women leave, with whatever they could carry on their shoulders."
+  },
+  {
+   "text": "So, what would you take? The gold? A warm blanket? The goose?"
+  },
+  {
+   "text": "The gate opens, and out they come... carrying their husbands."
+  },
+  {
+   "text": "The king's brother says that's not allowed!"
+  },
+  {
+   "text": "But the king enjoys the trick. A king, he says, doesn't change his word."
+  },
+  {
+   "text": "Is it true? Historians still aren't sure."
+  },
+  {
+   "text": "But the ruin still stands, and its name means Wives' Loyalty."
+  },
+  {
+   "text": "So choose your partner well. And maybe lift with your knees."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.15,
+   "make": "footsteps on gravel",
+   "gain": 0.5,
+   "sound": "step/gravel"
+  },
+  {
+   "t": 2.95,
+   "make": "a page turning",
+   "gain": 0.4
+  },
+  {
+   "t": 4.9,
+   "make": "a crowd cheering",
+   "gain": 0.32,
+   "hit": false,
+   "len": 1.3
+  },
+  {
+   "t": 6.5,
+   "make": "a cloth flag flapping",
+   "gain": 0.6,
+   "sound": "cloth/flag",
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "t": 7.75,
+   "make": "a heavy book page turning",
+   "gain": 0.5,
+   "sound": "page/turn"
+  },
+  {
+   "t": 14.42,
+   "make": "coins falling",
+   "gain": 0.4
+  },
+  {
+   "t": 15.45,
+   "make": "clothing rustling",
+   "gain": 0.5,
+   "sound": "cloth/rustle"
+  },
+  {
+   "t": 16.6,
+   "make": "a goose honking",
+   "gain": 0.5,
+   "sound": "geese/honk",
+   "hit": false,
+   "len": 0.6
+  },
+  {
+   "t": 17.8,
+   "make": "a heavy wooden door creaking open",
+   "gain": 0.3,
+   "sound": "door/open"
+  },
+  {
+   "t": 20.35,
+   "make": "a gasp",
+   "gain": 0.45,
+   "sound": "gasp/breath"
+  },
+  {
+   "t": 22.68,
+   "make": "a heavy boot stomp",
+   "gain": 0.45,
+   "sound": "heavy_drop/floor"
+  },
+  {
+   "t": 23.75,
+   "make": "a man laughing",
+   "gain": 0.35,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 35.62,
+   "make": "a wooden floor creaking",
+   "gain": 0.35,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 0,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 7.2,
+   "dur": 8.2
+  },
+  {
+   "t": 7.1,
+   "make": "a small fire crackling quietly",
+   "gain": 0.4,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 5.4,
+   "dur": 6.4
+  },
+  {
+   "t": 12.6,
+   "make": "a small fire crackling quietly",
+   "gain": 0.3,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 4.5,
+   "dur": 5.5,
+   "seed": 2
+  },
+  {
+   "t": 17.1,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 10.1,
+   "dur": 11,
+   "seed": 1
+  },
+  {
+   "t": 27.2,
+   "make": "a small fire crackling quietly",
+   "gain": 0.4,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 2.1,
+   "dur": 3,
+   "seed": 3
+  },
+  {
+   "t": 29.3,
+   "make": "small birds singing",
+   "gain": 0.2,
+   "bed": true,
+   "len": 4.4,
+   "dur": 5.4
+  },
+  {
+   "t": 33.6,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 3.5,
+   "dur": 4.5,
+   "seed": 2
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}

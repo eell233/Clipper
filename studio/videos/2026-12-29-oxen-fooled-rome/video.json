@@ -3,7 +3,7 @@
  "voice": "gemini:Algieba",
  "speed": 1.0,
  "tail": 1.0,
- "direction": "your own natural voice and pitch, quick, playful and curious, telling a clever trick to a friend, very short pauses, a smile, crisp words",
+ "direction": "your own natural bright voice and pitch, lively and upbeat with a smile, telling a clever trick to a friend, very short pauses, crisp words",
  "lines": [
   {
    "text": "Two thousand oxen once fooled the Roman army."
@@ -47,12 +47,12 @@
    "len": 1.1
   },
   {
-   "t": 3.38,
+   "t": 3.29,
    "make": "a page turning",
    "gain": 0.4
   },
   {
-   "t": 6.45,
+   "t": 6.4,
    "make": "a cloth flag flapping",
    "gain": 0.95,
    "sound": "cloth/flag",
@@ -60,26 +60,26 @@
    "len": 0.8
   },
   {
-   "t": 10.35,
+   "t": 10.04,
    "make": "a big deep drum hit",
    "gain": 0.5,
    "sound": "bass_drum/orchestral",
    "len": 1.0
   },
   {
-   "t": 13.6,
+   "t": 13.34,
    "make": "clothing rustling",
    "gain": 0.5,
    "sound": "cloth/rustle"
   },
   {
-   "t": 17.2,
+   "t": 17.55,
    "make": "a burst of fire whooshing up",
    "gain": 0.38,
    "sound": "fire/whoosh"
   },
   {
-   "t": 17.95,
+   "t": 18.17,
    "make": "a cow mooing",
    "gain": 0.62,
    "sound": "cow/moo",
@@ -88,20 +88,20 @@
    "len": 1.0
   },
   {
-   "t": 20.25,
+   "t": 20.21,
    "make": "a gasp",
    "gain": 0.45,
    "sound": "gasp/breath"
   },
   {
-   "t": 23.25,
+   "t": 23.14,
    "make": "footsteps running on grass",
    "gain": 0.5,
    "sound": "step/grass",
    "len": 0.9
   },
   {
-   "t": 26.45,
+   "t": 26.16,
    "make": "a cow mooing",
    "gain": 0.5,
    "sound": "cow/moo",
@@ -110,19 +110,19 @@
    "len": 1.1
   },
   {
-   "t": 29.0,
+   "t": 28.67,
    "make": "footsteps on gravel",
    "gain": 0.45,
    "sound": "step/gravel"
   },
   {
-   "t": 32.75,
+   "t": 32.34,
    "make": "a wooden floor creaking",
    "gain": 0.28,
    "sound": "floor/creak"
   },
   {
-   "t": 35.65,
+   "t": 34.75,
    "make": "a rooster crowing",
    "gain": 0.3,
    "sound": "rooster/crow",
@@ -130,7 +130,7 @@
    "len": 0.9
   },
   {
-   "t": 37.0,
+   "t": 36.01,
    "make": "a cow mooing",
    "gain": 0.4,
    "sound": "cow/moo",
@@ -139,58 +139,58 @@
    "len": 1.1
   },
   {
-   "t": 0,
+   "t": 0.0,
    "make": "a crackling campfire",
    "gain": 0.5,
    "sound": "fire/camp",
    "bed": true,
-   "len": 3.3,
+   "len": 3.22,
    "dur": 4
   },
   {
-   "t": 3.2,
+   "t": 3.13,
    "make": "wind blowing over open land",
    "gain": 0.2,
    "sound": "wind/open",
    "bed": true,
-   "len": 8.6,
+   "len": 8.29,
    "dur": 9.6
   },
   {
-   "t": 11.6,
+   "t": 11.22,
    "make": "crickets at night",
    "gain": 0.22,
    "sound": "night/crickets",
    "bed": true,
-   "len": 5.6,
+   "len": 6.33,
    "dur": 6.4
   },
   {
-   "t": 17.0,
+   "t": 17.39,
    "make": "a large roaring fire",
    "gain": 0.16,
    "sound": "fire/large",
    "bed": true,
-   "len": 10.3,
+   "len": 9.54,
    "dur": 11.3
   },
   {
-   "t": 27.3,
+   "t": 26.93,
    "make": "crickets at night",
    "gain": 0.25,
    "sound": "night/crickets",
    "bed": true,
-   "len": 6.2,
+   "len": 6.1,
    "dur": 7,
    "seed": 2
   },
   {
-   "t": 33.3,
+   "t": 32.84,
    "make": "wind blowing over open land",
    "gain": 0.2,
    "sound": "wind/open",
    "bed": true,
-   "len": 4.8,
+   "len": 4.2,
    "dur": 5.8,
    "seed": 2
   }

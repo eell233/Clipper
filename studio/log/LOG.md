@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-29 | 2,000 oxen fooled the Roman army (217 BC) (skipped: failed inspection twice: floating oxen, map valley misplaced, modern outline of Italy, arm across a face) | - | - | - |
 | 2026-12-29 | Horses captured a navy fleet (Den Helder 1795) (skipped: failed inspection twice: 'at night' and exact 14 ships disputed by sources, 15 sound effects) | - | - | - |
 | 2026-12-29 | The City That Used to Be an Island (skipped: Failed the inspector twice: map edge cut off, captions over faces, water strip with a cut edge, city drawn half on the mainland. Its one re-make was used.) | - | - | - |
 | 2026-12-28 | The Easternmost State Is Alaska | error | [sent, 279 views](https://tiktok.com/@/video/7724560503917268237) | [sent, 1,690 views](https://www.instagram.com/reel/DhhGOumTxFZ/) |
@@ -70,6 +71,7 @@
 
 ## Sources
 
+- **2,000 oxen fooled the Roman army (217 BC)**: ideas from -; facts from -
 - **Horses captured a navy fleet (Den Helder 1795)**: ideas from -; facts from -
 - **The City That Used to Be an Island**: ideas from -; facts from -
 - **The Easternmost State Is Alaska**: ideas from https://www.youtube.com/shorts/v2SCcxmWckI, https://www.youtube.com/shorts/FiGk0j2484M; facts from https://www.mentalfloss.com/geography/states/why-alaska-is-americas-easternmost-point, https://en.wikipedia.org/wiki/Semisopochnoi_Island, https://en.wikipedia.org/wiki/Extreme_points_of_the_United_States, https://en.wikipedia.org/wiki/Aleutian_Islands
