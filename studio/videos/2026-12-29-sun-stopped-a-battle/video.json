@@ -1,0 +1,201 @@
+{
+ "id": "2026-12-29-sun-stopped-a-battle",
+ "voice": "gemini:Algieba",
+ "speed": 1.04,
+ "tail": 1.0,
+ "direction": "your own natural bright voice and pitch, lively, upbeat and amazed, with a smile, telling a friend an amazing true story, short pauses, crisp words",
+ "lines": [
+  {
+   "text": "This battle stopped because the sun disappeared."
+  },
+  {
+   "text": "The Lydians and the Medes have been at war for five years, in what's now Turkey.",
+   "say": "The Lydians and the Meeds have been at war for five years, in what's now Turkey."
+  },
+  {
+   "text": "In year six, their armies charge at each other again."
+  },
+  {
+   "text": "But in the middle of the fight, the daylight fades."
+  },
+  {
+   "text": "The Greek writer Herodotus says day suddenly turned into night.",
+   "say": "The Greek writer Heh-rod-uh-tus says day suddenly turned into night."
+  },
+  {
+   "text": "Both armies saw it. And both armies stopped fighting."
+  },
+  {
+   "text": "They made peace, and sealed it with a royal wedding."
+  },
+  {
+   "text": "It was probably a solar eclipse: the Moon sliding right in front of the Sun."
+  },
+  {
+   "text": "The usual date is May 28th, 585 BC. Very few events that old have an exact day.",
+   "say": "The usual date is May twenty-eighth, five eighty-five B-C. Very few events that old have an exact day."
+  },
+  {
+   "text": "So if you're ever stuck in an argument, just wait for the Moon."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.25,
+   "make": "a metal shield hit",
+   "gain": 0.4
+  },
+  {
+   "t": 1.95,
+   "make": "a gasp",
+   "gain": 0.5,
+   "sound": "gasp/breath"
+  },
+  {
+   "t": 7.3,
+   "make": "footsteps running on grass",
+   "gain": 0.55,
+   "sound": "step/grass",
+   "len": 1.0
+  },
+  {
+   "t": 9.98,
+   "make": "a metal shield hit",
+   "gain": 0.5,
+   "seed": 2
+  },
+  {
+   "t": 12.3,
+   "make": "a gasp",
+   "gain": 0.4,
+   "sound": "gasp/breath",
+   "seed": 2
+  },
+  {
+   "t": 13.95,
+   "make": "a quill pen writing on paper",
+   "gain": 0.5,
+   "len": 0.8,
+   "hit": false
+  },
+  {
+   "t": 19.12,
+   "make": "a heavy wooden object dropped",
+   "gain": 0.4,
+   "sound": "heavy_drop/floor"
+  },
+  {
+   "t": 20.3,
+   "make": "a crowd cheering",
+   "gain": 0.34,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "t": 27.48,
+   "make": "a metal hammer hit",
+   "sound": "hit/metal",
+   "len": 0.35,
+   "gain": 0.4
+  },
+  {
+   "t": 28.2,
+   "make": "a metal hammer hit",
+   "sound": "hit/metal",
+   "len": 0.35,
+   "gain": 0.4,
+   "seed": 2
+  },
+  {
+   "t": 29.2,
+   "make": "small pebbles and rock crumbling",
+   "gain": 0.3,
+   "sound": "break/rock"
+  },
+  {
+   "t": 34.8,
+   "make": "a wind chime",
+   "gain": 0.22,
+   "sound": "note/wind_chime",
+   "hit": false,
+   "len": 1.0
+  },
+  {
+   "t": 0,
+   "make": "wind blowing over open land",
+   "gain": 0.24,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 7,
+   "dur": 8
+  },
+  {
+   "t": 7.0,
+   "make": "wind blowing over open land",
+   "gain": 0.24,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 6.1,
+   "dur": 7.1,
+   "seed": 1
+  },
+  {
+   "t": 13.1,
+   "make": "sea waves",
+   "gain": 0.14,
+   "bed": true,
+   "len": 3.7,
+   "dur": 4.7
+  },
+  {
+   "t": 16.8,
+   "make": "crickets at night",
+   "gain": 0.26,
+   "sound": "night/crickets",
+   "bed": true,
+   "len": 3.0,
+   "dur": 4.0
+  },
+  {
+   "t": 19.8,
+   "make": "small birds singing",
+   "gain": 0.2,
+   "bed": true,
+   "len": 2.4,
+   "dur": 3.4
+  },
+  {
+   "t": 22.2,
+   "make": "wind blowing over open land",
+   "gain": 0.24,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 3.9,
+   "dur": 4.9,
+   "seed": 3
+  },
+  {
+   "t": 26.1,
+   "make": "wind blowing over open land",
+   "gain": 0.24,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 6.1,
+   "dur": 7.1,
+   "seed": 2
+  },
+  {
+   "t": 32.2,
+   "make": "crickets at night",
+   "gain": 0.26,
+   "sound": "night/crickets",
+   "bed": true,
+   "len": 3.9,
+   "dur": 4.9,
+   "seed": 2
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}

@@ -161,11 +161,11 @@
   {
    "t": 27.2,
    "make": "a small fire crackling quietly",
-   "gain": 0.4,
+   "gain": 0.7,
    "sound": "fire/small",
    "bed": true,
-   "len": 2.1,
-   "dur": 3,
+   "len": 2.8,
+   "dur": 3.6,
    "seed": 3
   },
   {
@@ -185,6 +185,16 @@
    "len": 3.5,
    "dur": 4.5,
    "seed": 2
+  },
+  {
+   "t": 12.4,
+   "make": "wind blowing over open land",
+   "gain": 0.3,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 4.8,
+   "dur": 5.8,
+   "seed": 4
   }
  ],
  "music": {
