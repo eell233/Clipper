@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-29 | The Finnish sauna, where babies were born (skipped: failed inspection twice: still closing scene, shoes over the porch edge, 'always hot water' overstated, loose ropes and icicles) | - | - | - |
 | 2026-12-29 | Myeongnyang 1597: 13 ships and the turning tide (skipped: failed inspection twice: a rock popped in mid-shot, the gull's eyebrow floated, a sleeve covered the admiral's cheek) | - | - | - |
 | 2026-12-29 | The battle the sun stopped (585 BC) (skipped: failed inspection twice: hammer covered part of the date for a second, eyebrows poked outside two heads) | - | - | - |
 | 2026-12-29 | The wives of Weinsberg carried their husbands out (1140) (skipped: failed inspection twice: background walkers jumped back, king changed pose in one frame, one caption too certain) | - | - | - |
@@ -74,6 +75,7 @@
 
 ## Sources
 
+- **The Finnish sauna, where babies were born**: ideas from -; facts from -
 - **Myeongnyang 1597: 13 ships and the turning tide**: ideas from -; facts from -
 - **The battle the sun stopped (585 BC)**: ideas from -; facts from -
 - **The wives of Weinsberg carried their husbands out (1140)**: ideas from -; facts from -

@@ -2159,6 +2159,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261229201823",
+   "date": "2026-12-29",
+   "mode": "skipped",
+   "topic": "The Finnish sauna, where babies were born",
+   "title": "The Finnish sauna, where babies were born",
+   "why": "failed inspection twice: still closing scene, shoes over the porch edge, 'always hot water' overstated, loose ropes and icicles",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
