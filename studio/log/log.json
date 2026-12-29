@@ -2093,6 +2093,17 @@
     }
    },
    "asset": "6b32a5616955cd125531bd20"
+  },
+  {
+   "id": "skip-20261229135148",
+   "date": "2026-12-29",
+   "mode": "skipped",
+   "topic": "The City That Used to Be an Island",
+   "title": "The City That Used to Be an Island",
+   "why": "Failed the inspector twice: map edge cut off, captions over faces, water strip with a cut edge, city drawn half on the mainland. Its one re-make was used.",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
