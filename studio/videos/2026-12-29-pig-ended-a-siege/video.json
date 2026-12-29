@@ -2,7 +2,7 @@
  "id": "2026-12-29-pig-ended-a-siege",
  "voice": "gemini:Algieba",
  "speed": 1.08,
- "tail": 1.0,
+ "tail": 2.5,
  "direction": "your own natural bright voice and pitch, upbeat, quick and amused with a smile, very short pauses, every word crisp and clear",
  "lines": [
   {
@@ -32,9 +32,6 @@
   },
   {
    "text": "But Lady Carcas still greets visitors at the gate, carved in stone."
-  },
-  {
-   "text": "Nobody ever made a statue of the pig."
   }
  ],
  "sfx": [
@@ -116,7 +113,7 @@
    "gain": 0.4
   },
   {
-   "t": 35.85,
+   "t": 35.8,
    "make": "a pig grunting",
    "gain": 0.5,
    "hit": false,
@@ -167,8 +164,8 @@
    "make": "small birds singing",
    "gain": 0.2,
    "bed": true,
-   "len": 6.44,
-   "dur": 7.44
+   "len": 6.25,
+   "dur": 7.25
   },
   {
    "t": 27.09,

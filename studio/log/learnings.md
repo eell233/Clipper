@@ -19,7 +19,11 @@
 - Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests.
 - Measure the sound in every pause and in the last second (louder than about -42 dB). Flames need an uneven foot with stones in front. The TikTok caption asks a question.
 - At most 14 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
-- What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds.
+- What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds, also in the opening and the last scene. Give each person in a crowd their own timing.
+- Nothing may change in one frame: blend every new pose over about 0.3 seconds, never restart a walking loop on screen, and let props slide in or be there from the start (failed several videos on 29 December).
+- Eyebrows, sleeves and raised arms stay inside or beside the head. On old maps show no modern borders, and stand every person and ship on the right land or water.
+- Two independent sources, not only Wikipedia. Drop any line or caption no source says, also jokes told as fact.
+- The free voice service allows about 10 recordings a day in all: settle the script first, then at most 2 recordings per video.
 
 **Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):
 - Did better: `vox` 2.4 (3 videos), `mix` 1.2 (5), `atlas` 0.9 (5). Most of vox's lead is one map video (France's longest border is with Brazil, 4.3 and watched longest, 42%).
