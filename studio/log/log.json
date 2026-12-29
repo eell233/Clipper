@@ -2104,6 +2104,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261229155028",
+   "date": "2026-12-29",
+   "mode": "skipped",
+   "topic": "Horses captured a navy fleet (Den Helder 1795)",
+   "title": "Horses captured a navy fleet (Den Helder 1795)",
+   "why": "failed inspection twice: 'at night' and exact 14 ships disputed by sources, 15 sound effects",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
