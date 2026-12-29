@@ -1,0 +1,189 @@
+{
+ "id": "2026-12-29-born-in-a-sauna",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.02,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, soft, warm and friendly with a smile, cozy but still lively, every word crisp and easy to understand",
+ "lines": [
+  {
+   "text": "In old Finland, babies were born in the sauna."
+  },
+  {
+   "text": "Not while it was hot, of course."
+  },
+  {
+   "text": "But in a long, dark winter, it was the cleanest room around, with plenty of hot water."
+  },
+  {
+   "text": "The oldest kind has no chimney. You light a fire, and smoke fills the whole room."
+  },
+  {
+   "text": "Then you let the smoke out, and the hot stones keep you warm for hours."
+  },
+  {
+   "text": "People washed here, brewed their beer, cured their hams, and cared for the sick."
+  },
+  {
+   "text": "Throw water on the stones, and you get löyly. Long ago, that word meant spirit.",
+   "say": "Throw water on the stones, and you get low-loo. Long ago, that word meant spirit."
+  },
+  {
+   "text": "Today, five and a half million Finns share about three million saunas."
+  },
+  {
+   "text": "There's one in parliament. There's even been one deep down in a mine."
+  },
+  {
+   "text": "So it's not just a hot room. For many Finns, it's where life began."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.15,
+   "make": "a person yawning softly",
+   "gain": 0.3,
+   "sound": "yawn/person",
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 4.4,
+   "make": "a footstep in fresh snow",
+   "gain": 0.6,
+   "sound": "step/powder"
+  },
+  {
+   "t": 5.05,
+   "make": "a footstep in fresh snow",
+   "gain": 0.55,
+   "sound": "step/powder",
+   "seed": 1
+  },
+  {
+   "t": 8.1,
+   "make": "water poured into a glass",
+   "gain": 0.4,
+   "sound": "water/pour",
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 10.25,
+   "make": "a match struck and lit",
+   "gain": 0.5,
+   "sound": "match/light"
+  },
+  {
+   "t": 12.55,
+   "make": "a wooden door creaking open",
+   "gain": 0.45,
+   "sound": "door/open"
+  },
+  {
+   "t": 17.2,
+   "make": "a big splash of water",
+   "gain": 0.45
+  },
+  {
+   "t": 18.3,
+   "make": "small bubbles rising in water",
+   "gain": 0.45,
+   "sound": "bubble/rise"
+  },
+  {
+   "t": 21.05,
+   "make": "a splash of water",
+   "gain": 0.35,
+   "seed": 6
+  },
+  {
+   "t": 21.6,
+   "make": "hot metal cooled in water, a long hiss",
+   "gain": 0.3,
+   "sound": "water/sizzle"
+  },
+  {
+   "t": 25.1,
+   "make": "a cork popping",
+   "gain": 0.4
+  },
+  {
+   "t": 28.75,
+   "make": "a page turning",
+   "gain": 0.4
+  },
+  {
+   "t": 31.8,
+   "make": "small pebbles and rock crumbling",
+   "gain": 0.35,
+   "sound": "break/rock"
+  },
+  {
+   "t": 36.75,
+   "make": "a wind chime",
+   "gain": 0.22,
+   "sound": "note/wind_chime",
+   "hit": false,
+   "len": 1.0
+  },
+  {
+   "t": 0,
+   "make": "a small fire crackling quietly",
+   "gain": 0.32,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 4.5,
+   "dur": 5.5
+  },
+  {
+   "t": 4.2,
+   "make": "wind blowing over open land",
+   "gain": 0.18,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 4.5,
+   "dur": 5.5
+  },
+  {
+   "t": 25.0,
+   "make": "wind blowing over open land",
+   "gain": 0.18,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 7.9,
+   "dur": 9,
+   "seed": 1
+  },
+  {
+   "t": 32.5,
+   "make": "a small fire crackling quietly",
+   "gain": 0.34,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 5.3,
+   "dur": 6.3,
+   "seed": 2
+  },
+  {
+   "t": 8.4,
+   "make": "a crackling campfire",
+   "sound": "fire/camp",
+   "gain": 0.6,
+   "bed": true,
+   "len": 12.4,
+   "dur": 13.4
+  },
+  {
+   "t": 20.4,
+   "make": "a large roaring fire",
+   "sound": "fire/large",
+   "gain": 0.2,
+   "bed": true,
+   "len": 5,
+   "dur": 6
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}

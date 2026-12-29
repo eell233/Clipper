@@ -1,0 +1,160 @@
+{
+ "id": "2026-12-29-city-was-an-island",
+ "voice": "gemini:Algieba",
+ "speed": 1.02,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amazed and curious, telling a friend a wild true story, every word crisp and easy to understand",
+ "lines": [
+  {
+   "text": "This city was an island, until an army decided to walk there."
+  },
+  {
+   "text": "It's Tyre, on the coast of Lebanon. In 332 BC, its walls rose straight out of the sea.",
+   "say": "It's Tire, on the coast of Lebanon. In three-thirty-two B-C, its walls rose straight out of the sea."
+  },
+  {
+   "text": "Alexander the Great wanted in. But he had no navy."
+  },
+  {
+   "text": "So he told his men to build a road, across about half a mile of water."
+  },
+  {
+   "text": "For stones, they tore down the old town on the shore."
+  },
+  {
+   "text": "The city sent out a burning ship, and set his siege towers on fire."
+  },
+  {
+   "text": "So he built the road wider, and came back with more than two hundred warships."
+  },
+  {
+   "text": "After about seven months, Tyre fell.",
+   "say": "After about seven months, Tire fell."
+  },
+  {
+   "text": "But the road stayed. And sand piled up against it, century after century."
+  },
+  {
+   "text": "So look at the map today. Tyre isn't an island anymore.",
+   "say": "So look at the map today. Tire isn't an island anymore."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.15,
+   "make": "footsteps on gravel",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.2,
+   "sound": "step/pebbles"
+  },
+  {
+   "t": 2.5,
+   "make": "a splash of water",
+   "gain": 0.4
+  },
+  {
+   "t": 5.15,
+   "make": "a cork popping",
+   "gain": 0.45
+  },
+  {
+   "t": 8.85,
+   "make": "a big splash of water",
+   "gain": 0.45,
+   "seed": 1
+  },
+  {
+   "t": 12.98,
+   "make": "a hard knock on a wooden crate",
+   "gain": 0.6
+  },
+  {
+   "t": 15.75,
+   "make": "a heavy stone block dropped",
+   "gain": 0.5,
+   "sound": "heavy_drop/floor"
+  },
+  {
+   "t": 16.75,
+   "make": "a splash of water",
+   "gain": 0.4,
+   "seed": 2
+  },
+  {
+   "t": 20.35,
+   "make": "a rock cracking and crumbling",
+   "gain": 0.5,
+   "sound": "break/rock"
+  },
+  {
+   "t": 22.55,
+   "make": "a big flame whooshing",
+   "gain": 0.4
+  },
+  {
+   "t": 23.38,
+   "make": "a wooden crate smashing and splintering",
+   "gain": 0.55,
+   "sound": "break/crate"
+  },
+  {
+   "t": 26.5,
+   "make": "a cloth flag flapping",
+   "gain": 0.45,
+   "hit": false,
+   "len": 1.0,
+   "sound": "cloth/flag"
+  },
+  {
+   "t": 30.1,
+   "make": "a rock cracking and crumbling",
+   "gain": 0.6,
+   "sound": "break/rock",
+   "seed": 2
+  },
+  {
+   "t": 32.75,
+   "make": "small waves breaking on a sandy beach",
+   "gain": 0.35,
+   "hit": false,
+   "len": 1.6,
+   "sound": "waves/sand"
+  },
+  {
+   "t": 37.4,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.45,
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "t": 0,
+   "make": "sea waves",
+   "gain": 0.2,
+   "bed": true,
+   "len": 21.6,
+   "dur": 22.5
+  },
+  {
+   "t": 21.2,
+   "make": "a large fire burning",
+   "gain": 0.2,
+   "bed": true,
+   "len": 4.1,
+   "dur": 5
+  },
+  {
+   "t": 24.9,
+   "make": "sea waves",
+   "gain": 0.2,
+   "bed": true,
+   "len": 14.9,
+   "dur": 16,
+   "seed": 3
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}

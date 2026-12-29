@@ -1,0 +1,178 @@
+{
+ "id": "2026-12-29-sea-switched-sides",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.05,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, quick, lively and excited, very short pauses, a smile, every word crisp and easy to understand",
+ "lines": [
+  {
+   "text": "Thirteen ships faced more than a hundred. Then the sea switched sides."
+  },
+  {
+   "text": "Korea, 1597. Admiral Yi Sun-sin has just thirteen warships left.",
+   "say": "Korea, fifteen-ninety-seven. Admiral Yee Soon-shin has just thirteen warships left."
+  },
+  {
+   "text": "So he picks his battlefield: a channel only about 300 meters wide."
+  },
+  {
+   "text": "The tide roars through so loudly that people call it the screaming sea."
+  },
+  {
+   "text": "At first, his other captains hang back. His ship holds the line alone."
+  },
+  {
+   "text": "But the enemy can't use its numbers. Everyone is squeezed into the gap."
+  },
+  {
+   "text": "Then the tide turns. The current runs straight at the invaders."
+  },
+  {
+   "text": "Their ships drift backwards and crash into each other."
+  },
+  {
+   "text": "About thirty are lost. Yi doesn't lose a single ship."
+  },
+  {
+   "text": "He didn't just read his enemy. He read the water."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.1,
+   "make": "a big splash of water",
+   "gain": 0.4
+  },
+  {
+   "t": 2.4,
+   "make": "a cloth flag flapping",
+   "gain": 0.45,
+   "sound": "cloth/flag",
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "t": 4.45,
+   "make": "a big splash of water",
+   "gain": 0.45,
+   "seed": 2
+  },
+  {
+   "t": 6.45,
+   "make": "a cork popping",
+   "gain": 0.35
+  },
+  {
+   "t": 9.35,
+   "make": "a heavy stone block dropped",
+   "gain": 0.35,
+   "sound": "heavy_drop/floor"
+  },
+  {
+   "t": 12.95,
+   "make": "a page turning",
+   "gain": 0.35
+  },
+  {
+   "t": 17.3,
+   "make": "a big splash of water",
+   "gain": 0.3,
+   "seed": 3
+  },
+  {
+   "t": 19.45,
+   "make": "a wooden floor creaking",
+   "gain": 0.5,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 21.35,
+   "make": "a deep drum hit",
+   "gain": 0.5,
+   "sound": "bass_drum/orchestral",
+   "len": 1.1
+  },
+  {
+   "t": 23.08,
+   "make": "a big splash of water",
+   "gain": 0.4,
+   "seed": 5
+  },
+  {
+   "t": 26.2,
+   "make": "a gull calling",
+   "gain": 0.4,
+   "sound": "geese/honk",
+   "hit": false,
+   "len": 0.5
+  },
+  {
+   "t": 29.6,
+   "make": "a wooden crate smashing and splintering",
+   "gain": 0.55,
+   "sound": "break/crate"
+  },
+  {
+   "t": 30.75,
+   "make": "a wooden crate smashing and splintering",
+   "gain": 0.42,
+   "sound": "break/crate",
+   "seed": 2
+  },
+  {
+   "t": 32.4,
+   "make": "a crowd cheering",
+   "gain": 0.3,
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "t": 0,
+   "make": "sea waves",
+   "gain": 0.14,
+   "bed": true,
+   "len": 13.4,
+   "dur": 14.5
+  },
+  {
+   "t": 13.0,
+   "make": "a river flowing fast",
+   "gain": 0.07,
+   "sound": "stream/river",
+   "bed": true,
+   "len": 4.9,
+   "dur": 6
+  },
+  {
+   "t": 17.3,
+   "make": "sea waves",
+   "gain": 0.14,
+   "bed": true,
+   "len": 8.6,
+   "dur": 9.6,
+   "seed": 2
+  },
+  {
+   "t": 25.5,
+   "make": "a river flowing fast",
+   "gain": 0.07,
+   "sound": "stream/river",
+   "bed": true,
+   "len": 5.6,
+   "dur": 6.6,
+   "seed": 2
+  },
+  {
+   "t": 30.6,
+   "make": "small waves breaking on a sandy beach",
+   "gain": 0.28,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 7.2,
+   "dur": 8.2
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}

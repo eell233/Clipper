@@ -1,0 +1,164 @@
+{
+ "id": "2026-12-29-horses-took-a-navy",
+ "voice": "gemini:Algieba",
+ "speed": 1.02,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright, amused, telling a wild true story to a friend, every word crisp and easy to understand",
+ "lines": [
+  {
+   "text": "Soldiers on horses once captured an entire navy fleet."
+  },
+  {
+   "text": "It's January 1795, in the Netherlands, and it's so cold that the sea freezes."
+  },
+  {
+   "text": "Near Den Helder, fourteen Dutch warships are stuck in the ice.",
+   "say": "Near Den Hel-der, fourteen Dutch warships are stuck in the ice."
+  },
+  {
+   "text": "So at night, French riders wrap their horses' hooves in cloth to keep them quiet."
+  },
+  {
+   "text": "Then they trot out over the frozen sea, right up to the ships."
+  },
+  {
+   "text": "And the ships give up. Nobody gets hurt."
+  },
+  {
+   "text": "For years, people told it as a daring charge. But there's a catch."
+  },
+  {
+   "text": "Two days earlier, the Dutch crews had been ordered not to fight."
+  },
+  {
+   "text": "So it was less of a battle, and more of a chat."
+  },
+  {
+   "text": "Still, how many navies have ever surrendered to a horse?"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.02,
+   "make": "a horse neighing",
+   "gain": 0.3,
+   "sound": "horse/neigh",
+   "hit": false,
+   "len": 0.9,
+   "seed": 3
+  },
+  {
+   "t": 4.4,
+   "make": "a page turning",
+   "gain": 0.4
+  },
+  {
+   "t": 9.0,
+   "make": "a block of ice cracking",
+   "gain": 0.5,
+   "sound": "ice/crack"
+  },
+  {
+   "t": 11.3,
+   "make": "a cork popping",
+   "gain": 0.35
+  },
+  {
+   "t": 12.95,
+   "make": "a block of ice cracking",
+   "gain": 0.5,
+   "sound": "ice/crack",
+   "seed": 1
+  },
+  {
+   "t": 16.8,
+   "make": "clothing rustling",
+   "gain": 0.6,
+   "sound": "cloth/rustle"
+  },
+  {
+   "t": 18.62,
+   "make": "a small leather pouch grabbed",
+   "gain": 0.5,
+   "sound": "leather/grab"
+  },
+  {
+   "t": 18.95,
+   "make": "a footstep in fresh snow",
+   "gain": 0.5,
+   "sound": "step/powder"
+  },
+  {
+   "t": 20.75,
+   "make": "a horse neighing",
+   "gain": 0.32,
+   "sound": "horse/neigh",
+   "hit": false,
+   "len": 1.4
+  },
+  {
+   "t": 23.4,
+   "make": "a wooden floor creaking",
+   "gain": 0.45,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 24.35,
+   "make": "a hard knock on a wooden crate",
+   "gain": 0.45,
+   "sound": "hit/wood"
+  },
+  {
+   "t": 28.95,
+   "make": "a sheet of paper torn off",
+   "gain": 0.45,
+   "sound": "paper/rip"
+  },
+  {
+   "t": 33.75,
+   "make": "two glasses clinked together",
+   "gain": 0.4,
+   "sound": "glass/cheers"
+  },
+  {
+   "t": 36.6,
+   "make": "a horse neighing",
+   "gain": 0.35,
+   "sound": "horse/neigh",
+   "seed": 1,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "t": 0,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 24.5,
+   "dur": 25.5
+  },
+  {
+   "t": 24.2,
+   "make": "a quiet room with a small fire crackling",
+   "gain": 0.7,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 7.2,
+   "dur": 8.2
+  },
+  {
+   "t": 31.2,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "seed": 2,
+   "bed": true,
+   "len": 6.5,
+   "dur": 7.5
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}
