@@ -1,0 +1,177 @@
+{
+ "id": "2026-12-29-pig-ended-a-siege",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.05,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, quick, playful and amused, telling a funny old story to a friend, very short pauses, a smile, every word crisp and clear",
+ "lines": [
+  {
+   "text": "Legend says a single pig ended this siege."
+  },
+  {
+   "text": "Charlemagne's army has camped around Carcassonne, in southern France, for years.",
+   "say": "Charlemagne's army has camped around Carcassonne, in southern France, for years."
+  },
+  {
+   "text": "Inside, the food is gone. All that's left is one pig and one sack of wheat."
+  },
+  {
+   "text": "So Lady Carcas does something odd. She feeds all the wheat to the pig."
+  },
+  {
+   "text": "Then she throws the pig off the highest tower."
+  },
+  {
+   "text": "The soldiers stare. A pig, stuffed with wheat? This city must have food to waste!"
+  },
+  {
+   "text": "So Charlemagne gives up, and the whole army goes home."
+  },
+  {
+   "text": "Is it true? Almost certainly not. His father had already taken the city."
+  },
+  {
+   "text": "But Lady Carcas still greets visitors at the gate, carved in stone."
+  },
+  {
+   "text": "Nobody ever made a statue of the pig."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.15,
+   "make": "a pig squealing",
+   "gain": 0.35,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 9.45,
+   "make": "a hollow wooden basket knock",
+   "gain": 0.4,
+   "sound": "hit/wood"
+  },
+  {
+   "t": 10.2,
+   "make": "a pig grunting",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "t": 14.0,
+   "make": "clothing rustling",
+   "gain": 0.5,
+   "sound": "cloth/rustle"
+  },
+  {
+   "t": 14.85,
+   "make": "sand pouring",
+   "gain": 0.45,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 17.0,
+   "make": "a fast whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 17.4,
+   "make": "a pig squealing",
+   "gain": 0.35,
+   "hit": false,
+   "len": 0.9,
+   "seed": 2
+  },
+  {
+   "t": 18.62,
+   "make": "a heavy sack dropped",
+   "gain": 0.55,
+   "sound": "heavy_drop/floor"
+  },
+  {
+   "t": 18.8,
+   "make": "a gasp",
+   "gain": 0.4,
+   "sound": "gasp/breath"
+  },
+  {
+   "t": 20.4,
+   "make": "a pig grunting",
+   "gain": 0.45,
+   "hit": false,
+   "len": 0.8,
+   "seed": 2
+  },
+  {
+   "t": 25.5,
+   "make": "footsteps on gravel",
+   "gain": 0.5,
+   "sound": "step/gravel"
+  },
+  {
+   "t": 29.0,
+   "make": "a page turning",
+   "gain": 0.4
+  },
+  {
+   "t": 35.4,
+   "make": "a pig grunting",
+   "gain": 0.5,
+   "hit": false,
+   "len": 0.8,
+   "seed": 3
+  },
+  {
+   "t": 0,
+   "make": "wind blowing over open land",
+   "gain": 0.24,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 8.8,
+   "dur": 9.8
+  },
+  {
+   "t": 8.8,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 7.3,
+   "dur": 8.3,
+   "seed": 5
+  },
+  {
+   "t": 16.0,
+   "make": "wind blowing over open land",
+   "gain": 0.24,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 10.9,
+   "dur": 11.9,
+   "seed": 1
+  },
+  {
+   "t": 26.9,
+   "make": "a small fire crackling quietly",
+   "gain": 0.75,
+   "sound": "fire/small",
+   "bed": true,
+   "len": 3.8,
+   "dur": 4.8,
+   "seed": 2
+  },
+  {
+   "t": 30.7,
+   "make": "small birds singing",
+   "gain": 0.2,
+   "bed": true,
+   "len": 6.3,
+   "dur": 7.3
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}
