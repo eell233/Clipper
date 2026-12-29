@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-29 | The legend of Lady Carcas: a wheat-fed pig ends Charlemagne's siege of Carcassonne (skipped: Inspector failed it after its one re-make: the STUFFED card covers the lady's head at 0:21.7, the year 759 is shown as exact though sources differ, staffs cross two faces at 0:06.5) | - | - | - |
 | 2026-12-29 | The Finnish sauna, where babies were born (skipped: failed inspection twice: still closing scene, shoes over the porch edge, 'always hot water' overstated, loose ropes and icicles) | - | - | - |
 | 2026-12-29 | Myeongnyang 1597: 13 ships and the turning tide (skipped: failed inspection twice: a rock popped in mid-shot, the gull's eyebrow floated, a sleeve covered the admiral's cheek) | - | - | - |
 | 2026-12-29 | The battle the sun stopped (585 BC) (skipped: failed inspection twice: hammer covered part of the date for a second, eyebrows poked outside two heads) | - | - | - |
@@ -75,6 +76,7 @@
 
 ## Sources
 
+- **The legend of Lady Carcas: a wheat-fed pig ends Charlemagne's siege of Carcassonne**: ideas from -; facts from -
 - **The Finnish sauna, where babies were born**: ideas from -; facts from -
 - **Myeongnyang 1597: 13 ships and the turning tide**: ideas from -; facts from -
 - **The battle the sun stopped (585 BC)**: ideas from -; facts from -
