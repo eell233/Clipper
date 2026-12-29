@@ -1,0 +1,201 @@
+{
+ "id": "2026-12-29-oxen-fooled-rome",
+ "voice": "gemini:Algieba",
+ "speed": 1.0,
+ "tail": 1.0,
+ "direction": "your own natural voice and pitch, quick, playful and curious, telling a clever trick to a friend, very short pauses, a smile, crisp words",
+ "lines": [
+  {
+   "text": "Two thousand oxen once fooled the Roman army."
+  },
+  {
+   "text": "It's 217 BC, and Hannibal's army is trapped in a valley in Italy.",
+   "say": "It's two-seventeen B-C, and Hannibal's army is trapped in a valley in Italy."
+  },
+  {
+   "text": "The Romans camp above him, and four thousand men block the pass."
+  },
+  {
+   "text": "So he waits for night, and has dry sticks tied to the horns of two thousand oxen."
+  },
+  {
+   "text": "His men light the sticks, and drive the herd up the hill."
+  },
+  {
+   "text": "From the pass, it looks like an army climbing with torches."
+  },
+  {
+   "text": "So the guards leave their post, chase the lights, and find... cattle."
+  },
+  {
+   "text": "Meanwhile, Hannibal's whole army walks out through the empty pass."
+  },
+  {
+   "text": "The Roman general suspected a trick, so he stayed in camp."
+  },
+  {
+   "text": "He was right. It was a trick. It just had horns."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.02,
+   "make": "a cow mooing",
+   "gain": 0.4,
+   "sound": "cow/moo",
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 3.38,
+   "make": "a page turning",
+   "gain": 0.4
+  },
+  {
+   "t": 6.45,
+   "make": "a cloth flag flapping",
+   "gain": 0.95,
+   "sound": "cloth/flag",
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 10.35,
+   "make": "a big deep drum hit",
+   "gain": 0.5,
+   "sound": "bass_drum/orchestral",
+   "len": 1.0
+  },
+  {
+   "t": 13.6,
+   "make": "clothing rustling",
+   "gain": 0.5,
+   "sound": "cloth/rustle"
+  },
+  {
+   "t": 17.2,
+   "make": "a burst of fire whooshing up",
+   "gain": 0.38,
+   "sound": "fire/whoosh"
+  },
+  {
+   "t": 17.95,
+   "make": "a cow mooing",
+   "gain": 0.62,
+   "sound": "cow/moo",
+   "seed": 2,
+   "hit": false,
+   "len": 1.0
+  },
+  {
+   "t": 20.25,
+   "make": "a gasp",
+   "gain": 0.45,
+   "sound": "gasp/breath"
+  },
+  {
+   "t": 23.25,
+   "make": "footsteps running on grass",
+   "gain": 0.5,
+   "sound": "step/grass",
+   "len": 0.9
+  },
+  {
+   "t": 26.45,
+   "make": "a cow mooing",
+   "gain": 0.5,
+   "sound": "cow/moo",
+   "seed": 4,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 29.0,
+   "make": "footsteps on gravel",
+   "gain": 0.45,
+   "sound": "step/gravel"
+  },
+  {
+   "t": 32.75,
+   "make": "a wooden floor creaking",
+   "gain": 0.28,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 35.65,
+   "make": "a rooster crowing",
+   "gain": 0.3,
+   "sound": "rooster/crow",
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "t": 37.0,
+   "make": "a cow mooing",
+   "gain": 0.4,
+   "sound": "cow/moo",
+   "seed": 1,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 0,
+   "make": "a crackling campfire",
+   "gain": 0.5,
+   "sound": "fire/camp",
+   "bed": true,
+   "len": 3.3,
+   "dur": 4
+  },
+  {
+   "t": 3.2,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 8.6,
+   "dur": 9.6
+  },
+  {
+   "t": 11.6,
+   "make": "crickets at night",
+   "gain": 0.22,
+   "sound": "night/crickets",
+   "bed": true,
+   "len": 5.6,
+   "dur": 6.4
+  },
+  {
+   "t": 17.0,
+   "make": "a large roaring fire",
+   "gain": 0.16,
+   "sound": "fire/large",
+   "bed": true,
+   "len": 10.3,
+   "dur": 11.3
+  },
+  {
+   "t": 27.3,
+   "make": "crickets at night",
+   "gain": 0.25,
+   "sound": "night/crickets",
+   "bed": true,
+   "len": 6.2,
+   "dur": 7,
+   "seed": 2
+  },
+  {
+   "t": 33.3,
+   "make": "wind blowing over open land",
+   "gain": 0.2,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 4.8,
+   "dur": 5.8,
+   "seed": 2
+  }
+ ],
+ "music": {
+  "mood": "none"
+ }
+}

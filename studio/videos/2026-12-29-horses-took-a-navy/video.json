@@ -71,7 +71,14 @@
    "seed": 1
   },
   {
-   "t": 16.8,
+   "t": 15.1,
+   "make": "clothing rustling",
+   "gain": 0.5,
+   "sound": "cloth/rustle",
+   "seed": 2
+  },
+  {
+   "t": 16.95,
    "make": "clothing rustling",
    "gain": 0.6,
    "sound": "cloth/rustle"

@@ -49,7 +49,7 @@ const mist = (S1, t, y, zs) => zs.forEach((z, i) => S1.add(z, c => { const q = D
 const JAM = (() => { const r = rng(21), P = []; for (let j = 0; j < 14; j++) { const n = j < 3 ? 3 : j < 6 ? 4 : 5; for (let i = 0; i < n; i++) P.push([(i - (n - 1) / 2) * (j < 6 ? 300 : 262) + (r() - .5) * 60, 1350 + j * 250 + (r() - .5) * 90, r()]); } return P; })();
 
 // ================= shot 1: thirteen against more than a hundred =================
-const C1 = path([[0, 30, 250, -560, 760], [.9, 20, 270, -500, 760], [1.9, 0, 1080, -960, 730], [2.9, 0, 1120, -860, 730], [3.9, 10, 330, -420, 790], [4.6, 20, 300, -360, 790]]);
+const C1 = path([[0, 30, 250, -560, 760], [.9, 20, 270, -500, 760], [1.9, 0, 900, -1560, 760], [2.9, 0, 930, -1480, 760], [3.9, 10, 330, -420, 790], [4.6, 20, 300, -360, 790]]);
 const PH1 = t => t < 3.35 ? t * 300 : 3.35 * 300 + 300 * (t - 3.35) - 900 * (t - 3.35) ** 2;
 function hook(c, t) {
   const [cx, cy, cz] = fly(C1, t, pulse(t, 3.66, .5) * 1.4), S1 = new D.Stage(), ph = PH1(t); strait(c, S1, t, cz, ph); gulls(S1, t, 0, 760, 1400);
@@ -59,10 +59,13 @@ function hook(c, t) {
   stamp(c, '13', 250, 330, prog(t, .1, .3) * (t < 2.5 ? 1 : 0), BLUE, -.06, 170); if (t < 2.5) stamp(c, '100+', 770, 340, prog(t, 1.72, 1.92), PERS, .04, 170);
 }
 // ================= shot 2: Korea, 1597 =================
+// a map sheet that runs far past the screen to the north and the sides, so no cut edge ever shows
+const NN = 900, MM = 300; function bigTilt(c, img, o) { const P = D.tiltMap(o); for (let q = -NN; q < o.h; q += 3) { const a = P(-MM, q, 0), b = P(o.w + MM, q + 3, 0), y1 = b[1] + .8; c.drawImage(img, 0, q + NN, W + 2 * MM, 3, a[0], a[1], (W + 2 * MM) * (a[2] + b[2]) / 2, y1 - a[1]); } return P; }
+const bigView = v => A.view(v[0], v[1]).clipExtent([[-MM - 80, -NN - 80], [W + MM + 80, H + 80]]), bigClear = (g, sea) => { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = sea; g.fillRect(0, 0, W + 2 * MM, NN + 1500); g.translate(MM, NN); };
 function mapShot(c, t) {
-  const u = easeIO(prog(t, 5.0, 8.4)), [sx, sy] = D.sway(t), z = Math.exp(lerp(Math.log(20), Math.log(82), u)), pr = A.view({ lon: lerp(127.6, 126.3, u), lat: lerp(36.2, 34.45, u), zoom: z }, 750), g = B.sheet.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, 1500);
-  A.drawMap(g, pr, { sea: '#86a9b3', land: '#e9dcc0', edge: '#fbf3df', ink: INK, grid: '#ffffff22', shore: '#a9c6ca' }, { zoom: z, borders: false, feats: B.lands, fills: {} }); { g.save(); g.globalAlpha = .9; const gp = A.geoPath(pr, g); g.fillStyle = '#8fb59a'; g.beginPath(); B.kor.forEach(f => gp(f)); g.fill(); g.strokeStyle = '#fbf3df'; g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); g.restore(); }
-  const o = { x: 540 + sx, y: 840 + sy, w: W, h: 1500, pitch: lerp(.36, .52, u), s: 1.42, step: 3, f: 1800 }; c.fillStyle = '#7d9faa'; c.fillRect(0, 0, W, H); const P = D.tilt(c, B.sheet, o), on = (ll, f, dx = 0, dy = 0) => { const q = pr(ll), p = P(q[0] + dx, q[1] + dy, 0); at(c, p[0], p[1], p[2] / 1.42, 0, f); }; const fg = c.createLinearGradient(0, 0, 0, 330); fg.addColorStop(0, '#c9d2d2'); fg.addColorStop(1, '#c9d2d200'); c.fillStyle = fg; c.fillRect(0, 0, W, 330);
+  const u = easeIO(prog(t, 5.0, 8.4)), [sx, sy] = D.sway(t), z = Math.exp(lerp(Math.log(20), Math.log(82), u)), pr = bigView([{ lon: lerp(127.6, 126.3, u), lat: lerp(36.2, 34.45, u), zoom: z }, 750]), g = B.sheet.getContext('2d'); bigClear(g, '#86a9b3');
+  A.drawMap(g, pr, { sea: '#86a9b3', land: '#e9dcc0', edge: '#fbf3df', ink: INK, grid: '#ffffff22', shore: '#a9c6ca' }, { zoom: z, borders: false, feats: B.lands, fills: {} }); { g.save(); g.globalAlpha = .9; const gp = A.geoPath(pr, g); g.fillStyle = '#8fb59a'; g.beginPath(); B.kor.forEach(f => gp(f)); g.globalAlpha = 1; g.strokeStyle = '#fbf3df'; g.lineWidth = 12; g.lineJoin = 'round'; g.stroke(); g.fill(); g.strokeStyle = '#8fb59a'; g.lineWidth = 1.5; g.stroke(); g.restore(); }
+  const o = { x: 540 + sx, y: 840 + sy, w: W, h: 1500, pitch: lerp(.36, .52, u), s: 1.42, step: 3, f: 1800 }; c.fillStyle = '#7d9faa'; c.fillRect(0, 0, W, H); const P = bigTilt(c, B.sheet, o), on = (ll, f, dx = 0, dy = 0) => { const q = pr(ll), p = P(q[0] + dx, q[1] + dy, 0); at(c, p[0], p[1], p[2] / 1.42, 0, f); }; const fg = c.createLinearGradient(0, 0, 0, 330); fg.addColorStop(0, '#c9d2d2'); fg.addColorStop(1, '#c9d2d200'); c.fillStyle = fg; c.fillRect(0, 0, W, 330);
   // waves drawn on the paper sea
   for (let i = 0; i < 26; i++) { const r = rng(i + 3), x = r() * W, y = 200 + r() * 1200, ll = pr.invert([x, y]); if (B.kor.some(f => A.geoContains?.(f, ll))) continue; if (u < .95) continue; }
   const M = [126.31, 34.57]; if (t > 6.4) { const k = damp(t - 6.5, 2.4, 6) * (t > 6.5 ? 1 : 0); on(M, c => { c.strokeStyle = PERS; c.lineWidth = 12; c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, 40 * k + 6 * Math.sin(t * 8), 0, 7); c.stroke(); c.globalAlpha = 1; }); }
@@ -99,7 +102,7 @@ function deckShot(c, t) {
   D.motes(S1, t, 26, { x: [cx - 700, cx + 700], y: [60, 900], z: [cz + 200, cz + 1800], col: '#fff3e0', wind: 60 }); S1.draw(c);
 }
 // ================= shot 5: the jam, then the turn =================
-const TURN = 25.75, C5 = path([[21.3, 0, 980, -1050, 760], [22.6, 0, 780, -650, 770], [23.9, 0, 620, -150, 780], [24.8, 50, 320, -90, 800], [25.6, 70, 210, 10, 800], [26.5, 50, 260, -20, 800], [27.6, 0, 560, -190, 780], [28.7, 0, 900, 60, 760], [29.55, 0, 800, 980, 760], [30.2, 0, 700, 1120, 770], [30.9, 0, 720, 1180, 770]]);
+const TURN = 25.75, C5 = path([[21.3, 0, 980, -1050, 760], [22.6, 0, 780, -650, 770], [23.9, 0, 620, -150, 780], [24.8, 50, 320, -90, 800], [25.6, 70, 210, 10, 800], [26.5, 50, 260, -20, 800], [27.4, 0, 460, -330, 800], [28.3, 0, 560, -420, 790], [29.55, 0, 800, 980, 760], [30.2, 0, 700, 1120, 770], [30.9, 0, 720, 1180, 770]]);
 const PH5 = path([[21, 0], [22, 330], [23, 660], [24, 990], [25, 1300], [25.75, 1390], [26.4, 1300], [27.2, 760], [28.2, -100], [29.2, -900], [31, -2200]]);
 function battle(c, t) {
   const hits = [22.3, 22.9, 23.5, 29.8, 30.15, 30.45], [cx, cy, cz] = fly(C5, t, pulse(t, 29.8, .4) * 1.6 + pulse(t, 30.15, .4) + pulse(t, 22.9, .25) * .6), S1 = new D.Stage(), ph = PH5(t)[0], warm = .75 * prog(t, 25.8, 28.5); strait(c, S1, t, cz, ph, { warm, rough: lerp(1, 1.5, prog(t, 26, 27)) }); gulls(S1, t, 0, 860, 1900);
@@ -134,7 +137,7 @@ function last(c, t) {
 }
 export default {
   setup({ ctx }) {
-    gs = groups(ctx, S.CAPTION.font, 880, 4); B.sheet = D.canvas(W, 1500); const all = A.countries(A.fine); B.kor = all.filter(f => ['South Korea', 'North Korea'].includes(f.properties.name)); B.lands = all.filter(f => ['China', 'Japan', 'Russia'].includes(f.properties.name)); B.panB = mk(660, 740, 60, c => panok(c, 1), 1.3); B.panS = mk(660, 740, 60, c => panok(c, 0), 1.3); B.sek = [0, 1, 2, 3].map(i => mk(460, 640, 50, c => seki(c, i)));
+    gs = groups(ctx, S.CAPTION.font, 880, 4); B.sheet = D.canvas(W + 2 * MM, NN + 1500); const all = A.countries(A.fine); B.kor = all.filter(f => ['South Korea', 'North Korea'].includes(f.properties.name)); B.lands = all.filter(f => ['China', 'Japan', 'Russia'].includes(f.properties.name)); B.panB = mk(660, 740, 60, c => panok(c, 1), 1.3); B.panS = mk(660, 740, 60, c => panok(c, 0), 1.3); B.sek = [0, 1, 2, 3].map(i => mk(460, 640, 50, c => seki(c, i)));
   },
   draw(c, t) {
     const T = [[4.55, hook], [9.55, mapShot], [17.45, straitShot], [21.35, deckShot], [30.82, battle], [34.35, tally], [99, last]]; T.find(q => t < q[0])[1](c, t); for (const s of [4.55, 9.55, 17.45, 21.35, 30.82, 34.35]) { const q = 1 - Math.abs(t - s) / .1; if (q > 0) { c.globalAlpha = q * .95; c.fillStyle = PAPER; c.fillRect(0, 0, W, H); c.globalAlpha = 1; } }
