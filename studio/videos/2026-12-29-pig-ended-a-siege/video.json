@@ -87,11 +87,11 @@
   {
    "t": 18.62,
    "make": "a heavy sack dropped",
-   "gain": 0.55,
+   "gain": 0.36,
    "sound": "heavy_drop/floor"
   },
   {
-   "t": 18.8,
+   "t": 18.95,
    "make": "a gasp",
    "gain": 0.4,
    "sound": "gasp/breath"
