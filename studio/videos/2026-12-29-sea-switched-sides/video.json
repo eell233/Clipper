@@ -138,7 +138,7 @@
   {
    "t": 12.4,
    "make": "a river flowing fast",
-   "gain": 0.07,
+   "gain": 0.06,
    "sound": "stream/river",
    "bed": true,
    "len": 4.74,
@@ -166,7 +166,7 @@
   {
    "t": 29.37,
    "make": "small waves breaking on a sandy beach",
-   "gain": 0.33,
+   "gain": 0.26,
    "sound": "waves/sand",
    "bed": true,
    "len": 6.32,
