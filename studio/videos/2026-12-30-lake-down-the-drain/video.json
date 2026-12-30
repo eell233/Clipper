@@ -1,7 +1,7 @@
 {
  "id": "2026-12-30-lake-down-the-drain",
  "voice": "gemini:Algieba",
- "speed": 1.08,
+ "speed": 1.12,
  "tail": 1.2,
  "direction": "your own natural bright voice and pitch, amazed and amused, quick and lively, very short pauses, every word crisp and clear",
  "lines": [
@@ -16,7 +16,7 @@
    "text": "But right below them, there's a giant salt mine."
   },
   {
-   "text": "Oops! The drill breaks into the mine, and the lake starts to spin."
+   "text": "Oops! The drill most likely hits the mine, and the lake starts to spin."
   },
   {
    "text": "Down goes the rig. Down go eleven barges. Down goes a tugboat."
@@ -31,8 +31,8 @@
    "text": "Two days later, something pops up. It's the barges! Nine of them."
   },
   {
-   "text": "And that shallow little lake? Now it's about 200 feet deep.",
-   "say": "And that shallow little lake? Now it's about two-hundred feet deep."
+   "text": "And that shallow little lake? Its deepest spot is now about 200 feet down!",
+   "say": "And that shallow little lake? Its deepest spot is now about two-hundred feet down!"
   }
  ],
  "music": {
@@ -40,7 +40,7 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "a river flowing fast",
    "sound": "stream/river",
    "bed": true,
@@ -49,7 +49,7 @@
    "seed": 0
   },
   {
-   "t": 11.2,
+   "t": 12.15,
    "make": "a river flowing fast",
    "sound": "stream/river",
    "bed": true,
@@ -58,16 +58,16 @@
    "seed": 1
   },
   {
-   "t": 23.4,
+   "t": 25.25,
    "make": "a river flowing fast",
    "sound": "stream/river",
    "bed": true,
-   "len": 8.6,
+   "len": 10.4,
    "gain": 0.1,
    "seed": 2
   },
   {
-   "t": 7.3,
+   "t": 7.88,
    "make": "the quiet sound of an apartment",
    "sound": "room_tone/quiet",
    "bed": true,
@@ -76,7 +76,7 @@
    "seed": 4
   },
   {
-   "t": 20.7,
+   "t": 22.34,
    "make": "wind in the trees",
    "sound": "wind/trees",
    "bed": true,
@@ -93,7 +93,7 @@
    "hit": false
   },
   {
-   "t": 4.85,
+   "t": 5.6,
    "make": "an electric drill whirring",
    "sound": "drill/electric",
    "gain": 0.12,
@@ -101,7 +101,7 @@
    "hit": false
   },
   {
-   "t": 10.55,
+   "t": 11.33,
    "make": "an electric drill whirring",
    "sound": "drill/electric",
    "gain": 0.2,
@@ -110,45 +110,45 @@
    "seed": 2
   },
   {
-   "t": 10.75,
+   "t": 11.55,
    "make": "a block of ice cracking",
    "sound": "ice/crack",
    "gain": 0.6
   },
   {
-   "t": 11.95,
+   "t": 13.16,
    "make": "something plunging into water",
    "sound": "splash/plunge",
    "gain": 0.5
   },
   {
-   "t": 14.45,
+   "t": 16.06,
    "make": "a steel bar falling on the ground",
    "sound": "metal/drop",
    "gain": 0.4
   },
   {
-   "t": 16.0,
+   "t": 17.45,
    "make": "something plunging into water",
    "sound": "splash/plunge",
    "gain": 0.6,
    "seed": 3
   },
   {
-   "t": 17.32,
+   "t": 18.51,
    "make": "something plunging into water",
    "sound": "splash/plunge",
    "gain": 0.6,
    "seed": 5
   },
   {
-   "t": 20.8,
+   "t": 22.48,
    "make": "an elevator arriving with a ding",
    "sound": "elevator/ding",
    "gain": 0.5
   },
   {
-   "t": 22.38,
+   "t": 24.05,
    "make": "a crowd cheering",
    "sound": "crowd/cheer",
    "gain": 0.3,
@@ -156,20 +156,20 @@
    "hit": false
   },
   {
-   "t": 24.7,
+   "t": 26.93,
    "make": "something dipped into water",
    "sound": "water/plop",
    "gain": 0.8
   },
   {
-   "t": 25.45,
+   "t": 27.76,
    "make": "something dipped into water",
    "sound": "water/plop",
    "gain": 0.7,
    "seed": 2
   },
   {
-   "t": 28.7,
+   "t": 31.29,
    "make": "a sink draining",
    "sound": "drain/gurgle",
    "gain": 0.3,
@@ -178,7 +178,7 @@
    "seed": 2
   },
   {
-   "t": 30.7,
+   "t": 34.52,
    "make": "a metal chain rattled",
    "sound": "chain/rattle",
    "gain": 0.4

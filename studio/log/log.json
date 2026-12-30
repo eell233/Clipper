@@ -2247,6 +2247,49 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "2026-12-30-lake-down-the-drain",
+   "inspection": "PASS",
+   "date": "2026-12-30",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "b7748e28bf19090178d783009d273977727a5ea2ccf52ce1e76eac036787056a",
+   "seconds": 35.8,
+   "voice": "gemini:Algieba",
+   "topic": "Lake Peigneur, 1980: a drill hole into a salt mine drains a whole lake",
+   "title": "One Small Hole Drained This Whole Lake",
+   "style": "vox",
+   "format": "cause and effect chain, then everything comes back",
+   "hook": "a tiny cause with an enormous, visible effect",
+   "look": "vox because it is an odd true chain of cause and effect with numbers to prove it: cut-out boats and miners with white edges, name cards, a slice through the ground; one giant whirlpool in perspective as the hero shot; a flight down the drill into the mine and back; Lemo touch: exploded cutaway; depth: far cypress trees, reeds by the lens; motion blur",
+   "trend_sources": [
+    "https://www.iflscience.com/in-1980-lake-peigneur-disappeared-swallowing-most-of-an-island-and-reversing-a-canal-75737",
+    "https://www.futura-sciences.com/en/in-1980-a-texaco-crew-drilling-in-louisianas-lake-peigneur-punched-into-a-salt-mine-below-within-hours-the-whole-lake-drained-into-it-and-all-55-miners-got-out-alive_903751/"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Lake_Peigneur",
+    "https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/",
+    "https://www.worldatlas.com/bodies-of-water/the-day-lake-peigneur-disappeared.html"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b3522e31ce30ac4b7f668cf",
+     "due": "2026-12-30T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3522e41ce30ac4b7f668d0",
+     "due": "2026-12-30T17:41:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b3522cce91b07b2f62fa8f3"
   }
  ],
  "errors": [
@@ -2410,6 +2453,13 @@
    "platform": "youtube",
    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.",
    "plain": "youtube did not accept \"The Easternmost State Is Alaska\" after two tries."
+  },
+  {
+   "at": "2026-12-30T15:27:30.000Z",
+   "video": "2026-12-30-lake-down-the-drain",
+   "platform": "youtube",
+   "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+   "plain": "youtube did not accept \"One Small Hole Drained This Whole Lake\" after two tries."
   }
  ]
 }
