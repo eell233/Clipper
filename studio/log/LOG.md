@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | Big Ben's late New Year of 1962 (skipped: failed the inspector twice (last: a raised arm crossed two faces in the crowd)) | - | - | - |
 | 2026-12-30 | The longest straight line you can sail without touching land, Pakistan to Russia (skipped: Inspector failed it after its one re-make: a pink collar over an open mouth looked like a tongue, and a strip of the previous room showed at the left edge for a second) | - | - | - |
 | 2026-12-30 | Victor Lustig, the con man who sold the Eiffel Tower for scrap in 1925 (skipped: Inspector failed it after its one re-make: in the hotel scene the money slid the wrong way and covered a chin, the dealers stood still too long, elbows cut by the screen edges) | - | - | - |
 | 2026-12-30 | Samoa skipped December 30, 2011 by moving the date line (skipped: Inspector failed it after its one re-make: the page flew off after the hand had let go, no effect in the first second, reacting faces too small, a palm drawn over a window frame) | - | - | - |
@@ -79,6 +80,7 @@
 
 ## Sources
 
+- **Big Ben's late New Year of 1962**: ideas from -; facts from -
 - **The longest straight line you can sail without touching land, Pakistan to Russia**: ideas from -; facts from -
 - **Victor Lustig, the con man who sold the Eiffel Tower for scrap in 1925**: ideas from -; facts from -
 - **Samoa skipped December 30, 2011 by moving the date line**: ideas from -; facts from -

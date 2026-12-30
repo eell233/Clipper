@@ -56,14 +56,15 @@
    "seed": 5
   },
   {
-   "t": 0.45,
+   "t": 0.02,
    "make": "a canoe paddle splashing in water",
-   "gain": 0.7
+   "gain": 0.6
   },
   {
-   "t": 1.08,
-   "make": "a cork pop",
-   "gain": 0.3
+   "t": 0.74,
+   "make": "a pebble dropped in water",
+   "gain": 0.7,
+   "seed": 4
   },
   {
    "t": 7.13,

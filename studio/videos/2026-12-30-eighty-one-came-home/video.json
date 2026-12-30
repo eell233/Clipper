@@ -44,17 +44,25 @@
    "t": 0,
    "make": "wind/open",
    "bed": true,
-   "len": 19.6,
+   "len": 12.5,
    "gain": 0.4,
    "seed": 1
   },
   {
-   "t": 18.8,
+   "t": 11.2,
    "make": "wind/open",
    "bed": true,
-   "len": 14,
-   "gain": 0.28,
+   "len": 12.5,
+   "gain": 0.33,
    "seed": 5
+  },
+  {
+   "t": 22.3,
+   "make": "wind/open",
+   "bed": true,
+   "len": 12.5,
+   "gain": 0.24,
+   "seed": 8
   },
   {
    "t": 0.08,

@@ -1,0 +1,165 @@
+{
+ "id": "2026-12-30-sweden-switched-sides",
+ "voice": "gemini:Algieba",
+ "speed": 1.05,
+ "tail": 1.3,
+ "direction": "your own natural bright voice and pitch, upbeat, quick and amused with a smile, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "In 1967, every car in Sweden switched sides of the road. On the same morning!",
+   "say": "In nineteen-sixty-seven, every car in Sweden switched sides of the road. On the same morning!"
+  },
+  {
+   "text": "Swedes drove on the left. Next door, everybody drove on the right. So the people voted. And most of them said no!",
+   "say": "Swedes drove on the left. Next door, everybody drove on the right.\n\nSo the people voted. And most of them said no!"
+  },
+  {
+   "text": "The government did it anyway. The reminder went on milk cartons, and even on underwear."
+  },
+  {
+   "text": "Then, September 3rd. At ten to five in the morning, every car has to stop.",
+   "say": "Then, September third. At ten to five in the morning, every car has to stop."
+  },
+  {
+   "text": "Slowly, they all creep across the road. And stop again."
+  },
+  {
+   "text": "Five o'clock. Go!"
+  },
+  {
+   "text": "You'd expect chaos. But that Monday had fewer crashes than a normal one. Because when everybody is nervous, everybody is careful!",
+   "say": "You'd expect chaos. But that Monday had fewer crashes than a normal one.\n\nBecause when everybody is nervous, everybody is careful!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "distant city traffic",
+   "sound": "city/distant",
+   "bed": true,
+   "len": 17.5,
+   "gain": 0.2,
+   "seed": 2
+  },
+  {
+   "t": 16.6,
+   "make": "distant city traffic",
+   "sound": "city/distant",
+   "bed": true,
+   "len": 17,
+   "gain": 0.15,
+   "seed": 7
+  },
+  {
+   "t": 0,
+   "make": "birds singing in a summer garden",
+   "bed": true,
+   "len": 17.5,
+   "gain": 0.17,
+   "seed": 1
+  },
+  {
+   "t": 17,
+   "make": "birds singing in a summer garden",
+   "bed": true,
+   "len": 16.6,
+   "gain": 0.17,
+   "seed": 6
+  },
+  {
+   "t": 13.45,
+   "make": "a glass set on a wooden table",
+   "gain": 0.5
+  },
+  {
+   "t": 0.06,
+   "make": "a car horn",
+   "gain": 0.2
+  },
+  {
+   "t": 1.0,
+   "make": "car tyres screeching on the road",
+   "gain": 0.22,
+   "sound": "tyres/screech"
+  },
+  {
+   "t": 5.1,
+   "make": "a big whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 8.62,
+   "make": "a whoosh",
+   "gain": 0.45,
+   "seed": 2
+  },
+  {
+   "t": 9.72,
+   "make": "a playing card dealt onto a table",
+   "gain": 0.6,
+   "sound": "paper/card"
+  },
+  {
+   "t": 12.82,
+   "make": "a rubber stamp",
+   "gain": 1.3
+  },
+  {
+   "t": 14.55,
+   "make": "a whoosh",
+   "gain": 0.45,
+   "seed": 5
+  },
+  {
+   "t": 17.1,
+   "make": "a church bell",
+   "gain": 0.35
+  },
+  {
+   "t": 19.270000000000003,
+   "make": "car tyres screeching on the road",
+   "gain": 0.315,
+   "seed": 3,
+   "sound": "tyres/screech"
+  },
+  {
+   "t": 22.400000000000002,
+   "make": "car tyres screeching on the road",
+   "gain": 0.225,
+   "seed": 5,
+   "sound": "tyres/screech"
+  },
+  {
+   "t": 24.55,
+   "make": "a car horn",
+   "gain": 0.5,
+   "seed": 2
+  },
+  {
+   "t": 26.0,
+   "make": "a cork pop",
+   "gain": 0.5
+  },
+  {
+   "t": 29.2,
+   "make": "a whoosh",
+   "gain": 0.45,
+   "seed": 8
+  },
+  {
+   "t": 32.3,
+   "make": "a duck quacking",
+   "gain": 0.6
+  },
+  {
+   "t": 24.75,
+   "make": "a vehicle driving past",
+   "sound": "pass/car",
+   "gain": 0.2,
+   "dur": 2
+  }
+ ]
+}
