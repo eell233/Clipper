@@ -2,6 +2,8 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | An Island in a Lake on an Island in a Lake | error | scheduled | scheduled |
+| 2026-12-30 | Curfew: from couvre-feu, cover the fire (skipped: failed the inspector twice (last: the raking did not match a source, a floating bucket)) | - | - | - |
 | 2026-12-30 | One Small Hole Drained This Whole Lake | error | scheduled | scheduled |
 | 2026-12-30 | Dagen H: the morning Sweden switched sides of the road (1967) (skipped: failed the inspector twice (last: labels too short, a sock that looked like a Christmas stocking, voice speed)) | - | - | - |
 | 2026-12-30 | Liechtenstein's army of 1866: 80 went, 81 came home (skipped: failed the inspector twice (last: a cloud covered the barrier, footprints over boots)) | - | - | - |
@@ -57,6 +59,7 @@
 
 ## Problems
 
+- 2026-12-30 15:46 UTC: youtube did not accept "An Island in a Lake on an Island in a Lake" after two tries.
 - 2026-12-30 15:27 UTC: youtube did not accept "One Small Hole Drained This Whole Lake" after two tries.
 - 2026-12-28 17:20 UTC: youtube did not accept "The Easternmost State Is Alaska" after two tries.
 - 2026-12-28 17:00 UTC: youtube did not accept "Los Angeles Is East of Reno" after two tries.
@@ -84,6 +87,8 @@
 
 ## Sources
 
+- **An Island in a Lake on an Island in a Lake**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.blogto.com/travel/2023/06/mindemoya-ontario/; facts from https://en.wikipedia.org/wiki/Treasure_Island_(Ontario), https://en.wikipedia.org/wiki/Manitoulin_Island, https://www.blogto.com/travel/2023/06/mindemoya-ontario/, https://exploremanitoulin.com/?p=4122
+- **Curfew: from couvre-feu, cover the fire**: ideas from -; facts from -
 - **One Small Hole Drained This Whole Lake**: ideas from https://www.iflscience.com/in-1980-lake-peigneur-disappeared-swallowing-most-of-an-island-and-reversing-a-canal-75737, https://www.futura-sciences.com/en/in-1980-a-texaco-crew-drilling-in-louisianas-lake-peigneur-punched-into-a-salt-mine-below-within-hours-the-whole-lake-drained-into-it-and-all-55-miners-got-out-alive_903751/; facts from https://en.wikipedia.org/wiki/Lake_Peigneur, https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/, https://www.worldatlas.com/bodies-of-water/the-day-lake-peigneur-disappeared.html
 - **Dagen H: the morning Sweden switched sides of the road (1967)**: ideas from -; facts from -
 - **Liechtenstein's army of 1866: 80 went, 81 came home**: ideas from -; facts from -

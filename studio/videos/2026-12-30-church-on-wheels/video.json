@@ -1,0 +1,165 @@
+{
+ "id": "2026-12-30-church-on-wheels",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.08,
+ "tail": 1.2,
+ "direction": "your own natural voice and pitch, warm, bright and amused, a little quicker and livelier, short pauses, a smile. Kiruna is said KEE-roo-nah",
+ "lines": [
+  {
+   "text": "This whole church went for a three-mile drive."
+  },
+  {
+   "text": "It's Kiruna, in the far north of Sweden. Right next to it, there's a giant iron mine.",
+   "say": "It's KEE-roo-nah, in the far north of Sweden. Right next to it, there's a giant iron mine."
+  },
+  {
+   "text": "The deeper they dig, the more the ground cracks. So the whole town center has to move."
+  },
+  {
+   "text": "The church was over a hundred years old. So in 2025, they moved it in one piece.",
+   "say": "The church was over a hundred years old. So in twenty-twenty-five, they moved it in one piece."
+  },
+  {
+   "text": "First, they made the road more than twice as wide."
+  },
+  {
+   "text": "Then they slid trailers underneath, with 220 wheels.",
+   "say": "Then they slid trailers underneath, with two-hundred-and-twenty wheels."
+  },
+  {
+   "text": "One driver steered it all with a remote control, slower than you walk."
+  },
+  {
+   "text": "Crowds filled the streets, and even the king came to watch."
+  },
+  {
+   "text": "Two days later, it was in its new place."
+  },
+  {
+   "text": "So in Kiruna, you don't just go to church. Sometimes, the church goes!",
+   "say": "So in KEE-roo-nah, you don't just go to church. Sometimes, the church goes!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "wind in the trees",
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 19.4,
+   "gain": 0.14,
+   "seed": 5
+  },
+  {
+   "t": 0,
+   "make": "birds singing in the morning",
+   "sound": "forest/morning",
+   "bed": true,
+   "len": 19.5,
+   "gain": 0.15,
+   "seed": 1
+  },
+  {
+   "t": 19,
+   "make": "wind in the trees",
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 19,
+   "gain": 0.22,
+   "seed": 2
+  },
+  {
+   "t": 0.0,
+   "make": "a truck reversing with its beeper",
+   "sound": "truck/reverse",
+   "gain": 0.14,
+   "len": 2.4,
+   "hit": false
+  },
+  {
+   "t": 3.55,
+   "make": "a cork pop",
+   "gain": 0.4
+  },
+  {
+   "t": 7.55,
+   "make": "a steel bar falling on the ground",
+   "gain": 0.35,
+   "sound": "metal/drop"
+  },
+  {
+   "t": 9.7,
+   "make": "a block of ice cracking",
+   "sound": "ice/crack",
+   "gain": 0.8
+  },
+  {
+   "t": 10.7,
+   "make": "a wooden floor creaking",
+   "sound": "floor/creak",
+   "gain": 0.22
+  },
+  {
+   "t": 16.25,
+   "make": "a crowd cheering",
+   "sound": "crowd/cheer",
+   "gain": 0.18,
+   "len": 0.9,
+   "hit": false
+  },
+  {
+   "t": 18.9,
+   "make": "a paper card slapped onto a table",
+   "sound": "paper/card",
+   "gain": 0.5
+  },
+  {
+   "t": 20.6,
+   "make": "a truck driving past",
+   "sound": "pass/car",
+   "gain": 0.25,
+   "len": 1.6,
+   "hit": false
+  },
+  {
+   "t": 23.42,
+   "make": "a heavy dumbbell put down on a wooden floor",
+   "sound": "dumbbell/place",
+   "gain": 0.45
+  },
+  {
+   "t": 27.6,
+   "make": "a crowd cheering",
+   "sound": "crowd/cheer",
+   "gain": 0.16,
+   "len": 2.6,
+   "hit": false,
+   "seed": 3
+  },
+  {
+   "t": 32.25,
+   "make": "a heavy dumbbell put down on a wooden floor",
+   "sound": "dumbbell/place",
+   "gain": 0.6,
+   "seed": 2
+  },
+  {
+   "t": 35.4,
+   "make": "a truck reversing with its beeper",
+   "sound": "truck/reverse",
+   "gain": 0.15,
+   "len": 2.2,
+   "hit": false,
+   "seed": 2
+  },
+  {
+   "t": 36.8,
+   "make": "a bicycle bell rung with the thumb",
+   "sound": "bicycle_bell/ring",
+   "gain": 0.3
+  }
+ ]
+}

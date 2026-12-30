@@ -2290,6 +2290,61 @@
     }
    },
    "asset": "6b3522cce91b07b2f62fa8f3"
+  },
+  {
+   "id": "skip-20261230153728",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "Curfew: from couvre-feu, cover the fire",
+   "title": "Curfew: from couvre-feu, cover the fire",
+   "why": "failed the inspector twice (last: the raking did not match a source, a floating bucket)",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
+  },
+  {
+   "id": "2026-12-30-island-in-a-lake",
+   "inspection": "PASS",
+   "date": "2026-12-30",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "12667bb16a8df53edc1a04f10730395d01c5a07d57b99e5bd24605eb32412a5a",
+   "seconds": 36.2,
+   "voice": "gemini:Sadaltager",
+   "topic": "Treasure Island in Lake Mindemoya: the largest island in a lake on an island in a lake",
+   "title": "An Island in a Lake on an Island in a Lake",
+   "style": "mix",
+   "format": "a riddle answered by one long zoom out, then made one step deeper",
+   "hook": "a tongue-twister that turns out to be a real place",
+   "look": "mix: atlas for the canoeist, the pines and the water; vox for the cut-out map with thick edges, name cards and a red pen; one zoom from a cottage to all the Great Lakes and again from a pebble; Lemo touch: exploded nested layers like paper dolls; depth: rows of water and trees, clouds by the lens, islands with thickness; motion blur",
+   "trend_sources": [
+    "https://www.youtube.com/shorts/jW0QR07SykY",
+    "https://www.blogto.com/travel/2023/06/mindemoya-ontario/"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Treasure_Island_(Ontario)",
+    "https://en.wikipedia.org/wiki/Manitoulin_Island",
+    "https://www.blogto.com/travel/2023/06/mindemoya-ontario/",
+    "https://exploremanitoulin.com/?p=4122"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b352758897ea290669316f4",
+     "due": "2026-12-30T21:26:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3527596fcef7f14c09d982",
+     "due": "2026-12-30T21:26:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b3527428a0d3d9003deaa77"
   }
  ],
  "errors": [
@@ -2460,6 +2515,13 @@
    "platform": "youtube",
    "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
    "plain": "youtube did not accept \"One Small Hole Drained This Whole Lake\" after two tries."
+  },
+  {
+   "at": "2026-12-30T15:46:32.000Z",
+   "video": "2026-12-30-island-in-a-lake",
+   "platform": "youtube",
+   "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+   "plain": "youtube did not accept \"An Island in a Lake on an Island in a Lake\" after two tries."
   }
  ]
 }

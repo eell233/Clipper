@@ -42,7 +42,7 @@
    "sound": "wind/trees",
    "bed": true,
    "len": 13.6,
-   "gain": 0.22,
+   "gain": 0.132,
    "seed": 1
   },
   {
@@ -51,7 +51,7 @@
    "sound": "room_tone/quiet",
    "bed": true,
    "len": 7.6,
-   "gain": 0.22,
+   "gain": 0.132,
    "seed": 2
   },
   {
@@ -60,7 +60,7 @@
    "sound": "wind/mountain",
    "bed": true,
    "len": 7.8,
-   "gain": 0.25,
+   "gain": 0.15,
    "seed": 3
   },
   {
@@ -69,7 +69,7 @@
    "sound": "wind/trees",
    "bed": true,
    "len": 5,
-   "gain": 0.2,
+   "gain": 0.12,
    "seed": 4
   },
   {
@@ -81,7 +81,7 @@
    "t": 3.7,
    "make": "small waves on a beach",
    "sound": "waves/sand",
-   "gain": 0.25,
+   "gain": 0.18,
    "len": 1.2,
    "hit": false
   },
@@ -124,9 +124,9 @@
    "hit": false
   },
   {
-   "t": 25.24,
+   "t": 25.4,
    "make": "a train horn",
-   "gain": 0.25
+   "gain": 0.2
   },
   {
    "t": 26.49,
