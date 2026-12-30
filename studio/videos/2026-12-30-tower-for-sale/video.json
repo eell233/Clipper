@@ -126,6 +126,11 @@
    "t": 2.35,
    "make": "a bird chirping",
    "gain": 0.35
+  },
+  {
+   "t": 32.42,
+   "make": "a cork pop",
+   "gain": 0.35
   }
  ]
 }
