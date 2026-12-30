@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | The Fake Town That Made Itself Real | error | scheduled | scheduled |
 | 2026-12-30 | videos/2026-12-30-under-the-desert (skipped: failed the inspector twice: 13 seconds without sound effects and one sentence too long) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-borrowed-sun (skipped: failed the inspector twice: the background sound stopped half a second before the end) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-vanishing-road (skipped: failed the inspector twice: the woman hangs in the air above the rescue tower and holds one pose too long, the car vanishes at a cut) | - | - | - |
@@ -68,6 +69,7 @@
 
 ## Problems
 
+- 2026-12-30 22:31 UTC: youtube did not accept "The Fake Town That Made Itself Real" after two tries.
 - 2026-12-30 15:46 UTC: youtube did not accept "An Island in a Lake on an Island in a Lake" after two tries.
 - 2026-12-30 15:27 UTC: youtube did not accept "One Small Hole Drained This Whole Lake" after two tries.
 - 2026-12-28 17:20 UTC: youtube did not accept "The Easternmost State Is Alaska" after two tries.
@@ -96,6 +98,7 @@
 
 ## Sources
 
+- **The Fake Town That Made Itself Real**: ideas from https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to, https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/; facts from https://en.wikipedia.org/wiki/Agloe,_New_York, https://gizmodo.com/why-did-this-non-existent-town-show-up-on-maps-of-new-y-1521462151, https://detectivetiger.com/stories/the-fake-town-that-became-real-the-bizarre-history-of-agloe-new-york/, https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to, https://agloenewyork.com/about/, https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/
 - **videos/2026-12-30-under-the-desert**: ideas from -; facts from -
 - **videos/2026-12-30-borrowed-sun**: ideas from -; facts from -
 - **videos/2026-12-30-vanishing-road**: ideas from -; facts from -

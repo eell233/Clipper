@@ -1,0 +1,139 @@
+{
+ "id": "2026-12-30-mail-a-baby",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.02,
+ "tail": 1.3,
+ "direction": "your own natural voice and pitch, warm, amused and a little amazed, moving along, short pauses, like telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "You used to be able to mail a baby."
+  },
+  {
+   "text": "In 1913, the American post office started taking big packages.",
+   "say": "In nineteen thirteen, the American post office started taking big packages."
+  },
+  {
+   "text": "And the rules forgot to say: no children."
+  },
+  {
+   "text": "So in Ohio, one couple mailed their baby boy to his grandma. For 15 cents!",
+   "say": "So in Ohio, one couple mailed their baby boy to his grandma. For fifteen cents!"
+  },
+  {
+   "text": "A year later, in Idaho, a little girl named May went 73 miles by mail train.",
+   "say": "A year later, in Idaho, a little girl named May went seventy-three miles by mail train."
+  },
+  {
+   "text": "Her ticket was 53 cents in stamps, stuck on her coat.",
+   "say": "Her ticket was fifty-three cents in stamps, stuck on her coat."
+  },
+  {
+   "text": "But she wasn't alone. The postal worker riding with her was a relative."
+  },
+  {
+   "text": "Then the post office said, no more mailing people!"
+  },
+  {
+   "text": "So today, if you miss Grandma, you need a real ticket."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "wind/trees",
+   "sound": "wind/trees",
+   "gain": 0.25,
+   "seed": 1,
+   "bed": true,
+   "len": 16.5
+  },
+  {
+   "t": 15.4,
+   "make": "wind/trees",
+   "sound": "wind/trees",
+   "gain": 0.25,
+   "seed": 3,
+   "bed": true,
+   "len": 18
+  },
+  {
+   "t": 0.25,
+   "make": "step/snow",
+   "sound": "step/snow",
+   "gain": 0.7
+  },
+  {
+   "t": 1.7,
+   "make": "stamp/press",
+   "sound": "stamp/press",
+   "gain": 1.2
+  },
+  {
+   "t": 3.75,
+   "make": "dumbbell/place",
+   "sound": "dumbbell/place",
+   "gain": 0.43
+  },
+  {
+   "t": 5.7,
+   "make": "hit/wood",
+   "sound": "hit/wood",
+   "gain": 0.7
+  },
+  {
+   "t": 7.7,
+   "make": "page/turn",
+   "sound": "page/turn",
+   "gain": 0.7
+  },
+  {
+   "t": 10.0,
+   "make": "step/snow",
+   "sound": "step/snow",
+   "gain": 0.6,
+   "seed": 4
+  },
+  {
+   "t": 12.5,
+   "make": "coins/handful",
+   "sound": "coins/handful",
+   "gain": 0.35
+  },
+  {
+   "t": 13.66,
+   "make": "steam_engine/chuff",
+   "sound": "steam_engine/chuff",
+   "gain": 0.26
+  },
+  {
+   "t": 19.68,
+   "make": "stapler/desk",
+   "sound": "stapler/desk",
+   "gain": 0.7,
+   "seed": 3
+  },
+  {
+   "t": 22.7,
+   "make": "floor/creak",
+   "sound": "floor/creak",
+   "gain": 0.5
+  },
+  {
+   "t": 25.32,
+   "make": "page/turn",
+   "gain": 0.7,
+   "sound": "page/turn",
+   "seed": 5
+  },
+  {
+   "t": 27.38,
+   "make": "slam/title",
+   "sound": "slam/title",
+   "gain": 0.6
+  }
+ ],
+ "take": 2
+}

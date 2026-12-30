@@ -2444,6 +2444,62 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "2026-12-30-fake-town",
+   "inspection": "PASS",
+   "date": "2026-12-30",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "7af3a21d54e9aff50d4d8d399aa8c5b1f7277500414f99bea1e1a690a12414dc",
+   "seconds": 30.0,
+   "voice": "gemini:Algieba",
+   "topic": "Agloe, New York: a fake town put on a road map as a trap for copycats, which became the name of a real business",
+   "title": "The Fake Town That Made Itself Real",
+   "style": "vox",
+   "format": "a trick and its surprise: build the lie, set the trap, catch the thief, and find out the lie came true",
+   "hook": "a cardboard town with two mapmakers peeking over the roofs, which falls flat in three seconds",
+   "look": "vox because it is an odd true story about a map and its proof: printed cut-out people with white edges on a giant pale road map, road red, pine green, ink blue, sun yellow; hero shots in true perspective: flying low over the map as the town falls and rises; Lemo touch: letter blocks that shuffle by themselves; depth: road to the hills, pins and firs in rows, a lens over a map, a cabin in a valley; motion blur",
+   "trend_sources": [
+    "https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to",
+    "https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/"
+   ],
+   "fact_sources": [
+    "https://en.wikipedia.org/wiki/Agloe,_New_York",
+    "https://gizmodo.com/why-did-this-non-existent-town-show-up-on-maps-of-new-y-1521462151",
+    "https://detectivetiger.com/stories/the-fake-town-that-became-real-the-bizarre-history-of-agloe-new-york/",
+    "https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to",
+    "https://agloenewyork.com/about/",
+    "https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b3586486fcef7f14c36b376",
+     "due": "2026-12-31T01:21:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3586486fcef7f14c36b378",
+     "due": "2026-12-31T01:21:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b3586312a84d7a27120353a"
   }
  ],
  "errors": [
@@ -2621,6 +2677,13 @@
    "platform": "youtube",
    "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
    "plain": "youtube did not accept \"An Island in a Lake on an Island in a Lake\" after two tries."
+  },
+  {
+   "at": "2026-12-30T22:31:35.000Z",
+   "video": "2026-12-30-fake-town",
+   "platform": "youtube",
+   "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+   "plain": "youtube did not accept \"The Fake Town That Made Itself Real\" after two tries."
   }
  ]
 }
