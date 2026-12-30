@@ -38,13 +38,151 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "a deep quiet tunnel",
    "sound": "room_tone/quiet",
    "bed": true,
-   "len": 2.9,
+   "len": 2.77,
    "gain": 0.16,
    "seed": 1
+  },
+  {
+   "t": 2.52,
+   "make": "soft wind outside",
+   "sound": "wind/open",
+   "bed": true,
+   "len": 6.29,
+   "gain": 0.18,
+   "seed": 2
+  },
+  {
+   "t": 8.56,
+   "make": "a deep quiet tunnel",
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 6.0,
+   "gain": 0.16,
+   "seed": 3
+  },
+  {
+   "t": 14.31,
+   "make": "wind on a mountain",
+   "sound": "wind/mountain",
+   "bed": true,
+   "len": 3.69,
+   "gain": 0.17,
+   "seed": 4
+  },
+  {
+   "t": 17.75,
+   "make": "a big quiet cave",
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 8.5,
+   "gain": 0.17,
+   "seed": 5
+  },
+  {
+   "t": 26.0,
+   "make": "a morning in the woods",
+   "sound": "forest/morning",
+   "bed": true,
+   "len": 6.52,
+   "gain": 0.2,
+   "seed": 6
+  },
+  {
+   "t": 0.02,
+   "make": "a car driving past",
+   "sound": "pass/car",
+   "gain": 0.4,
+   "len": 2.0,
+   "hit": false
+  },
+  {
+   "t": 2.6,
+   "make": "a page of a map turned",
+   "sound": "page/turn",
+   "gain": 0.5
+  },
+  {
+   "t": 3.56,
+   "make": "a pin pushed into a board",
+   "sound": "dart/hit",
+   "gain": 0.6,
+   "len": 0.6
+  },
+  {
+   "t": 5.64,
+   "make": "a car driving away",
+   "sound": "pass/car",
+   "gain": 0.32,
+   "len": 2.6,
+   "hit": false
+  },
+  {
+   "t": 8.45,
+   "make": "a car passing in a tunnel",
+   "sound": "pass/car",
+   "gain": 0.42,
+   "len": 2.2,
+   "hit": false
+  },
+  {
+   "t": 15.42,
+   "make": "rock breaking",
+   "sound": "ice/crack",
+   "gain": 0.7
+  },
+  {
+   "t": 16.23,
+   "make": "stones falling",
+   "sound": "step/stone",
+   "gain": 0.7
+  },
+  {
+   "t": 16.79,
+   "make": "more rock breaking",
+   "sound": "ice/crack",
+   "gain": 0.6
+  },
+  {
+   "t": 18.32,
+   "make": "a big light switch",
+   "sound": "dumbbell/place",
+   "gain": 0.35
+  },
+  {
+   "t": 19.6,
+   "make": "a second light switch",
+   "sound": "dumbbell/place",
+   "gain": 0.35
+  },
+  {
+   "t": 23.1,
+   "make": "a car door shut",
+   "sound": "car_trunk/slam",
+   "gain": 0.45
+  },
+  {
+   "t": 26.08,
+   "make": "a gust of fresh air",
+   "sound": "whoosh/airy",
+   "gain": 0.4
+  },
+  {
+   "t": 28.61,
+   "make": "birds waking up",
+   "sound": "forest/morning",
+   "gain": 0.3,
+   "len": 2.2,
+   "hit": false
+  },
+  {
+   "t": 17.84,
+   "make": "a soft whoosh",
+   "sound": "whoosh/airy",
+   "gain": 0.22
   }
  ]
 }

@@ -2400,6 +2400,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230190705",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-fake-sunrise",
+   "title": "videos/2026-12-30-fake-sunrise",
+   "why": "failed the inspector twice: road stripes drawn over the car in the close-up of the driver",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
