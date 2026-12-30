@@ -2433,6 +2433,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230220159",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-under-the-desert",
+   "title": "videos/2026-12-30-under-the-desert",
+   "why": "failed the inspector twice: 13 seconds without sound effects and one sentence too long",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

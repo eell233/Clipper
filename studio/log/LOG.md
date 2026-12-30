@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | videos/2026-12-30-under-the-desert (skipped: failed the inspector twice: 13 seconds without sound effects and one sentence too long) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-borrowed-sun (skipped: failed the inspector twice: the background sound stopped half a second before the end) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-vanishing-road (skipped: failed the inspector twice: the woman hangs in the air above the rescue tower and holds one pose too long, the car vanishes at a cut) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-fake-sunrise (skipped: failed the inspector twice: road stripes drawn over the car in the close-up of the driver) | - | - | - |
@@ -95,6 +96,7 @@
 
 ## Sources
 
+- **videos/2026-12-30-under-the-desert**: ideas from -; facts from -
 - **videos/2026-12-30-borrowed-sun**: ideas from -; facts from -
 - **videos/2026-12-30-vanishing-road**: ideas from -; facts from -
 - **videos/2026-12-30-fake-sunrise**: ideas from -; facts from -

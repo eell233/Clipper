@@ -1,9 +1,9 @@
 {
  "id": "2026-12-30-under-the-desert",
- "voice": "gemini:Sadaltager",
+ "voice": "gemini:Algieba",
  "speed": 1.1,
  "tail": 1.4,
- "direction": "your own natural voice and pitch, warm and amused, easygoing but moving along, short pauses, a smile, like telling a friend about a wonderful odd place",
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend about a wonderful odd place, very short pauses, every word crisp and clear",
  "lines": [
   {
    "text": "About half of this town lives under the ground."
@@ -23,10 +23,8 @@
    "text": "They've got shops down there, a hotel, even a church."
   },
   {
-   "text": "The golf course is up top, and it doesn't have one blade of grass."
-  },
-  {
-   "text": "So you bring your own little patch of turf, and you play at night, with a glowing ball."
+   "text": "The golf course is up top, and it doesn't have one blade of grass. So you bring your own little patch of turf, and you play at night, with a glowing ball.",
+   "say": "The golf course is up top, and it doesn't have one blade of grass.\n\nSo you bring your own little patch of turf, and you play at night, with a glowing ball."
   },
   {
    "text": "And if you ever need another bedroom? You just keep digging!"
@@ -37,100 +35,94 @@
  },
  "sfx": [
   {
-   "t": 0.0,
-   "make": "wind blowing over open land",
+   "t": 0,
+   "make": "wind/trees",
    "bed": true,
-   "len": 3.22,
-   "gain": 0.3,
-   "seed": 1
+   "len": 17,
+   "gain": 0.25,
+   "seed": 1,
+   "sound": "wind/trees"
   },
   {
-   "t": 2.97,
-   "make": "gentle sea waves on a beach",
+   "t": 15.4,
+   "make": "wind/trees",
    "bed": true,
-   "len": 3.19,
-   "gain": 0.14,
-   "seed": 2
+   "len": 16.4,
+   "gain": 0.28,
+   "seed": 3,
+   "sound": "wind/trees"
   },
   {
-   "t": 5.91,
-   "make": "wind blowing over open land",
-   "bed": true,
-   "len": 2.86,
-   "gain": 0.3,
-   "seed": 3
+   "t": 0.26,
+   "make": "tick/glass",
+   "sound": "tick/glass",
+   "gain": 0.4
   },
   {
-   "t": 8.52,
-   "make": "the quiet sound of a room",
-   "bed": true,
-   "len": 10.3,
-   "gain": 0.2,
-   "seed": 2
+   "t": 1.25,
+   "make": "whoosh/airy",
+   "gain": 0.15,
+   "sound": "whoosh/airy"
   },
   {
-   "t": 18.57,
-   "make": "crickets at night",
-   "bed": true,
-   "len": 8.86,
-   "gain": 0.12,
-   "seed": 1
+   "t": 3.14,
+   "make": "a pin pushed into a board",
+   "gain": 0.7
   },
   {
-   "t": 27.18,
-   "make": "the quiet sound of a room",
-   "bed": true,
-   "len": 3.77,
-   "gain": 0.2,
-   "seed": 4
-  },
-  {
-   "t": 0.2,
+   "t": 8.46,
    "make": "step/pebbles",
    "sound": "step/pebbles",
-   "gain": 0.7,
-   "seed": 9
+   "gain": 0.5
   },
   {
-   "t": 1.35,
-   "make": "a big whoosh",
-   "gain": 0.8
-  },
-  {
-   "t": 9.4,
+   "t": 9.53,
    "make": "step/pebbles",
+   "sound": "step/pebbles",
    "gain": 0.5,
-   "sound": "step/pebbles"
-  },
-  {
-   "t": 11.46,
-   "make": "step/pebbles",
-   "gain": 0.5,
-   "seed": 5,
-   "sound": "step/pebbles"
-  },
-  {
-   "t": 15.23,
-   "make": "a big whoosh",
-   "gain": 0.3,
    "seed": 3
   },
   {
-   "t": 24.08,
+   "t": 10.52,
+   "make": "step/pebbles",
+   "sound": "step/pebbles",
+   "gain": 0.45,
+   "seed": 6
+  },
+  {
+   "t": 23.69,
    "make": "step/lawn",
    "sound": "step/lawn",
    "gain": 0.5
   },
   {
-   "t": 26.06,
+   "t": 25.79,
    "make": "a wooden knock",
    "gain": 0.6
   },
   {
-   "t": 28.7,
+   "t": 26.54,
+   "make": "a pebble dropped in water",
+   "gain": 0.4
+  },
+  {
+   "t": 27.42,
+   "make": "a small dry wooden tick",
+   "sound": "tick/wood",
+   "gain": 2.2
+  },
+  {
+   "t": 28.1,
    "make": "an electric drill whirring",
    "gain": 0.2
+  },
+  {
+   "t": 28.96,
+   "make": "tick/glass",
+   "sound": "tick/glass",
+   "gain": 0.5,
+   "seed": 4
   }
  ],
- "take": 3
+ "take": 5
 }
