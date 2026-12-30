@@ -1,0 +1,164 @@
+{
+ "id": "viral-2d-test-stolen-beach",
+ "voice": "gemini:Algieba",
+ "speed": 1.12,
+ "lead": 0.08,
+ "tail": 0.35,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright, amused and curious, like sharing a secret with a friend",
+ "music": {
+  "mood": "none"
+ },
+ "lines": [
+  {
+   "text": "Somebody stole this beach."
+  },
+  {
+   "text": "Not the towels. The beach."
+  },
+  {
+   "text": "Jamaica, 2008. Four hundred meters of white sand, gone.",
+   "say": "Jamaica, two-thousand-eight. Four hundred meters of white sand, gone."
+  },
+  {
+   "text": "Reports said up to five hundred truckloads."
+  },
+  {
+   "text": "So how do you hide a beach?"
+  },
+  {
+   "text": "Police had a hunch: on another beach."
+  },
+  {
+   "text": "They tested sand along the coast, but couldn't prove a match."
+  },
+  {
+   "text": "So on your next beach day, keep one eye open."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "make": "sea waves",
+   "gain": 0.16,
+   "bed": true,
+   "len": 5.0,
+   "dur": 6
+  },
+  {
+   "t": 4.6,
+   "make": "sea waves",
+   "gain": 0.1,
+   "bed": true,
+   "len": 4.1,
+   "dur": 6,
+   "seed": 2
+  },
+  {
+   "t": 8.6,
+   "make": "a car engine starting",
+   "gain": 0.16,
+   "bed": true,
+   "len": 2.8,
+   "dur": 6
+  },
+  {
+   "t": 11.2,
+   "make": "crickets at night",
+   "gain": 0.12,
+   "bed": true,
+   "len": 4.2,
+   "dur": 6
+  },
+  {
+   "t": 15.1,
+   "make": "sea waves",
+   "gain": 0.12,
+   "bed": true,
+   "len": 6.46,
+   "dur": 8,
+   "seed": 3
+  },
+  {
+   "t": 0.14,
+   "make": "dragging a heavy sack",
+   "gain": 0.45,
+   "hit": false,
+   "len": 0.6
+  },
+  {
+   "t": 1.38,
+   "make": "dragging a heavy sack",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.6,
+   "seed": 2
+  },
+  {
+   "t": 2.54,
+   "make": "cloth whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 3.8,
+   "make": "a cork pulled out of a bottle",
+   "gain": 0.6
+  },
+  {
+   "t": 4.74,
+   "make": "a hard knock on a wooden crate",
+   "gain": 1.0
+  },
+  {
+   "t": 8.15,
+   "make": "paper tearing",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.5
+  },
+  {
+   "t": 9.0,
+   "make": "a car horn honking",
+   "gain": 0.35,
+   "hit": false,
+   "len": 0.6
+  },
+  {
+   "t": 10.36,
+   "make": "a hard knock on a wooden crate",
+   "gain": 0.95,
+   "seed": 2
+  },
+  {
+   "t": 12.24,
+   "make": "a springy boing",
+   "gain": 0.9
+  },
+  {
+   "t": 13.02,
+   "make": "a footstep on a grass lawn",
+   "gain": 0.4
+  },
+  {
+   "t": 16.72,
+   "make": "a beer bottle knocked against a glass",
+   "gain": 0.95
+  },
+  {
+   "t": 17.76,
+   "make": "a hard knock on a wooden crate",
+   "gain": 1.0,
+   "seed": 3
+  },
+  {
+   "t": 18.72,
+   "make": "a springy boing",
+   "gain": 0.9,
+   "seed": 2
+  },
+  {
+   "t": 20.36,
+   "make": "a soft pop made with the lips",
+   "gain": 0.35
+  }
+ ]
+}
