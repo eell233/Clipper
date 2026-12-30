@@ -32,7 +32,9 @@ WAIT = float(os.environ.get("CLIPPER_WAIT", "20")); SERVICES = ("youtube", "tikt
 VIDEOS = os.environ.get("CLIPPER_VIDEOS", f"{HERE}/videos")
 CONFIG, LOG, LOGMD, INSPECTED = f"{DATA}/config.json", f"{DATA}/log/log.json", f"{DATA}/log/LOG.md", f"{DATA}/log/inspections"
 SCORES = ("hook", "picture", "movement", "depth", "story", "sound")
-CHECKS = ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic")
+CHECKS = ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic", "viral techniques")
+TECHNIQUES = ("odd-opening", "short-captions", "own-sounds", "acting", "turn", "new-often", "object-change", "joke")   # every video; meaning: ../.claude/skills/viral-2d/SKILL.md
+TESTS = ("loop", "short")   # only some videos, so the Monday report can compare them
 
 
 class Stop(Exception): pass
@@ -145,6 +147,9 @@ def read_post(d):
     if fic: need(all(re.search(r"\bfiction(al)?\b", t, re.I) for t in texts.values()), "a made-up story must say fiction in all three captions")
     need(p.get("style") in ("atlas", "vox", "mix"), "style must be atlas, vox or mix (both together); the owner paused toon")
     need(len(set(texts.values())) == 3, "each platform needs its own caption")
+    if os.path.basename(d.rstrip("/"))[:10] > "2026-12-30":                     # videos made before the viral-2d skill have no list
+        q = p.get("techniques"); q = q if isinstance(q, list) else []; lack = [k for k in TECHNIQUES if k not in q]; odd = [str(k) for k in q if k not in TECHNIQUES + TESTS]
+        need(not lack, "techniques is missing " + ", ".join(lack) + " (viral-2d skill: every video has all eight)"); need(not odd, "unknown techniques: " + ", ".join(odd))
     if bad: raise Stop("post.json: " + "; ".join(bad))
     return p, texts
 
@@ -170,7 +175,7 @@ def inspection(d, h):
     if x.get("verdict") not in ("PASS", "FAIL") or not isinstance(pr, list) or not all(ok(q, "time", "problem", "rule", "fix") for q in pr) or not ok(x.get("weakest"), "time", "saw"): raise Stop("the inspection is incomplete: it needs a verdict, a list of problems and the weakest moment")
     if not isinstance(sc, dict) or not all(ok(sc.get(k), "score", "time", "saw") and type(sc[k]["score"]) in (int, float) and 1 <= sc[k]["score"] <= 5 for k in SCORES): raise Stop("the inspection is incomplete: it needs six scores from 1 to 5, each with a time and what was seen")
     ck = x.get("checks")
-    if not isinstance(ck, dict) or not all(ok(ck.get(k), "found", "rule") and type(ck[k].get("ok")) is bool for k in CHECKS): raise Stop("the inspection is incomplete: every one of these needs found, rule and ok (true or false): " + ", ".join(CHECKS))
+    if not isinstance(ck, dict) or not all(ok(ck.get(k), "found", "rule") and type(ck[k].get("ok")) is bool for k in CHECKS): raise Stop("the inspection is incomplete: every one of these needs found, rule and ok (true or false): " + ", ".join(CHECKS) + ". \"viral techniques\" is explained in .claude/skills/viral-2d/SKILL.md, under For the inspector")
     if x["verdict"] == "PASS" and not all(ck[k]["ok"] for k in CHECKS): raise Stop("the inspection contradicts itself: a PASS cannot have a check that is not ok")
     if x["verdict"] == "PASS" and (pr or min(sc[k]["score"] for k in SCORES) < 4): raise Stop("the inspection contradicts itself: a PASS cannot have problems or a score below 4")
     if x["verdict"] == "FAIL" and not pr: raise Stop("the inspection is incomplete: a FAIL must list its problems")
@@ -248,9 +253,9 @@ def measure(d, out):
     # pictures to look at, all from the finished file
     def frame(t, name): ff("-ss", f"{max(0, min(t, dur - .06)):.3f}", "-i", f, "-frames:v", "1", "-q:v", "2", f"{out}/{name}"); return f"{out}/{name}"
     r["frames"] = [frame(t, f"start_{t}s.jpg") for t in (0, 1, 2, 3)] + [frame((l["start"] + l["end"]) / 2, f"line{i + 1:02d}_{(l['start'] + l['end']) / 2:05.2f}s.jpg") for i, l in enumerate(L)]
-    for k, (y, hh) in {"captions": (1400, 180), "labels": (170, 420)}.items():      # every half second, so no text is missed
+    for k, (y, hh) in {"captions": (1350, 200), "labels": (170, 420)}.items():      # every half second, so no text is missed
         ff("-i", f, "-vf", f"fps=2,crop=1080:{hh}:0:{y},scale=540:-1,tile=3x{int(dur * 2 // 3) + 1 if k == 'captions' else 10}:padding=6:color=magenta", f"{out}/{k}_%d.jpg")
-    r["text_strips"] = sorted(f"{out}/{x}" for x in os.listdir(out) if x.startswith(("captions_", "labels_"))); r["text_strips_note"] = "read left to right, one picture every 0.5 s, full width of the screen; captions = y 1400-1580, labels = y 170-590"
+    r["text_strips"] = sorted(f"{out}/{x}" for x in os.listdir(out) if x.startswith(("captions_", "labels_"))); r["text_strips_note"] = "read left to right, one picture every 0.5 s, full width of the screen; captions = y 1350-1550, labels = y 170-590"
     save(f"{out}/measured.json", r); print(json.dumps(r, indent=1, ensure_ascii=False)); return 0
 
 
@@ -341,7 +346,7 @@ def publish(d, mode, n=None):
     record(d)
     if not rec:
         rec = {"id": vid, "inspection": "PASS", "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
-               **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "posts": {}}; log["videos"].append(rec)
+               **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "techniques": p.get("techniques", []), "posts": {}}; log["videos"].append(rec)
     save(LOG, log); asset = rec.get("asset")
     for s in SERVICES:
         if rec["posts"].get(s, {}).get("id"): print(f"{s}: already done, skipping"); continue
@@ -424,10 +429,13 @@ def report():
         for v, m in seen: rows.append({"v": v, "s": s, "x": m.get("views", 0) / mid if mid else 0, "views": m.get("views", 0), "watch": m.get("averageTimeWatched", 0) / v["seconds"] if v.get("seconds") and m.get("averageTimeWatched") else None})
     if len({r["v"]["id"] for r in rows}) < 6: print("Fewer than 6 videos have 48 hours of numbers. Too early to change anything."); return
     print("1.0 = a typical video for that platform. Watch = share of the video watched (TikTok and Instagram only).")
-    for key in ("style", "format", "hook", "look", "slot"):
-        print(f"\n{key}")
+    has = lambda k: lambda v: ("with" if k in v["techniques"] else "without") if v.get("techniques") else None   # only videos made with the viral-2d skill
+    for key, of in [(k, lambda v, k=k: str(v.get(k))) for k in ("style", "format", "hook", "look", "slot")] + [(f"test: {k}", has(k)) for k in TESTS]:
         g = {}
-        for r in rows: g.setdefault(str(r["v"].get(key)), []).append(r)
+        for r in rows:
+            if of(r["v"]) is not None: g.setdefault(of(r["v"]), []).append(r)
+        if not g: continue
+        print(f"\n{key}")
         for k, rs in sorted(g.items(), key=lambda kv: -statistics.mean(r["x"] for r in kv[1])):
             w = [r["watch"] for r in rs if r["watch"]]; print(f"  {k}: {statistics.mean(r['x'] for r in rs):.2f}  watch {f'{statistics.mean(w):.0%}' if w else 'n/a'}  ({len({r['v']['id'] for r in rs})} videos)")
     tot = {}

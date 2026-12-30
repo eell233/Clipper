@@ -5,7 +5,7 @@ description: The channel's animation style, approved by the owner on 27 December
 
 # Flying camera, acting characters
 
-The owner sent a reel and asked for our own paper art **animated like that**. They approved the result: `studio/samples/chicago-acting` (one 17-second take; `scene.js` is the best example to read). The art style does not change (atlas, vox or a mix); this skill is about **how things move**. It works together with `depth-3d` (the space the camera flies through). Tools: `studio/lib/alive.js` and `studio/lib/depth.js`.
+The owner sent a reel and asked for our own paper art **animated like that**. They approved the result: `studio/samples/chicago-acting` (one 17-second take; `scene.js` is the best example to read). The art style does not change (atlas, vox or a mix); this skill is about **how things move**. It works together with `depth-3d` (the space the camera flies through); read `viral-2d` first (what every video must contain). Tools: `studio/lib/alive.js` and `studio/lib/depth.js`.
 Borrow the movement only: never copy the reel's characters, scenes, jokes or look. Everything stays flat paper drawings: never a real 3D engine or solid models. No paid AI video tools.
 
 ## What makes it work

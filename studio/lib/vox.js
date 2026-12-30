@@ -5,7 +5,7 @@ import { drawMap } from './atlas.js';
 export const INK = '#1c1b1a', PAPER = '#f6f3ea', CARD = '#fffdf6', YELLOW = '#ffe14a', RED = '#e0402b', GREY = '#77716a';
 export const SERIF = s => `700 ${s}px "Liberation Serif", "DejaVu Serif", serif`, SANS = s => `900 ${s}px Inter`;
 export const MAP = { sea: '#d9d6cf', land: PAPER, edge: '#b5b0a5', ink: INK };      // use a soft tint per video: sea '#cfd9dc', '#e2d3c4', '#d3dccb'...
-export const CAPTION = { font: '800 70px Inter', size: 70, y: 1475, color: '#ffffff', active: YELLOW, box: '#1c1b1a', radius: 0, boxShadow: '#00000055' };
+export const CAPTION = { font: '800 70px Inter', size: 70, y: 1440, color: '#ffffff', active: YELLOW, box: '#1c1b1a', radius: 0, boxShadow: '#00000055' };
 export const captions = (c, t, gs) => cap(c, t, gs, CAPTION);
 export const hold = (t, fps = 12) => Math.floor(t * fps) / fps;      // paper stop-motion: pass hold(t) to walk cycles and wobbles, keep camera moves smooth
 export function desk(c, col = PAPER, grid = 60) { c.fillStyle = col; c.fillRect(0, 0, W, H); lines(c, grid); }

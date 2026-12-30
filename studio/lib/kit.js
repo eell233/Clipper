@@ -16,9 +16,10 @@ export function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = 
 export function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
 export function at(c, x, y, s, r, f) { c.save(); c.translate(x, y); c.rotate(r || 0); c.scale(s, s); f(c); c.restore(); }
 
-// Splits every line into short caption groups; breaks on punctuation or max width.
+// Splits every line into short caption groups; breaks on punctuation or max width. Never wider than CAPTION_W, so the app buttons on the right stay clear (viral-2d skill).
+export const CAPTION_W = 690;
 export function groups(ctx, font, maxW, maxWords = 4) {
-  ctx.font = font; const out = [];
+  maxW = Math.min(maxW, CAPTION_W); ctx.font = font; const out = [];
   for (const l of DATA.lines) {
     let g = [];
     const flush = () => { if (g.length) out.push({ words: g, s: g[0].s }); g = []; };
@@ -35,6 +36,7 @@ export function groups(ctx, font, maxW, maxWords = 4) {
       ctx.measureText([...a.words, ...b.words].map(x => x.w).join(' ')).width <= maxW) { a.words.push(...b.words); out.splice(i, 1); }
   }
   out.forEach((g, i) => { g.e = i + 1 < out.length ? Math.min(out[i + 1].s, g.words.at(-1).e + .5) : DATA.duration; });
+  if (out.length) out[0].s = 0;      // the first words are there in the very first frame
   return out;
 }
 export function captions(ctx, t, gs, o) {

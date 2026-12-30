@@ -10,7 +10,7 @@ export const PAL = {   // sky top, sky low, then paper layers from far to near
   storm: ['#39465e', '#93a3b4', '#8796aa', '#66768e', '#475670', '#2b364b'], dusk: ['#2c2350', '#e8785a', '#8a4f7a', '#64396b', '#432a58', '#271a3d'],
   desert: ['#e98b52', '#ffe0a8', '#e0a566', '#c98247', '#a86234', '#7a4225'], night: ['#0d1738', '#3a4d85', '#33447a', '#263463', '#1a254b', '#101833'], spring: ['#6cb8dc', '#fff0c9', '#b9d59a', '#93bf75', '#6a9f57', '#437a45'],
 };
-export const CAPTION = { font: FONT(74), size: 74, y: 1475, color: INK, active: RED, box: '#f8efd9f4', radius: 22, boxShadow: '#00000055' };
+export const CAPTION = { font: FONT(74), size: 74, y: 1440, color: INK, active: RED, box: '#f8efd9f4', radius: 22, boxShadow: '#00000055' };
 export const captions = (c, t, gs) => cap(c, t, gs, CAPTION);
 export const finish = (c, a = 1) => grain(c, a, '#1c0f08');
 export const stamp = (c, txt, x, y, k, color = INK, rot = -.05, size = 92) => st(c, txt, x, y, k, color, PAPER, rot, size);

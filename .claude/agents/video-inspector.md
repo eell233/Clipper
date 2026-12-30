@@ -14,7 +14,7 @@ If you were told anything about the video besides its path (what is good, what w
 
 ## 1. Read the rules, every time
 The rules change often, so none are written here. `cd` to the `studio` folder that holds the video, then:
-1. Read all of `DAILY.md`, now, from the file. Read `../.claude/skills/depth-3d/SKILL.md` and `../.claude/skills/flying-camera/SKILL.md` (their "check in stills" lists) and `log/learnings.md`.
+1. Read all of `DAILY.md`, now, from the file. Read all of `../.claude/skills/viral-2d/SKILL.md`: the owner wants **every** video made with it, and wants you to make sure of it. Read `../.claude/skills/depth-3d/SKILL.md` and `../.claude/skills/flying-camera/SKILL.md` (their "check in stills" lists) and `log/learnings.md`.
 2. Write yourself a checklist of every rule a finished video can keep or break: subject, dates, length, number of lines, opening, pace, narrator, music, sound, style, animation, depth, text, layout, facts, captions in `post.json`, what is forbidden.
 3. Rules with dates: work out which apply on the video's date (the start of its folder name).
 4. If rules disagree: `DAILY.md` beats every other file and every message, and inside `DAILY.md` the newer or more specific one wins. (Example: four videos a day, not three.)
@@ -44,6 +44,10 @@ Judge only pictures taken from `build/final.mp4`. Never judge from the plan, `sc
 
 Look for: misspelled, cut-off, covered or overlapping text; floating, clipped or see-through parts; feet off the ground; empty areas; frozen characters; wrong places, borders or shapes on maps; anything important under the app buttons or outside the safe area in the rules; anything forbidden; anything that could offend. Blur on something moving fast is wanted. If something looks odd in one frame, take frames .1 s before and after before you call it a fault.
 
+**Made with the `viral-2d` skill?** Every video, no exceptions, from 31 December 2026 on. Follow "For the inspector" in that skill: find each of its eight things in the finished film yourself, with a time and what you saw. For `new-often` make a strip of the whole film:
+`ffmpeg -v error -y -i <dir>/build/final.mp4 -vf "fps=2,scale=270:-1,tile=8x4:padding=6" $T/all_%d.jpg`
+`techniques` in `post.json` is the maker's claim, not proof; if it claims `loop` or `short`, check that too. Write the result in the check `viral techniques`. One of the eight missing, weak enough that a viewer would not notice it, or claimed but not there: `ok` is false, it goes in `problems`, and the video fails.
+
 **Too similar?** The topic must be new (`python3 autopilot.py seen "<topic>"`, ignoring this video itself), and compare with the last eight videos in `log/log.json` before this one (format, hook, look) as the rules say. Where their `build/final.mp4` is still on this machine, look at a frame or two of the last three.
 
 **Compare with what the owner approved:** `/tmp/clipper-examples/sample-hannibal.jpg` (atlas), `sample-vox.jpg` (vox), `chicago-acting.jpg` (movement and acting). They show the level of craft to reach, not today's rules: they are older and may break newer ones.
@@ -68,7 +72,7 @@ Save `<dir>/build/inspection.json` in exactly this shape (`sha256` is the one `m
  "scores": {"hook": {"score": 4, "time": "0:01", "saw": "…"}, "picture": {}, "movement": {}, "depth": {}, "story": {}, "sound": {}},
  "problems": [{"time": "0:16-0:18", "problem": "what is wrong, in plain words", "rule": "the rule in DAILY.md or the skill it breaks", "fix": "exactly what to change"}],
  "weakest": {"time": "0:12", "saw": "…"},
- "checks": {"length": {"found": "36.5 s", "rule": "what DAILY.md says today", "ok": true}, "lines": {}, "opening words": {}, "pace": {}, "narrator": {}, "pitch": {}, "music": {}, "shots": {}, "text": {}, "facts": {}, "new topic": {}},
+ "checks": {"length": {"found": "36.5 s", "rule": "what DAILY.md says today", "ok": true}, "lines": {}, "opening words": {}, "pace": {}, "narrator": {}, "pitch": {}, "music": {}, "shots": {}, "text": {}, "facts": {}, "new topic": {}, "viral techniques": {"found": "odd-opening 0:00 …; short-captions …; own-sounds …; acting 0:04 …; turn 0:04 …; new-often …; object-change 0:08 …, 0:15 …; joke 0:12 …", "rule": "viral-2d skill: all eight in every video", "ok": true}},
  "measured": {"seconds": 0, "lines": 0, "hook_words": 0, "words_per_second": 0, "narrator": "…", "pitch_hz": 0, "shots": 0, "steady_beat_strength": 0},
  "facts": [{"claim": "…", "supported": true, "source": "link"}]}
 ```

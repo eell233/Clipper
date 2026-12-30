@@ -33,10 +33,11 @@ You run in the owner's `clipper` environment and they want its skills used. See 
 Read `log/learnings.md` and the last 15 entries in `log/log.json` (topic, style, format, hook, look).
 
 **Mondays only:** run `python3 autopilot.py report`. Rewrite `log/learnings.md` (under 40 lines): what beat 1.0, what did not, what to do more of, what to stop.
-Do not judge anything on fewer than 3 videos. Keep one of every three videos as a new experiment so it keeps learning. YouTube watch time is not available; use views there.
+During the tests, also read `test: loop` and `test: short` in the report and follow "Judging" in the `viral-2d` skill. Do not judge anything on fewer than 3 videos. Keep one of every three videos as a new experiment so it keeps learning. YouTube watch time is not available; use views there.
 
 ## Skills
-**Read `.claude/skills/depth-3d/SKILL.md` (top of this repo) first, every day.** It is how every video gets its illusion of 3D.
+**Read `.claude/skills/viral-2d/SKILL.md` (top of this repo) first, every day. Every video is made with it, no exceptions** (the owner, 30 December 2026: "going forward, all automatic videos are made with this skill"). It is the recipe: eight things every video must contain, and two tests running until 13 January 2027.
+**Then read `.claude/skills/depth-3d/SKILL.md`.** It is how every video gets its illusion of 3D.
 **Then read `.claude/skills/flying-camera/SKILL.md` and `samples/chicago-acting/scene.js`.** It is how every video moves (see "Animation" in section 4).
 Use whatever in `clipper` makes the videos better. Read the skill once, early (with the Skill tool, or its SKILL.md in `~/.claude/skills/` or `~/.claude/plugins/marketplaces/lemolab/`).
 - **earshot**: makes sound effects from words and listens to the finished video. Used in every video (section 4 and 5).
@@ -62,6 +63,8 @@ Run `python3 autopilot.py seen "<topic>"` for each; anything SIMILAR is out.
 The four must differ from each other and from the last eight videos in `format`, `hook` and `look` (setting, palette, texture, camera): at most one may match. The two channel styles stay. Rotate formats, for example: journey along a route; two places compared; how a line got there (history steps); zoom from space to street; ranking of three; what-if with honest maths; one object that explains a place; a mystery with a late answer; a map that is wrong and why.
 
 ## 4. Make each video
+**Start from the `viral-2d` skill:** before drawing, write down where in this story each of its eight things happens. `autopilot.py` refuses a video whose `post.json` does not list all eight, and the inspector looks for each of them in the finished film.
+**Tests, 31 December 2026 to 13 January 2027:** each day one video ends in a `loop` and another one is `short` (20-25 s); the other two carry neither. In this period that is the day's experiment. Details in the skill.
 **Never use the cartoon style (`toon`, `lib/toon.js`), or any new third style, until the owner says so** (25 December 2026, until further notice). They will work out a third style together later; do not design or try one on your own.
 **The channel has two styles, and a video may use Atlas, Vox, or a mix of both: your choice, whichever makes that video best** (the owner, 26 December 2026; this replaces the one-style-only rule). Write it in post.json as `"style": "atlas"`, `"vox"` or `"mix"`, and begin `look` with why it fits; for a mix, say what each style does.
 - `atlas`: epic history, battles, stories led by characters, space journeys, long journeys, landscapes, weather, atmosphere, gentle or cozy stories.
@@ -107,7 +110,7 @@ Folder `videos/YYYY-MM-DD-short-name/` with `video.json` (script, voice, music, 
 - **Sound effects (every video):** list what visibly moves, lands, opens or appears, and give the 8-14 moments that matter a real sound, for example `{"line":2,"word":3,"make":"a heavy wooden door closing","gain":0.4}`. All cue types are explained at the top of `lib/sounds.py`; `python3 lib/sounds.py make <dir>` renders them in seconds and says what each became.
   Name the thing first ("a wolf howling", "mountain wind"). Fit the story: hooves, oars, waves, paper, chains, crowds; not the same whooshes and dings each time. Add one or two quiet `"bed": true` backgrounds where a place has a sound (sea, wind, market). Let some moments have only the quiet background. If earshot has nothing, `sounds.py find` searches free recordings (only about 10 searches a day; if it says no, move on). No real person's voice, no weapons-heavy noise.
   `audio.py` prints whether each effect can be heard. Fix every "too quiet" or "covers the narrator" before drawing, best by moving it into a gap between words.
-- **Picture:** something new on screen every 2-3 s, mostly by flying to it or by someone doing something, not by cutting. Mix maps with drawn close-ups, characters, objects. Keep key things between y=170 and y=1400 and x=60 to x=1000; captions sit near y=1480-1500; nothing important below y=1560 (app buttons cover it).
+- **Picture:** something new on screen about every 2 s, mostly by flying to it or by someone doing something, not by cutting. Mix maps with drawn close-ups, characters, objects. Keep key things between y=170 and y=1360 and x=60 to x=1000; captions sit near y=1440 and are at most 690 px wide, 3 words (`groups(ctx, CAPTION.font, 690, 3)`, then the style's own `captions`; the owner, 30 December 2026); nothing important below y=1560 (app buttons cover it).
 - **Build:** `python3 lib/audio.py <dir>` (word times are in build/timeline.json), then `node lib/render.mjs <dir> --still 0.3,2,4,...` to look at frames while drawing, then `node lib/render.mjs <dir> --smooth` (motion blur; about 7 minutes for 40 s, so run it in the background, one at a time).
 - **Polish pass (required):** when it works, go through it once more only to make it look better: things overlap and move at different depths (run the skill's depth checklist), characters react, movements ease in and out, nothing just sits still, no empty areas, no clipped or floating parts, light and color fit the mood. List five improvements and make them.
 
@@ -132,7 +135,7 @@ If a video fails qa.py or the inspector, fix and re-make it **once**, in total. 
 **Results are kept** in `log/inspections/YYYY-MM-DD.md` (verdict, scores, problems, narrator's pitch and pace); the tools write it, not you. At the end of the day read today's file: if the same problem appears in two or more videos, add **one** line to `log/learnings.md` saying what to do instead (or sharpen the line that is already there).
 
 ## 6. Words for each app (`post.json`)
-Fields: topic, title, style, format, hook, look, cover_ms, trend_sources, fact_sources, youtube{title, description}, tiktok{caption}, instagram{caption}.
+Fields: topic, title, style, format, hook, look, techniques (the list from the `viral-2d` skill: the eight, plus `loop` or `short` for a test video), cover_ms, trend_sources, fact_sources, youtube{title, description}, tiktok{caption}, instagram{caption}.
 Write three different texts: YouTube is searchable and clear (title under 60 characters), TikTok is casual and asks something, Instagram is made to be sent to a friend. Up to 5 hashtags each. True, no clickbait the video does not deliver.
 
 ## 7. Schedule and save

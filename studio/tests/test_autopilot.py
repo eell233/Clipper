@@ -40,10 +40,10 @@ class T(unittest.TestCase):
     def run_(self, *a):
         u = f"http://127.0.0.1:{self.s.server_port}"; e = {**os.environ, "CLIPPER_ROOT": self.root, "CLIPPER_DATA": self.d, "BUFFER_API": u, "BUFFER_UPLOADS": u + "/uploads", "CLIPPER_WAIT": "0", "CLIPPER_VIDEOS": self.d, "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}
         # choose a time zone in which today's slots are still ahead, so the tests pass at any hour
-        h = datetime.datetime.now(datetime.timezone.utc).hour; z = -(h - 6); self.c["timezone"] = "Etc/GMT" + (f"{-z:+d}" if z else ""); json.dump({**json.load(open(f"{self.d}/config.json")), "timezone": self.c["timezone"]}, open(f"{self.d}/config.json", "w"))
+        h = datetime.datetime.now(datetime.timezone.utc).hour; z = max(-12, -(h - 6)); self.c["timezone"] = "Etc/GMT" + (f"{-z:+d}" if z else ""); json.dump({**json.load(open(f"{self.d}/config.json")), "timezone": self.c["timezone"]}, open(f"{self.d}/config.json", "w"))
         r = subprocess.run([sys.executable, APP, *a], env=e, capture_output=True, text=True); self.assertEqual(r.stderr, ""); return r.returncode, r.stdout
     def confirm(self): return self.run_("confirm", "alt-youtube", "alt-tiktok", "alt-instagram")
-    def checks(self, **bad): return {k: {"found": "x", "rule": "y", "ok": bad.get(k, True)} for k in ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic")}
+    def checks(self, **bad): return {k: {"found": "x", "rule": "y", "ok": bad.get(k, True)} for k in ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic", "viral techniques")}
     def inspect(self, d, verdict="PASS", score=5, problems=None, **over):
         x = {"sha256": hashlib.sha256(open(f"{d}/build/final.mp4", "rb").read()).hexdigest(), "verdict": verdict, "scores": {k: {"score": score, "time": "0:01", "saw": "seen"} for k in ("hook", "picture", "movement", "depth", "story", "sound")},
              "problems": problems if problems is not None else [] if verdict == "PASS" else [{"time": "0:05", "problem": "caption cut off", "rule": "captions readable", "fix": "move it"}], "weakest": {"time": "0:09", "saw": "a slow moment"}, "checks": self.checks(), "measured": {"narrator": "gemini:Algieba", "pitch_hz": 120.5, "words_per_second": 3.1}, **over}
@@ -51,7 +51,7 @@ class T(unittest.TestCase):
     def video(self, name="v1", topic="island swaps country", approve=True, inspect=True, **over):
         d = f"{self.d}/{name}"; os.makedirs(f"{d}/build"); open(f"{d}/build/final.mp4", "w").write(name); h = hashlib.sha256(name.encode()).hexdigest()
         json.dump({"pass": True, "sha256": h, "seconds": 30}, open(f"{d}/build/qa.json", "w"))
-        p = {"topic": topic, "title": topic, "style": "atlas", "format": "f", "hook": "h", "look": "l", "trend_sources": ["https://a.b"], "fact_sources": ["https://a.b", "https://c.d"], "youtube": {"title": topic, "description": f"youtube words for {name} here"}, "tiktok": {"caption": f"tiktok words for {name} here #a"}, "instagram": {"caption": f"instagram words for {name} here #a"}, **over}
+        p = {"topic": topic, "title": topic, "style": "atlas", "format": "f", "hook": "h", "look": "l", "techniques": ["odd-opening", "short-captions", "own-sounds", "acting", "turn", "new-often", "object-change", "joke"], "trend_sources": ["https://a.b"], "fact_sources": ["https://a.b", "https://c.d"], "youtube": {"title": topic, "description": f"youtube words for {name} here"}, "tiktok": {"caption": f"tiktok words for {name} here #a"}, "instagram": {"caption": f"instagram words for {name} here #a"}, **over}
         json.dump(p, open(f"{d}/post.json", "w"))
         if inspect: self.inspect(d)
         if approve: self.run_("approve", d, "looked at twenty frames, facts match both sources")
@@ -145,6 +145,19 @@ class T(unittest.TestCase):
         self.confirm(); self.assertEqual(self.run_("post", self.video(), "1")[0], 0); e = self.video("v2", "tallest dune"); self.assertEqual(self.run_("post", e, "1")[0], 3); self.run_("unschedule")
         self.assertEqual(self.run_("post", e, "1")[0], 0); self.assertEqual(len(self.s.posts), 3); self.assertEqual(self.run_("post", self.video("v3", "oldest bridge"), "1")[0], 3)
     def test_unschedule(self): self.confirm(); self.run_("post", self.video(), "1"); self.assertIn("3 waiting", self.run_("unschedule")[1]); self.assertFalse(self.s.posts)
+    def test_every_video_uses_the_viral_skill(self):
+        self.confirm(); all8 = ["odd-opening", "short-captions", "own-sounds", "acting", "turn", "new-often", "object-change", "joke"]
+        for i, q in enumerate((None, [], all8[:-1], all8 + ["magic"], "joke")): rc, out = self.run_("post", self.video(f"x{i}", techniques=q), "1"); self.assertEqual(rc, 3, q); self.assertIn("techniques", out)
+        d = self.video("nocheck", inspect=False); c = self.checks(); c.pop("viral techniques"); self.inspect(d, checks=c); rc, out = self.run_("post", d, "1"); self.assertEqual(rc, 3); self.assertIn("viral techniques", out)
+        self.inspect(d, checks=self.checks(**{"viral techniques": False})); self.assertEqual(self.run_("post", d, "1")[0], 3); self.assertFalse(self.s.creates)
+        self.assertEqual(self.run_("post", self.video("2026-12-30-old", techniques=None), "1")[0], 0)       # made before the skill: a waiting one can still be fixed
+        self.assertEqual(self.run_("post", self.video("2026-12-31-new", "salt road", techniques=all8 + ["loop"]), "2")[0], 0); self.assertIn("loop", self.log()["videos"][-1]["techniques"])
+
+    def test_report_compares_the_tests(self):
+        t = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        json.dump({"errors": [], "videos": [{"id": str(i), "mode": "live", "title": str(i), "seconds": 30, "style": "vox", **({"techniques": ["joke"] + ["loop"] * (i % 2)} if i else {}), "posts": {"tiktok": {"due": t, "metrics": {"views": 100}}}} for i in range(9)]}, open(f"{self.d}/log/log.json", "w")); o = self.run_("report")[1].split("test: loop")[1].split("test: short")[0]
+        self.assertRegex(o, r"  with: .*\(4 videos\)"); self.assertRegex(o, r"  without: .*\(4 videos\)")
+
     def test_report(self):
         t = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
         json.dump({"errors": [], "videos": [{"id": str(i), "mode": "live", "title": str(i), "seconds": 30, "style": "vox" if i % 2 else "atlas", "format": "a" if i % 2 else "b", "hook": "h", "look": "l", "slot": 1, "posts": {"tiktok": {"due": t, "metrics": {"views": 100 * (i + 1), "averageTimeWatched": 15}}}} for i in range(8)]}, open(f"{self.d}/log/log.json", "w")); o = self.run_("report")[1]; self.assertIn("watch 50%", o); self.assertLess(o.index("  a:"), o.index("  b:"))
