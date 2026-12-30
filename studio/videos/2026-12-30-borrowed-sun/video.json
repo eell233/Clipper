@@ -1,0 +1,124 @@
+{
+ "id": "2026-12-30-borrowed-sun",
+ "voice": "gemini:Algieba",
+ "speed": 1.1,
+ "tail": 1.4,
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend about a wonderful odd place, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "For about half the year, this town gets no sun."
+  },
+  {
+   "text": "It's Rjukan, Norway. It sits so deep in a valley that the mountains block the light.",
+   "say": "It's ROO-kahn, Norway. It sits so deep in a valley that the mountains block the light."
+  },
+  {
+   "text": "So in 1913, the town's founder had a wild idea: a mirror on the mountain!",
+   "say": "So in nineteen thirteen, the town's founder had a wild idea: a mirror on the mountain!"
+  },
+  {
+   "text": "Nobody could build it. But by 1928, they had a cable car, so people could ride up and visit the sun.",
+   "say": "Nobody could build it. But by nineteen twenty-eight, they had a cable car, so people could ride up and visit the sun."
+  },
+  {
+   "text": "And a hundred years after that idea, up went three giant mirrors."
+  },
+  {
+   "text": "They turn to follow the sun, and throw one bright patch right onto the town square."
+  },
+  {
+   "text": "On opening day, people showed up with sunglasses and lounge chairs."
+  },
+  {
+   "text": "So here, the winter sun doesn't come up. It comes bouncing down!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "wind/mountain",
+   "sound": "wind/mountain",
+   "bed": true,
+   "len": 17.7,
+   "gain": 0.22,
+   "seed": 1
+  },
+  {
+   "t": 17.6,
+   "make": "wind in the trees",
+   "bed": true,
+   "len": 16.1,
+   "gain": 0.25,
+   "seed": 3
+  },
+  {
+   "t": 1.85,
+   "make": "a gasp",
+   "gain": 0.25
+  },
+  {
+   "t": 2.95,
+   "make": "a big whoosh",
+   "gain": 0.55
+  },
+  {
+   "t": 7.7,
+   "make": "a page of a map turned",
+   "gain": 0.6
+  },
+  {
+   "t": 8.45,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.6
+  },
+  {
+   "t": 11.05,
+   "make": "stamp/press",
+   "sound": "stamp/press",
+   "gain": 0.4
+  },
+  {
+   "t": 13.7,
+   "make": "a creaking metal gate",
+   "gain": 0.3
+  },
+  {
+   "t": 19.77,
+   "make": "dumbbell/place",
+   "sound": "dumbbell/place",
+   "gain": 0.45
+  },
+  {
+   "t": 20.41,
+   "make": "dumbbell/place",
+   "sound": "dumbbell/place",
+   "gain": 0.45,
+   "seed": 3
+  },
+  {
+   "t": 23.0,
+   "make": "a big whoosh",
+   "gain": 0.4,
+   "seed": 3
+  },
+  {
+   "t": 25.6,
+   "make": "a crowd cheering",
+   "gain": 0.55
+  },
+  {
+   "t": 31.45,
+   "make": "tick/glass",
+   "sound": "tick/glass",
+   "gain": 0.6
+  },
+  {
+   "t": 32.0,
+   "make": "a bird chirping",
+   "gain": 0.3
+  }
+ ]
+}
