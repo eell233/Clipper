@@ -1,0 +1,112 @@
+{
+ "id": "2026-12-30-island-in-a-lake",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.1,
+ "tail": 1.3,
+ "direction": "your own natural voice and pitch, warm, curious and amused, a little quicker and livelier, short pauses, like sharing a riddle with a friend",
+ "lines": [
+  {
+   "text": "This is an island in a lake, on an island, in a lake."
+  },
+  {
+   "text": "Sounds made up, right? So let's zoom out."
+  },
+  {
+   "text": "Here's Treasure Island, in Canada."
+  },
+  {
+   "text": "Around it, there's Lake Mindemoya.",
+   "say": "Around it, there's Lake Min-duh-moya."
+  },
+  {
+   "text": "Around the lake, there's Manitoulin, the biggest island in any freshwater lake on Earth.",
+   "say": "Around the lake, there's Manna-too-lin, the biggest island in any freshwater lake on Earth."
+  },
+  {
+   "text": "And around that, there's Lake Huron, one of the Great Lakes."
+  },
+  {
+   "text": "No bigger island in a lake on an island in a lake exists."
+  },
+  {
+   "text": "But we can go one deeper. Find a puddle on Treasure Island, and drop in a pebble."
+  },
+  {
+   "text": "Now that's an island, in a puddle, on an island, in a lake, on an island, in a lake!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 19.6,
+   "gain": 0.28,
+   "seed": 1
+  },
+  {
+   "t": 18.9,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 17.4,
+   "gain": 0.28,
+   "seed": 5
+  },
+  {
+   "t": 0.45,
+   "make": "a canoe paddle splashing in water",
+   "gain": 0.7
+  },
+  {
+   "t": 1.08,
+   "make": "a cork pop",
+   "gain": 0.3
+  },
+  {
+   "t": 7.13,
+   "make": "a big whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 12.45,
+   "make": "a big whoosh",
+   "gain": 0.4,
+   "seed": 3
+  },
+  {
+   "t": 18.35,
+   "make": "a big whoosh",
+   "gain": 0.4,
+   "seed": 4
+  },
+  {
+   "t": 22.3,
+   "make": "a knuckle knocking on hollow wood",
+   "gain": 1.3
+  },
+  {
+   "t": 24.0,
+   "make": "a bird chirping",
+   "gain": 0.35
+  },
+  {
+   "t": 29.07,
+   "make": "a pebble dropped in water",
+   "gain": 0.9
+  },
+  {
+   "t": 30.42,
+   "make": "a frog croaking",
+   "gain": 0.5
+  },
+  {
+   "t": 35.1,
+   "make": "a frog croaking",
+   "gain": 0.5,
+   "seed": 3
+  }
+ ]
+}
