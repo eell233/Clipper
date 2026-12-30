@@ -1,9 +1,9 @@
 {
  "id": "2026-12-30-vanishing-road",
- "voice": "gemini:Sadaltager",
+ "voice": "gemini:Algieba",
  "speed": 1.08,
  "tail": 1.4,
- "direction": "your own natural voice and pitch, warm, bright and amused, a little quicker and livelier, short pauses, a smile, like telling a friend about a wonderful odd place",
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend about a wonderful odd place, very short pauses, every word crisp and clear",
  "lines": [
   {
    "text": "Twice a day, this road disappears."
@@ -36,7 +36,7 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "gentle sea waves on a beach",
    "bed": true,
    "len": 16,
@@ -44,74 +44,75 @@
    "seed": 1
   },
   {
-   "t": 15.3,
+   "t": 15.92,
    "make": "gentle sea waves on a beach",
    "bed": true,
-   "len": 14.4,
+   "len": 15.7,
    "gain": 0.3,
    "seed": 5
   },
   {
-   "t": 1.45,
+   "t": 1.39,
    "make": "a big splash of water",
    "gain": 0.4
   },
   {
-   "t": 2.72,
+   "t": 2.71,
    "make": "a big whoosh",
    "gain": 0.4
   },
   {
-   "t": 3.38,
+   "t": 3.27,
    "make": "a pin pushed into a board",
-   "gain": 0.6
+   "gain": 0.7
   },
   {
-   "t": 5.3,
+   "t": 5.34,
    "make": "pass/car",
    "sound": "pass/car",
-   "gain": 0.4
+   "gain": 0.22
   },
   {
-   "t": 9.9,
+   "t": 10.3,
    "make": "a clock ticking",
    "gain": 0.6
   },
   {
-   "t": 11.3,
+   "t": 11.81,
    "make": "a big splash of water",
    "gain": 0.4,
    "seed": 3
   },
   {
-   "t": 15.5,
+   "t": 16.09,
    "make": "footsteps on metal stairs",
    "gain": 0.4
   },
   {
-   "t": 18.95,
+   "t": 19.76,
    "make": "a seagull calling",
    "gain": 0.35
   },
   {
-   "t": 20.2,
+   "t": 21.72,
    "make": "a canoe paddle splashing in water",
    "gain": 0.5
   },
   {
-   "t": 21.35,
+   "t": 23.4,
    "make": "footsteps splashing in a puddle",
    "gain": 0.5
   },
   {
-   "t": 22.8,
+   "t": 24.84,
    "make": "a crowd cheering",
    "gain": 0.3
   },
   {
-   "t": 27.3,
-   "make": "a bell",
-   "gain": 0.4
+   "t": 30.1,
+   "make": "a seagull calling",
+   "gain": 0.3,
+   "seed": 3
   }
  ]
 }

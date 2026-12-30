@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | videos/2026-12-30-vanishing-road (skipped: failed the inspector twice: the woman hangs in the air above the rescue tower and holds one pose too long, the car vanishes at a cut) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-fake-sunrise (skipped: failed the inspector twice: road stripes drawn over the car in the close-up of the driver) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-church-on-wheels (skipped: Failed the inspector twice: the king's raised arm covers a woman's face, and a blurred plant floats on the lawn) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-two-ocean-creek (skipped: Failed the inspector twice: a river label did not match the spoken river, another lay over the coast, and the snow at the fork had a straight cut edge) | - | - | - |
@@ -93,6 +94,7 @@
 
 ## Sources
 
+- **videos/2026-12-30-vanishing-road**: ideas from -; facts from -
 - **videos/2026-12-30-fake-sunrise**: ideas from -; facts from -
 - **videos/2026-12-30-church-on-wheels**: ideas from -; facts from -
 - **videos/2026-12-30-two-ocean-creek**: ideas from -; facts from -

@@ -2411,6 +2411,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230193935",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-vanishing-road",
+   "title": "videos/2026-12-30-vanishing-road",
+   "why": "failed the inspector twice: the woman hangs in the air above the rescue tower and holds one pose too long, the car vanishes at a cut",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
