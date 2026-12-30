@@ -1,9 +1,9 @@
 {
  "id": "2026-12-30-cover-the-fire",
- "voice": "gemini:Sadaltager",
- "speed": 1.06,
+ "voice": "gemini:Algieba",
+ "speed": 1.08,
  "tail": 1.2,
- "direction": "your own natural voice and pitch, warm and friendly, a little quicker and livelier, short pauses, a smile, like sharing a small secret by the fireside",
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, very short pauses, every word crisp and clear. couvre-feu is French, said koo-vruh-FUH",
  "lines": [
   {
    "text": "Curfew didn't mean go home. It meant cover the fire."
@@ -40,7 +40,7 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "a crackling fireplace",
    "bed": true,
    "len": 9.5,
@@ -48,7 +48,7 @@
    "seed": 1
   },
   {
-   "t": 9.3,
+   "t": 8.45,
    "make": "wind blowing over open land",
    "bed": true,
    "len": 9.8,
@@ -57,7 +57,7 @@
    "sound": "wind/open"
   },
   {
-   "t": 19,
+   "t": 17.37,
    "make": "a crackling fireplace",
    "bed": true,
    "len": 8.8,
@@ -65,7 +65,23 @@
    "seed": 3
   },
   {
-   "t": 27.6,
+   "t": 32.0,
+   "make": "a crackling fireplace",
+   "bed": true,
+   "len": 2.2,
+   "gain": 0.8,
+   "seed": 8
+  },
+  {
+   "t": 21.2,
+   "make": "a crackling fireplace",
+   "bed": true,
+   "len": 4.2,
+   "gain": 0.8,
+   "seed": 6
+  },
+  {
+   "t": 25.17,
    "make": "the quiet sound of an apartment",
    "bed": true,
    "len": 4.6,
@@ -74,59 +90,59 @@
    "sound": "room_tone/quiet"
   },
   {
-   "t": 32,
+   "t": 29.12,
    "make": "a crackling fireplace",
    "bed": true,
-   "len": 4.7,
+   "len": 5.2,
    "gain": 1.1,
    "seed": 4
   },
   {
-   "t": 0.4,
+   "t": 0.38,
    "make": "a log crackling and popping",
    "gain": 0.4,
    "hit": false,
    "len": 0.9
   },
   {
-   "t": 2.86,
+   "t": 2.74,
    "make": "a clay pot set down on stone",
    "gain": 0.22
   },
   {
-   "t": 11.38,
+   "t": 10.28,
    "make": "a big splash in water",
    "gain": 0.35
   },
   {
-   "t": 13.88,
+   "t": 12.32,
    "make": "a big church bell",
    "gain": 0.2
   },
   {
-   "t": 16.2,
+   "t": 14.19,
    "make": "paper unrolling",
    "gain": 0.5
   },
   {
-   "t": 19.95,
+   "t": 18.02,
    "make": "raking gravel",
    "gain": 0.5,
    "hit": false,
    "len": 1.5
   },
   {
-   "t": 26.35,
+   "t": 23.92,
    "make": "a puff of air",
    "gain": 0.8
   },
   {
-   "t": 27.0,
+   "t": 24.56,
    "make": "a match lit",
    "gain": 0.6
   },
   {
-   "t": 35.32,
+   "t": 32.83,
    "make": "a clay pot set down on stone",
    "gain": 0.35,
    "seed": 2
