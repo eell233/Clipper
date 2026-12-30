@@ -81,15 +81,15 @@
    "len": 1.2
   },
   {
-   "t": 4.7,
+   "t": 1.2,
    "make": "a big whoosh",
-   "gain": 1.0,
+   "gain": 0.3,
    "seed": 6
   },
   {
-   "t": 5.24,
+   "t": 1.98,
    "make": "a big splash in water",
-   "gain": 0.9
+   "gain": 0.8
   },
   {
    "t": 6.2,
