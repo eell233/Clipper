@@ -1,0 +1,136 @@
+{
+ "id": "2026-12-30-under-the-desert",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.1,
+ "tail": 1.4,
+ "direction": "your own natural voice and pitch, warm and amused, easygoing but moving along, short pauses, a smile, like telling a friend about a wonderful odd place",
+ "lines": [
+  {
+   "text": "About half of this town lives under the ground."
+  },
+  {
+   "text": "It's Coober Pedy, in the Australian desert, and a summer day can top 110 degrees.",
+   "say": "It's Coober Peedy, in the Australian desert, and a summer day can top a hundred and ten degrees."
+  },
+  {
+   "text": "So the miners who came to dig for opals started digging homes, too."
+  },
+  {
+   "text": "Down there, it stays around 75, all year long.",
+   "say": "Down there, it stays around seventy-five, all year long."
+  },
+  {
+   "text": "They've got shops down there, a hotel, even a church."
+  },
+  {
+   "text": "The golf course is up top, and it doesn't have one blade of grass."
+  },
+  {
+   "text": "So you bring your own little patch of turf, and you play at night, with a glowing ball."
+  },
+  {
+   "text": "And if you ever need another bedroom? You just keep digging!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "wind blowing over open land",
+   "bed": true,
+   "len": 3.22,
+   "gain": 0.3,
+   "seed": 1
+  },
+  {
+   "t": 2.97,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 3.19,
+   "gain": 0.14,
+   "seed": 2
+  },
+  {
+   "t": 5.91,
+   "make": "wind blowing over open land",
+   "bed": true,
+   "len": 2.86,
+   "gain": 0.3,
+   "seed": 3
+  },
+  {
+   "t": 8.52,
+   "make": "the quiet sound of a room",
+   "bed": true,
+   "len": 10.3,
+   "gain": 0.2,
+   "seed": 2
+  },
+  {
+   "t": 18.57,
+   "make": "crickets at night",
+   "bed": true,
+   "len": 8.86,
+   "gain": 0.12,
+   "seed": 1
+  },
+  {
+   "t": 27.18,
+   "make": "the quiet sound of a room",
+   "bed": true,
+   "len": 3.77,
+   "gain": 0.2,
+   "seed": 4
+  },
+  {
+   "t": 0.2,
+   "make": "step/pebbles",
+   "sound": "step/pebbles",
+   "gain": 0.7,
+   "seed": 9
+  },
+  {
+   "t": 1.35,
+   "make": "a big whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 9.4,
+   "make": "step/pebbles",
+   "gain": 0.5,
+   "sound": "step/pebbles"
+  },
+  {
+   "t": 11.46,
+   "make": "step/pebbles",
+   "gain": 0.5,
+   "seed": 5,
+   "sound": "step/pebbles"
+  },
+  {
+   "t": 15.23,
+   "make": "a big whoosh",
+   "gain": 0.3,
+   "seed": 3
+  },
+  {
+   "t": 24.08,
+   "make": "step/lawn",
+   "sound": "step/lawn",
+   "gain": 0.5
+  },
+  {
+   "t": 26.06,
+   "make": "a wooden knock",
+   "gain": 0.6
+  },
+  {
+   "t": 28.7,
+   "make": "an electric drill whirring",
+   "gain": 0.2
+  }
+ ],
+ "take": 3
+}

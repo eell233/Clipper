@@ -3,7 +3,7 @@
  "voice": "gemini:Algieba",
  "speed": 1.1,
  "tail": 1.4,
- "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend about a wonderful odd place, very short pauses, every word crisp and clear",
+ "direction": "your own natural bright voice and pitch, warm and lively, talking fast like an excited friend with a great story, about 200 words a minute, almost no pauses, every word clear",
  "lines": [
   {
    "text": "For about half the year, this town gets no sun."
@@ -13,18 +13,16 @@
    "say": "It's ROO-kahn, Norway. It sits so deep in a valley that the mountains block the light."
   },
   {
-   "text": "So in 1913, the town's founder had a wild idea: a mirror on the mountain!",
-   "say": "So in nineteen thirteen, the town's founder had a wild idea: a mirror on the mountain!"
+   "text": "So in 1913, the town came up with a wild idea: a mirror on the mountain!",
+   "say": "So in nineteen thirteen, the town came up with a wild idea: a mirror on the mountain!"
   },
   {
    "text": "Nobody could build it. But by 1928, they had a cable car, so people could ride up and visit the sun.",
    "say": "Nobody could build it. But by nineteen twenty-eight, they had a cable car, so people could ride up and visit the sun."
   },
   {
-   "text": "And a hundred years after that idea, up went three giant mirrors."
-  },
-  {
-   "text": "They turn to follow the sun, and throw one bright patch right onto the town square."
+   "text": "And a hundred years after that idea, up went three giant mirrors. They turn to follow the sun, and throw one bright patch right onto the town square.",
+   "say": "And a hundred years after that idea, up went three giant mirrors.\n\nThey turn to follow the sun, and throw one bright patch right onto the town square."
   },
   {
    "text": "On opening day, people showed up with sunglasses and lounge chairs."
@@ -38,7 +36,7 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "wind/mountain",
    "sound": "wind/mountain",
    "bed": true,
@@ -47,7 +45,7 @@
    "seed": 1
   },
   {
-   "t": 17.6,
+   "t": 17.59,
    "make": "wind in the trees",
    "bed": true,
    "len": 16.1,
@@ -55,68 +53,66 @@
    "seed": 3
   },
   {
-   "t": 1.85,
+   "t": 0.18,
+   "make": "a footstep in fresh snow",
+   "gain": 0.5
+  },
+  {
+   "t": 2.18,
    "make": "a gasp",
    "gain": 0.25
   },
   {
-   "t": 2.95,
+   "t": 3.26,
    "make": "a big whoosh",
    "gain": 0.55
   },
   {
-   "t": 7.7,
+   "t": 7.3,
    "make": "a page of a map turned",
    "gain": 0.6
   },
   {
-   "t": 8.45,
+   "t": 7.99,
    "make": "a marker pen drawing on paper",
    "gain": 0.6
   },
   {
-   "t": 11.05,
+   "t": 10.32,
    "make": "stamp/press",
    "sound": "stamp/press",
    "gain": 0.4
   },
   {
-   "t": 13.7,
+   "t": 13.3,
    "make": "a creaking metal gate",
    "gain": 0.3
   },
   {
-   "t": 19.77,
+   "t": 19.99,
    "make": "dumbbell/place",
    "sound": "dumbbell/place",
    "gain": 0.45
   },
   {
-   "t": 20.41,
-   "make": "dumbbell/place",
-   "sound": "dumbbell/place",
-   "gain": 0.45,
-   "seed": 3
-  },
-  {
-   "t": 23.0,
+   "t": 23.11,
    "make": "a big whoosh",
    "gain": 0.4,
    "seed": 3
   },
   {
-   "t": 25.6,
+   "t": 25.82,
    "make": "a crowd cheering",
-   "gain": 0.55
+   "gain": 0.42
   },
   {
-   "t": 31.45,
+   "t": 32.33,
    "make": "tick/glass",
    "sound": "tick/glass",
    "gain": 0.6
   },
   {
-   "t": 32.0,
+   "t": 32.84,
    "make": "a bird chirping",
    "gain": 0.3
   }
