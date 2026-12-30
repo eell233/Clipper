@@ -2345,6 +2345,17 @@
     }
    },
    "asset": "6b3527428a0d3d9003deaa77"
+  },
+  {
+   "id": "skip-20261230161044",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "Whittier, Alaska: almost the whole town in one tower",
+   "title": "Whittier, Alaska: almost the whole town in one tower",
+   "why": "failed the inspector twice (last: the church is in the basement, not at the top; a floating boat chimney)",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

@@ -23,7 +23,12 @@
 - Nothing may change in one frame: blend every new pose over about 0.3 seconds, never restart a walking loop on screen, and let props slide in or be there from the start (failed several videos on 29 December).
 - Eyebrows, sleeves and raised arms stay inside or beside the head. On old maps show no modern borders, and stand every person and ship on the right land or water.
 - Two independent sources, not only Wikipedia. Drop any line or caption no source says, also jokes told as fact.
-- The free voice service allows about 10 recordings a day in all: settle the script first, then at most 2 recordings per video.
+- The free voice service allows about 10 recordings a day in all: settle the script first, then at most 2 recordings per video. Listen to its numbers: pitch 113-144 Hz, speed 1.12 or less.
+- Lesson of 30 December: the first 10 videos all failed their first check, and the ones that passed after a re-make had long camera flights through one place (street, tunnel, down a drill), not one cartoon after another from the side.
+- Every sign stays readable for at least 0.8 seconds, also just before a cut or a cloud. Signs sit under y=170 and never cover a face.
+- People, elbows, boats and labels end at least 60 pixels inside the screen when the camera rests, and no clouds, breath or smoke pass over faces or the thing being talked about.
+- Words must match what sources say today: check newer pages for 'there is' claims, say 'most likely' when no official cause exists, and captions may not be surer than the video.
+- No red-and-white socks, red bobble hats next to white beards, or anything else that looks like Christmas. When things leave, they leave the picture; they never fade or vanish.
 
 **Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):
 - Did better: `vox` 2.4 (3 videos), `mix` 1.2 (5), `atlas` 0.9 (5). Most of vox's lead is one map video (France's longest border is with Brazil, 4.3 and watched longest, 42%).
