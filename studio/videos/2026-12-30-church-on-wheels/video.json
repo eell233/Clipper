@@ -1,9 +1,9 @@
 {
  "id": "2026-12-30-church-on-wheels",
- "voice": "gemini:Sadaltager",
+ "voice": "gemini:Algieba",
  "speed": 1.08,
  "tail": 1.2,
- "direction": "your own natural voice and pitch, warm, bright and amused, a little quicker and livelier, short pauses, a smile. Kiruna is said KEE-roo-nah",
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend a story you can hardly believe, very short pauses, every word crisp and clear. Kiruna is said KEE-roo-nah",
  "lines": [
   {
    "text": "This whole church went for a three-mile drive."
@@ -23,11 +23,11 @@
    "text": "First, they made the road more than twice as wide."
   },
   {
-   "text": "Then they slid trailers underneath, with 220 wheels.",
-   "say": "Then they slid trailers underneath, with two-hundred-and-twenty wheels."
+   "text": "Then they slid trailers underneath, with about 220 wheels.",
+   "say": "Then they slid trailers underneath, with about two-hundred-and-twenty wheels."
   },
   {
-   "text": "One driver steered it all with a remote control, slower than you walk."
+   "text": "A driver steered it with a remote control, slower than you walk."
   },
   {
    "text": "Crowds filled the streets, and even the king came to watch."
@@ -45,53 +45,53 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "wind in the trees",
    "sound": "wind/trees",
    "bed": true,
-   "len": 19.4,
+   "len": 18.6,
    "gain": 0.14,
    "seed": 5
   },
   {
-   "t": 0,
+   "t": 0.0,
    "make": "birds singing in the morning",
    "sound": "forest/morning",
    "bed": true,
-   "len": 19.5,
+   "len": 18.6,
    "gain": 0.15,
    "seed": 1
   },
   {
-   "t": 19,
+   "t": 18.07,
    "make": "wind in the trees",
    "sound": "wind/trees",
    "bed": true,
-   "len": 19,
-   "gain": 0.22,
+   "len": 22,
+   "gain": 0.24,
    "seed": 2
   },
   {
    "t": 0.0,
    "make": "a truck reversing with its beeper",
    "sound": "truck/reverse",
-   "gain": 0.14,
+   "gain": 0.24,
    "len": 2.4,
    "hit": false
   },
   {
-   "t": 3.55,
+   "t": 3.61,
    "make": "a cork pop",
    "gain": 0.4
   },
   {
-   "t": 7.55,
+   "t": 7.6,
    "make": "a steel bar falling on the ground",
    "gain": 0.35,
    "sound": "metal/drop"
   },
   {
-   "t": 9.7,
+   "t": 9.74,
    "make": "a block of ice cracking",
    "sound": "ice/crack",
    "gain": 0.8
@@ -103,35 +103,35 @@
    "gain": 0.22
   },
   {
-   "t": 16.25,
+   "t": 16.09,
    "make": "a crowd cheering",
    "sound": "crowd/cheer",
-   "gain": 0.18,
+   "gain": 0.3,
    "len": 0.9,
    "hit": false
   },
   {
-   "t": 18.9,
+   "t": 18.53,
    "make": "a paper card slapped onto a table",
    "sound": "paper/card",
    "gain": 0.5
   },
   {
-   "t": 20.6,
+   "t": 20.13,
    "make": "a truck driving past",
    "sound": "pass/car",
-   "gain": 0.25,
+   "gain": 0.42,
    "len": 1.6,
    "hit": false
   },
   {
-   "t": 23.42,
+   "t": 22.94,
    "make": "a heavy dumbbell put down on a wooden floor",
    "sound": "dumbbell/place",
    "gain": 0.45
   },
   {
-   "t": 27.6,
+   "t": 26.8,
    "make": "a crowd cheering",
    "sound": "crowd/cheer",
    "gain": 0.16,
@@ -140,14 +140,14 @@
    "seed": 3
   },
   {
-   "t": 32.25,
+   "t": 32.12,
    "make": "a heavy dumbbell put down on a wooden floor",
    "sound": "dumbbell/place",
    "gain": 0.6,
    "seed": 2
   },
   {
-   "t": 35.4,
+   "t": 35.23,
    "make": "a truck reversing with its beeper",
    "sound": "truck/reverse",
    "gain": 0.15,
@@ -156,7 +156,7 @@
    "seed": 2
   },
   {
-   "t": 36.8,
+   "t": 36.67,
    "make": "a bicycle bell rung with the thumb",
    "sound": "bicycle_bell/ring",
    "gain": 0.3

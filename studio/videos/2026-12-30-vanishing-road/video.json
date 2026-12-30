@@ -1,0 +1,117 @@
+{
+ "id": "2026-12-30-vanishing-road",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.08,
+ "tail": 1.4,
+ "direction": "your own natural voice and pitch, warm, bright and amused, a little quicker and livelier, short pauses, a smile, like telling a friend about a wonderful odd place",
+ "lines": [
+  {
+   "text": "Twice a day, this road disappears."
+  },
+  {
+   "text": "It's in France, about two and a half miles long, from the coast out to an island."
+  },
+  {
+   "text": "At low tide, you can just drive across."
+  },
+  {
+   "text": "But you'd better check the clock. The sea comes back fast, and it gets up to 13 feet deep.",
+   "say": "But you'd better check the clock. The sea comes back fast, and it gets up to thirteen feet deep."
+  },
+  {
+   "text": "Get stuck, and there are rescue towers. You climb up, and you wait."
+  },
+  {
+   "text": "Until the water goes down, or somebody comes to get you."
+  },
+  {
+   "text": "And every year, runners come here just to race the tide."
+  },
+  {
+   "text": "So on this road, don't ask how far it is. Ask what time it is!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 16,
+   "gain": 0.3,
+   "seed": 1
+  },
+  {
+   "t": 15.3,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 14.4,
+   "gain": 0.3,
+   "seed": 5
+  },
+  {
+   "t": 1.45,
+   "make": "a big splash of water",
+   "gain": 0.4
+  },
+  {
+   "t": 2.72,
+   "make": "a big whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 3.38,
+   "make": "a pin pushed into a board",
+   "gain": 0.6
+  },
+  {
+   "t": 5.3,
+   "make": "pass/car",
+   "sound": "pass/car",
+   "gain": 0.4
+  },
+  {
+   "t": 9.9,
+   "make": "a clock ticking",
+   "gain": 0.6
+  },
+  {
+   "t": 11.3,
+   "make": "a big splash of water",
+   "gain": 0.4,
+   "seed": 3
+  },
+  {
+   "t": 15.5,
+   "make": "footsteps on metal stairs",
+   "gain": 0.4
+  },
+  {
+   "t": 18.95,
+   "make": "a seagull calling",
+   "gain": 0.35
+  },
+  {
+   "t": 20.2,
+   "make": "a canoe paddle splashing in water",
+   "gain": 0.5
+  },
+  {
+   "t": 21.35,
+   "make": "footsteps splashing in a puddle",
+   "gain": 0.5
+  },
+  {
+   "t": 22.8,
+   "make": "a crowd cheering",
+   "gain": 0.3
+  },
+  {
+   "t": 27.3,
+   "make": "a bell",
+   "gain": 0.4
+  }
+ ]
+}
