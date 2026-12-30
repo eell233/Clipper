@@ -82,6 +82,13 @@
    "seed": 4
   },
   {
+   "t": 0.4,
+   "make": "a log crackling and popping",
+   "gain": 0.6,
+   "hit": false,
+   "len": 0.9
+  },
+  {
    "t": 2.86,
    "make": "a clay pot set down on stone",
    "gain": 0.3
@@ -95,12 +102,6 @@
    "t": 13.88,
    "make": "a big church bell",
    "gain": 0.2
-  },
-  {
-   "t": 15.24,
-   "make": "a big church bell",
-   "gain": 0.2,
-   "seed": 3
   },
   {
    "t": 16.2,

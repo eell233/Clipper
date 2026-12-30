@@ -74,9 +74,17 @@
    "sound": "room_tone/quiet"
   },
   {
-   "t": 4.32,
+   "t": 0.45,
+   "make": "a flag flapping in the wind",
+   "gain": 0.32,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "t": 4.7,
    "make": "a big whoosh",
-   "gain": 0.9
+   "gain": 1.0,
+   "seed": 6
   },
   {
    "t": 5.24,
@@ -94,12 +102,6 @@
    "t": 8.3,
    "make": "a cork pop",
    "gain": 0.6
-  },
-  {
-   "t": 10.0,
-   "make": "a cork pop",
-   "gain": 0.35,
-   "seed": 4
   },
   {
    "t": 16.7,
