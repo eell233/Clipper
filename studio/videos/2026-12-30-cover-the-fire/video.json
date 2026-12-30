@@ -1,0 +1,134 @@
+{
+ "id": "2026-12-30-cover-the-fire",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.06,
+ "tail": 1.2,
+ "direction": "your own natural voice and pitch, warm and friendly, a little quicker and livelier, short pauses, a smile, like sharing a small secret by the fireside",
+ "lines": [
+  {
+   "text": "Curfew didn't mean go home. It meant cover the fire."
+  },
+  {
+   "text": "In medieval Europe, most town houses were made of wood, and the fire often burned in the middle of the floor."
+  },
+  {
+   "text": "One spark at night, and the whole street could burn."
+  },
+  {
+   "text": "So every evening, a bell rang out over the rooftops."
+  },
+  {
+   "text": "The French name for it was couvre-feu. Cover fire.",
+   "say": "The French name for it was koov-ruh-fuh. Cover fire."
+  },
+  {
+   "text": "People raked cold ashes over the hot logs, and went to bed."
+  },
+  {
+   "text": "But underneath, the embers kept glowing. In the morning, a puff of air woke them up."
+  },
+  {
+   "text": "Put couvre-feu in English mouths for a few centuries, and you get curfew.",
+   "say": "Put koov-ruh-fuh in English mouths for a few centuries, and you get curfew."
+  },
+  {
+   "text": "So if someone gives you a curfew tonight, check the fireplace."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "a crackling fireplace",
+   "bed": true,
+   "len": 9.5,
+   "gain": 0.5,
+   "seed": 1
+  },
+  {
+   "t": 9.3,
+   "make": "wind blowing over open land",
+   "bed": true,
+   "len": 9.8,
+   "gain": 0.2,
+   "seed": 2,
+   "sound": "wind/open"
+  },
+  {
+   "t": 19,
+   "make": "a crackling fireplace",
+   "bed": true,
+   "len": 8.8,
+   "gain": 1.15,
+   "seed": 3
+  },
+  {
+   "t": 27.6,
+   "make": "the quiet sound of an apartment",
+   "bed": true,
+   "len": 4.6,
+   "gain": 0.17,
+   "seed": 5,
+   "sound": "room_tone/quiet"
+  },
+  {
+   "t": 32,
+   "make": "a crackling fireplace",
+   "bed": true,
+   "len": 4.7,
+   "gain": 1.1,
+   "seed": 4
+  },
+  {
+   "t": 2.86,
+   "make": "a clay pot set down on stone",
+   "gain": 0.3
+  },
+  {
+   "t": 11.38,
+   "make": "a big splash in water",
+   "gain": 0.7
+  },
+  {
+   "t": 13.88,
+   "make": "a big church bell",
+   "gain": 0.2
+  },
+  {
+   "t": 15.24,
+   "make": "a big church bell",
+   "gain": 0.2,
+   "seed": 3
+  },
+  {
+   "t": 16.2,
+   "make": "paper unrolling",
+   "gain": 0.5
+  },
+  {
+   "t": 19.95,
+   "make": "raking gravel",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.5
+  },
+  {
+   "t": 26.35,
+   "make": "a puff of air",
+   "gain": 0.8
+  },
+  {
+   "t": 27.0,
+   "make": "a match lit",
+   "gain": 0.6
+  },
+  {
+   "t": 35.32,
+   "make": "a clay pot set down on stone",
+   "gain": 0.35,
+   "seed": 2
+  }
+ ]
+}

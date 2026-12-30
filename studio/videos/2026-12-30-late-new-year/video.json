@@ -1,0 +1,139 @@
+{
+ "id": "2026-12-30-late-new-year",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.04,
+ "tail": 1.2,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, warm and amused, like telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "London's New Year once came about ten minutes late."
+  },
+  {
+   "text": "It's New Year's Eve, 1962. The whole city is waiting for Big Ben.",
+   "say": "It's New Year's Eve, nineteen-sixty-two. The whole city is waiting for Big Ben."
+  },
+  {
+   "text": "But snow and ice are piling up on the clock's giant hands."
+  },
+  {
+   "text": "The hands get heavier, and the clock gets slower."
+  },
+  {
+   "text": "So midnight comes, and nothing happens."
+  },
+  {
+   "text": "About ten minutes later, the bell finally rings."
+  },
+  {
+   "text": "And it had been beaten by less! In 1949, a flock of birds sat down on a minute hand.",
+   "say": "And it had been beaten by less! In nineteen-forty-nine, a flock of birds sat down on a minute hand."
+  },
+  {
+   "text": "That cost it about four and a half minutes."
+  },
+  {
+   "text": "Want to fix the time? The keepers use old pennies. One penny shifts it by less than half a second a day."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "wind blowing over open land",
+   "bed": true,
+   "len": 19,
+   "gain": 0.24,
+   "seed": 1,
+   "sound": "wind/open"
+  },
+  {
+   "t": 18.7,
+   "make": "birds singing in a summer garden",
+   "bed": true,
+   "len": 7.4,
+   "gain": 0.2,
+   "seed": 1
+  },
+  {
+   "t": 25.8,
+   "make": "the quiet sound of an apartment",
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 7.2,
+   "gain": 0.17
+  },
+  {
+   "t": 0.35,
+   "make": "a stopwatch ticking",
+   "dur": 1.4,
+   "gain": 0.4,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 2.85,
+   "make": "wet snow falling off a roof",
+   "gain": 0.25
+  },
+  {
+   "t": 10.2,
+   "make": "a metal gate creaking",
+   "gain": 0.22
+  },
+  {
+   "t": 11.75,
+   "make": "a big old clock ticking",
+   "sound": "clock/mechanical",
+   "dur": 2.4,
+   "gain": 0.4,
+   "hit": false,
+   "len": 2
+  },
+  {
+   "t": 14.5,
+   "make": "a crowd cheering",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "t": 18.18,
+   "make": "a big church bell",
+   "gain": 0.32
+  },
+  {
+   "t": 21.4,
+   "make": "birds flapping wings",
+   "gain": 0.4,
+   "hit": false,
+   "len": 2.2
+  },
+  {
+   "t": 23.85,
+   "make": "a wooden window opening",
+   "gain": 0.7,
+   "hit": false,
+   "len": 2.4
+  },
+  {
+   "t": 29.36,
+   "make": "a coin dropped on a table",
+   "gain": 0.9
+  },
+  {
+   "t": 31.68,
+   "make": "a bird chirping",
+   "gain": 0.5
+  },
+  {
+   "t": 27.05,
+   "make": "a big old clock ticking",
+   "sound": "clock/mechanical",
+   "dur": 2.4,
+   "gain": 0.4,
+   "hit": false
+  }
+ ]
+}

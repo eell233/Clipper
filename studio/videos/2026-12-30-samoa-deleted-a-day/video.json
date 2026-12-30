@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-30-samoa-deleted-a-day",
+ "voice": "gemini:Algieba",
+ "speed": 1.02,
+ "tail": 1.2,
+ "direction": "your own natural bright voice and pitch, upbeat, quick and amused with a smile, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "In 2011, Samoa deleted December 30th.",
+   "say": "In twenty-eleven, Samoa deleted December thirtieth."
+  },
+  {
+   "text": "People went to bed on Thursday, and woke up on Saturday."
+  },
+  {
+   "text": "Nobody overslept. The whole country had switched sides."
+  },
+  {
+   "text": "See, out in the Pacific runs the date line. One side is a day ahead of the other."
+  },
+  {
+   "text": "Samoa was on the late side. Its big trade partners, Australia and New Zealand, were on the early side."
+  },
+  {
+   "text": "So when Samoa went to work on Friday, they were already having their weekend."
+  },
+  {
+   "text": "So Samoa moved the line, and Friday was gone."
+  },
+  {
+   "text": "Workers even got paid for the day that never was."
+  },
+  {
+   "text": "And it evens out! In 1892, Samoa jumped the other way, and had July 4th twice.",
+   "say": "And it evens out! In eighteen-ninety-two, Samoa jumped the other way, and had July fourth twice."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 19.6,
+   "gain": 0.3,
+   "seed": 1
+  },
+  {
+   "t": 18.9,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 14.8,
+   "gain": 0.3,
+   "seed": 5
+  },
+  {
+   "t": 1.56,
+   "make": "paper tearing",
+   "gain": 0.8
+  },
+  {
+   "t": 4.75,
+   "make": "a page turning",
+   "gain": 0.5
+  },
+  {
+   "t": 5.18,
+   "make": "a rooster crowing",
+   "gain": 0.3,
+   "hit": false,
+   "len": 1.2
+  },
+  {
+   "t": 8.0,
+   "make": "a big whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 8.56,
+   "make": "a big splash in water",
+   "gain": 0.7
+  },
+  {
+   "t": 9.4,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.45,
+   "hit": false,
+   "len": 1.6
+  },
+  {
+   "t": 13.78,
+   "make": "a cork pop",
+   "gain": 0.4
+  },
+  {
+   "t": 19.15,
+   "make": "a telephone ringing",
+   "gain": 0.3,
+   "hit": false,
+   "len": 0.9
+  },
+  {
+   "t": 23.25,
+   "make": "a rope pulled tight creaking",
+   "gain": 0.5
+  },
+  {
+   "t": 26.98,
+   "make": "coins jingling",
+   "gain": 0.5
+  },
+  {
+   "t": 30.78,
+   "make": "a big splash in water",
+   "gain": 0.6,
+   "seed": 3
+  },
+  {
+   "t": 32.35,
+   "make": "fireworks",
+   "gain": 0.4,
+   "hit": false,
+   "len": 1.3
+  }
+ ]
+}

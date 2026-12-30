@@ -1,0 +1,139 @@
+{
+ "id": "2026-12-30-straight-to-russia",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 1.2,
+ "direction": "your own natural bright voice and pitch, upbeat, quick and curious, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "You can sail in a straight line from Pakistan to Russia."
+  },
+  {
+   "text": "No turning, and no land in the way."
+  },
+  {
+   "text": "On a flat map, that looks ridiculous."
+  },
+  {
+   "text": "But the Earth is a ball. So leave Pakistan, point the boat southwest, and never touch the wheel."
+  },
+  {
+   "text": "First, you squeeze between Africa and Madagascar."
+  },
+  {
+   "text": "Then you slip between Antarctica and the tip of South America."
+  },
+  {
+   "text": "After that, it's just Pacific, all the way up to Russia."
+  },
+  {
+   "text": "That's about 20,000 miles, four fifths of the way around the planet.",
+   "say": "That's about twenty-thousand miles, four fifths of the way around the planet."
+  },
+  {
+   "text": "Someone posted the idea online in 2012. Six years later, two researchers ran the numbers. It was right!",
+   "say": "Someone posted the idea online in twenty-twelve. Six years later, two researchers ran the numbers. It was right!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 6.2,
+   "gain": 0.4,
+   "seed": 1
+  },
+  {
+   "t": 5.8,
+   "make": "the quiet sound of an apartment",
+   "bed": true,
+   "len": 2.6,
+   "gain": 0.17,
+   "seed": 1,
+   "sound": "room_tone/quiet"
+  },
+  {
+   "t": 8.2,
+   "make": "gentle sea waves on a beach",
+   "bed": true,
+   "len": 17.8,
+   "gain": 0.2,
+   "seed": 4
+  },
+  {
+   "t": 25.7,
+   "make": "the quiet sound of an apartment",
+   "bed": true,
+   "len": 7.4,
+   "gain": 0.17,
+   "seed": 2,
+   "sound": "room_tone/quiet"
+  },
+  {
+   "t": 4.32,
+   "make": "a big whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 5.24,
+   "make": "a big splash in water",
+   "gain": 0.9
+  },
+  {
+   "t": 6.2,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.35,
+   "hit": false,
+   "len": 1.1
+  },
+  {
+   "t": 8.3,
+   "make": "a cork pop",
+   "gain": 0.6
+  },
+  {
+   "t": 10.0,
+   "make": "a cork pop",
+   "gain": 0.35,
+   "seed": 4
+  },
+  {
+   "t": 16.7,
+   "make": "a big whoosh",
+   "gain": 0.35,
+   "seed": 2
+  },
+  {
+   "t": 24.12,
+   "make": "a cork pop",
+   "gain": 0.4,
+   "seed": 7
+  },
+  {
+   "t": 26.0,
+   "make": "typing on a keyboard",
+   "gain": 0.35,
+   "hit": false,
+   "len": 1.3
+  },
+  {
+   "t": 28.85,
+   "make": "a marker pen drawing on paper",
+   "gain": 0.35,
+   "hit": false,
+   "len": 1.6,
+   "seed": 5
+  },
+  {
+   "t": 31.4,
+   "make": "people cheering",
+   "gain": 0.5,
+   "hit": false,
+   "len": 1.5
+  }
+ ]
+}
