@@ -2389,6 +2389,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230184629",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-church-on-wheels",
+   "title": "videos/2026-12-30-church-on-wheels",
+   "why": "Failed the inspector twice: the king's raised arm covers a woman's face, and a blurred plant floats on the lawn",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

@@ -1,0 +1,50 @@
+{
+ "id": "2026-12-30-fake-sunrise",
+ "voice": "gemini:Algieba",
+ "speed": 1.08,
+ "tail": 1.4,
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend about a wonderful road trip, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "Deep inside this mountain, there's a fake sunrise."
+  },
+  {
+   "text": "It's in Norway, in the longest road tunnel in the world."
+  },
+  {
+   "text": "Fifteen miles of rock, two lanes, and no sky."
+  },
+  {
+   "text": "Driving through takes about twenty minutes, so the builders had a worry."
+  },
+  {
+   "text": "What if the drivers got bored, and fell asleep?"
+  },
+  {
+   "text": "So about every four miles, they carved out a giant cave."
+  },
+  {
+   "text": "They lit it blue on top, and gold along the floor, so it feels like driving into daylight."
+  },
+  {
+   "text": "You can even stop, and stretch your legs."
+  },
+  {
+   "text": "Three caves later, you're out. And after three fake sunrises, here comes the real one!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "a deep quiet tunnel",
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 2.9,
+   "gain": 0.16,
+   "seed": 1
+  }
+ ]
+}
