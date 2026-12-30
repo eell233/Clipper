@@ -2356,6 +2356,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230165720",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-ship-of-ice",
+   "title": "videos/2026-12-30-ship-of-ice",
+   "why": "Failed the inspector twice: loose hand after the plan is dropped, blocks vanish from hands, one sign too short, diver's hose across the mask",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

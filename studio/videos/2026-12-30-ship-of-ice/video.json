@@ -1,0 +1,193 @@
+{
+ "id": "2026-12-30-ship-of-ice",
+ "voice": "gemini:Algieba",
+ "speed": 1.08,
+ "tail": 1.2,
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend a story you can hardly believe, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "Britain once planned a giant ship made of ice."
+  },
+  {
+   "text": "It's World War Two, and steel is running short. So an inventor named Geoffrey Pyke asks, why not use ice?",
+   "say": "It's World War Two, and steel is running short.\n\nSo an inventor named Geoffrey Pyke asks, why not use ice?"
+  },
+  {
+   "text": "Scientists stir in a little wood pulp. Frozen, it's far stronger than plain ice, and slower to melt."
+  },
+  {
+   "text": "The plan? A ship 2,000 feet long. That's longer than two Titanics.",
+   "say": "The plan? A ship two thousand feet long. That's longer than two Titanics."
+  },
+  {
+   "text": "In 1943, workers build a small test ship on a lake in Canada. Nobody tells them what it's for.",
+   "say": "In nineteen-forty-three, workers build a small test ship on a lake in Canada. Nobody tells them what it's for."
+  },
+  {
+   "text": "It's sixty feet long, and one tiny motor keeps it frozen."
+  },
+  {
+   "text": "But the giant one needs too much steel, and too much money. So they drop it."
+  },
+  {
+   "text": "The little ship melts. But pieces of it still lie at the bottom of that lake."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "small waves on a beach",
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 3.3,
+   "gain": 0.13,
+   "seed": 1
+  },
+  {
+   "t": 3.12,
+   "make": "high wind outside",
+   "sound": "wind/open",
+   "bed": true,
+   "len": 2.2,
+   "gain": 0.12,
+   "seed": 2
+  },
+  {
+   "t": 5.1,
+   "make": "the quiet sound of a room",
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 8.87,
+   "gain": 0.13,
+   "seed": 3
+  },
+  {
+   "t": 13.85,
+   "make": "small waves on a beach",
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 5.9,
+   "gain": 0.15,
+   "seed": 4
+  },
+  {
+   "t": 18.8,
+   "make": "wind in the trees",
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 7.64,
+   "gain": 0.13,
+   "seed": 5
+  },
+  {
+   "t": 26.21,
+   "make": "the quiet sound of a room",
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 6.7,
+   "gain": 0.13,
+   "seed": 6
+  },
+  {
+   "t": 32.8,
+   "make": "a calm forest lake",
+   "sound": "forest/morning",
+   "bed": true,
+   "len": 1.92,
+   "gain": 0.13,
+   "seed": 7
+  },
+  {
+   "t": 34.35,
+   "make": "water moving slowly",
+   "sound": "stream/river",
+   "bed": true,
+   "len": 3.84,
+   "gain": 0.09,
+   "seed": 8
+  },
+  {
+   "t": 0.05,
+   "make": "ice cracking",
+   "sound": "ice/crack",
+   "gain": 0.4
+  },
+  {
+   "t": 4.06,
+   "make": "a large metal gate moved",
+   "sound": "gate/metal",
+   "gain": 0.35
+  },
+  {
+   "t": 7.13,
+   "make": "an ice cube in a glass",
+   "sound": "water/plop",
+   "gain": 0.45
+  },
+  {
+   "t": 9.49,
+   "make": "wood pulp poured into water",
+   "sound": "splash/plunge",
+   "gain": 0.2
+  },
+  {
+   "t": 12.1,
+   "make": "a piece of metal dropped",
+   "sound": "metal/drop",
+   "gain": 0.55
+  },
+  {
+   "t": 13.8,
+   "make": "a deep whoosh",
+   "sound": "whoosh/heavy",
+   "gain": 0.3
+  },
+  {
+   "t": 21.04,
+   "make": "a block set down",
+   "sound": "step/stone",
+   "gain": 0.55
+  },
+  {
+   "t": 22.96,
+   "make": "a heavy thing set down",
+   "sound": "dumbbell/place",
+   "gain": 0.62
+  },
+  {
+   "t": 26.32,
+   "make": "an electric motor",
+   "sound": "drill/electric",
+   "gain": 0.16,
+   "len": 1.6,
+   "hit": false
+  },
+  {
+   "t": 28.95,
+   "make": "a heavy metal thing set down",
+   "sound": "dumbbell/place",
+   "gain": 0.62
+  },
+  {
+   "t": 30.42,
+   "make": "coins dropping",
+   "sound": "coins/floor",
+   "gain": 0.85
+  },
+  {
+   "t": 32.29,
+   "make": "a paper roll dropped in a basket",
+   "sound": "floor/creak",
+   "gain": 0.45
+  },
+  {
+   "t": 33.94,
+   "make": "something sinking into water",
+   "sound": "splash/plunge",
+   "gain": 0.4
+  }
+ ]
+}
