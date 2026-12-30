@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | videos/2026-12-30-eleven-cities (skipped: Failed the inspector twice: a skater glides over the hole in the ice, and the main skater's sleeves cover the faces next to her) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-ship-of-ice (skipped: Failed the inspector twice: loose hand after the plan is dropped, blocks vanish from hands, one sign too short, diver's hose across the mask) | - | - | - |
 | 2026-12-30 | Whittier, Alaska: almost the whole town in one tower (skipped: failed the inspector twice (last: the church is in the basement, not at the top; a floating boat chimney)) | - | - | - |
 | 2026-12-30 | An Island in a Lake on an Island in a Lake | error | scheduled | scheduled |
@@ -89,6 +90,7 @@
 
 ## Sources
 
+- **videos/2026-12-30-eleven-cities**: ideas from -; facts from -
 - **videos/2026-12-30-ship-of-ice**: ideas from -; facts from -
 - **Whittier, Alaska: almost the whole town in one tower**: ideas from -; facts from -
 - **An Island in a Lake on an Island in a Lake**: ideas from https://www.youtube.com/shorts/jW0QR07SykY, https://www.blogto.com/travel/2023/06/mindemoya-ontario/; facts from https://en.wikipedia.org/wiki/Treasure_Island_(Ontario), https://en.wikipedia.org/wiki/Manitoulin_Island, https://www.blogto.com/travel/2023/06/mindemoya-ontario/, https://exploremanitoulin.com/?p=4122

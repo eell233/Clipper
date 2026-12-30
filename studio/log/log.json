@@ -2367,6 +2367,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230174458",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-eleven-cities",
+   "title": "videos/2026-12-30-eleven-cities",
+   "why": "Failed the inspector twice: a skater glides over the hole in the ice, and the main skater's sleeves cover the faces next to her",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

@@ -1,0 +1,191 @@
+{
+ "id": "2026-12-30-eleven-cities",
+ "voice": "gemini:Algieba",
+ "speed": 1.08,
+ "tail": 1.3,
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like telling a friend about something wonderful, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "The Dutch have waited almost 30 years for this one race.",
+   "say": "The Dutch have waited almost thirty years for this one race."
+  },
+  {
+   "text": "It's the Eleven Cities Tour. About 125 miles, on skates, along frozen canals, all in one day.",
+   "say": "It's the Eleven Cities Tour. About a hundred and twenty-five miles, on skates, along frozen canals, all in one day."
+  },
+  {
+   "text": "In every city, you collect a stamp."
+  },
+  {
+   "text": "And where the ice is too thin? You climb out and walk on carpet, still in your skates!"
+  },
+  {
+   "text": "But there's one big rule. The ice must be six inches thick, along the whole route."
+  },
+  {
+   "text": "The last time that happened was January 1997. About 16,000 people skated.",
+   "say": "The last time that happened was January, nineteen-ninety-seven. About sixteen thousand people skated."
+  },
+  {
+   "text": "In 2012, they came so close. But the ice just wasn't thick enough.",
+   "say": "In twenty-twelve, they came so close. But the ice just wasn't thick enough."
+  },
+  {
+   "text": "So whenever a long freeze comes, the Dutch check the ice, and hope."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "small water on a bank",
+   "sound": "stream/river",
+   "bed": true,
+   "len": 3.5,
+   "gain": 0.12,
+   "seed": 1
+  },
+  {
+   "t": 3.2,
+   "make": "soft wind outside",
+   "sound": "wind/open",
+   "bed": true,
+   "len": 7.2,
+   "gain": 0.203,
+   "seed": 2
+  },
+  {
+   "t": 10.2,
+   "make": "wind in a winter town",
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 6,
+   "gain": 0.203,
+   "seed": 3
+  },
+  {
+   "t": 15.9,
+   "make": "water under the ice",
+   "sound": "stream/river",
+   "bed": true,
+   "len": 5,
+   "gain": 0.174,
+   "seed": 4
+  },
+  {
+   "t": 20.6,
+   "make": "wind over the ice",
+   "sound": "wind/open",
+   "bed": true,
+   "len": 5.1,
+   "gain": 0.189,
+   "seed": 5
+  },
+  {
+   "t": 25.5,
+   "make": "cold wind in the trees",
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 4.2,
+   "gain": 0.203,
+   "seed": 6
+  },
+  {
+   "t": 29.4,
+   "make": "cold evening wind",
+   "sound": "wind/open",
+   "bed": true,
+   "len": 5.4,
+   "gain": 0.27,
+   "seed": 7
+  },
+  {
+   "t": 0.05,
+   "make": "a small splash",
+   "sound": "water/plop",
+   "gain": 0.45
+  },
+  {
+   "t": 3.35,
+   "make": "a page of a map turned",
+   "sound": "page/turn",
+   "gain": 0.6
+  },
+  {
+   "t": 7.0,
+   "make": "skates on ice",
+   "sound": "ice_skate/glide",
+   "gain": 0.45,
+   "len": 2.2,
+   "hit": false
+  },
+  {
+   "t": 11.12,
+   "make": "a rubber stamp",
+   "sound": "close/drawer",
+   "gain": 0.55
+  },
+  {
+   "t": 12.55,
+   "make": "ice cracking",
+   "sound": "ice/crack",
+   "gain": 0.45
+  },
+  {
+   "t": 17.1,
+   "make": "a drill in the ice",
+   "sound": "drill/electric",
+   "gain": 0.16,
+   "len": 1.2,
+   "hit": false
+  },
+  {
+   "t": 15.99,
+   "make": "a drop into cold water",
+   "sound": "water/plop",
+   "gain": 0.5
+  },
+  {
+   "t": 20.68,
+   "make": "a crowd cheering",
+   "sound": "crowd/cheer",
+   "gain": 0.24,
+   "len": 4.6,
+   "hit": false
+  },
+  {
+   "t": 27.1,
+   "make": "a stick knocked on the ice",
+   "sound": "dumbbell/place",
+   "gain": 0.5
+  },
+  {
+   "t": 29.48,
+   "make": "ice cracking again",
+   "sound": "ice/crack",
+   "gain": 0.35
+  },
+  {
+   "t": 32.25,
+   "make": "something sliding",
+   "sound": "ice_skate/glide",
+   "gain": 0.4,
+   "len": 1.1,
+   "hit": false
+  },
+  {
+   "t": 32.6,
+   "make": "a duck",
+   "sound": "duck/quack",
+   "gain": 0.4
+  },
+  {
+   "t": 25.62,
+   "make": "a soft whoosh of cold air",
+   "sound": "whoosh/airy",
+   "gain": 0.12
+  }
+ ]
+}
