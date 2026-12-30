@@ -1,7 +1,7 @@
 {
  "id": "2026-12-30-town-in-a-tower",
  "voice": "gemini:Algieba",
- "speed": 1.1,
+ "speed": 1.08,
  "tail": 1.2,
  "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like showing a friend around, very short pauses, every word crisp and clear",
  "lines": [
@@ -19,14 +19,16 @@
    "text": "The soldiers left. The neighbors moved in."
   },
   {
-   "text": "There's a post office, a little store, a church, even a police station."
+   "text": "There's a post office, a little store, even a church."
   },
   {
    "text": "And school? The kids just walk there, through a tunnel under the snow."
   },
   {
-   "text": "The only road into town is a tunnel too, two and a half miles through a mountain. Cars and trains take turns. And at night, it closes.",
-   "say": "The only road into town is a tunnel too, two and a half miles through a mountain.\n\nCars and trains take turns. And at night, it closes."
+   "text": "The only road into town is a tunnel too, two and a half miles through a mountain."
+  },
+  {
+   "text": "Cars and trains take turns. And at night, it closes."
   },
   {
    "text": "So be nice to your neighbors. In Whittier, that's almost everybody!"
@@ -46,7 +48,7 @@
    "seed": 1
   },
   {
-   "t": 13.51,
+   "t": 13.49,
    "make": "the quiet sound of an apartment",
    "sound": "room_tone/quiet",
    "bed": true,
@@ -55,7 +57,7 @@
    "seed": 2
   },
   {
-   "t": 20.27,
+   "t": 20.23,
    "make": "high wind on a mountain",
    "sound": "wind/mountain",
    "bed": true,
@@ -64,7 +66,7 @@
    "seed": 3
   },
   {
-   "t": 26.99,
+   "t": 27.75,
    "make": "wind in the trees",
    "sound": "wind/trees",
    "bed": true,
@@ -78,7 +80,7 @@
    "gain": 0.5
   },
   {
-   "t": 3.7,
+   "t": 3.89,
    "make": "small waves on a beach",
    "sound": "waves/sand",
    "gain": 0.18,
@@ -86,7 +88,7 @@
    "hit": false
   },
   {
-   "t": 9.64,
+   "t": 9.85,
    "make": "a footstep on an old wooden floor",
    "sound": "step/floorboard",
    "gain": 0.6
@@ -100,23 +102,23 @@
    "hit": false
   },
   {
-   "t": 14.19,
+   "t": 14.24,
    "make": "a page of a paperback turned",
    "sound": "page/turn",
    "gain": 0.7
   },
   {
-   "t": 15.15,
+   "t": 15.73,
    "make": "a shop bell",
    "gain": 0.35
   },
   {
-   "t": 17.46,
+   "t": 17.23,
    "make": "footsteps on a stone floor",
    "gain": 0.5
   },
   {
-   "t": 21.63,
+   "t": 21.76,
    "make": "a car driving past",
    "sound": "pass/car",
    "gain": 0.55,
@@ -124,23 +126,23 @@
    "hit": false
   },
   {
-   "t": 25.4,
+   "t": 26.0,
    "make": "a train horn",
    "gain": 0.2
   },
   {
-   "t": 26.49,
+   "t": 27.21,
    "make": "a large metal gate swung shut",
    "sound": "gate/metal",
    "gain": 0.45
   },
   {
-   "t": 27.14,
+   "t": 27.9,
    "make": "knuckles knocking on a wooden door",
    "gain": 0.6
   },
   {
-   "t": 29.74,
+   "t": 30.55,
    "make": "a crowd cheering",
    "sound": "crowd/cheer",
    "gain": 0.22,
