@@ -82,50 +82,16 @@
    "seed": 4
   },
   {
-   "t": 4.05,
-   "make": "a big whoosh",
-   "gain": 0.5
-  },
-  {
    "t": 8.85,
    "make": "a wooden knock",
    "gain": 0.9,
    "seed": 6
   },
   {
-   "t": 9.35,
-   "make": "a whoosh",
-   "gain": 0.5,
-   "seed": 2
-  },
-  {
-   "t": 11.35,
-   "make": "a big whoosh",
-   "gain": 0.45,
-   "seed": 4
-  },
-  {
-   "t": 15.5,
-   "make": "a whoosh",
-   "gain": 0.45,
-   "seed": 5
-  },
-  {
-   "t": 18.3,
-   "make": "a wooden knock",
-   "gain": 0.5
-  },
-  {
    "t": 20.2,
    "make": "a card flip",
    "gain": 0.8,
    "seed": 2
-  },
-  {
-   "t": 21.4,
-   "make": "a whoosh",
-   "gain": 0.5,
-   "seed": 7
   },
   {
    "t": 23.5,
@@ -144,12 +110,6 @@
    "gain": 0.6
   },
   {
-   "t": 27.2,
-   "make": "a whoosh",
-   "gain": 0.5,
-   "seed": 9
-  },
-  {
    "t": 29.7,
    "make": "a door slam",
    "gain": 0.7
@@ -165,6 +125,12 @@
    "make": "a cork pop",
    "gain": 0.5,
    "seed": 5
+  },
+  {
+   "t": 11.5,
+   "make": "footsteps in snow",
+   "gain": 0.35,
+   "seed": 2
   }
  ]
 }
