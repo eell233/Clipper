@@ -133,6 +133,19 @@
    "make": "slam/title",
    "sound": "slam/title",
    "gain": 0.6
+  },
+  {
+   "t": 28.0,
+   "make": "steam_engine/chuff",
+   "sound": "steam_engine/chuff",
+   "gain": 0.26
+  },
+  {
+   "t": 29.75,
+   "make": "page/turn",
+   "sound": "page/turn",
+   "gain": 0.7,
+   "seed": 7
   }
  ],
  "take": 2

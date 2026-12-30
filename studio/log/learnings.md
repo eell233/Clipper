@@ -37,3 +37,4 @@
 - Did worse: long step-by-step tales (ships over land 0.8, watched 20%), price-list and route formats (0.95). Get to the odd part sooner; epic stories need a twist at the end.
 - Watched longest: one clear question or number that keeps growing. Watched least: many steps with names and dates.
 - Experiment: keep one of every three videos a new format. Under test since 28 December: no music, faster voice, flying camera, longer single takes.
+- 30 December (16 of 20 failed twice): spread effects evenly and let the background run to the last moment; one idea per line, 15 words at most; props stay in hands; only real places in their true direction on any map, or no name at all; nobody vanishes at a cut.

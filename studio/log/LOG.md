@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-30 | videos/2026-12-30-mail-a-baby (skipped: Failed inspection twice: rule book appears in one frame at 0:06.3; grandma's hand covers her cheek at 0:30.4) | - | - | - |
 | 2026-12-30 | The Fake Town That Made Itself Real | error | scheduled | scheduled |
 | 2026-12-30 | videos/2026-12-30-under-the-desert (skipped: failed the inspector twice: 13 seconds without sound effects and one sentence too long) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-borrowed-sun (skipped: failed the inspector twice: the background sound stopped half a second before the end) | - | - | - |
@@ -98,6 +99,7 @@
 
 ## Sources
 
+- **videos/2026-12-30-mail-a-baby**: ideas from -; facts from -
 - **The Fake Town That Made Itself Real**: ideas from https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to, https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/; facts from https://en.wikipedia.org/wiki/Agloe,_New_York, https://gizmodo.com/why-did-this-non-existent-town-show-up-on-maps-of-new-y-1521462151, https://detectivetiger.com/stories/the-fake-town-that-became-real-the-bizarre-history-of-agloe-new-york/, https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to, https://agloenewyork.com/about/, https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/
 - **videos/2026-12-30-under-the-desert**: ideas from -; facts from -
 - **videos/2026-12-30-borrowed-sun**: ideas from -; facts from -

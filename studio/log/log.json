@@ -2500,6 +2500,17 @@
     }
    },
    "asset": "6b3586312a84d7a27120353a"
+  },
+  {
+   "id": "skip-20261230225110",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-mail-a-baby",
+   "title": "videos/2026-12-30-mail-a-baby",
+   "why": "Failed inspection twice: rule book appears in one frame at 0:06.3; grandma's hand covers her cheek at 0:30.4",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
