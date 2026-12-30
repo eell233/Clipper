@@ -61,7 +61,7 @@
    "make": "a crackling fireplace",
    "bed": true,
    "len": 8.8,
-   "gain": 1.15,
+   "gain": 1.0,
    "seed": 3
   },
   {
@@ -84,19 +84,19 @@
   {
    "t": 0.4,
    "make": "a log crackling and popping",
-   "gain": 0.6,
+   "gain": 0.4,
    "hit": false,
    "len": 0.9
   },
   {
    "t": 2.86,
    "make": "a clay pot set down on stone",
-   "gain": 0.3
+   "gain": 0.22
   },
   {
    "t": 11.38,
    "make": "a big splash in water",
-   "gain": 0.7
+   "gain": 0.35
   },
   {
    "t": 13.88,
