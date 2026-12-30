@@ -1,0 +1,177 @@
+{
+ "id": "2026-12-30-two-ocean-creek",
+ "voice": "gemini:Algieba",
+ "speed": 1.08,
+ "tail": 1.4,
+ "direction": "your own natural bright voice and pitch, warm, lively and quick with a smile, like showing a friend a wonderful secret, very short pauses, every word crisp and clear",
+ "lines": [
+  {
+   "text": "This little creek flows into two oceans."
+  },
+  {
+   "text": "It's high in the mountains of Wyoming, just one small stream in the woods."
+  },
+  {
+   "text": "Then it comes to a tree, and it simply splits in two."
+  },
+  {
+   "text": "Drop in two leaves, side by side. One goes right, and the other goes left."
+  },
+  {
+   "text": "From here, the right side runs 1,353 miles, all the way to the Pacific.",
+   "say": "From here, the right side runs one thousand, three hundred and fifty-three miles, all the way to the Pacific."
+  },
+  {
+   "text": "The left side runs 3,488 miles, down the Mississippi and into the Gulf, a part of the Atlantic.",
+   "say": "The left side runs three thousand, four hundred and eighty-eight miles, down the Mississippi and into the Gulf, a part of the Atlantic."
+  },
+  {
+   "text": "Even fish use it! Scientists think trout crossed the mountains right around here."
+  },
+  {
+   "text": "There's a sign on the tree, with two arrows, for two oceans. Which way would you go?"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "make": "a small stream",
+   "sound": "stream/river",
+   "bed": true,
+   "len": 2.9,
+   "gain": 0.13,
+   "seed": 1
+  },
+  {
+   "t": 2.5,
+   "make": "high wind over mountains",
+   "sound": "wind/mountain",
+   "bed": true,
+   "len": 2.3,
+   "gain": 0.17,
+   "seed": 2
+  },
+  {
+   "t": 4.4,
+   "make": "a stream in the woods",
+   "sound": "stream/river",
+   "bed": true,
+   "len": 9.7,
+   "gain": 0.13,
+   "seed": 3
+  },
+  {
+   "t": 13.7,
+   "make": "soft wind outside",
+   "sound": "wind/open",
+   "bed": true,
+   "len": 12,
+   "gain": 0.19,
+   "seed": 4
+  },
+  {
+   "t": 25.4,
+   "make": "water over stones",
+   "sound": "stream/river",
+   "bed": true,
+   "len": 5.4,
+   "gain": 0.13,
+   "seed": 5
+  },
+  {
+   "t": 30.5,
+   "make": "wind in the trees",
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 6.2,
+   "gain": 0.26,
+   "seed": 6
+  },
+  {
+   "t": 0.04,
+   "make": "a quick splash of water",
+   "sound": "splash/plunge",
+   "gain": 0.4
+  },
+  {
+   "t": 2.6,
+   "make": "a page of a map turned",
+   "sound": "page/turn",
+   "gain": 0.55
+  },
+  {
+   "t": 3.42,
+   "make": "a pin pushed into a board",
+   "sound": "dart/hit",
+   "gain": 0.8,
+   "len": 0.6
+  },
+  {
+   "t": 8.35,
+   "make": "water dividing around a stone",
+   "sound": "splash/plunge",
+   "gain": 0.4
+  },
+  {
+   "t": 10.72,
+   "make": "two small drops in water",
+   "sound": "water/plop",
+   "gain": 0.5
+  },
+  {
+   "t": 13.85,
+   "make": "a page turned",
+   "sound": "page/turn",
+   "gain": 0.55
+  },
+  {
+   "t": 18.05,
+   "make": "a wave on a beach",
+   "sound": "waves/sand",
+   "gain": 0.3,
+   "len": 1.6,
+   "hit": false
+  },
+  {
+   "t": 24.3,
+   "make": "a small wave on a beach",
+   "sound": "waves/sand",
+   "gain": 0.28,
+   "len": 1.4,
+   "hit": false
+  },
+  {
+   "t": 25.52,
+   "make": "a fish splashing",
+   "sound": "splash/plunge",
+   "gain": 0.45
+  },
+  {
+   "t": 28.35,
+   "make": "a small splash",
+   "sound": "water/plop",
+   "gain": 0.4
+  },
+  {
+   "t": 30.6,
+   "make": "a gust of wind",
+   "sound": "whoosh/soft",
+   "gain": 0.4
+  },
+  {
+   "t": 32.2,
+   "make": "a knock on wood",
+   "sound": "dumbbell/place",
+   "gain": 0.4
+  },
+  {
+   "t": 32.52,
+   "make": "a second knock on wood",
+   "sound": "dumbbell/place",
+   "gain": 0.75
+  }
+ ]
+}

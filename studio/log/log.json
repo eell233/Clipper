@@ -2378,6 +2378,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261230181953",
+   "date": "2026-12-30",
+   "mode": "skipped",
+   "topic": "videos/2026-12-30-two-ocean-creek",
+   "title": "videos/2026-12-30-two-ocean-creek",
+   "why": "Failed the inspector twice: a river label did not match the spoken river, another lay over the coast, and the snow at the fork had a straight cut edge",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
