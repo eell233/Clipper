@@ -121,7 +121,7 @@ Then **open build/sheet.jpg and look**, plus full-size stills of the first secon
 captions spelled right, readable, not cut off or covered; labels right and not overlapping; right countries coloured; nothing offensive; it looks different from recent videos; the first frame makes you want to watch. Look at stills at 0, 1, 2 and 3 seconds: if the hook is weak, fix it before approving.
 Re-open both fact sources and check every claim, on screen and spoken.
 
-**Before the full render, and again on the finished file, look for what the inspector fails most:** pull a still every half second and check every face (no arm, prop, handle, card, coin or flame across it), every foot and lower edge (nothing floating or cut flat), the number of shots, and a quiet place sound under every scene from the first second. There is only one re-make.
+**Before the full render, and again on the finished file, look for what the inspector fails most:** pull a still every half second and check every face (no arm, prop, handle, card, coin or flame across it), every foot and lower edge (nothing floating or cut flat), the number of shots, and a quiet place sound under every scene from the first second. Every fault you find yourself saves a whole round of repairs.
 
 **Then the independent inspector (every video, no exceptions; the owner, 28 December 2026).** After qa.py passes and before `approve`, a second agent that did not make the video checks it. `post` and `swap` refuse any file without its PASS.
 - Start a **fresh** agent for each video, and a new one after a re-make, with the Agent tool: type `video-inspector`. If that type is not offered (this chat may be older than the agent), use type `general-purpose` with exactly this message: `Read .claude/agents/video-inspector.md at the top of the repo (full path: <path>) and follow it exactly. The video folder is <full path>.` With type `video-inspector` the message is only the full folder path.
@@ -131,7 +131,11 @@ Re-open both fact sources and check every claim, on screen and spoken.
 - **FAIL:** fix **everything** on its list, re-make the video, run qa.py again, then a new inspector.
 - If no inspector can run at all, do not post that video: skip it and tell the owner.
 
-If a video fails qa.py or the inspector, fix and re-make it **once**, in total. If it fails again: `python3 autopilot.py skip "<topic>" "<reason>"` and move on. Three good videos beat four weak ones.
+**A failed video is edited until it passes** (the owner, 31 December 2026: "if a video doesn't pass inspection, then make it pass inspection. Don't go around making a completely new video every single time. I need 4 videos a day being posted." This replaces the old limit of one re-make, then skip):
+- Four videos a day must go out. When a video fails qa.py or the inspector, fix everything on the list in **that same video**, re-make it and send it to a fresh inspector, as many times as it takes. Keep the topic, script, recording and drawings; change only what the list names (a word can be trimmed out of a recording, a sign moved, a scene redrawn).
+- Start a new topic only when the old one cannot be saved by editing: the main fact is wrong, the subject is in poor taste because of the news, or it repeats an older video. Only then `python3 autopilot.py skip "<topic>" "<reason>"`.
+- Begin early and make the day's four first, so there is time and usage left for repairs; repair the video for the next free slot first.
+- Last resort, only at the end of the day and only when the usage limit or the last slot leaves no more time for repairs: the owner accepts a video that is less than perfect. Never one with a wrong fact, broken sound or picture, or anything unsafe. The posting tool still asks for the inspector's PASS; do not work around it. If it blocks such a video, say so in the final message.
 **Results are kept** in `log/inspections/YYYY-MM-DD.md` (verdict, scores, problems, narrator's pitch and pace); the tools write it, not you. At the end of the day read today's file: if the same problem appears in two or more videos, add **one** line to `log/learnings.md` saying what to do instead (or sharpen the line that is already there).
 
 ## 6. Words for each app (`post.json`)
