@@ -2717,6 +2717,61 @@
     }
    },
    "asset": "6b36be01ea387a25d39d9f75"
+  },
+  {
+   "id": "2026-12-31-rent-a-pineapple",
+   "inspection": "PASS",
+   "date": "2026-12-31",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "4318df890c8bb574f17cfec5045868ceff12d3fddfdae370a1d070ad339c7621",
+   "seconds": 29.2,
+   "voice": "gemini:Algieba",
+   "topic": "Renting pineapples in Georgian Britain",
+   "title": "People Used to Rent Pineapples",
+   "style": "atlas",
+   "format": "the life of one celebrity object, from guest of honour to pizza topping",
+   "hook": "You could once rent a pineapple for a party.",
+   "look": "atlas because it is a character story in warm rooms: Georgian dining room, shop and glass house in layered cut paper with grain and light edges; hero shot: the camera flies from the snow through the doors of a glass house; Lemo touch: candle and stove glow on paper layers; depth: a run through party rooms at four speeds, a fall from a stage to a table, leaves by the lens; motion blur",
+   "trend_sources": [
+    "https://theweek.com/articles/785763/how-pineapples-became-status-symbol",
+    "https://www.interestingfacts.com/fact/64a3937348fe818899359a83"
+   ],
+   "fact_sources": [
+    "https://foundlingmuseum.org.uk/?p=11279",
+    "https://www.ianvisits.co.uk/blog/2020/05/20/when-lononders-would-rent-pineapples-instead-of-eating-them/",
+    "https://theweek.com/articles/785763/how-pineapples-became-status-symbol",
+    "https://en.wikipedia.org/wiki/Pineapple",
+    "https://en.wikipedia.org/wiki/Hawaiian_pizza"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b36d40e2d966fc1e36d5898",
+     "due": "2027-01-01T01:17:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b36d40ee2ea5b483687d241",
+     "due": "2027-01-01T01:17:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b36d3f7ab26feef8bb309c2"
   }
  ],
  "errors": [
@@ -2908,6 +2963,13 @@
    "platform": "youtube",
    "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
    "plain": "youtube did not accept \"The Night Britain Lost 11 Days\" after two tries."
+  },
+  {
+   "at": "2026-12-31T22:15:41.000Z",
+   "video": "2026-12-31-rent-a-pineapple",
+   "platform": "youtube",
+   "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+   "plain": "youtube did not accept \"People Used to Rent Pineapples\" after two tries."
   }
  ]
 }
