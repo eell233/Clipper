@@ -118,9 +118,9 @@
    "sound": "gasp/breath"
   },
   {
-   "t": 3.6,
+   "t": 4.2,
    "make": "swoosh/out",
-   "gain": 0.28,
+   "gain": 0.4,
    "sound": "swoosh/out"
   },
   {
@@ -164,12 +164,6 @@
    "seed": 2
   },
   {
-   "t": 17.98,
-   "make": "step/wood",
-   "gain": 1.0,
-   "sound": "step/wood"
-  },
-  {
    "t": 21.1,
    "make": "fly/buzz",
    "gain": 0.5,
@@ -182,6 +176,13 @@
    "gain": 0.3,
    "sound": "ship_horn/blast",
    "len": 1.8
+  },
+  {
+   "t": 23.05,
+   "make": "dart/hit",
+   "gain": 0.8,
+   "sound": "dart/hit",
+   "len": 1.7
   },
   {
    "t": 26.8,
