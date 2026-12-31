@@ -104,9 +104,9 @@
    "sound": "cloth/rustle"
   },
   {
-   "t": 5.79,
+   "t": 6.01,
    "make": "buzzer/deny",
-   "gain": 0.3,
+   "gain": 0.18,
    "sound": "buzzer/deny"
   },
   {
@@ -123,9 +123,9 @@
    "len": 0.8
   },
   {
-   "t": 12.55,
+   "t": 12.78,
    "make": "sheep/bleat",
-   "gain": 0.5,
+   "gain": 0.3,
    "sound": "sheep/bleat"
   },
   {
