@@ -6,10 +6,12 @@
  "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
  "lines": [
   {
-   "text": "You could once rent a pineapple for a party."
+   "text": "You could once rent a pineapple for a party.",
+   "gap": 0.11
   },
   {
-   "text": "Not to eat. Just to show off."
+   "text": "Not to eat. Just to show off.",
+   "gap": 0.07
   },
   {
    "text": "In 1700s Britain, a pineapple was wildly expensive.",
@@ -197,5 +199,5 @@
    "sound": "apple/bite"
   }
  ],
- "take": 1
+ "take": 21
 }
