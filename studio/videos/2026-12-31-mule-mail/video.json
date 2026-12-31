@@ -1,9 +1,9 @@
 {
  "id": "2026-12-31-mule-mail",
- "voice": "gemini:Algieba",
- "speed": 1.1,
+ "voice": "gemini:Sadaltager",
+ "speed": 1.0,
  "tail": 1.3,
- "direction": "your own natural voice and pitch, bright, warm and smiling, a little quicker and livelier, short pauses, like telling a friend about someone you admire",
+ "direction": "your own natural voice and pitch, bright and lively, relaxed and clear, short pauses, amused and playful, telling a funny true story to a friend",
  "lines": [
   {
    "text": "This mule delivers the U.S. mail."
@@ -12,11 +12,11 @@
    "text": "Five days a week, her team walks it down into the Grand Canyon."
   },
   {
-   "text": "At the bottom is Supai, a village no road can reach.",
-   "say": "At the bottom is Soo-pie, a village no road can reach."
+   "text": "At the bottom is Supai, a village no road can reach. So her team carries the mail.",
+   "say": "At the bottom is Soo-pie, a village no road can reach. So her team carries the mail."
   },
   {
-   "text": "So her team carries the mail. Letters, medicine, even frozen meat."
+   "text": "Letters, medicine, even frozen meat."
   },
   {
    "text": "First, it waits in the post office's own walk-in freezer."
@@ -43,7 +43,7 @@
  },
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "make": "wind/trees",
    "gain": 0.28,
    "sound": "wind/trees",
@@ -52,20 +52,20 @@
    "seed": 1
   },
   {
-   "t": 16,
+   "t": 16.0,
    "make": "wind/trees",
    "gain": 0.32,
    "sound": "wind/trees",
    "bed": true,
-   "len": 16.05,
-   "seed": 3
+   "len": 16.26,
+   "seed": 5
   },
   {
    "t": 0.2,
    "make": "horse/trot",
    "gain": 0.4,
    "sound": "horse/trot",
-   "len": 2.2
+   "len": 1.8
   },
   {
    "t": 3.6,
@@ -74,76 +74,76 @@
    "sound": "step/gravel"
   },
   {
-   "t": 7.45,
+   "t": 7.64,
    "make": "brake_drum/hit",
    "gain": 0.2,
    "sound": "brake_drum/hit"
   },
   {
-   "t": 9.65,
+   "t": 8.45,
    "make": "donkey/bray",
-   "gain": 0.55,
+   "gain": 0.6,
    "sound": "donkey/bray",
-   "len": 1.2
+   "len": 1.0
   },
   {
-   "t": 10.36,
+   "t": 10.4,
    "make": "paper/page",
-   "gain": 0.7,
+   "gain": 0.6,
    "sound": "paper/page"
   },
   {
-   "t": 12.1,
+   "t": 12.28,
    "make": "ice/crack",
    "gain": 0.5,
    "sound": "ice/crack"
   },
   {
-   "t": 15.6,
+   "t": 15.47,
    "make": "door/creak",
    "gain": 0.3,
    "sound": "door/creak",
    "len": 1.2
   },
   {
-   "t": 17.7,
+   "t": 17.55,
    "make": "step/pebbles",
    "gain": 0.5,
    "sound": "step/pebbles"
   },
   {
-   "t": 20.5,
+   "t": 20.14,
    "make": "wings/flap",
    "gain": 0.5,
    "sound": "wings/flap"
   },
   {
-   "t": 23.7,
+   "t": 23.3,
    "make": "wind/gale",
    "gain": 0.4,
    "sound": "wind/gale",
-   "len": 2.2
+   "len": 2.1
   },
   {
-   "t": 26.2,
+   "t": 25.75,
    "make": "step/stone",
-   "gain": 0.8,
+   "gain": 0.35,
    "sound": "step/stone"
   },
   {
-   "t": 27.2,
+   "t": 27.0,
    "make": "flick/paper",
    "gain": 0.6,
    "sound": "flick/paper"
   },
   {
-   "t": 29.18,
+   "t": 29.16,
    "make": "slam/title",
    "gain": 0.5,
    "sound": "slam/title"
   },
   {
-   "t": 30.6,
+   "t": 30.8,
    "make": "page/turn",
    "gain": 0.6,
    "sound": "page/turn"

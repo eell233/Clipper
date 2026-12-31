@@ -2,6 +2,8 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-31 | videos/2026-12-31-lost-corner (skipped: Inspector failed it twice: second time part of Kentucky was coloured wrong on the map and ten people were shown where the narrator says nine) | - | - | - |
+| 2026-12-31 | videos/2026-12-31-emu-war (skipped: Inspector failed it twice: second time for a flat look without paper texture, sheet shadows and edges, plus heads and elbows too near the screen edge) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-nobody-wants (skipped: Not suitable now: people were recently killed in strikes near the same disputed border, so a comedy about it would be in poor taste. Only the owner should bring this topic back.) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-two-feet (skipped: Failed the inspector twice (people and labels too near the screen edges, first sound too late). Skipped by the one-re-make rule.) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-ball-drop (skipped: Failed the inspector twice (first ball scene: rope not in hands, men look alike, signs too short). Skipped by the one-re-make rule.) | - | - | - |
@@ -103,6 +105,8 @@
 
 ## Sources
 
+- **videos/2026-12-31-lost-corner**: ideas from -; facts from -
+- **videos/2026-12-31-emu-war**: ideas from -; facts from -
 - **videos/2026-12-31-nobody-wants**: ideas from -; facts from -
 - **videos/2026-12-31-two-feet**: ideas from -; facts from -
 - **videos/2026-12-31-ball-drop**: ideas from -; facts from -

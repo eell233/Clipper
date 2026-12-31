@@ -2630,6 +2630,28 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261231142001",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-emu-war",
+   "title": "videos/2026-12-31-emu-war",
+   "why": "Inspector failed it twice: second time for a flat look without paper texture, sheet shadows and edges, plus heads and elbows too near the screen edge",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
+  },
+  {
+   "id": "skip-20261231143732",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-lost-corner",
+   "title": "videos/2026-12-31-lost-corner",
+   "why": "Inspector failed it twice: second time part of Kentucky was coloured wrong on the map and ten people were shown where the narrator says nine",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

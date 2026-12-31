@@ -1,0 +1,200 @@
+{
+ "id": "2026-12-31-rent-a-pineapple",
+ "voice": "gemini:Algieba",
+ "speed": 1.02,
+ "tail": 1.2,
+ "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "You could once rent a pineapple for a party."
+  },
+  {
+   "text": "Not to eat. Just to show off."
+  },
+  {
+   "text": "In 1700s Britain, a pineapple was wildly expensive.",
+   "say": "In seventeen-hundreds Britain, a pineapple was wildly expensive."
+  },
+  {
+   "text": "Growing one took a glass house, kept warm all winter."
+  },
+  {
+   "text": "So if you couldn't afford one, you rented one for the evening."
+  },
+  {
+   "text": "Guests could stare at it all night, but nobody could taste it."
+  },
+  {
+   "text": "Next day, it went to another party. And another. Until it rotted."
+  },
+  {
+   "text": "Then steamships brought in pineapples by the boatload."
+  },
+  {
+   "text": "And the fanciest fruit in Britain..."
+  },
+  {
+   "text": "ended up on pizza."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "cafe/busy",
+   "gain": 0.16,
+   "sound": "cafe/busy",
+   "bed": true,
+   "len": 4.5,
+   "seed": 1
+  },
+  {
+   "t": 4.3,
+   "make": "forest/morning",
+   "gain": 0.26,
+   "sound": "forest/morning",
+   "bed": true,
+   "len": 4.5,
+   "seed": 1
+  },
+  {
+   "t": 8.55,
+   "make": "fire/camp",
+   "gain": 0.22,
+   "sound": "fire/camp",
+   "bed": true,
+   "len": 3.4,
+   "seed": 2
+  },
+  {
+   "t": 11.85,
+   "make": "forest/morning",
+   "gain": 0.2,
+   "sound": "forest/morning",
+   "bed": true,
+   "len": 2.8,
+   "seed": 3
+  },
+  {
+   "t": 14.55,
+   "make": "cafe/busy",
+   "gain": 0.14,
+   "sound": "cafe/busy",
+   "bed": true,
+   "len": 7.4,
+   "seed": 4
+  },
+  {
+   "t": 21.9,
+   "make": "waves/sand",
+   "gain": 0.2,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 3.5,
+   "seed": 3
+  },
+  {
+   "t": 25.3,
+   "make": "cafe/busy",
+   "gain": 0.16,
+   "sound": "cafe/busy",
+   "bed": true,
+   "len": 3.87,
+   "seed": 6
+  },
+  {
+   "t": 0.15,
+   "make": "bell/desk",
+   "gain": 0.4,
+   "sound": "bell/desk",
+   "len": 1.4
+  },
+  {
+   "t": 0.75,
+   "make": "gasp/breath",
+   "gain": 0.5,
+   "sound": "gasp/breath"
+  },
+  {
+   "t": 3.6,
+   "make": "swoosh/out",
+   "gain": 0.28,
+   "sound": "swoosh/out"
+  },
+  {
+   "t": 5.45,
+   "make": "coins/floor",
+   "gain": 0.4,
+   "sound": "coins/floor",
+   "len": 1.6
+  },
+  {
+   "t": 7.72,
+   "make": "hit/metal",
+   "gain": 0.3,
+   "sound": "hit/metal"
+  },
+  {
+   "t": 9.3,
+   "make": "door/creak",
+   "gain": 0.35,
+   "sound": "door/creak",
+   "len": 1.0
+  },
+  {
+   "t": 11.75,
+   "make": "bell/shop",
+   "gain": 0.4,
+   "sound": "bell/shop",
+   "len": 1.4
+  },
+  {
+   "t": 13.2,
+   "make": "coins/handful",
+   "gain": 0.4,
+   "sound": "coins/handful"
+  },
+  {
+   "t": 17.75,
+   "make": "gasp/breath",
+   "gain": 0.5,
+   "sound": "gasp/breath",
+   "seed": 2
+  },
+  {
+   "t": 17.98,
+   "make": "step/wood",
+   "gain": 1.0,
+   "sound": "step/wood"
+  },
+  {
+   "t": 21.1,
+   "make": "fly/buzz",
+   "gain": 0.5,
+   "sound": "fly/buzz",
+   "len": 0.9
+  },
+  {
+   "t": 22.05,
+   "make": "ship_horn/blast",
+   "gain": 0.3,
+   "sound": "ship_horn/blast",
+   "len": 1.8
+  },
+  {
+   "t": 26.8,
+   "make": "fall/air",
+   "gain": 0.22,
+   "sound": "fall/air"
+  },
+  {
+   "t": 27.4,
+   "make": "apple/bite",
+   "gain": 0.8,
+   "sound": "apple/bite"
+  }
+ ],
+ "take": 1
+}
