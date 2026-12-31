@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-31 | The Night Britain Lost 11 Days | error | scheduled | scheduled |
 | 2026-12-31 | videos/2026-12-31-mule-mail (skipped: Inspector failed it twice: second time one spoken line was too long, a waving man held still too long, and two shadows were in the wrong place) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-lost-corner (skipped: Inspector failed it twice: second time part of Kentucky was coloured wrong on the map and ten people were shown where the narrator says nine) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-emu-war (skipped: Inspector failed it twice: second time for a flat look without paper texture, sheet shadows and edges, plus heads and elbows too near the screen edge) | - | - | - |
@@ -77,6 +78,7 @@
 
 ## Problems
 
+- 2026-12-31 20:41 UTC: youtube did not accept "The Night Britain Lost 11 Days" after two tries.
 - 2026-12-30 22:31 UTC: youtube did not accept "The Fake Town That Made Itself Real" after two tries.
 - 2026-12-30 15:46 UTC: youtube did not accept "An Island in a Lake on an Island in a Lake" after two tries.
 - 2026-12-30 15:27 UTC: youtube did not accept "One Small Hole Drained This Whole Lake" after two tries.
@@ -106,6 +108,7 @@
 
 ## Sources
 
+- **The Night Britain Lost 11 Days**: ideas from https://www.amusingplanet.com/2020/08/why-britain-lost-11-days-in-september.html, https://www.nbcnews.com/world/asia/new-year-celebrations-world-2025-2026-sydney-trump-ukraine-gaza-peace-rcna251651; facts from https://www.mentalfloss.com/history/early-time-travel-why-britain-lost-11-days-1752, https://www.amusingplanet.com/2020/08/why-britain-lost-11-days-in-september.html, https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750
 - **videos/2026-12-31-mule-mail**: ideas from -; facts from -
 - **videos/2026-12-31-lost-corner**: ideas from -; facts from -
 - **videos/2026-12-31-emu-war**: ideas from -; facts from -

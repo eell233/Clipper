@@ -2663,6 +2663,60 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "2026-12-31-eleven-days",
+   "inspection": "PASS",
+   "date": "2026-12-31",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "11a99138f92cb6261c03affecceda8a4ec286f5a81e8f696b1af4599416d1407",
+   "seconds": 24.7,
+   "voice": "gemini:Sadaltager",
+   "topic": "Britain skipped 11 days in September 1752, and England's legal new year moved from 25 March to 1 January, making 1751 only 282 days long",
+   "title": "The Night Britain Lost 11 Days",
+   "style": "atlas",
+   "format": "a short bedtime riddle with two answers",
+   "hook": "eleven calendar pages with legs tiptoe past a sleeping man",
+   "look": "atlas because it is a cozy bedtime story led by a character: candlelit plum bedroom, patchwork quilt, spring meadow, snowy window; hero shot: a tilted paper map with signs and people standing on it; Lemo touch: a warm single-candle light that snaps to morning; depth: window, wall, bed and pages at different distances, daffodils by the lens; motion blur",
+   "trend_sources": [
+    "https://www.amusingplanet.com/2020/08/why-britain-lost-11-days-in-september.html",
+    "https://www.nbcnews.com/world/asia/new-year-celebrations-world-2025-2026-sydney-trump-ukraine-gaza-peace-rcna251651"
+   ],
+   "fact_sources": [
+    "https://www.mentalfloss.com/history/early-time-travel-why-britain-lost-11-days-1752",
+    "https://www.amusingplanet.com/2020/08/why-britain-lost-11-days-in-september.html",
+    "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke",
+    "short"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b36be185871fb99d511350a",
+     "due": "2026-12-31T21:31:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b36be19e2ea5b48367edee4",
+     "due": "2026-12-31T21:31:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b36be01ea387a25d39d9f75"
   }
  ],
  "errors": [
@@ -2847,6 +2901,13 @@
    "platform": "youtube",
    "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
    "plain": "youtube did not accept \"The Fake Town That Made Itself Real\" after two tries."
+  },
+  {
+   "at": "2026-12-31T20:41:59.000Z",
+   "video": "2026-12-31-eleven-days",
+   "platform": "youtube",
+   "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+   "plain": "youtube did not accept \"The Night Britain Lost 11 Days\" after two tries."
   }
  ]
 }
