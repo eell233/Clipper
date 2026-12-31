@@ -23,7 +23,8 @@
    "text": "First, it waits in the post office's own walk-in freezer."
   },
   {
-   "text": "Then it's eight miles, about three hours, down one narrow trail."
+   "text": "Then it's about three hours, down one narrow trail.",
+   "gap": 0.604
   },
   {
    "text": "So why not just fly it in? Supai does have a helicopter.",
@@ -58,7 +59,7 @@
    "gain": 0.32,
    "sound": "wind/trees",
    "bed": true,
-   "len": 16.27,
+   "len": 15.91,
    "seed": 5
   },
   {
@@ -107,48 +108,48 @@
    "len": 1.2
   },
   {
-   "t": 16.55,
+   "t": 17.65,
    "make": "step/pebbles",
-   "gain": 0.5,
+   "gain": 0.7,
    "sound": "step/pebbles"
   },
   {
-   "t": 20.3,
+   "t": 19.94,
    "make": "wings/flap",
    "gain": 0.5,
    "sound": "wings/flap"
   },
   {
-   "t": 22.3,
+   "t": 21.94,
    "make": "wind/gale",
    "gain": 0.4,
    "sound": "wind/gale",
    "len": 2.1
   },
   {
-   "t": 24.75,
+   "t": 24.39,
    "make": "step/stone",
    "gain": 0.35,
    "sound": "step/stone"
   },
   {
-   "t": 26.0,
+   "t": 25.64,
    "make": "flick/paper",
    "gain": 0.6,
    "sound": "flick/paper"
   },
   {
-   "t": 27.87,
+   "t": 27.51,
    "make": "slam/title",
    "gain": 0.5,
    "sound": "slam/title"
   },
   {
-   "t": 28.95,
+   "t": 28.59,
    "make": "page/turn",
    "gain": 0.6,
    "sound": "page/turn"
   }
  ],
- "take": 5
+ "take": 6
 }
