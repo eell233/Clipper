@@ -1,0 +1,163 @@
+{
+ "id": "2026-12-31-south-to-canada",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.0,
+ "tail": 0.2,
+ "direction": "your own natural voice and usual low pitch, brisk and lively, talking quickly with almost no pauses, warm and amused, like telling a friend something odd about a map",
+ "lines": [
+  {
+   "text": "Part of California is further north than part of Canada.",
+   "gap": 0.3
+  },
+  {
+   "text": "That can't be right. Canada's on top!",
+   "gap": 0.3
+  },
+  {
+   "text": "Mostly, yes. But follow the border east and it dives.",
+   "gap": 0.3
+  },
+  {
+   "text": "Down through the Great Lakes, lower and lower.",
+   "gap": 0.3
+  },
+  {
+   "text": "Until mainland Canada ends in one thin point of sand.",
+   "gap": 0.3
+  },
+  {
+   "text": "Now draw a line from that tip straight west.",
+   "gap": 0.3
+  },
+  {
+   "text": "It cuts right through the top of California!",
+   "gap": 0.3
+  },
+  {
+   "text": "Go east instead and it runs into Rome.",
+   "gap": 0.3
+  },
+  {
+   "text": "So when somebody says Canada is way up north, just tell them...",
+   "gap": 0.3
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "waves/sand",
+   "gain": 0.2,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 5.6,
+   "seed": 1
+  },
+  {
+   "t": 5.2,
+   "make": "wind/trees",
+   "gain": 0.25,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 18.2,
+   "seed": 1
+  },
+  {
+   "t": 22.9,
+   "make": "waves/sand",
+   "gain": 0.2,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 3.38,
+   "seed": 3
+  },
+  {
+   "t": 0.15,
+   "make": "flick/thin",
+   "gain": 0.7,
+   "sound": "flick/thin"
+  },
+  {
+   "t": 2.75,
+   "make": "cloth/flag",
+   "gain": 0.5,
+   "sound": "cloth/flag"
+  },
+  {
+   "t": 3.5,
+   "make": "jump/spring",
+   "gain": 0.25,
+   "sound": "jump/spring"
+  },
+  {
+   "t": 5.1,
+   "make": "flick/paper",
+   "gain": 0.6,
+   "sound": "flick/paper"
+  },
+  {
+   "t": 7.0,
+   "make": "pen/cap",
+   "gain": 0.6,
+   "sound": "pen/cap"
+  },
+  {
+   "t": 9.3,
+   "make": "ship_horn/blast",
+   "gain": 0.13,
+   "sound": "ship_horn/blast",
+   "len": 2.0
+  },
+  {
+   "t": 12.9,
+   "make": "car_door/slam",
+   "gain": 0.6,
+   "sound": "car_door/slam"
+  },
+  {
+   "t": 15.0,
+   "make": "pop/soft",
+   "gain": 0.8,
+   "sound": "pop/soft"
+  },
+  {
+   "t": 17.1,
+   "make": "tick/wood",
+   "gain": 0.8,
+   "sound": "tick/wood"
+  },
+  {
+   "t": 19.35,
+   "make": "land/wood",
+   "gain": 1.15,
+   "sound": "land/wood"
+  },
+  {
+   "t": 20.7,
+   "make": "whoosh/pass",
+   "gain": 0.7,
+   "sound": "whoosh/pass"
+  },
+  {
+   "t": 22.1,
+   "make": "cork/pop",
+   "gain": 0.5,
+   "sound": "cork/pop"
+  },
+  {
+   "t": 23.2,
+   "make": "paper/page",
+   "gain": 0.7,
+   "sound": "paper/page"
+  },
+  {
+   "t": 25.3,
+   "make": "dog/small",
+   "gain": 0.3,
+   "sound": "dog/small"
+  }
+ ],
+ "take": 2
+}

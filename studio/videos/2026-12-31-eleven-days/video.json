@@ -1,0 +1,156 @@
+{
+ "id": "2026-12-31-eleven-days",
+ "voice": "gemini:Algieba",
+ "speed": 1.12,
+ "tail": 0.75,
+ "direction": "your own natural voice and pitch, bright, warm and amused, a little quicker and livelier, short pauses, like a funny bedtime story",
+ "lines": [
+  {
+   "text": "Britain once went to bed on the second, and woke up on the fourteenth.",
+   "gap": 0.1
+  },
+  {
+   "text": "Nobody overslept. The calendar was wrong.",
+   "gap": 0.1
+  },
+  {
+   "text": "It had slipped eleven days behind most of Europe.",
+   "gap": 0.1
+  },
+  {
+   "text": "So in 1752, Britain just skipped them. Gone!",
+   "say": "So in seventeen-fifty-two, Britain just skipped them. Gone!",
+   "gap": 0.1
+  },
+  {
+   "text": "But here's the really strange part.",
+   "gap": 0.1
+  },
+  {
+   "text": "Until then, England's new year began in March.",
+   "gap": 0.1
+  },
+  {
+   "text": "So 1751 had to stop early, after only 282 days.",
+   "say": "So seventeen-fifty-one had to stop early, after only two-hundred-and-eighty-two days.",
+   "gap": 0.1
+  },
+  {
+   "text": "All so the next new year could start in January.",
+   "gap": 0.1
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "the quiet sound of a room",
+   "gain": 0.25,
+   "bed": true,
+   "len": 13.4,
+   "seed": 1
+  },
+  {
+   "t": 13.0,
+   "make": "forest/morning",
+   "gain": 0.22,
+   "sound": "forest/morning",
+   "bed": true,
+   "len": 8.7,
+   "seed": 2
+  },
+  {
+   "t": 21.2,
+   "make": "fire/camp",
+   "gain": 0.4,
+   "sound": "fire/camp",
+   "bed": true,
+   "len": 3.46,
+   "seed": 1
+  },
+  {
+   "t": 21.0,
+   "make": "the quiet sound of a room",
+   "gain": 0.18,
+   "bed": true,
+   "len": 3.66,
+   "seed": 2
+  },
+  {
+   "t": 0.15,
+   "make": "floor/creak",
+   "gain": 0.6,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 1.7,
+   "make": "blow/puff",
+   "gain": 0.5,
+   "sound": "blow/puff"
+  },
+  {
+   "t": 2.55,
+   "make": "rooster/crow",
+   "gain": 0.13,
+   "sound": "rooster/crow",
+   "len": 1.6
+  },
+  {
+   "t": 4.25,
+   "make": "cloth/rustle",
+   "gain": 0.6,
+   "sound": "cloth/rustle"
+  },
+  {
+   "t": 6.5,
+   "make": "buzzer/deny",
+   "gain": 0.3,
+   "sound": "buzzer/deny"
+  },
+  {
+   "t": 7.55,
+   "make": "hit/wood",
+   "gain": 0.7,
+   "sound": "hit/wood"
+  },
+  {
+   "t": 11.8,
+   "make": "scissors/cut",
+   "gain": 0.7,
+   "sound": "scissors/cut",
+   "len": 0.8
+  },
+  {
+   "t": 13.0,
+   "make": "paper/page",
+   "gain": 0.7,
+   "sound": "paper/page"
+  },
+  {
+   "t": 16.05,
+   "make": "glass/cheers",
+   "gain": 0.6,
+   "sound": "glass/cheers"
+  },
+  {
+   "t": 18.75,
+   "make": "brake_drum/hit",
+   "gain": 0.2,
+   "sound": "brake_drum/hit"
+  },
+  {
+   "t": 21.5,
+   "make": "door/close",
+   "gain": 0.6,
+   "sound": "door/close"
+  },
+  {
+   "t": 23.3,
+   "make": "party_popper/pop",
+   "gain": 0.5,
+   "sound": "party_popper/pop"
+  }
+ ]
+}

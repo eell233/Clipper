@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-31-mule-mail",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 1.3,
+ "direction": "your own natural voice and pitch, bright, warm and smiling, a little quicker and livelier, short pauses, like telling a friend about someone you admire",
+ "lines": [
+  {
+   "text": "This mule delivers the U.S. mail."
+  },
+  {
+   "text": "Five days a week, her team walks it down into the Grand Canyon."
+  },
+  {
+   "text": "At the bottom is Supai, a village no road can reach.",
+   "say": "At the bottom is Soo-pie, a village no road can reach."
+  },
+  {
+   "text": "So everything comes by mule. Letters, medicine, even frozen meat."
+  },
+  {
+   "text": "First, it waits in the post office's own walk-in freezer."
+  },
+  {
+   "text": "Then it's eight miles, about three hours, down one narrow trail."
+  },
+  {
+   "text": "So why not just fly it in? Supai does have a helicopter.",
+   "say": "So why not just fly it in? Soo-pie does have a helicopter."
+  },
+  {
+   "text": "Because high winds can stop a helicopter."
+  },
+  {
+   "text": "They almost never stop a mule."
+  },
+  {
+   "text": "And letters going out get their own special postmark: a mule train!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "wind/trees",
+   "gain": 0.28,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 17.0,
+   "seed": 1
+  },
+  {
+   "t": 16.0,
+   "make": "wind/trees",
+   "gain": 0.32,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 15.4,
+   "seed": 3
+  },
+  {
+   "t": 0.2,
+   "make": "horse/trot",
+   "gain": 0.4,
+   "sound": "horse/trot",
+   "len": 2.2
+  },
+  {
+   "t": 3.4,
+   "make": "step/gravel",
+   "gain": 0.6,
+   "sound": "step/gravel"
+  },
+  {
+   "t": 7.0,
+   "make": "brake_drum/hit",
+   "gain": 0.2,
+   "sound": "brake_drum/hit"
+  },
+  {
+   "t": 9.95,
+   "make": "donkey/bray",
+   "gain": 0.3,
+   "sound": "donkey/bray",
+   "len": 1.2
+  },
+  {
+   "t": 10.4,
+   "make": "paper/page",
+   "gain": 0.7,
+   "sound": "paper/page"
+  },
+  {
+   "t": 12.0,
+   "make": "ice/crack",
+   "gain": 0.5,
+   "sound": "ice/crack"
+  },
+  {
+   "t": 15.85,
+   "make": "door/creak",
+   "gain": 0.6,
+   "sound": "door/creak",
+   "len": 1.2
+  },
+  {
+   "t": 17.6,
+   "make": "step/pebbles",
+   "gain": 0.5,
+   "sound": "step/pebbles"
+  },
+  {
+   "t": 20.3,
+   "make": "wings/flap",
+   "gain": 0.5,
+   "sound": "wings/flap"
+  },
+  {
+   "t": 22.85,
+   "make": "wind/gale",
+   "gain": 0.4,
+   "sound": "wind/gale",
+   "len": 2.2
+  },
+  {
+   "t": 25.4,
+   "make": "step/stone",
+   "gain": 0.8,
+   "sound": "step/stone"
+  },
+  {
+   "t": 26.2,
+   "make": "flick/paper",
+   "gain": 0.6,
+   "sound": "flick/paper"
+  },
+  {
+   "t": 28.23,
+   "make": "slam/title",
+   "gain": 0.5,
+   "sound": "slam/title"
+  },
+  {
+   "t": 29.95,
+   "make": "page/turn",
+   "gain": 0.6,
+   "sound": "page/turn"
+  }
+ ]
+}
