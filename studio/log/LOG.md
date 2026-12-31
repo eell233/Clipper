@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-31 | videos/2026-12-31-ball-drop (skipped: Failed the inspector twice (first ball scene: rope not in hands, men look alike, signs too short). Skipped by the one-re-make rule.) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-south-to-canada (skipped: Failed inspection twice: first a repeated topic (Detroit), then the map was stretched almost three times too tall, Chicago stood in the lake and a label was covered) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-mail-a-baby (skipped: Failed inspection twice: rule book appears in one frame at 0:06.3; grandma's hand covers her cheek at 0:30.4) | - | - | - |
 | 2026-12-30 | The Fake Town That Made Itself Real | error | [sent, 242 views](https://www.tiktok.com/@/video/7725271937303334175?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 508 views](https://www.instagram.com/reel/DhmCMwmqjrM/) |
@@ -100,6 +101,7 @@
 
 ## Sources
 
+- **videos/2026-12-31-ball-drop**: ideas from -; facts from -
 - **videos/2026-12-31-south-to-canada**: ideas from -; facts from -
 - **videos/2026-12-30-mail-a-baby**: ideas from -; facts from -
 - **The Fake Town That Made Itself Real**: ideas from https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to, https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/; facts from https://en.wikipedia.org/wiki/Agloe,_New_York, https://gizmodo.com/why-did-this-non-existent-town-show-up-on-maps-of-new-y-1521462151, https://detectivetiger.com/stories/the-fake-town-that-became-real-the-bizarre-history-of-agloe-new-york/, https://everythingisamazing.substack.com/p/the-imaginary-town-that-refused-to, https://agloenewyork.com/about/, https://www.maloriesadventures.com/blog/agloe-new-york-the-fake-town-that-became-real/

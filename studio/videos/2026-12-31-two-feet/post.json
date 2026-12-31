@@ -1,9 +1,9 @@
 {
- "topic": "Why Mount Everest's first official height was 29,002 feet",
- "title": "Everest's Height Was Fudged by Two Feet",
+ "topic": "The legend that two feet were added to Mount Everest's first official height",
+ "title": "Did They Fudge Everest's Height by Two Feet?",
  "style": "vox",
  "format": "a famous number that was too perfect, told through a silly literal picture",
- "hook": "Everest's first official height was fudged. By two feet.",
+ "hook": "They say Everest's first official height was fudged. By two feet.",
  "look": "vox because it is a story about a number: white-edged paper cut-outs on graph paper, bold number cards, a red pen angle; hero shot: a mountain with a sleepy face and two boots glued on its peak; Lemo touch: layered paper ridges; depth: seven ridge layers rushing past as the camera flies back a hundred miles, plants and a tortoise by the lens, an elephant that crosses the lens, a fly-through of a zero; motion blur",
  "techniques": [
   "odd-opening",
@@ -15,7 +15,7 @@
   "object-change",
   "joke"
  ],
- "cover_ms": 3300,
+ "cover_ms": 3700,
  "trend_sources": [
   "https://explorersweb.com/the-five-men-who-measured-mount-everest/",
   "https://science.thewire.in/society/history/radhanath-sikdar-measure-height-mount-everest-first/"
@@ -26,11 +26,12 @@
   "https://www.whipplemuseum.cam.ac.uk/node/301",
   "https://daily.jstor.org/how-to-measure-a-mountain/",
   "https://www.nationalgeographic.com/science/article/new-height-of-mount-everest-announced-by-china-and-nepal",
-  "https://en.wikipedia.org/wiki/Radhanath_Sikdar"
+  "https://en.wikipedia.org/wiki/Radhanath_Sikdar",
+  "https://en.wikipedia.org/wiki/Mount_Everest"
  ],
  "youtube": {
-  "title": "Everest's Height Was Fudged by Two Feet",
-  "description": "In the 1850s the Great Trigonometrical Survey measured Mount Everest from the plains of India, more than a hundred miles away, because Nepal was closed to the British. Radhanath Sikdar led the calculations. The often-told story is that the answer came out at exactly 29,000 feet, and the head of the survey, Andrew Waugh, made it 29,002 so nobody would think it was a rounded guess. Today's official height is 29,031.7 feet.\n\nThe drawings are simplified, and the boots on the summit are our joke.\n\n#everest #history #geography #math #mountains"
+  "title": "Did They Fudge Everest's Height by Two Feet?",
+  "description": "In 1856 Mount Everest was announced as 29,002 feet high. It had been measured from the plains of India, most of the time from more than a hundred miles away, because Nepal was closed to the British surveyors.\n\nA famous story says the answer came out at exactly 29,000 feet and two feet were added so nobody would think it was a rounded guess. Not everyone agrees: the separate results were 28,990 to 29,026 feet, and some historians say they simply averaged 29,002. Today's official height is 29,031.7 feet.\n\nThe drawings are simplified, and the boots on the summit are our joke.\n\n#everest #history #geography #math #mountains"
  },
  "tiktok": {
   "caption": "Would you have added the two feet? 🏔️ #everest #history #geography #math #mountains"

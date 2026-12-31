@@ -13,23 +13,23 @@
 **From the inspector (check these before the full render):**
 - A quiet place sound under **every** scene from the first second, and a real effect in the first second.
 - Count the shots; over 8 fails.
-- No card, coin, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
+- No card, caption, coin, clock, hand, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
 - Lines, ropes and rods start at the thing that holds them. Draw maps far bigger than the screen so no straight edge ever shows (failed 3 videos on 28 December).
 - Anyone standing on a box, step or podium: draw the box first, then feet and a shadow on top of it. Rocks, islands and dunes need an uneven foot with a shadow. Arms and legs start inside the body.
 - When a face reacts, make it at least 200 pixels wide. No sign may slide under a title card when the camera moves: take the card away first. Arrows start and end at least 60 pixels inside the screen.
-- Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests.
+- Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests. Maps keep their true proportions: draw them flat or gently tilted, because a strongly tilted ground makes a map look stretched.
 - Measure the sound in every pause and in the last second (louder than about -42 dB). Flames need an uneven foot with stones in front. The TikTok caption asks a question.
 - At most 14 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
 - What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds, also in the opening and the last scene. Give each person in a crowd their own timing.
 - Nothing may change in one frame: blend every new pose over about 0.3 seconds, never restart a walking loop on screen, and let props slide in or be there from the start (failed several videos on 29 December).
 - Eyebrows, sleeves and raised arms stay inside or beside the head. On old maps show no modern borders, and stand every person and ship on the right land or water.
-- Two independent sources, not only Wikipedia. Drop any line or caption no source says, also jokes told as fact.
+- Two independent sources, not only Wikipedia. Drop any line or caption no source says, also jokes told as fact. Before scripting, check that the fact was not already told inside an older video.
 - The free voice service allows about 10 recordings a day in all: settle the script first, then at most 2 recordings per video. Listen to its numbers: pitch 113-144 Hz, speed 1.12 or less.
 - Lesson of 30 December: the first 10 videos all failed their first check, and the ones that passed after a re-make had long camera flights through one place (street, tunnel, down a drill), not one cartoon after another from the side.
 - Every sign stays readable for at least 0.8 seconds, also just before a cut or a cloud. Signs sit under y=170 and never cover a face.
 - People, elbows, boats and labels end at least 60 pixels inside the screen when the camera rests, and no clouds, breath or smoke pass over faces or the thing being talked about.
 - Words must match what sources say today: check newer pages for 'there is' claims, say 'most likely' when no official cause exists, and captions may not be surer than the video.
-- No red-and-white socks, red bobble hats next to white beards, or anything else that looks like Christmas. When things leave, they leave the picture; they never fade or vanish.
+- No red-and-white socks, wreaths, red bobble hats, or anything else that looks like Christmas. When things leave, they leave the picture; they never fade, pop in or vanish. No real newspaper or brand names on signs. Never use the same prop for two scene changes.
 
 **Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):
 - Did better: `vox` 2.4 (3 videos), `mix` 1.2 (5), `atlas` 0.9 (5). Most of vox's lead is one map video (France's longest border is with Brazil, 4.3 and watched longest, 42%).

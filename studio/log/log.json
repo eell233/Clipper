@@ -2597,6 +2597,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261231123110",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-ball-drop",
+   "title": "videos/2026-12-31-ball-drop",
+   "why": "Failed the inspector twice (first ball scene: rope not in hands, men look alike, signs too short). Skipped by the one-re-make rule.",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
