@@ -94,9 +94,9 @@
    "sound": "paper/page"
   },
   {
-   "t": 11.25,
+   "t": 11.5,
    "make": "ice/crack",
-   "gain": 0.5,
+   "gain": 0.45,
    "sound": "ice/crack"
   },
   {
@@ -144,7 +144,7 @@
    "sound": "slam/title"
   },
   {
-   "t": 29.8,
+   "t": 28.95,
    "make": "page/turn",
    "gain": 0.6,
    "sound": "page/turn"
