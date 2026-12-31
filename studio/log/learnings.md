@@ -12,7 +12,7 @@
 
 **From the inspector (check these before the full render):**
 - A quiet place sound under **every** scene from the first second, and a real effect in the first second.
-- Count the shots; over 8 fails.
+- Count the shots; over 8 fails. Atlas films need visible paper: grain, a light cut edge, sheet shadows (flat-looking films failed on 31 December), and one hero object that turns or lies in true perspective.
 - No card, caption, coin, clock, hand, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
 - Lines, ropes and rods start at the thing that holds them. Draw maps far bigger than the screen so no straight edge ever shows (failed 3 videos on 28 December).
 - Anyone standing on a box, step or podium: draw the box first, then feet and a shadow on top of it. Rocks, islands and dunes need an uneven foot with a shadow. Arms and legs start inside the body.
@@ -24,11 +24,11 @@
 - Nothing may change in one frame: blend every new pose over about 0.3 seconds, never restart a walking loop on screen, and let props slide in or be there from the start (failed several videos on 29 December).
 - Eyebrows, sleeves and raised arms stay inside or beside the head. On old maps show no modern borders, and stand every person and ship on the right land or water.
 - Two independent sources, not only Wikipedia; drop any line or caption no source says, also jokes told as fact. **Before scripting, search this year's news about the place**: a funny border story was dropped on 31 December because people had just been killed there. Check that no older video already told the fact.
-- The free voice service allows about 10 recordings a day in all: settle the script first, then at most 2 recordings per video. Listen to its numbers: pitch 113-144 Hz, speed 1.12 or less.
+- The free voice service allows about 10 recordings a day in all: settle the script first, then at most 2 recordings per video. Listen to its numbers: pitch 113-144 Hz, speed 1.12 or less. Both voice models were used up by midday on 31 December. The film `same-line` (Chicago and Rome, vox, loop) only needs a new, lower Sadaltager recording, then sound timing, render and inspection.
 - Lesson of 30 and 31 December: nearly every video fails its first check. Before inspecting, look at the finished film 3 pictures a second and test: hands, elbows and labels between x=60 and 1000 at rest; no face below y=1560; every sign up 0.8 s; a sound in the first second; nobody jumps at a cut; at most 10 lines. Long camera flights through one place pass more often than one cartoon after another.
-- Every sign stays readable for at least 0.8 seconds, also just before a cut or a cloud. Signs sit under y=170 and never cover a face.
-- People, elbows, boats and labels end at least 60 pixels inside the screen when the camera rests, and no clouds, breath or smoke pass over faces or the thing being talked about.
-- Words must match what sources say today: check newer pages for 'there is' claims, say 'most likely' when no official cause exists, and captions may not be surer than the video.
+- **Repair the same film until it passes; do not start a new one** (owner, 31 December 2026). Take the inspector's list, fix only that, look at guide-line stills, render once. So make two or three films ready early, not five half-ready ones.
+- Signs sit under y=170, stay readable 0.8 s also before a cut, and never cover a face. No clouds, breath or smoke over faces or the thing being talked about.
+- Words must match what sources say today: check newer pages for 'there is' claims, say 'most likely' when no official cause exists, and captions may not be surer than the video. The picture may not claim more than the words: a 'legal' new year is not a party.
 - No red-and-white socks, wreaths, red bobble hats, or anything else that looks like Christmas. When things leave, they leave the picture; they never fade, pop in or vanish. No real newspaper or brand names on signs. Never use the same prop for two scene changes.
 
 **Week of 22 December 2026, 14 videos with 48 hours of numbers** (1.0 = typical for that app; small numbers, so hints only):

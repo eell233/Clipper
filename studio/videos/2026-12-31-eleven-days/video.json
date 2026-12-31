@@ -130,9 +130,9 @@
   },
   {
    "t": 15.26,
-   "make": "glass/cheers",
-   "gain": 0.6,
-   "sound": "glass/cheers"
+   "make": "paper/card",
+   "gain": 0.7,
+   "sound": "paper/card"
   },
   {
    "t": 18.54,
