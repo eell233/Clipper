@@ -1,0 +1,198 @@
+{
+ "id": "2026-12-31-two-feet",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.12,
+ "tail": 1.3,
+ "direction": "your own natural voice and pitch, bright, amused and curious, a little quicker and livelier, short pauses, like letting a friend in on a funny secret",
+ "lines": [
+  {
+   "text": "Everest's first official height was fudged. By two feet.",
+   "gap": 0.12
+  },
+  {
+   "text": "Surveyors in India had spotted it from over a hundred miles away.",
+   "gap": 0.12
+  },
+  {
+   "text": "They weren't allowed any closer.",
+   "gap": 0.12
+  },
+  {
+   "text": "So they measured angles, with instruments it took twelve men to carry.",
+   "gap": 0.12
+  },
+  {
+   "text": "Then came years of math. And the answer?",
+   "gap": 0.12
+  },
+  {
+   "text": "Exactly 29,000 feet.",
+   "say": "Exactly twenty-nine-thousand feet.",
+   "gap": 0.12
+  },
+  {
+   "text": "Perfectly round. And that was the problem. Who'd believe that?",
+   "gap": 0.12
+  },
+  {
+   "text": "So, the story goes, they added two feet, just to look honest!",
+   "gap": 0.12
+  },
+  {
+   "text": "Today's best number? 29,032.",
+   "say": "Today's best number? Twenty-nine-thousand-and-thirty-two.",
+   "gap": 0.12
+  },
+  {
+   "text": "From that far away, they missed by only thirty feet!",
+   "gap": 0.12
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "wind/mountain",
+   "gain": 0.13,
+   "sound": "wind/mountain",
+   "bed": true,
+   "len": 4.2,
+   "seed": 2
+  },
+  {
+   "t": 3.9,
+   "make": "wind/open",
+   "gain": 0.13,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 8.2,
+   "seed": 3
+  },
+  {
+   "t": 11.9,
+   "make": "room_tone/quiet",
+   "gain": 0.22,
+   "sound": "room_tone/quiet",
+   "bed": true,
+   "len": 3.1,
+   "seed": 4
+  },
+  {
+   "t": 14.8,
+   "make": "wind/trees",
+   "gain": 0.1,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 5.4,
+   "seed": 5
+  },
+  {
+   "t": 20.0,
+   "make": "wind/mountain",
+   "gain": 0.13,
+   "sound": "wind/mountain",
+   "bed": true,
+   "len": 11.4,
+   "seed": 6
+  },
+  {
+   "t": 2.1,
+   "make": "jump/spring",
+   "gain": 0.5,
+   "sound": "jump/spring"
+  },
+  {
+   "t": 3.1,
+   "make": "step/snow",
+   "gain": 0.9,
+   "sound": "step/snow"
+  },
+  {
+   "t": 5.6,
+   "make": "whoosh_big/swell",
+   "gain": 0.35,
+   "sound": "whoosh_big/swell"
+  },
+  {
+   "t": 7.22,
+   "make": "gate/metal",
+   "gain": 0.4,
+   "sound": "gate/metal"
+  },
+  {
+   "t": 8.95,
+   "make": "pencil/write",
+   "gain": 0.6,
+   "sound": "pencil/write",
+   "len": 1.2
+  },
+  {
+   "t": 10.3,
+   "make": "elephant/trumpet",
+   "gain": 0.13,
+   "sound": "elephant/trumpet"
+  },
+  {
+   "t": 11.9,
+   "make": "page/turn",
+   "gain": 0.8,
+   "sound": "page/turn"
+  },
+  {
+   "t": 14.6,
+   "make": "whoosh_fast/heavy",
+   "gain": 0.5,
+   "sound": "whoosh_fast/heavy"
+  },
+  {
+   "t": 15.4,
+   "make": "paper/card",
+   "gain": 0.8,
+   "sound": "paper/card"
+  },
+  {
+   "t": 15.86,
+   "make": "pop/soft",
+   "gain": 0.6,
+   "sound": "pop/soft"
+  },
+  {
+   "t": 18.9,
+   "make": "gasp/breath",
+   "gain": 0.5,
+   "sound": "gasp/breath"
+  },
+  {
+   "t": 20.0,
+   "make": "pop/mouth",
+   "gain": 0.6,
+   "sound": "pop/mouth"
+  },
+  {
+   "t": 21.55,
+   "make": "step/powder",
+   "gain": 1.0,
+   "sound": "step/powder"
+  },
+  {
+   "t": 23.9,
+   "make": "whoosh/airy",
+   "gain": 0.5,
+   "sound": "whoosh/airy"
+  },
+  {
+   "t": 27.1,
+   "make": "slide/panel",
+   "gain": 0.6,
+   "sound": "slide/panel"
+  },
+  {
+   "t": 30.1,
+   "make": "camera/shutter",
+   "gain": 0.6,
+   "sound": "camera/shutter"
+  }
+ ]
+}

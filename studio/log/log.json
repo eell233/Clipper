@@ -2586,6 +2586,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261231115312",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-south-to-canada",
+   "title": "videos/2026-12-31-south-to-canada",
+   "why": "Failed inspection twice: first a repeated topic (Detroit), then the map was stretched almost three times too tall, Chicago stood in the lake and a label was covered",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [
