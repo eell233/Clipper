@@ -2652,6 +2652,17 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261231180814",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-mule-mail",
+   "title": "videos/2026-12-31-mule-mail",
+   "why": "Inspector failed it twice: second time one spoken line was too long, a waving man held still too long, and two shadows were in the wrong place",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

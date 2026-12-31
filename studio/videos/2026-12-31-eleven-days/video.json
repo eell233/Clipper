@@ -1,9 +1,9 @@
 {
  "id": "2026-12-31-eleven-days",
- "voice": "gemini:Algieba",
+ "voice": "gemini:Sadaltager",
  "speed": 1.12,
- "tail": 0.75,
- "direction": "your own natural voice and pitch, bright, warm and amused, a little quicker and livelier, short pauses, like a funny bedtime story",
+ "tail": 0.63,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amused, dry and playful, telling a funny true story",
  "lines": [
   {
    "text": "Britain once went to bed on the second, and woke up on the fourteenth.",
@@ -47,35 +47,35 @@
   {
    "t": 0.0,
    "make": "the quiet sound of a room",
-   "gain": 0.25,
+   "gain": 0.212,
    "bed": true,
-   "len": 13.4,
+   "len": 12.75,
    "seed": 1
   },
   {
-   "t": 13.0,
+   "t": 12.1,
    "make": "forest/morning",
    "gain": 0.22,
    "sound": "forest/morning",
    "bed": true,
-   "len": 8.7,
+   "len": 9.3,
    "seed": 2
   },
   {
-   "t": 21.2,
+   "t": 21.41,
    "make": "fire/camp",
    "gain": 0.4,
    "sound": "fire/camp",
    "bed": true,
-   "len": 3.46,
+   "len": 3.5,
    "seed": 1
   },
   {
-   "t": 21.0,
+   "t": 21.2,
    "make": "the quiet sound of a room",
    "gain": 0.18,
    "bed": true,
-   "len": 3.66,
+   "len": 3.72,
    "seed": 2
   },
   {
@@ -85,72 +85,73 @@
    "sound": "floor/creak"
   },
   {
-   "t": 1.7,
+   "t": 1.55,
    "make": "blow/puff",
    "gain": 0.5,
    "sound": "blow/puff"
   },
   {
-   "t": 2.55,
+   "t": 2.36,
    "make": "rooster/crow",
    "gain": 0.13,
    "sound": "rooster/crow",
    "len": 1.6
   },
   {
-   "t": 4.25,
+   "t": 3.98,
    "make": "cloth/rustle",
    "gain": 0.6,
    "sound": "cloth/rustle"
   },
   {
-   "t": 6.5,
+   "t": 6.06,
    "make": "buzzer/deny",
    "gain": 0.3,
    "sound": "buzzer/deny"
   },
   {
-   "t": 7.55,
+   "t": 6.89,
    "make": "hit/wood",
    "gain": 0.7,
    "sound": "hit/wood"
   },
   {
-   "t": 11.8,
+   "t": 11.88,
    "make": "scissors/cut",
    "gain": 0.7,
    "sound": "scissors/cut",
    "len": 0.8
   },
   {
-   "t": 13.0,
+   "t": 12.87,
    "make": "paper/page",
    "gain": 0.7,
    "sound": "paper/page"
   },
   {
-   "t": 16.05,
+   "t": 15.53,
    "make": "glass/cheers",
    "gain": 0.6,
    "sound": "glass/cheers"
   },
   {
-   "t": 18.75,
+   "t": 18.81,
    "make": "brake_drum/hit",
    "gain": 0.2,
    "sound": "brake_drum/hit"
   },
   {
-   "t": 21.5,
+   "t": 21.72,
    "make": "door/close",
    "gain": 0.6,
    "sound": "door/close"
   },
   {
-   "t": 23.3,
+   "t": 23.66,
    "make": "party_popper/pop",
    "gain": 0.5,
    "sound": "party_popper/pop"
   }
- ]
+ ],
+ "take": 3
 }
