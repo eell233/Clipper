@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-31 | This Mule Delivers the U.S. Mail | error | scheduled | scheduled |
 | 2026-12-31 | People Used to Rent Pineapples | error | scheduled | scheduled |
 | 2026-12-31 | The Night Britain Lost 11 Days | error | scheduled | scheduled |
 | 2026-12-31 | videos/2026-12-31-mule-mail (skipped: Inspector failed it twice: second time one spoken line was too long, a waving man held still too long, and two shadows were in the wrong place) | - | - | - |
@@ -79,6 +80,7 @@
 
 ## Problems
 
+- 2026-12-31 23:34 UTC: youtube did not accept "This Mule Delivers the U.S. Mail" after two tries.
 - 2026-12-31 22:15 UTC: youtube did not accept "People Used to Rent Pineapples" after two tries.
 - 2026-12-31 20:41 UTC: youtube did not accept "The Night Britain Lost 11 Days" after two tries.
 - 2026-12-30 22:31 UTC: youtube did not accept "The Fake Town That Made Itself Real" after two tries.
@@ -110,6 +112,7 @@
 
 ## Sources
 
+- **This Mule Delivers the U.S. Mail**: ideas from https://www.odditycentral.com/news/the-us-village-that-still-gets-its-mail-by-mule-five-days-a-week-is-located-in-arizona-ia82.html, https://www.marketplace.org/story/2026/03/27/how-does-mail-get-to-the-grand-canyon; facts from https://www.odditycentral.com/news/the-us-village-that-still-gets-its-mail-by-mule-five-days-a-week-is-located-in-arizona-ia82.html, https://www.worldatlas.com/places/how-long-it-takes-mail-to-reach-supai-at-the-bottom-of-the-grand-canyon.html, https://www.deseret.com/2000/7/31/19521010/in-age-of-e-mail-village-relies-on-mule-mail/, https://en.wikipedia.org/wiki/Supai,_Arizona, https://uspsblog.com/mule-mail/, https://facts.usps.com/8-mile-mule-train-delivery/
 - **People Used to Rent Pineapples**: ideas from https://theweek.com/articles/785763/how-pineapples-became-status-symbol, https://www.interestingfacts.com/fact/64a3937348fe818899359a83; facts from https://foundlingmuseum.org.uk/?p=11279, https://www.ianvisits.co.uk/blog/2020/05/20/when-lononders-would-rent-pineapples-instead-of-eating-them/, https://theweek.com/articles/785763/how-pineapples-became-status-symbol, https://en.wikipedia.org/wiki/Pineapple, https://en.wikipedia.org/wiki/Hawaiian_pizza
 - **The Night Britain Lost 11 Days**: ideas from https://www.amusingplanet.com/2020/08/why-britain-lost-11-days-in-september.html, https://www.nbcnews.com/world/asia/new-year-celebrations-world-2025-2026-sydney-trump-ukraine-gaza-peace-rcna251651; facts from https://www.mentalfloss.com/history/early-time-travel-why-britain-lost-11-days-1752, https://www.amusingplanet.com/2020/08/why-britain-lost-11-days-in-september.html, https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750
 - **videos/2026-12-31-mule-mail**: ideas from -; facts from -

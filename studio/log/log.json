@@ -2772,6 +2772,62 @@
     }
    },
    "asset": "6b36d3f7ab26feef8bb309c2"
+  },
+  {
+   "id": "2026-12-31-mule-mail",
+   "inspection": "PASS",
+   "date": "2026-12-31",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "f4742b921d8c737bb2540b68f3030fafe809545a5f194e428a7395890d156688",
+   "seconds": 30.9,
+   "voice": "gemini:Sadaltager",
+   "topic": "Mail delivered by mule to Supai, Arizona, at the bottom of a side canyon of the Grand Canyon",
+   "title": "This Mule Delivers the U.S. Mail",
+   "style": "atlas",
+   "format": "follow one delivery from the freezer to the postmark, with a machine that loses to an animal",
+   "hook": "a mule in a postal cap carrying U.S. mail along a cliff",
+   "look": "atlas because it is a landscape journey led by an animal: banded terracotta canyon paper, turquoise creek, ice blue freezer, dusk gold; hero shot: the letter flies in as a real sheet turning in space, then turns again when the mule takes it; a mule train going down the switchbacks level by level; Lemo touch: layered paper-cut strata with a golden rim light; depth: five rock layers, agave by the lens, a cliff that passes the camera; motion blur",
+   "trend_sources": [
+    "https://www.odditycentral.com/news/the-us-village-that-still-gets-its-mail-by-mule-five-days-a-week-is-located-in-arizona-ia82.html",
+    "https://www.marketplace.org/story/2026/03/27/how-does-mail-get-to-the-grand-canyon"
+   ],
+   "fact_sources": [
+    "https://www.odditycentral.com/news/the-us-village-that-still-gets-its-mail-by-mule-five-days-a-week-is-located-in-arizona-ia82.html",
+    "https://www.worldatlas.com/places/how-long-it-takes-mail-to-reach-supai-at-the-bottom-of-the-grand-canyon.html",
+    "https://www.deseret.com/2000/7/31/19521010/in-age-of-e-mail-village-relies-on-mule-mail/",
+    "https://en.wikipedia.org/wiki/Supai,_Arizona",
+    "https://uspsblog.com/mule-mail/",
+    "https://facts.usps.com/8-mile-mule-train-delivery/"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke"
+   ],
+   "posts": {
+    "youtube": {
+     "status": "error"
+    },
+    "tiktok": {
+     "id": "6b36e679392b2fb2d367c614",
+     "due": "2027-01-01T03:18:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b36e6792d966fc1e373b31e",
+     "due": "2027-01-01T03:18:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b36e663019b951904de5dc8"
   }
  ],
  "errors": [
@@ -2970,6 +3026,13 @@
    "platform": "youtube",
    "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
    "plain": "youtube did not accept \"People Used to Rent Pineapples\" after two tries."
+  },
+  {
+   "at": "2026-12-31T23:34:16.000Z",
+   "video": "2026-12-31-mule-mail",
+   "platform": "youtube",
+   "error": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+   "plain": "youtube did not accept \"This Mule Delivers the U.S. Mail\" after two tries."
   }
  ]
 }
