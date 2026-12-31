@@ -13,7 +13,8 @@
   autopilot.py post <dir> <1|2|3|4>    schedule one video on all three platforms in today's slot
   autopilot.py swap <dir>             put a re-made, re-checked file into posts that are still waiting (same times and words)
   autopilot.py test <dir>             test post: YouTube private, TikTok and Instagram as Buffer drafts
-  autopilot.py skip <topic> <why>     log an idea that failed its checks twice
+  autopilot.py lastresort <dir> <why>  evening only: allow one repaired but not perfect video (the owner, 31 December 2026)
+  autopilot.py skip <topic> <why>     log an idea that cannot be saved by repairs
   autopilot.py results                update links, errors and view counts; retry a failed post once
   autopilot.py report                 what is working (used once a week)
   autopilot.py unschedule             remove everything still waiting in Buffer that this tool scheduled
@@ -159,8 +160,33 @@ def ready(d):
     if not qa.get("pass") or qa.get("sha256") != h: raise Stop("this exact video file has not passed qa.py")
     if not os.path.exists(ap) or load(ap)["sha256"] != h: raise Stop("this exact video file has not been looked at and approved")
     x = inspection(d, h)
-    if x["verdict"] != "PASS": raise Stop("the independent inspector did not pass this video: " + "; ".join(str(p.get("problem")) for p in x["problems"])[:600])
+    if x["verdict"] != "PASS" and not last_resort(d, h): raise Stop("the independent inspector did not pass this video: " + "; ".join(str(p.get("problem")) for p in x["problems"])[:600])
     return f, h
+
+
+# ---------- last resort (the owner, 31 December 2026: post a less than perfect video only when it cannot be repaired in time) ----------
+EVENING = 18                                                                    # not before 6 PM in the owner's time zone
+MUST = ("facts", "length", "narrator", "music", "new topic")                    # never waived, whatever the hour
+
+
+def last_resort_ok(d, h):
+    """Only small faults may go out, only in the evening, only after at least two inspections of this video, and only a file that passed qa.py."""
+    qa = load(f"{d}/build/qa.json"); x = inspection(d, h); t = datetime.now(ZoneInfo(load(CONFIG)["timezone"])); vid = os.path.basename(d.rstrip("/"))
+    if not qa.get("pass") or qa.get("sha256") != h: raise Stop("last resort: this exact video file has not passed qa.py")
+    if t.hour < EVENING: raise Stop("last resort: not before 6 PM; keep repairing the video")
+    wrong = [k for k in MUST if not x["checks"][k]["ok"]]
+    if wrong: raise Stop("last resort: never with a fault in " + ", ".join(wrong) + "; repair it")
+    low = [k for k in SCORES if x["scores"][k]["score"] < 3]
+    if low: raise Stop("last resort: the inspector scored it below 3 for " + ", ".join(low) + "; repair it")
+    seen = set()
+    for n in sorted(os.listdir(INSPECTED)) if os.path.isdir(INSPECTED) else []: seen |= set(re.findall(rf"<!-- {re.escape(vid)} (\w+) (?:PASS|FAIL) -->", open(f"{INSPECTED}/{n}").read()))
+    if len(seen | {h[:12]}) < 2: raise Stop("last resort: this video has been inspected only once; repair it and inspect it again")
+
+
+def last_resort(d, h):
+    p = f"{d}/build/lastresort.json"
+    if not os.path.exists(p) or load(p).get("sha256") != h: return False
+    last_resort_ok(d, h); return True
 
 
 # ---------- the independent inspector (.claude/agents/video-inspector.md) ----------
@@ -287,7 +313,7 @@ def morning():
     if not today: bad.append("today's videos were not made")
     elif len(today) < want: bad.append(f"only {len(today)} of today's {want} videos are ready")
     for v in today:
-        if v.get("inspection") != "PASS": bad.append(f"\"{v['title']}\" has no inspector PASS")
+        if v.get("inspection") not in ("PASS", "LAST RESORT"): bad.append(f"\"{v['title']}\" has no inspector PASS")
         for s, nm in names.items():
             if v["posts"].get(s, {}).get("status") not in ("scheduled", "sending", "sent"): bad.append(f"\"{v['title']}\" is not scheduled on {nm}")
     y = of(t - timedelta(days=1))
@@ -345,7 +371,7 @@ def publish(d, mode, n=None):
     org, ch = confirmed()
     record(d)
     if not rec:
-        rec = {"id": vid, "inspection": "PASS", "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
+        rec = {"id": vid, "inspection": "PASS" if inspection(d, h)["verdict"] == "PASS" else "LAST RESORT", "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
                **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "techniques": p.get("techniques", []), "posts": {}}; log["videos"].append(rec)
     save(LOG, log); asset = rec.get("asset")
     for s in SERVICES:
@@ -389,7 +415,7 @@ def swap(d):
             x.update(due=r["post"]["dueAt"], status=r["post"]["status"]); done += 1; print(f"{s}: new file in place, {x['status']} for {when(x['due']).astimezone(ZoneInfo(cfg['timezone'])):%a %-I:%M %p}")
         except ApiError as e: bad += 1; error(log, vid, s, e, f"{s} kept the earlier version of \"{p['title']}\".")
     record(d)
-    if done: rec.update(sha256=h, inspection="PASS", asset=asset, voice=narrator(d), seconds=load(f"{d}/build/qa.json").get("seconds"))
+    if done: rec.update(sha256=h, inspection="PASS" if inspection(d, h)["verdict"] == "PASS" else "LAST RESORT", asset=asset, voice=narrator(d), seconds=load(f"{d}/build/qa.json").get("seconds"))
     save(LOG, log); render(log); return 2 if bad else 0
 
 
@@ -488,6 +514,9 @@ def main(a):
     elif cmd == "approve":
         if len(a) < 3 or len(a[2]) < 30: raise Stop("say what you saw in the frames and how the facts were verified")
         d = a[1].rstrip("/"); save(f"{d}/build/approved.json", {"sha256": sha(f"{d}/build/final.mp4"), "note": a[2]}); print("approved")
+    elif cmd == "lastresort":
+        if len(a) < 3 or len(a[2]) < 30: raise Stop("say what is still wrong and why it cannot be repaired in time")
+        d = a[1].rstrip("/"); h = sha(f"{d}/build/final.mp4"); last_resort_ok(d, h); save(f"{d}/build/lastresort.json", {"sha256": h, "why": a[2]}); print("allowed as a last resort: tell the owner what is still wrong")
     elif cmd == "measure": return measure(a[1], a[2])
     elif cmd == "examples": return examples(a[1])
     elif cmd == "inspected": print("saved:", record(a[1])["verdict"])

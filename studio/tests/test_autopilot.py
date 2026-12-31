@@ -40,7 +40,7 @@ class T(unittest.TestCase):
     def run_(self, *a):
         u = f"http://127.0.0.1:{self.s.server_port}"; e = {**os.environ, "CLIPPER_ROOT": self.root, "CLIPPER_DATA": self.d, "BUFFER_API": u, "BUFFER_UPLOADS": u + "/uploads", "CLIPPER_WAIT": "0", "CLIPPER_VIDEOS": self.d, "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}
         # choose a time zone in which today's slots are still ahead, so the tests pass at any hour
-        h = datetime.datetime.now(datetime.timezone.utc).hour; z = max(-12, -(h - 6)); self.c["timezone"] = "Etc/GMT" + (f"{-z:+d}" if z else ""); json.dump({**json.load(open(f"{self.d}/config.json")), "timezone": self.c["timezone"]}, open(f"{self.d}/config.json", "w"))
+        h = datetime.datetime.now(datetime.timezone.utc).hour; z = max(-12, -(h - 6)) if not getattr(self, "evening", 0) else (19 - h + 12) % 24 - 12; self.c["timezone"] = "Etc/GMT" + (f"{-z:+d}" if z else ""); json.dump({**json.load(open(f"{self.d}/config.json")), "timezone": self.c["timezone"]}, open(f"{self.d}/config.json", "w"))
         r = subprocess.run([sys.executable, APP, *a], env=e, capture_output=True, text=True); self.assertEqual(r.stderr, ""); return r.returncode, r.stdout
     def confirm(self): return self.run_("confirm", "alt-youtube", "alt-tiktok", "alt-instagram")
     def checks(self, **bad): return {k: {"found": "x", "rule": "y", "ok": bad.get(k, True)} for k in ("length", "lines", "opening words", "pace", "narrator", "pitch", "music", "shots", "text", "facts", "new topic", "viral techniques")}
@@ -97,6 +97,14 @@ class T(unittest.TestCase):
         self.inspect(d); self.assertEqual(self.run_("post", d, "1")[0], 0)
     def test_failed_inspection_is_refused(self):
         self.confirm(); d = self.video(); self.inspect(d, "FAIL"); rc, out = self.run_("post", d, "1"); self.assertEqual(rc, 3); self.assertIn("caption cut off", out); self.assertFalse(self.s.creates or self.s.uploads)
+    def test_last_resort_only_in_the_evening_after_repairs(self):
+        self.confirm(); d = self.video(); why = "one sign is a little short and the usage limit is reached"; go = lambda: self.run_("lastresort", d, why)
+        open(f"{d}/build/final.mp4", "w").write("first try"); self.inspect(d, "FAIL", score=4); self.run_("inspected", d); open(f"{d}/build/final.mp4", "w").write("v1"); self.inspect(d, "FAIL", score=4)
+        rc, out = go(); self.assertEqual(rc, 3); self.assertIn("6 PM", out); self.evening = 1
+        self.inspect(d, "FAIL", score=4, checks=self.checks(facts=False)); self.assertIn("facts", go()[1]); self.inspect(d, "FAIL", score=2); self.assertIn("below 3", go()[1]); self.inspect(d, "FAIL", score=4)
+        self.assertEqual(self.run_("post", d, "1")[0], 3); self.assertFalse(self.s.creates); self.assertEqual(go()[0], 0); self.assertEqual(self.run_("post", d, "1")[0], 0); self.assertEqual(self.log()["videos"][0]["inspection"], "LAST RESORT")
+    def test_last_resort_needs_two_inspections(self):
+        self.confirm(); self.evening = 1; d = self.video(); self.inspect(d, "FAIL", score=4); self.run_("inspected", d); rc, out = self.run_("lastresort", d, "one sign is a little short and the usage limit is reached"); self.assertEqual(rc, 3); self.assertIn("only once", out)
     def test_pass_for_another_file_is_refused(self):
         self.confirm(); d = self.video(); e = self.video("v2", "tallest dune", inspect=False); shutil.copy(f"{d}/build/inspection.json", f"{e}/build/inspection.json"); rc, out = self.run_("post", e, "1"); self.assertEqual(rc, 3); self.assertIn("different video file", out); self.assertFalse(self.s.creates or self.s.uploads)
     def test_half_or_contradictory_inspection_is_refused(self):
