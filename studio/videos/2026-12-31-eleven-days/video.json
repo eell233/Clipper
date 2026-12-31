@@ -123,10 +123,10 @@
    "len": 0.8
   },
   {
-   "t": 12.87,
-   "make": "paper/page",
-   "gain": 0.7,
-   "sound": "paper/page"
+   "t": 12.82,
+   "make": "sheep/bleat",
+   "gain": 0.5,
+   "sound": "sheep/bleat"
   },
   {
    "t": 15.53,
