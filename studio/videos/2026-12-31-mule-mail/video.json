@@ -81,11 +81,11 @@
    "sound": "brake_drum/hit"
   },
   {
-   "t": 8.7,
+   "t": 9.0,
    "make": "donkey/bray",
-   "gain": 0.6,
+   "gain": 0.4,
    "sound": "donkey/bray",
-   "len": 1.0
+   "len": 2.7
   },
   {
    "t": 9.5,
