@@ -19,11 +19,7 @@
    "gap": 0.14
   },
   {
-   "text": "Three years later came a second line.",
-   "gap": 0.1
-  },
-  {
-   "text": "This one wiggled!",
+   "text": "Three years later came a second line. This one wiggled!",
    "gap": 0.16
   },
   {
@@ -88,7 +84,7 @@
    "gain": 0.13,
    "sound": "wind/open",
    "bed": true,
-   "len": 9.05,
+   "len": 9.35,
    "seed": 5
   },
   {
@@ -131,50 +127,50 @@
    "len": 2.0
   },
   {
-   "t": 10.95,
+   "t": 11.4,
    "make": "jump/spring",
-   "gain": 0.45,
+   "gain": 0.6,
    "sound": "jump/spring"
   },
   {
-   "t": 12.7,
+   "t": 12.9,
    "make": "sparkle/burst",
    "gain": 0.3,
    "sound": "sparkle/burst"
   },
   {
-   "t": 15.95,
+   "t": 16.2,
    "make": "knock/desk",
    "gain": 0.6,
    "sound": "knock/desk"
   },
   {
-   "t": 21.95,
+   "t": 22.15,
    "make": "pop/soft",
    "gain": 0.5,
    "sound": "pop/soft"
   },
   {
-   "t": 22.85,
+   "t": 23.05,
    "make": "pop/soft",
    "gain": 0.5,
    "sound": "pop/soft",
    "seed": 2
   },
   {
-   "t": 24.55,
-   "make": "whoosh/long",
-   "gain": 0.5,
-   "sound": "whoosh/long"
+   "t": 24.6,
+   "make": "whoosh_big/gust",
+   "gain": 0.3,
+   "sound": "whoosh_big/gust"
   },
   {
-   "t": 26.0,
+   "t": 26.25,
    "make": "knock/table",
    "gain": 0.8,
    "sound": "knock/table"
   },
   {
-   "t": 26.12,
+   "t": 26.4,
    "make": "whoosh_fast/heavy",
    "gain": 0.4,
    "sound": "whoosh_fast/heavy"

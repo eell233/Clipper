@@ -2608,6 +2608,28 @@
    "trend_sources": [],
    "fact_sources": [],
    "posts": {}
+  },
+  {
+   "id": "skip-20261231125117",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-two-feet",
+   "title": "videos/2026-12-31-two-feet",
+   "why": "Failed the inspector twice (people and labels too near the screen edges, first sound too late). Skipped by the one-re-make rule.",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
+  },
+  {
+   "id": "skip-20261231133932",
+   "date": "2026-12-31",
+   "mode": "skipped",
+   "topic": "videos/2026-12-31-nobody-wants",
+   "title": "videos/2026-12-31-nobody-wants",
+   "why": "Not suitable now: people were recently killed in strikes near the same disputed border, so a comedy about it would be in poor taste. Only the owner should bring this topic back.",
+   "trend_sources": [],
+   "fact_sources": [],
+   "posts": {}
   }
  ],
  "errors": [

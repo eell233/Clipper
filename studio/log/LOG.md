@@ -2,6 +2,8 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2026-12-31 | videos/2026-12-31-nobody-wants (skipped: Not suitable now: people were recently killed in strikes near the same disputed border, so a comedy about it would be in poor taste. Only the owner should bring this topic back.) | - | - | - |
+| 2026-12-31 | videos/2026-12-31-two-feet (skipped: Failed the inspector twice (people and labels too near the screen edges, first sound too late). Skipped by the one-re-make rule.) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-ball-drop (skipped: Failed the inspector twice (first ball scene: rope not in hands, men look alike, signs too short). Skipped by the one-re-make rule.) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-south-to-canada (skipped: Failed inspection twice: first a repeated topic (Detroit), then the map was stretched almost three times too tall, Chicago stood in the lake and a label was covered) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-mail-a-baby (skipped: Failed inspection twice: rule book appears in one frame at 0:06.3; grandma's hand covers her cheek at 0:30.4) | - | - | - |
@@ -101,6 +103,8 @@
 
 ## Sources
 
+- **videos/2026-12-31-nobody-wants**: ideas from -; facts from -
+- **videos/2026-12-31-two-feet**: ideas from -; facts from -
 - **videos/2026-12-31-ball-drop**: ideas from -; facts from -
 - **videos/2026-12-31-south-to-canada**: ideas from -; facts from -
 - **videos/2026-12-30-mail-a-baby**: ideas from -; facts from -
