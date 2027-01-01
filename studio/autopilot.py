@@ -421,15 +421,29 @@ def swap(d):
 
 
 # ---------- results ----------
+def read_posts(ids, size=20):
+    """{id: post, or the ApiError it gave}. Many posts per request: Buffer allows 150 requests per 15 minutes and 3,000 a month, and posting needs them too."""
+    out = {}
+    for i in range(0, len(ids), size):
+        part = ids[i:i + size]; k = range(len(part))
+        q = "query(" + ",".join(f"$i{n}:PostInput!" for n in k) + "){" + " ".join(f"p{n}:post(input:$i{n}){{{POST}}}" for n in k) + "}"
+        try: got = gql(q, {f"i{n}": {"id": part[n]} for n in k}); out.update({part[n]: got[f"p{n}"] for n in k})
+        except ApiError as e:
+            if "answered 429" in str(e): out.update({x: e for x in ids[i:]}); break      # the limit is reached: stop asking
+            if len(part) == 1: out[part[0]] = e
+            else: out.update(read_posts(part, max(1, size // 4)))      # one bad post must not hide the others
+    return out
+
+
 def results():
-    log = load(LOG); org = ch = None; cfg = load(CONFIG)
+    log = load(LOG); org = ch = None; cfg = load(CONFIG); due = lambda v, x: bool(x.get("id")) and x.get("status") != "cancelled" and not (v["mode"] == "test" and x.get("status") == "draft") and timedelta(0) <= now() - when(x["due"]) <= timedelta(days=35)
+    got = read_posts([x["id"] for v in log["videos"] for x in v["posts"].values() if due(v, x)]); full = [e for e in got.values() if isinstance(e, ApiError) and "answered 429" in str(e)]
+    if full: error(log, "results", "buffer", full[0], "Buffer's request limit was reached, so some results are from an earlier day.")
     for v in log["videos"]:
         for s, x in v["posts"].items():
-            if not x.get("id") or x.get("status") == "cancelled" or v["mode"] == "test" and x.get("status") == "draft": continue
-            old = now() - when(x["due"]) > timedelta(days=35)
-            if old or when(x["due"]) > now(): continue
-            try: r = gql("query($i:PostInput!){post(input:$i){" + POST + "}}", {"i": {"id": x["id"]}})["post"]
-            except ApiError as e: error(log, v["id"], s, e, f"Could not read the results for {s}."); continue
+            r = got.get(x.get("id"))
+            if not r or r in full: continue
+            if isinstance(r, ApiError): error(log, v["id"], s, r, f"Could not read the results for {s}."); continue
             x["status"] = r["status"]
             if r.get("externalLink"): x["link"] = re.sub(r"/@[^/]+/", "/@/", r["externalLink"])      # the repo is public: no account names
             if r.get("metrics"): x["metrics"] = {m["type"]: m["value"] for m in r["metrics"]}; x["metrics_at"] = r.get("metricsUpdatedAt")
