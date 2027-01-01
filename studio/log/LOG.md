@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | scheduled | scheduled |
 | 2027-01-01 | Chicago Is as Far North as Rome | - | scheduled | scheduled |
 | 2026-12-31 | This Mule Delivers the U.S. Mail | error | [sent, 247 views](https://tiktok.com/@/video/7725673245256518926) | [sent, 330 views](https://www.instagram.com/reel/Dho0Yz2Irt9/) |
 | 2026-12-31 | People Used to Rent Pineapples | error | [sent, 270 views](https://tiktok.com/@/video/7725642044030405901) | [sent, 244 views](https://www.instagram.com/reel/DhomiegIlgK/) |
@@ -113,6 +114,7 @@
 
 ## Sources
 
+- **The Corner Kentucky Lost to a Ruler**: ideas from https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/, https://en.wikipedia.org/wiki/Kentucky_Bend; facts from https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/, https://en.wikipedia.org/wiki/Kentucky_Bend, https://www.worldatlas.com/exclaves/kentucky-bend.html, https://www.gutenberg.org/files/245/245-0.txt, https://www.mentalfloss.com/article/28816/welcome-bubbleland-life-strange-little-chunk-kentucky
 - **Chicago Is as Far North as Rome**: ideas from https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4, https://digg.com/2019/map-north-american-cities-switched-cities-same-latitude; facts from https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4, https://www.livescience.com/planet-earth/weather/why-do-european-cities-have-milder-winters-than-those-in-north-america-despite-being-at-the-same-latitude, https://edwinpgerber.github.io/posts/2019/03/05, https://en.wikipedia.org/wiki/Climate_of_Rome
 - **This Mule Delivers the U.S. Mail**: ideas from https://www.odditycentral.com/news/the-us-village-that-still-gets-its-mail-by-mule-five-days-a-week-is-located-in-arizona-ia82.html, https://www.marketplace.org/story/2026/03/27/how-does-mail-get-to-the-grand-canyon; facts from https://www.odditycentral.com/news/the-us-village-that-still-gets-its-mail-by-mule-five-days-a-week-is-located-in-arizona-ia82.html, https://www.worldatlas.com/places/how-long-it-takes-mail-to-reach-supai-at-the-bottom-of-the-grand-canyon.html, https://www.deseret.com/2000/7/31/19521010/in-age-of-e-mail-village-relies-on-mule-mail/, https://en.wikipedia.org/wiki/Supai,_Arizona, https://uspsblog.com/mule-mail/, https://facts.usps.com/8-mile-mule-train-delivery/
 - **People Used to Rent Pineapples**: ideas from https://theweek.com/articles/785763/how-pineapples-became-status-symbol, https://www.interestingfacts.com/fact/64a3937348fe818899359a83; facts from https://foundlingmuseum.org.uk/?p=11279, https://www.ianvisits.co.uk/blog/2020/05/20/when-lononders-would-rent-pineapples-instead-of-eating-them/, https://theweek.com/articles/785763/how-pineapples-became-status-symbol, https://en.wikipedia.org/wiki/Pineapple, https://en.wikipedia.org/wiki/Hawaiian_pizza

@@ -2955,6 +2955,58 @@
     }
    },
    "asset": "6b37964228e81da6694ba3b8"
+  },
+  {
+   "id": "2027-01-01-lost-corner",
+   "inspection": "PASS",
+   "date": "2027-01-01",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "a79ebc8aad7fac14551e26ba6288622038815239deb8c559e4ef48155543772f",
+   "seconds": 31.2,
+   "voice": "gemini:Sadaltager",
+   "topic": "Kentucky Bend, the piece of Kentucky cut off from the rest of the state",
+   "title": "The Corner Kentucky Lost to a Ruler",
+   "style": "vox",
+   "format": "a map mistake followed from the ruler to the voting booth",
+   "hook": "This piece of Kentucky isn't attached to Kentucky!",
+   "look": "vox because it is a map surprise: true state shapes and the real river loop as white-edged paper, bold tags, a red ruler line; hero shot: the lost corner as a little character, roped to big Kentucky until the rope snaps; Lemo touch: layered paper hills and corn; depth: five farm layers, grass by the lens, a tilted map with clouds that rush past, a truck ride with parallax; motion blur",
+   "trend_sources": [
+    "https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/",
+    "https://en.wikipedia.org/wiki/Kentucky_Bend"
+   ],
+   "fact_sources": [
+    "https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/",
+    "https://en.wikipedia.org/wiki/Kentucky_Bend",
+    "https://www.worldatlas.com/exclaves/kentucky-bend.html",
+    "https://www.gutenberg.org/files/245/245-0.txt",
+    "https://www.mentalfloss.com/article/28816/welcome-bubbleland-life-strange-little-chunk-kentucky"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b379c4abb0f54f22d69db78",
+     "due": "2027-01-01T21:23:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b379c4f392b2fb2d3ad7bc9",
+     "due": "2027-01-01T21:23:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b379c4872f9a1108d0120a3"
   }
  ],
  "errors": [
