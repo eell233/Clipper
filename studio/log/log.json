@@ -3058,6 +3058,55 @@
     }
    },
    "asset": "6b37a45a72f9a1108d012e04"
+  },
+  {
+   "id": "2027-01-01-emu-war",
+   "inspection": "PASS",
+   "date": "2027-01-01",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "07ba456535b604a0609904edeceeb4ef4c4949fac8b3efe398819ee42011d9a9",
+   "seconds": 32.8,
+   "voice": "gemini:Sadaltager",
+   "topic": "The Emu War of 1932, when the Australian army failed against emus",
+   "title": "The Army That Lost a War to Birds",
+   "style": "mix",
+   "format": "a funny true war story told as a losing score: map dive, charge at the camera, medal ceremony for the wrong side",
+   "hook": "Australia once went to war with birds. And the birds won.",
+   "look": "mix because it is a landscape comedy with punchy facts: storybook wheat country with bold paper tags; hero shot: rows of emus charging from the horizon to the lens across wheat in true perspective; Lemo touch: layered paper wheat; depth: a dive from a tilted map of Australia, a turning medal, five field layers, blurred wheat by the lens; motion blur",
+   "trend_sources": [
+    "https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/",
+    "https://en.wikipedia.org/wiki/Emu_War"
+   ],
+   "fact_sources": [
+    "https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/",
+    "https://en.wikipedia.org/wiki/Emu_War"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b37b88985d68a419c3cc6af",
+     "due": "2027-01-02T03:11:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b37b88abb0f54f22d772d1d",
+     "due": "2027-01-02T03:11:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b37b8868396a525d2ad189a"
   }
  ],
  "errors": [

@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2027-01-01 | The Army That Lost a War to Birds | - | scheduled | scheduled |
 | 2027-01-01 | This Dog's Job Was Cooking Dinner | - | scheduled | scheduled |
 | 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | scheduled | scheduled |
 | 2027-01-01 | Chicago Is as Far North as Rome | - | scheduled | scheduled |
@@ -115,6 +116,7 @@
 
 ## Sources
 
+- **The Army That Lost a War to Birds**: ideas from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War; facts from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War
 - **This Dog's Job Was Cooking Dinner**: ideas from https://www.tiktok.com/@miniminuteman/video/7622014954756984078; facts from https://www.kqed.org/bayareabites/82052/turnspit-dogs-the-rise-and-fall-of-the-vernepator-cur, https://www.dogsinhistory.org/stories-dogs-in-history/whiskey-last-turnspit-dog-abergavenny, https://en.wikipedia.org/wiki/Turnspit_dog, https://www.zmescience.com/feature-post/natural-sciences/animals/pets/turnspit-dog-extinct-kitchen/
 - **The Corner Kentucky Lost to a Ruler**: ideas from https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/, https://en.wikipedia.org/wiki/Kentucky_Bend; facts from https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/, https://en.wikipedia.org/wiki/Kentucky_Bend, https://www.worldatlas.com/exclaves/kentucky-bend.html, https://www.gutenberg.org/files/245/245-0.txt, https://www.mentalfloss.com/article/28816/welcome-bubbleland-life-strange-little-chunk-kentucky
 - **Chicago Is as Far North as Rome**: ideas from https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4, https://digg.com/2019/map-north-american-cities-switched-cities-same-latitude; facts from https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4, https://www.livescience.com/planet-earth/weather/why-do-european-cities-have-milder-winters-than-those-in-north-america-despite-being-at-the-same-latitude, https://edwinpgerber.github.io/posts/2019/03/05, https://en.wikipedia.org/wiki/Climate_of_Rome
