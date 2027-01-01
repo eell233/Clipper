@@ -1,0 +1,108 @@
+{
+ "id": "sample-fishing-bear",
+ "voice": "gemini:Algieba",
+ "speed": 1.04,
+ "lead": 0.1,
+ "tail": 1.3,
+ "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "A polar bear used to go fishing in London's river.",
+   "gap": 0.1
+  },
+  {
+   "text": "On a very long rope."
+  },
+  {
+   "text": "In 1252, Norway's king sent him to England's king as a gift.",
+   "say": "In twelve-fifty-two, Norway's king sent him to England's king as a gift."
+  },
+  {
+   "text": "Old records only say white bear, but he was most likely a polar bear. He moved into the Tower of London,",
+   "gap": 0.02
+  },
+  {
+   "text": "and he was hungry."
+  },
+  {
+   "text": "So the king handed the bill to the city: four pence a day."
+  },
+  {
+   "text": "London also had to buy a muzzle, a chain, and that rope."
+  },
+  {
+   "text": "Why the rope? So he could catch his own dinner.",
+   "gap": 0.22
+  },
+  {
+   "text": "Three years later, another royal gift turned up, this time from France.",
+   "gap": 0.3
+  },
+  {
+   "text": "An elephant."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.1,
+   "make": "splash/big",
+   "sound": "splash/big",
+   "gain": 0.42
+  },
+  {
+   "t": 3.7,
+   "make": "whoosh/rope",
+   "sound": "whoosh/rope",
+   "gain": 0.4
+  },
+  {
+   "t": 4.72,
+   "make": "splash/plunge",
+   "sound": "splash/plunge",
+   "gain": 0.45
+  },
+  {
+   "t": 9.75,
+   "make": "pencil/write",
+   "sound": "pencil/write",
+   "gain": 0.4,
+   "len": 0.8
+  },
+  {
+   "t": 15.3,
+   "make": "bear/growl",
+   "sound": "bear/growl",
+   "gain": 0.4,
+   "len": 1.0
+  },
+  {
+   "t": 17.42,
+   "make": "coins/handful",
+   "sound": "coins/handful",
+   "gain": 0.35
+  },
+  {
+   "t": 21.3,
+   "make": "chain/rattle",
+   "sound": "chain/rattle",
+   "gain": 0.75,
+   "len": 1.0
+  },
+  {
+   "t": 24.5,
+   "make": "splash/big",
+   "sound": "splash/big",
+   "gain": 0.42,
+   "seed": 2
+  },
+  {
+   "t": 29.75,
+   "make": "elephant/trumpet",
+   "sound": "elephant/trumpet",
+   "gain": 0.42
+  }
+ ]
+}
