@@ -3007,6 +3007,57 @@
     }
    },
    "asset": "6b379c4872f9a1108d0120a3"
+  },
+  {
+   "id": "2027-01-01-kitchen-dog",
+   "inspection": "PASS",
+   "date": "2027-01-01",
+   "mode": "live",
+   "slot": 3,
+   "sha256": "5a2beee77b2e639d0bb11abc6c828bae7243246f6256226e95f1bb0d4403c652",
+   "seconds": 24.8,
+   "voice": "gemini:Algieba",
+   "topic": "Turnspit dogs that ran in a wheel to roast dinner in British kitchens",
+   "title": "This Dog's Job Was Cooking Dinner",
+   "style": "atlas",
+   "format": "a forgotten job told like a working week: shift, colleague, Sunday off, replaced by a machine, pay day",
+   "hook": "This dog's job was cooking dinner!",
+   "look": "atlas because it is a cozy story led by a small animal: firelit brick kitchen, snow at the window, copper pans; hero shot: the turning wheel with treads and a dog running inside, a dinner table in true perspective; Lemo touch: layered paper with a light rim and warm firelight; depth: room layers, herbs and candles by the lens; motion blur",
+   "trend_sources": [
+    "https://www.tiktok.com/@miniminuteman/video/7622014954756984078"
+   ],
+   "fact_sources": [
+    "https://www.kqed.org/bayareabites/82052/turnspit-dogs-the-rise-and-fall-of-the-vernepator-cur",
+    "https://www.dogsinhistory.org/stories-dogs-in-history/whiskey-last-turnspit-dog-abergavenny",
+    "https://en.wikipedia.org/wiki/Turnspit_dog",
+    "https://www.zmescience.com/feature-post/natural-sciences/animals/pets/turnspit-dog-extinct-kitchen/"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke",
+    "short"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b37a45b85d68a419c32ee65",
+     "due": "2027-01-02T01:12:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b37a45c4ded4d9c91f11da9",
+     "due": "2027-01-02T01:12:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b37a45a72f9a1108d012e04"
   }
  ],
  "errors": [
