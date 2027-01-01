@@ -98,10 +98,10 @@
    "len": 2.2
   },
   {
-   "t": 11.1,
-   "make": "whoosh_fast/heavy",
-   "gain": 0.4,
-   "sound": "whoosh_fast/heavy"
+   "t": 0.55,
+   "make": "cloth/rustle",
+   "gain": 0.5,
+   "sound": "cloth/rustle"
   },
   {
    "t": 13.08,
