@@ -1,0 +1,144 @@
+{
+ "id": "sample-pixel-story",
+ "voice": "gemini:Algieba",
+ "speed": 1.08,
+ "lead": 0.1,
+ "tail": 0.9,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, bright, amused and curious",
+ "music": {
+  "mood": "none"
+ },
+ "lines": [
+  {
+   "text": "Parts of the Great Wall are held together with sticky rice."
+  },
+  {
+   "text": "Ming builders boiled it into soup, then stirred in lime to make mortar.",
+   "say": "Ming builders boiled it into soup,\n\nthen stirred in lime to make mortar."
+  },
+  {
+   "text": "The secret? Starch."
+  },
+  {
+   "text": "It helps lock the mortar tight."
+  },
+  {
+   "text": "So centuries later, lunch is still holding up the wall."
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "make": "mountain wind",
+   "gain": 0.14,
+   "bed": true,
+   "len": 3.1,
+   "dur": 5
+  },
+  {
+   "t": 2.75,
+   "make": "a small campfire",
+   "gain": 0.6,
+   "bed": true,
+   "len": 3.9,
+   "dur": 6,
+   "sound": "fire/small"
+  },
+  {
+   "t": 6.35,
+   "make": "bubbles underwater",
+   "gain": 0.14,
+   "bed": true,
+   "len": 3.4,
+   "dur": 5
+  },
+  {
+   "t": 9.6,
+   "make": "birds singing in the morning",
+   "gain": 0.13,
+   "bed": true,
+   "len": 3.55,
+   "dur": 6
+  },
+  {
+   "t": 0.05,
+   "make": "stretching rubber",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.8
+  },
+  {
+   "t": 1.0,
+   "make": "a rock breaking",
+   "gain": 0.7,
+   "sound": "break/rock"
+  },
+  {
+   "t": 1.08,
+   "make": "a sharp slap",
+   "gain": 0.6,
+   "sound": "hit/slap"
+  },
+  {
+   "t": 2.6,
+   "make": "a soup pot boiling",
+   "gain": 0.35,
+   "hit": false,
+   "len": 0.7,
+   "sound": "pot/boil"
+  },
+  {
+   "t": 4.12,
+   "make": "a bite of crunchy food",
+   "gain": 0.35
+  },
+  {
+   "t": 5.15,
+   "make": "dragging a heavy sack",
+   "gain": 0.4,
+   "hit": false,
+   "len": 0.7
+  },
+  {
+   "t": 6.38,
+   "make": "a splash in water",
+   "gain": 0.45
+  },
+  {
+   "t": 7.46,
+   "make": "a springy boing",
+   "gain": 0.6
+  },
+  {
+   "t": 8.65,
+   "make": "a chain rattling",
+   "gain": 0.8,
+   "hit": false,
+   "len": 0.6
+  },
+  {
+   "t": 9.3,
+   "make": "a rock breaking",
+   "gain": 0.7,
+   "seed": 2,
+   "sound": "break/rock"
+  },
+  {
+   "t": 10.82,
+   "make": "a soft pop made with the lips",
+   "gain": 0.5
+  },
+  {
+   "t": 11.34,
+   "make": "a cup set on a saucer",
+   "gain": 0.5,
+   "seed": 1
+  },
+  {
+   "t": 11.76,
+   "make": "a cup set on a saucer",
+   "gain": 0.5,
+   "seed": 5
+  }
+ ]
+}
