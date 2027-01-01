@@ -75,14 +75,8 @@
    "t": 15.3,
    "make": "bear/growl",
    "sound": "bear/growl",
-   "gain": 0.4,
+   "gain": 1.5,
    "len": 1.0
-  },
-  {
-   "t": 17.42,
-   "make": "coins/handful",
-   "sound": "coins/handful",
-   "gain": 0.35
   },
   {
    "t": 21.3,
@@ -103,6 +97,14 @@
    "make": "elephant/trumpet",
    "sound": "elephant/trumpet",
    "gain": 0.42
+  },
+  {
+   "t": 31.72,
+   "make": "bear/growl",
+   "sound": "bear/growl",
+   "gain": 4.2,
+   "seed": 2,
+   "len": 0.9
   }
  ]
 }
