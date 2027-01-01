@@ -1,0 +1,127 @@
+{
+ "id": "2027-01-01-lost-corner",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.0,
+ "tail": 0.95,
+ "direction": "your own natural voice and pitch, bright and lively, relaxed and clear, short pauses, amused and playful, telling a funny true story to a friend",
+ "lines": [
+  {
+   "text": "This piece of Kentucky isn't attached to Kentucky!",
+   "gap": 0.13
+  },
+  {
+   "text": "It has the Mississippi River on three sides, and Tennessee on the fourth.",
+   "gap": 0.13
+  },
+  {
+   "text": "Blame a ruler. Early surveyors drew the state line straight west.",
+   "gap": 0.13
+  },
+  {
+   "text": "Most likely, they only guessed where it would hit the river.",
+   "gap": 0.13
+  },
+  {
+   "text": "And the river had a giant loop. Oops!",
+   "gap": 0.13
+  },
+  {
+   "text": "For decades, Tennessee claimed this corner too. Neighbors took sides.",
+   "gap": 0.13
+  },
+  {
+   "text": "One church stood right on the line. So each side sat in its own state!",
+   "gap": 0.13
+  },
+  {
+   "text": "At the 2020 census, only nine people lived here.",
+   "say": "At the twenty-twenty census, only nine people lived here.",
+   "gap": 0.13
+  },
+  {
+   "text": "And to vote, they drive forty miles, through Tennessee, back to Kentucky.",
+   "gap": 0.13
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 3.2,
+   "make": "waves/sand",
+   "gain": 0.12,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 4.0,
+   "seed": 3
+  },
+  {
+   "t": 15.5,
+   "make": "wind/trees",
+   "gain": 0.15,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 7.3,
+   "seed": 4
+  },
+  {
+   "t": 0.25,
+   "make": "floor/creak",
+   "gain": 0.5,
+   "sound": "floor/creak",
+   "len": 1.0
+  },
+  {
+   "t": 1.87,
+   "make": "whip/crack",
+   "gain": 0.35,
+   "sound": "whip/crack"
+  },
+  {
+   "t": 7.3,
+   "make": "slide/panel",
+   "gain": 0.5,
+   "sound": "slide/panel"
+  },
+  {
+   "t": 9.15,
+   "make": "pencil/write",
+   "gain": 0.4,
+   "sound": "pencil/write",
+   "len": 1.6
+  },
+  {
+   "t": 14.88,
+   "make": "jump/spring",
+   "gain": 0.35,
+   "sound": "jump/spring"
+  },
+  {
+   "t": 19.2,
+   "make": "bell/desk",
+   "gain": 0.3,
+   "sound": "bell/desk",
+   "len": 2.0
+  },
+  {
+   "t": 22.95,
+   "make": "door/close",
+   "gain": 0.6,
+   "sound": "door/close"
+  },
+  {
+   "t": 26.4,
+   "make": "car_engine/start",
+   "gain": 0.2,
+   "sound": "car_engine/start",
+   "len": 1.6
+  },
+  {
+   "t": 29.85,
+   "make": "paper/card",
+   "gain": 0.7,
+   "sound": "paper/card"
+  }
+ ]
+}

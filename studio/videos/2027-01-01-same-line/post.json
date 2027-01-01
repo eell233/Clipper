@@ -1,0 +1,40 @@
+{
+ "topic": "Why Chicago and Rome, on the same latitude, have such different winters",
+ "title": "Chicago Is as Far North as Rome",
+ "style": "vox",
+ "format": "one line, two cities: a map surprise solved by a wind with a face, ending where it starts",
+ "hook": "Chicago is as far north as Rome!",
+ "look": "vox because it is a map surprise: the real world map in white-edged paper with one red line, bold tags, two thermometers; hero shot: the wind flying over snowy mountains and plains until it hits the city; Lemo touch: layered paper waves with a light rim; depth: a tilted map with clouds that slide faster, six layers of winter land, a dive under the sea to a giant battery; motion blur",
+ "techniques": [
+  "odd-opening",
+  "short-captions",
+  "own-sounds",
+  "acting",
+  "turn",
+  "new-often",
+  "object-change",
+  "joke",
+  "loop"
+ ],
+ "cover_ms": 3900,
+ "trend_sources": [
+  "https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4",
+  "https://digg.com/2019/map-north-american-cities-switched-cities-same-latitude"
+ ],
+ "fact_sources": [
+  "https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4",
+  "https://www.livescience.com/planet-earth/weather/why-do-european-cities-have-milder-winters-than-those-in-north-america-despite-being-at-the-same-latitude",
+  "https://edwinpgerber.github.io/posts/2019/03/05",
+  "https://en.wikipedia.org/wiki/Climate_of_Rome"
+ ],
+ "youtube": {
+  "title": "Chicago Is as Far North as Rome",
+  "description": "Chicago and Rome both sit at about 41.9 degrees north, so the sun climbs just as high over both. The big difference is what the wind has crossed. In these latitudes it mostly blows from the west: over a wide, cold continent before Chicago, and over the Atlantic before Europe. Water stores heat in summer and gives it back in winter, which keeps European winters milder. The Mediterranean and the jet stream play a part too. In winter, afternoons in Chicago sit around freezing, while Rome usually reaches the low fifties Fahrenheit.\n\nThe drawings are simplified, and the frozen coffee is our joke.\n\n#geography #weather #chicago #rome #maps"
+ },
+ "tiktok": {
+  "caption": "Which winter would you pick: Chicago or Rome? ❄️ #geography #weather #chicago #rome #maps"
+ },
+ "instagram": {
+  "caption": "Send this to someone who is freezing in Chicago ❄️ #geography #weather #chicago #rome #maps"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "id": "2027-01-01-same-line",
+ "voice": "gemini:Algieba",
+ "speed": 1.04,
+ "tail": 0.2,
+ "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "Chicago is as far north as Rome!"
+  },
+  {
+   "text": "So why does only one of them freeze?"
+  },
+  {
+   "text": "It's the wind. Up here, it mostly blows from the west."
+  },
+  {
+   "text": "Before it hits Chicago, it crosses a whole cold continent."
+  },
+  {
+   "text": "Before it reaches Europe, it crosses an ocean."
+  },
+  {
+   "text": "And the ocean stores summer's heat, like a giant battery."
+  },
+  {
+   "text": "So in January, Chicago's afternoons sit around freezing."
+  },
+  {
+   "text": "Rome's reach the low fifties. Same line, different wind!"
+  },
+  {
+   "text": "Which is easy to forget, because..."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 7.4,
+   "make": "wind/mountain",
+   "gain": 0.25,
+   "sound": "wind/mountain",
+   "bed": true,
+   "len": 3.9,
+   "seed": 1
+  },
+  {
+   "t": 11.0,
+   "make": "waves/sand",
+   "gain": 0.15,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 5.6,
+   "seed": 3
+  },
+  {
+   "t": 0.16,
+   "make": "paper/card",
+   "gain": 0.45,
+   "sound": "paper/card"
+  },
+  {
+   "t": 2.25,
+   "make": "whoosh_big/swell",
+   "gain": 0.3,
+   "sound": "whoosh_big/swell"
+  },
+  {
+   "t": 3.62,
+   "make": "ice/crack",
+   "gain": 0.45,
+   "sound": "ice/crack"
+  },
+  {
+   "t": 7.35,
+   "make": "whoosh_big/gust",
+   "gain": 0.4,
+   "sound": "whoosh_big/gust"
+  },
+  {
+   "t": 10.97,
+   "make": "splash/big",
+   "gain": 0.4,
+   "sound": "splash/big",
+   "len": 1.2
+  },
+  {
+   "t": 14.5,
+   "make": "bubble/rise",
+   "gain": 0.35,
+   "sound": "bubble/rise"
+  },
+  {
+   "t": 17.45,
+   "make": "ice/cubes",
+   "gain": 0.5,
+   "sound": "ice/cubes",
+   "seed": 2
+  },
+  {
+   "t": 19.95,
+   "make": "whoosh_fast/heavy",
+   "gain": 0.3,
+   "sound": "whoosh_fast/heavy"
+  },
+  {
+   "t": 22.05,
+   "make": "slide/sweep",
+   "gain": 0.5,
+   "sound": "slide/sweep"
+  }
+ ],
+ "take": 0
+}

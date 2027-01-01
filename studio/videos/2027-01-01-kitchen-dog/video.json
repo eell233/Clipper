@@ -1,0 +1,115 @@
+{
+ "id": "2027-01-01-kitchen-dog",
+ "voice": "gemini:Algieba",
+ "speed": 1.11,
+ "tail": 0.8,
+ "take": 0,
+ "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused and fond, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "This dog's job was cooking dinner!"
+  },
+  {
+   "text": "In old British kitchens, he ran in a wheel that turned the roast."
+  },
+  {
+   "text": "Before him, a boy did it, hiding from the heat behind wet hay."
+  },
+  {
+   "text": "Roasts took hours, so two dogs worked in shifts."
+  },
+  {
+   "text": "Late for yours? Your partner made you get in!"
+  },
+  {
+   "text": "On Sundays, some went to church. As foot warmers!"
+  },
+  {
+   "text": "Then clockwork took over. By 1900, they were gone.",
+   "say": "Then clockwork took over. By nineteen-hundred, they were gone."
+  },
+  {
+   "text": "So if your dog begs at dinner? Maybe he wants his pay."
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "fire/camp",
+   "gain": 0.1,
+   "sound": "fire/camp",
+   "bed": true,
+   "len": 5.5,
+   "seed": 2
+  },
+  {
+   "t": 8.8,
+   "make": "fire/camp",
+   "gain": 0.1,
+   "sound": "fire/camp",
+   "bed": true,
+   "len": 5.3,
+   "seed": 4
+  },
+  {
+   "t": 0.2,
+   "make": "floor/creak",
+   "gain": 0.4,
+   "sound": "floor/creak",
+   "len": 0.9
+  },
+  {
+   "t": 5.45,
+   "make": "step/grass",
+   "gain": 0.6,
+   "sound": "step/grass"
+  },
+  {
+   "t": 7.35,
+   "make": "pan/sizzle",
+   "gain": 0.3,
+   "sound": "pan/sizzle",
+   "len": 1.0
+  },
+  {
+   "t": 8.72,
+   "make": "clock/mechanical",
+   "gain": 0.7,
+   "sound": "clock/mechanical"
+  },
+  {
+   "t": 12.02,
+   "make": "dog/small",
+   "gain": 0.4,
+   "sound": "dog/small"
+  },
+  {
+   "t": 13.2,
+   "make": "jump/spring",
+   "gain": 0.25,
+   "sound": "jump/spring"
+  },
+  {
+   "t": 17.05,
+   "make": "ratchet/wrench",
+   "gain": 0.3,
+   "sound": "ratchet/wrench",
+   "len": 1.1
+  },
+  {
+   "t": 20.15,
+   "make": "plate/set",
+   "gain": 0.5,
+   "sound": "plate/set"
+  },
+  {
+   "t": 23.5,
+   "make": "paper/card",
+   "gain": 0.5,
+   "sound": "paper/card"
+  }
+ ]
+}

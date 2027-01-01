@@ -1,0 +1,177 @@
+{
+ "id": "2027-01-01-emu-war",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.1,
+ "tail": 1.1,
+ "direction": "your own natural voice and pitch, a little quicker and livelier, short pauses, amused, dry and playful, telling a funny true story",
+ "lines": [
+  {
+   "text": "Australia once went to war with birds. And the birds won.",
+   "gap": 0.13
+  },
+  {
+   "text": "In 1932, about twenty thousand hungry emus marched into the wheat fields.",
+   "say": "In nineteen-thirty-two, about twenty thousand hungry emus marched into the wheat fields.",
+   "gap": 0.13
+  },
+  {
+   "text": "So the army sent soldiers, with machine guns.",
+   "gap": 0.13
+  },
+  {
+   "text": "But emus don't line up. They scattered in every direction!",
+   "gap": 0.13
+  },
+  {
+   "text": "So the soldiers put a gun on a truck.",
+   "gap": 0.13
+  },
+  {
+   "text": "But the ride was so bumpy, nobody could aim.",
+   "gap": 0.13
+  },
+  {
+   "text": "Within a week, the soldiers were pulled out. So, who got the medals?",
+   "gap": 0.13
+  },
+  {
+   "text": "The emus should, said one politician. They'd won every round so far!",
+   "gap": 0.13
+  },
+  {
+   "text": "The army did try again. Still too many emus!",
+   "gap": 0.13
+  },
+  {
+   "text": "And today? Australia has over half a million of them.",
+   "gap": 0.13
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "make": "wind/open",
+   "gain": 0.16,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 9.0,
+   "seed": 2
+  },
+  {
+   "t": 8.6,
+   "make": "wind/trees",
+   "gain": 0.2,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 8.6,
+   "seed": 3
+  },
+  {
+   "t": 16.8,
+   "make": "wind/open",
+   "gain": 0.16,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 12.0,
+   "seed": 5
+  },
+  {
+   "t": 27.8,
+   "make": "wind/trees",
+   "gain": 0.24,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 5.6,
+   "seed": 6
+  },
+  {
+   "t": 0.3,
+   "make": "gun/reload",
+   "gain": 0.45,
+   "sound": "gun/reload"
+  },
+  {
+   "t": 1.82,
+   "make": "pop/mouth",
+   "gain": 0.8,
+   "sound": "pop/mouth"
+  },
+  {
+   "t": 3.1,
+   "make": "cloth/flag",
+   "gain": 1.5,
+   "sound": "cloth/flag"
+  },
+  {
+   "t": 3.95,
+   "make": "wings/flap",
+   "gain": 0.4,
+   "sound": "wings/flap"
+  },
+  {
+   "t": 5.4,
+   "make": "whoosh_big/swell",
+   "gain": 0.35,
+   "sound": "whoosh_big/swell"
+  },
+  {
+   "t": 6.2,
+   "make": "horse/trot",
+   "gain": 0.35,
+   "sound": "horse/trot",
+   "len": 2.2
+  },
+  {
+   "t": 11.1,
+   "make": "whoosh_fast/heavy",
+   "gain": 0.6,
+   "sound": "whoosh_fast/heavy"
+  },
+  {
+   "t": 13.08,
+   "make": "cap_gun/shot",
+   "gain": 0.6,
+   "sound": "cap_gun/shot"
+  },
+  {
+   "t": 14.75,
+   "make": "car_engine/start",
+   "gain": 0.2,
+   "sound": "car_engine/start",
+   "len": 1.6
+  },
+  {
+   "t": 16.85,
+   "make": "jump/spring",
+   "gain": 0.4,
+   "sound": "jump/spring"
+  },
+  {
+   "t": 20.55,
+   "make": "coin/flip",
+   "gain": 0.5,
+   "sound": "coin/flip"
+  },
+  {
+   "t": 22.3,
+   "make": "bell/desk",
+   "gain": 0.3,
+   "sound": "bell/desk"
+  },
+  {
+   "t": 24.3,
+   "make": "applause/audience",
+   "gain": 0.2,
+   "sound": "applause/audience"
+  },
+  {
+   "t": 28.5,
+   "make": "step/grass",
+   "gain": 0.8,
+   "sound": "step/grass"
+  }
+ ]
+}
