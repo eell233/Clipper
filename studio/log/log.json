@@ -2903,6 +2903,58 @@
     }
    },
    "asset": "6b36e663019b951904de5dc8"
+  },
+  {
+   "id": "2027-01-01-same-line",
+   "inspection": "PASS",
+   "date": "2027-01-01",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "2c73b28ff67519a10bb4885275a91903db73b7bb4e1413e27a9c2c9a729dd507",
+   "seconds": 26.3,
+   "voice": "gemini:Algieba",
+   "topic": "Why Chicago and Rome, on the same latitude, have such different winters",
+   "title": "Chicago Is as Far North as Rome",
+   "style": "vox",
+   "format": "one line, two cities: a map surprise solved by a wind with a face, ending where it starts",
+   "hook": "Chicago is as far north as Rome!",
+   "look": "vox because it is a map surprise: the real world map in white-edged paper with one red line, bold tags, two thermometers; hero shot: the wind flying over snowy mountains and plains until it hits the city; Lemo touch: layered paper waves with a light rim; depth: a tilted map with clouds that slide faster, six layers of winter land, a dive under the sea to a giant battery; motion blur",
+   "trend_sources": [
+    "https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4",
+    "https://digg.com/2019/map-north-american-cities-switched-cities-same-latitude"
+   ],
+   "fact_sources": [
+    "https://weather.com/news/news/along-same-line-who-has-better-weather-20130925?pageno=4",
+    "https://www.livescience.com/planet-earth/weather/why-do-european-cities-have-milder-winters-than-those-in-north-america-despite-being-at-the-same-latitude",
+    "https://edwinpgerber.github.io/posts/2019/03/05",
+    "https://en.wikipedia.org/wiki/Climate_of_Rome"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke",
+    "loop"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b379644392b2fb2d3aaad97",
+     "due": "2027-01-01T17:42:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b37964457624d7ef7b70359",
+     "due": "2027-01-01T17:42:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b37964228e81da6694ba3b8"
   }
  ],
  "errors": [
