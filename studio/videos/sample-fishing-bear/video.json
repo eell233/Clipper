@@ -3,7 +3,7 @@
  "voice": "gemini:Algieba",
  "speed": 1.04,
  "lead": 0.1,
- "tail": 1.3,
+ "tail": 2.8,
  "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
  "lines": [
   {
@@ -18,11 +18,11 @@
    "say": "In twelve-fifty-two, Norway's king sent him to England's king as a gift."
   },
   {
-   "text": "Old records only say white bear, but he was most likely a polar bear. He moved into the Tower of London,",
-   "gap": 0.02
+   "text": "Old records only say white bear, but he was most likely a polar bear.",
+   "gap": 0.15
   },
   {
-   "text": "and he was hungry."
+   "text": "He moved into the Tower of London, and he was hungry."
   },
   {
    "text": "So the king handed the bill to the city: four pence a day."
@@ -53,7 +53,7 @@
    "gain": 0.42
   },
   {
-   "t": 3.7,
+   "t": 4.2,
    "make": "whoosh/rope",
    "sound": "whoosh/rope",
    "gain": 0.4
@@ -99,7 +99,7 @@
    "seed": 2
   },
   {
-   "t": 29.75,
+   "t": 29.62,
    "make": "elephant/trumpet",
    "sound": "elephant/trumpet",
    "gain": 0.42
