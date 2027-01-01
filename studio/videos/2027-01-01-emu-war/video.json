@@ -54,123 +54,84 @@
   {
    "t": 0.0,
    "make": "wind/open",
-   "gain": 0.16,
+   "gain": 0.12,
    "sound": "wind/open",
    "bed": true,
-   "len": 9.0,
+   "len": 5.0,
    "seed": 2
   },
   {
    "t": 8.6,
    "make": "wind/trees",
-   "gain": 0.2,
+   "gain": 0.14,
    "sound": "wind/trees",
    "bed": true,
    "len": 8.6,
    "seed": 3
   },
   {
-   "t": 16.8,
-   "make": "wind/open",
-   "gain": 0.16,
-   "sound": "wind/open",
-   "bed": true,
-   "len": 12.0,
-   "seed": 5
-  },
-  {
    "t": 27.8,
    "make": "wind/trees",
-   "gain": 0.24,
+   "gain": 0.2,
    "sound": "wind/trees",
    "bed": true,
-   "len": 5.6,
+   "len": 4.9,
    "seed": 6
-  },
-  {
-   "t": 0.3,
-   "make": "gun/reload",
-   "gain": 0.45,
-   "sound": "gun/reload"
   },
   {
    "t": 1.82,
    "make": "pop/mouth",
-   "gain": 0.8,
+   "gain": 0.6,
    "sound": "pop/mouth"
   },
   {
    "t": 3.1,
    "make": "cloth/flag",
-   "gain": 1.5,
+   "gain": 1.0,
    "sound": "cloth/flag"
-  },
-  {
-   "t": 3.95,
-   "make": "wings/flap",
-   "gain": 0.4,
-   "sound": "wings/flap"
-  },
-  {
-   "t": 5.4,
-   "make": "whoosh_big/swell",
-   "gain": 0.35,
-   "sound": "whoosh_big/swell"
   },
   {
    "t": 6.2,
    "make": "horse/trot",
-   "gain": 0.35,
+   "gain": 0.25,
    "sound": "horse/trot",
    "len": 2.2
   },
   {
    "t": 11.1,
    "make": "whoosh_fast/heavy",
-   "gain": 0.6,
+   "gain": 0.4,
    "sound": "whoosh_fast/heavy"
   },
   {
    "t": 13.08,
    "make": "cap_gun/shot",
-   "gain": 0.6,
+   "gain": 0.62,
    "sound": "cap_gun/shot"
   },
   {
    "t": 14.75,
    "make": "car_engine/start",
-   "gain": 0.2,
+   "gain": 0.27,
    "sound": "car_engine/start",
    "len": 1.6
   },
   {
-   "t": 16.85,
-   "make": "jump/spring",
-   "gain": 0.4,
-   "sound": "jump/spring"
-  },
-  {
    "t": 20.55,
    "make": "coin/flip",
-   "gain": 0.5,
+   "gain": 0.4,
    "sound": "coin/flip"
   },
   {
    "t": 22.3,
    "make": "bell/desk",
-   "gain": 0.3,
+   "gain": 0.25,
    "sound": "bell/desk"
-  },
-  {
-   "t": 24.3,
-   "make": "applause/audience",
-   "gain": 0.2,
-   "sound": "applause/audience"
   },
   {
    "t": 28.5,
    "make": "step/grass",
-   "gain": 0.8,
+   "gain": 0.7,
    "sound": "step/grass"
   }
  ]

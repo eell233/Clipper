@@ -66,6 +66,15 @@
    "seed": 4
   },
   {
+   "t": 25.7,
+   "make": "wind/trees",
+   "gain": 0.15,
+   "sound": "wind/trees",
+   "bed": true,
+   "len": 5.4,
+   "seed": 5
+  },
+  {
    "t": 0.25,
    "make": "floor/creak",
    "gain": 0.5,
