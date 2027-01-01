@@ -12,7 +12,7 @@ You find topics for a TikTok and Instagram channel of 20-42 second animated true
 
 ## 1. Know the channel (from the `studio` folder of eell233/Clipper, newest `origin/main`)
 - `git fetch -q origin main`, then read with `git show origin/main:studio/<file>`: `DAILY.md` ("Rules that never bend" and section 3: what topics are allowed today), `log/learnings.md`, and the topics in `log/log.json` (already made or skipped).
-- `git show origin/main:studio/log/log.json > /tmp/log.json; python3 lib/best.py --log /tmp/log.json` shows what did best on our own channel. Lean towards those kinds of topic and opening.
+- `git show origin/main:studio/log/log.json > /tmp/log.json; python3 lib/best.py --saved --log /tmp/log.json` shows what did best on our own channel. Lean towards those kinds of topic and opening.
 
 ## 2. Search
 - **TikTok (main source).** WebSearch with `allowed_domains: ["tiktok.com"]`, 6-10 different searches: weird history, map facts, strange borders, lost places, old inventions, odd laws, "why does this place exist", a season or anniversary in the next two weeks. Then get the real numbers: `python3 lib/tiktok.py <video links>` (up to 30 links). Search summaries mix up views and likes; trust only this tool.
