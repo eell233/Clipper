@@ -349,6 +349,9 @@ def sfx(kind, r):
     raise SystemExit(f"unknown sfx {kind}")
 
 
+BED = 10 ** (-42 / 20)      # loudest a place sound (wind, crowd, sea) may be on average; the voice sits near -15 dB
+
+
 def main(d):
     v = json.load(open(f"{d}/video.json")); b = f"{d}/build"; os.makedirs(b, exist_ok=True)
     sounds.prepare(v.get("sfx", []), d)
@@ -359,7 +362,9 @@ def main(d):
         if "t" in c: t = c["t"]
         else: ln = tl["lines"][c["line"]]; t = ln["words"][c["word"]]["s"] if "word" in c else ln[c.get("at", "start")]
         x, hit = (sfx(c["kind"], r), 0) if "kind" in c else sounds.load(c, d)
-        x = x * c.get("gain", .35); i = int((t + c.get("offset", 0) - hit) * SR)
+        x = x * c.get("gain", .35)
+        if c.get("bed"): x = x * min(1, BED / (np.sqrt(np.mean(x ** 2)) + 1e-9))      # the owner, 31 December 2026: less background noise
+        i = int((t + c.get("offset", 0) - hit) * SR)
         cues.append((next(str(c[k]) for k in ("make", "ui", "file", "kind") if k in c), i, x, bool(c.get("bed"))))
         x = x[max(-i, 0):]; i = max(i, 0); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x
     # duck the music under the voice

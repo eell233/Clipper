@@ -6,20 +6,20 @@
 - Depth illusion (depth-3d skill) in every video. Never actual 3D models or characters.
 - History and geography first; engineering or space at most one a day.
 - Every video opens with a strong, true hook in the first 3 seconds.
-- No background music in any video: voice, sound effects and quiet place sounds only (owner, 28 December 2026, midday).
+- No background music in any video: voice and a few soft sound effects (owner, 28 December). Less background noise from 1 January 2027: place sounds barely there or absent, 6-9 effects (owner, 31 December). No YouTube posts (owner, 31 December).
 - Faster pace in every video, about 3.0-3.4 words a second (owner kept it after the 27 December trial).
 - Cozy winter videos end after 1 January 2027. No Christmas videos.
 
 **From the inspector (check these before the full render):**
-- A quiet place sound under **every** scene from the first second, and a real effect in the first second.
+- A real, soft effect in the first second.
 - Count the shots; over 8 fails. Atlas films need visible paper: grain, a light cut edge, sheet shadows (flat-looking films failed on 31 December), and one hero object that turns or lies in true perspective.
 - No card, caption, coin, clock, hand, prop, arm or flame across a face; nothing with a flat cut-off bottom, floating over sea or with a shadow in mid-air (when someone jumps, move the pose with `y`, not the ground point).
 - Lines, ropes and rods start at the thing that holds them. Draw maps far bigger than the screen so no straight edge ever shows (failed 3 videos on 28 December).
 - Anyone standing on a box, step or podium: draw the box first, then feet and a shadow on top of it. Rocks, islands and dunes need an uneven foot with a shadow. Arms and legs start inside the body.
 - When a face reacts, make it at least 200 pixels wide. No sign may slide under a title card when the camera moves: take the card away first. Arrows start and end at least 60 pixels inside the screen.
 - Labels sit on the place they name; people and flags stay inside the screen edges when the camera rests. Maps keep their true proportions: draw them flat or gently tilted, because a strongly tilted ground makes a map look stretched.
-- Measure the sound in every pause and in the last second (louder than about -42 dB). Flames need an uneven foot with stones in front. The TikTok caption asks a question.
-- At most 14 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
+- Silent pauses are fine since 1 January 2027. Flames need an uneven foot with stones in front. The TikTok caption asks a question.
+- At most 9 sound effects, and never a fanfare, jingle or tune. Check that the voice is not the one the newest logged video used.
 - What a line says must be seen happening, and nobody holds one pose for more than about 2 seconds, also in the opening and the last scene. Give each person in a crowd their own timing.
 - Nothing may change in one frame: blend every new pose over about 0.3 seconds, never restart a walking loop on screen, and let props slide in or be there from the start (failed several videos on 29 December).
 - Eyebrows, sleeves and raised arms stay inside or beside the head. On old maps show no modern borders, and stand every person and ship on the right land or water.
@@ -37,4 +37,4 @@
 - Did worse: long step-by-step tales (ships over land 0.8, watched 20%), price-list and route formats (0.95). Get to the odd part sooner; epic stories need a twist at the end.
 - Watched longest: one clear question or number that keeps growing. Watched least: many steps with names and dates.
 - Experiment: keep one of every three videos a new format. Under test since 28 December: no music, faster voice, flying camera, longer single takes.
-- 30 December (16 of 20 failed twice): spread effects evenly and let the background run to the last moment; one idea per line, 15 words at most; props stay in hands; only real places in their true direction on any map, or no name at all; nobody vanishes at a cut.
+- 30 December (16 of 20 failed twice): spread effects evenly; one idea per line, 15 words at most; props stay in hands; only real places in their true direction on any map, or no name at all; nobody vanishes at a cut.

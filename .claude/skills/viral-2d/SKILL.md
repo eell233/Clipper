@@ -15,7 +15,7 @@ The word in brackets is the key for `post.json` and for the inspector. "Seen in"
 
 1. **An odd picture in the first second** (`odd-opening`, seen in 10). Frame one already shows the strangest true image of the story, big and moving, with the first words on it. The picture alone should make a stranger ask "wait, what?". Not a title card, an empty landscape or a slow arrival.
 2. **Short captions, clear of the app buttons** (`short-captions`, seen in 13). At most 3 words at a time, one steady place, the spoken word in the accent color, there from the first frame. `groups(ctx, CAPTION.font, 690, 3)` with the style's own `captions` does all of it: at most 690 px of text, near y=1440. Never move, widen or restyle them.
-3. **Every action has its own sound** (`own-sounds`, seen in 17). What lands, rips, rolls, opens or honks is heard on the exact moment it happens: 8-14 real effects, plus a quiet place sound under every scene. No music.
+3. **Every action has its own sound** (`own-sounds`, seen in 17). What lands, rips, rolls, opens or honks is heard on the exact moment it happens: the 6-9 moments that matter most, soft and short. Place sounds are barely there or absent (the owner, 31 December 2026: less background noise). No music.
 4. **Big faces and snappy poses** (`acting`, seen in 12). Wind up, snap, hold, settle, react. **The biggest face goes on the biggest word:** when the story turns, one close reaction (face at least 200 px wide) held for about half a second.
 5. **A turn nobody expects** (`turn`, seen in 12). At least one moment where the story flips: not the towel, the whole beach. It must be true, and shown, not only said.
 6. **Something new about every two seconds** (`new-often`, seen in 11). A new action, place, sign or face every 1.5-2.5 s. No stretch over 3 s where nothing new happens, also not in the last scene.
@@ -40,7 +40,7 @@ From 14 January 2027 do neither on purpose, unless `studio/log/learnings.md` say
 Find each of the eight in the finished film yourself; the list in `post.json` is only a claim. In `found`, name all eight, each with its time and what you saw (sound from measurements only). `ok` is true only if all eight are really there.
 - `odd-opening`: `start_0s` alone, no sound. An ordinary view, title card or empty scene is not enough.
 - `short-captions`: never over 3 words (a single short word may be joined as a fourth), box between about x 160 and 920 and y 1370 and 1475, same place throughout, present in the first frame.
-- `own-sounds`: 8-14 effects in `build/sounds.json`, each on something you can see happen.
+- `own-sounds`: 6-9 effects in `build/sounds.json`, each on something you can see happen.
 - `acting`: a strip shows wind-up, snap and settle, and one close reaction at the turn.
 - `turn`: name the moment and what the viewer expected before it.
 - `new-often`: go through pictures half a second apart; a stretch over 3 s with nothing new is a fail.

@@ -60,16 +60,16 @@ class T(unittest.TestCase):
 
     def test_only_confirmed_accounts(self):
         d = self.video(); self.assertEqual(self.run_("post", d, "1")[0], 3); self.confirm(); self.assertEqual(self.run_("post", d, "1")[0], 0)
-        self.assertEqual({c["channelId"] for c in self.s.creates}, {"alt-youtube", "alt-tiktok", "alt-instagram"}); self.assertEqual(self.s.uploads, 1)
+        self.assertEqual({c["channelId"] for c in self.s.creates}, {"alt-tiktok", "alt-instagram"}); self.assertEqual(self.s.uploads, 1)
     def test_swapped_account_refused(self):
         self.confirm(); self.s.chans = [c for c in self.s.chans if c["id"] != "alt-tiktok"]; rc, out = self.run_("post", self.video(), "1"); self.assertEqual(rc, 3); self.assertIn("not the one", out); self.assertFalse(self.s.creates)
     def test_no_names_or_ids_saved(self): self.confirm(); self.assertNotIn("alt", open(f"{self.d}/config.json").read())
     def test_ai_label_and_privacy(self):
         self.confirm(); self.run_("post", self.video(), "1"); m = {k: v for c in self.s.creates for k, v in c["metadata"].items()}
-        self.assertTrue(all(m[s]["isAiGenerated"] is True for s in ("youtube", "tiktok", "instagram"))); self.assertEqual(m["youtube"]["privacy"], "public")
+        self.assertTrue(all(m[s]["isAiGenerated"] is True for s in ("tiktok", "instagram")))
     def test_test_mode_is_private(self):
         self.conf(live=False); self.confirm(); d = self.video(); self.assertEqual(self.run_("post", d, "1")[0], 3); self.assertEqual(self.run_("test", d)[0], 0)
-        by = {next(iter(c["metadata"])): c for c in self.s.creates}; self.assertEqual(by["youtube"]["metadata"]["youtube"]["privacy"], "private"); self.assertTrue(by["tiktok"]["saveToDraft"] and by["instagram"]["saveToDraft"])
+        by = {next(iter(c["metadata"])): c for c in self.s.creates}; self.assertEqual(set(by), {"tiktok", "instagram"}); self.assertTrue(by["tiktok"]["saveToDraft"] and by["instagram"]["saveToDraft"])
         self.conf(live=True); self.confirm(); self.assertEqual(self.run_("post", d, "1")[0], 3)
     def test_pause_local_and_remote(self):
         self.confirm(); d = self.video(); open(f"{self.root}/PAUSE", "w").close(); self.assertEqual(self.run_("post", d, "1")[0], 3); self.git("add", "PAUSE"); self.git("commit", "-qm", "p"); self.git("push", "-q", "origin", "main"); self.git("reset", "-q", "--hard", "HEAD~1")
@@ -78,15 +78,15 @@ class T(unittest.TestCase):
         self.confirm(); d = self.video(); self.assertEqual(self.run_("swap", d)[0], 3); self.run_("post", d, "1"); open(f"{d}/build/final.mp4", "w").write("new")
         self.assertEqual(self.run_("swap", d)[0], 3); self.assertFalse(self.s.edits); h = hashlib.sha256(b"new").hexdigest(); json.dump({"pass": True, "sha256": h, "seconds": 31}, open(f"{d}/build/qa.json", "w")); self.run_("approve", d, "looked at twenty frames, facts match both sources")
         rc, out = self.run_("swap", d); self.assertEqual(rc, 3); self.assertIn("different video file", out); self.inspect(d, "FAIL"); self.assertEqual(self.run_("swap", d)[0], 3); os.remove(f"{d}/build/inspection.json"); self.assertEqual(self.run_("swap", d)[0], 3); self.assertFalse(self.s.edits); self.inspect(d)
-        rc, out = self.run_("swap", d); self.assertEqual(rc, 0, out); self.assertEqual((len(self.s.creates), len(self.s.edits), len(self.s.posts)), (3, 3, 3)); self.assertEqual({e["assets"][0]["video"]["id"] for e in self.s.edits}, {"asset2"}); self.assertEqual(self.log()["videos"][0]["sha256"], h)
+        rc, out = self.run_("swap", d); self.assertEqual(rc, 0, out); self.assertEqual((len(self.s.creates), len(self.s.edits), len(self.s.posts)), (2, 2, 2)); self.assertEqual({e["assets"][0]["video"]["id"] for e in self.s.edits}, {"asset2"}); self.assertEqual(self.log()["videos"][0]["sha256"], h)
         self.assertTrue(all(next(iter(e["metadata"].values()))["isAiGenerated"] for e in self.s.edits))
     def test_never_twice(self):
-        self.confirm(); d = self.video(); self.run_("post", d, "1"); self.run_("post", d, "1"); self.run_("post", d, "2"); self.assertEqual(len(self.s.creates), 3)
+        self.confirm(); d = self.video(); self.run_("post", d, "1"); self.run_("post", d, "1"); self.run_("post", d, "2"); self.assertEqual(len(self.s.creates), 2)
         self.assertEqual(self.run_("post", self.video("v2", "country swaps an island"), "2")[0], 3); self.assertEqual(self.run_("post", self.video("v3", "tallest dune"), "1")[0], 3); self.assertEqual(self.run_("post", self.video("v4", "oldest bridge"), "2")[0], 0)
-    def test_lost_reply_does_not_double_post(self): self.confirm(); self.s.fail = ["lost"]; self.assertEqual(self.run_("post", self.video(), "1")[0], 0); self.assertEqual(len(self.s.posts), 3)
-    def test_lost_log_does_not_double_post(self): self.confirm(); d = self.video(); self.run_("post", d, "1"); json.dump({"videos": [], "errors": []}, open(f"{self.d}/log/log.json", "w")); self.run_("post", d, "1"); self.assertEqual(len(self.s.posts), 3)
+    def test_lost_reply_does_not_double_post(self): self.confirm(); self.s.fail = ["lost"]; self.assertEqual(self.run_("post", self.video(), "1")[0], 0); self.assertEqual(len(self.s.posts), 2)
+    def test_lost_log_does_not_double_post(self): self.confirm(); d = self.video(); self.run_("post", d, "1"); json.dump({"videos": [], "errors": []}, open(f"{self.d}/log/log.json", "w")); self.run_("post", d, "1"); self.assertEqual(len(self.s.posts), 2)
     def test_one_retry_then_logged(self):
-        self.confirm(); self.s.fail = ["refuse", "refuse"]; self.assertEqual(self.run_("post", self.video(), "1")[0], 2); self.assertEqual(len(self.s.creates), 4); self.assertEqual(len(self.log()["errors"]), 1); self.assertIn("did not accept", open(f"{self.d}/log/LOG.md").read())
+        self.confirm(); self.s.fail = ["refuse", "refuse"]; self.assertEqual(self.run_("post", self.video(), "1")[0], 2); self.assertEqual(len(self.s.creates), 3); self.assertEqual(len(self.log()["errors"]), 1); self.assertIn("did not accept", open(f"{self.d}/log/LOG.md").read())
     def test_needs_checks(self):
         self.confirm(); d = self.video(approve=False); self.assertEqual(self.run_("post", d, "1")[0], 3); d = self.video("v2", "b c"); open(f"{d}/build/final.mp4", "a").write("changed"); self.assertEqual(self.run_("post", d, "1")[0], 3)
         self.assertEqual(self.run_("post", self.video("v4s", "x y", style="box"), "1")[0], 3)
@@ -133,7 +133,7 @@ class T(unittest.TestCase):
         self.confirm(); self.assertEqual(self.run_("post", self.video("s1", "lamp keeper", fiction=True, fact_sources=[]), "1")[0], 3); self.assertFalse(self.s.creates)
         w = {"youtube": {"title": "The Lamp Keeper", "description": "A short fictional story."}, "tiktok": {"caption": "A little fiction for tonight."}, "instagram": {"caption": "Fiction to send to a friend."}}
         self.assertEqual(self.run_("post", self.video("s2", "tower clock", fiction=True, fact_sources=[], **w), "1")[0], 0)
-    def test_disconnected_others_still_post(self): self.confirm(); self.s.chans[1]["isDisconnected"] = True; self.assertEqual(self.run_("post", self.video(), "1")[0], 2); self.assertEqual(len(self.s.posts), 2); self.assertEqual(self.run_("check")[0], 2)
+    def test_disconnected_others_still_post(self): self.confirm(); self.s.chans[1]["isDisconnected"] = True; self.assertEqual(self.run_("post", self.video(), "1")[0], 2); self.assertEqual(len(self.s.posts), 1); self.assertEqual(self.run_("check")[0], 2)
     def test_results_and_failed_publish_retry_once(self):
         self.confirm(); d = self.video(); self.run_("post", d, "1"); l = self.log()
         for x in l["videos"][0]["posts"].values(): x["due"] = "2020-01-01T00:00:00.000Z"
@@ -148,11 +148,14 @@ class T(unittest.TestCase):
             for x in l["videos"][0]["posts"].values(): x["due"] = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
             json.dump(l, open(f"{self.d}/log/log.json", "w"))
         self.s.after = {"status": "error", "error": {"message": "platform hiccup"}}
-        age(); self.run_("results"); self.assertEqual(len(self.s.creates), 6); age(); self.run_("results"); self.run_("results"); self.assertEqual(len(self.s.creates), 6); self.assertEqual(len(self.log()["errors"]), 6)
+        age(); self.run_("results"); self.assertEqual(len(self.s.creates), 4); age(); self.run_("results"); self.run_("results"); self.assertEqual(len(self.s.creates), 4); self.assertEqual(len(self.log()["errors"]), 4)
     def test_cancelled_video_frees_its_slot(self):
         self.confirm(); self.assertEqual(self.run_("post", self.video(), "1")[0], 0); e = self.video("v2", "tallest dune"); self.assertEqual(self.run_("post", e, "1")[0], 3); self.run_("unschedule")
-        self.assertEqual(self.run_("post", e, "1")[0], 0); self.assertEqual(len(self.s.posts), 3); self.assertEqual(self.run_("post", self.video("v3", "oldest bridge"), "1")[0], 3)
-    def test_unschedule(self): self.confirm(); self.run_("post", self.video(), "1"); self.assertIn("3 waiting", self.run_("unschedule")[1]); self.assertFalse(self.s.posts)
+        self.assertEqual(self.run_("post", e, "1")[0], 0); self.assertEqual(len(self.s.posts), 2); self.assertEqual(self.run_("post", self.video("v3", "oldest bridge"), "1")[0], 3)
+    def test_never_posts_to_youtube(self):
+        self.confirm(); self.s.chans[0]["isDisconnected"] = True; self.assertEqual(self.run_("post", self.video(), "1")[0], 0); self.s.chans.pop(0); rc, out = self.run_("post", self.video("v2", "tallest dune"), "2"); self.assertEqual(rc, 0, out)
+        self.assertNotIn("youtube", [s for c in self.s.creates for s in c["metadata"]]); self.assertFalse(any("youtube" in v["posts"] for v in self.log()["videos"]))
+    def test_unschedule(self): self.confirm(); self.run_("post", self.video(), "1"); self.assertIn("2 waiting", self.run_("unschedule")[1]); self.assertFalse(self.s.posts)
     def test_every_video_uses_the_viral_skill(self):
         self.confirm(); all8 = ["odd-opening", "short-captions", "own-sounds", "acting", "turn", "new-often", "object-change", "joke"]
         for i, q in enumerate((None, [], all8[:-1], all8 + ["magic"], "joke")): rc, out = self.run_("post", self.video(f"x{i}", techniques=q), "1"); self.assertEqual(rc, 3, q); self.assertIn("techniques", out)

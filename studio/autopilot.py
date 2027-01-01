@@ -10,9 +10,9 @@
   autopilot.py examples <out>         pictures of the three videos the owner approved, for the inspector to compare with
   autopilot.py inspected <dir>        put the inspector's result in log/inspections (the inspector runs this)
   autopilot.py morning                read-only: did today's run happen, and did yesterday's videos go out?
-  autopilot.py post <dir> <1|2|3|4>    schedule one video on all three platforms in today's slot
+  autopilot.py post <dir> <1|2|3|4>    schedule one video on TikTok and Instagram in today's slot (never YouTube)
   autopilot.py swap <dir>             put a re-made, re-checked file into posts that are still waiting (same times and words)
-  autopilot.py test <dir>             test post: YouTube private, TikTok and Instagram as Buffer drafts
+  autopilot.py test <dir>             test post: TikTok and Instagram as Buffer drafts
   autopilot.py lastresort <dir> <why>  evening only: allow one repaired but not perfect video (the owner, 31 December 2026)
   autopilot.py skip <topic> <why>     log an idea that cannot be saved by repairs
   autopilot.py results                update links, errors and view counts; retry a failed post once
@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.environ.get("CLIPPE
 DATA = os.environ.get("CLIPPER_DATA", HERE)
 API = os.environ.get("BUFFER_API", "https://api.buffer.com"); UP = os.environ.get("BUFFER_UPLOADS", "https://uploads.buffer.com/uploads")
 WAIT = float(os.environ.get("CLIPPER_WAIT", "20")); SERVICES = ("youtube", "tiktok", "instagram")
+POST_TO = ("tiktok", "instagram")      # the owner, 31 December 2026: "stop trying to post to YouTube". Only the owner can bring it back.
 VIDEOS = os.environ.get("CLIPPER_VIDEOS", f"{HERE}/videos")
 CONFIG, LOG, LOGMD, INSPECTED = f"{DATA}/config.json", f"{DATA}/log/log.json", f"{DATA}/log/LOG.md", f"{DATA}/log/inspections"
 SCORES = ("hook", "picture", "movement", "depth", "story", "sound")
@@ -116,7 +117,7 @@ def paused():
 def confirmed():
     """Channels the owner has approved, by service. Refuses if anything is off."""
     cfg = load(CONFIG); org, chans = channels(); out = {}
-    for s in SERVICES:
+    for s in POST_TO:
         want = cfg["accounts"].get(s)
         if not want: raise Stop(f"no {s} account has been confirmed by the owner yet")
         c = next((c for c in chans if c["service"] == s and fingerprint(s, c["id"]) == want), None)
@@ -374,7 +375,7 @@ def publish(d, mode, n=None):
         rec = {"id": vid, "inspection": "PASS" if inspection(d, h)["verdict"] == "PASS" else "LAST RESORT", "date": datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat(), "mode": mode, "slot": n, "sha256": h, "seconds": load(f"{d}/build/qa.json").get("seconds"), "voice": narrator(d),
                **{k: p[k] for k in ("topic", "title", "style", "format", "hook", "look", "trend_sources", "fact_sources")}, "techniques": p.get("techniques", []), "posts": {}}; log["videos"].append(rec)
     save(LOG, log); asset = rec.get("asset")
-    for s in SERVICES:
+    for s in POST_TO:
         if rec["posts"].get(s, {}).get("id"): print(f"{s}: already done, skipping"); continue
         why = account_problem(ch[s])
         if why: rec["posts"][s] = {"status": "error"}; error(log, vid, s, why, f"{s} was skipped: {why}."); save(LOG, log); continue
@@ -391,7 +392,7 @@ def publish(d, mode, n=None):
                 rec["posts"][s] = {"status": "error"}; error(log, vid, s, e, f"{s} did not accept \"{p['title']}\" after two tries.")
         save(LOG, log)
     render(log)
-    return 0 if all(rec["posts"].get(s, {}).get("id") for s in SERVICES) else 2
+    return 0 if all(rec["posts"].get(s, {}).get("id") for s in POST_TO) else 2
 
 
 def swap(d):
@@ -403,7 +404,7 @@ def swap(d):
     if not rec: raise Stop(f"{vid} has not been scheduled, so there is nothing to swap")
     if any(v is not rec and v.get("sha256") == h for v in log["videos"]): raise Stop("this video file was already used")
     org, ch = confirmed(); asset, bad, done = None, 0, 0
-    for s in SERVICES:
+    for s in POST_TO:
         x = rec["posts"].get(s, {})
         if not x.get("id"): continue
         try:
@@ -434,7 +435,7 @@ def results():
             if r.get("metrics"): x["metrics"] = {m["type"]: m["value"] for m in r["metrics"]}; x["metrics_at"] = r.get("metricsUpdatedAt")
             if r["status"] == "error" and not x.get("reported"):
                 msg = (r.get("error") or {}).get("message", "unknown reason"); x["reported"] = True
-                if x["tries"] < 2 and cfg["live"] and v["mode"] == "live" and not paused():
+                if s in POST_TO and x["tries"] < 2 and cfg["live"] and v["mode"] == "live" and not paused():
                     try:
                         if not ch: org, ch = confirmed()
                         why = account_problem(ch[s])
