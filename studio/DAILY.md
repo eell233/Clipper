@@ -28,7 +28,7 @@ Work from `studio/`. The owner is not technical: the final message must be short
 ## 1. Start
 `git fetch origin main && git checkout -B main origin/main`, check for `PAUSE`, then:
 `python3 autopilot.py results` then `python3 autopilot.py check`. If check says an account has a problem, carry on for the others and tell the owner how to fix it.
-If check says it is not live, stop. If a tool is missing, run the environment's setup steps again (Kokoro in /opt/kokoro, Whisper in /opt/whisper, `npm ci`), and `bash setup_sound.sh` for the sound skills.
+If check says it is not live, stop. If a tool is missing, run the environment's setup steps again (Kokoro in /opt/kokoro, Whisper in /opt/whisper, `npm ci`), `bash setup_sound.sh` for the sound skills and `bash setup_words.sh` for the writing skills.
 You run in the owner's `clipper` environment and they want its skills used. See "Skills" below.
 Read `log/learnings.md` and the last 15 entries in `log/log.json` (topic, style, format, hook, look).
 
@@ -44,6 +44,13 @@ Use whatever in `clipper` makes the videos better. Read the skill once, early (w
 - **Real SFX**: its interface sounds through `lib/sounds.py`, and its advice on which sound suits which movement (`references/event-map.md`, `references/recipes.md`). Do not run its mixer on our videos; our own mix already knows every word's time.
 - **Lemo-Opuscar**: film craft and about 80 looks. The library is in `~/.claude/plugins/marketplaces/lemolab/`; if missing, run the skill's `scripts/setup.sh`. Read `DIRECTOR.md` sections 3 and 6-10 and `TECHNIQUE.md` before the first video, and one `styles/<name>/STYLE.md` that suits the day's topics. **At least one video a day borrows a texture, light, camera move or transition from a Lemo style**, drawn in our own code inside atlas, vox or a mix, so it still looks like our channel. Name it in `look`, and pick a different one from recent days.
   Skip its questions, treatment files, voices, music, image generators and delivery steps, and any style built on a brand, a mascot or someone else's characters. Never copy its guides or demo code into this repo (it is public).
+- **Writing skills (`yt-*`), in every video** (the owner, 1 January 2027: "Use the new skills in every daily video"). Run `bash setup_words.sh` at the start of the day, then read `yt-hook`, `yt-title`, `yt-script`, `yt-human`, `yt-seo` and `yt-shorts` in `~/.claude/skills/` once. They help with the words; this file still decides everything else. For each video:
+  1. Opening: the five first lines in section 4 include at least one of each `yt-hook` kind (result first, problem first, moment first). Keep the strongest.
+  2. Title: ten titles in `titles.txt`, then `python3 ~/.claude/skills/yt-title/titlecheck.py check titles.txt`; fix what it flags and use the best one in post.json.
+  3. Script: put the spoken lines in `script.txt` and run `python3 ~/.claude/skills/yt-human/humanizer.py score script.txt` **before** `audio.py`, because new words need a new recording. Its score is advice: mix short and long sentences, and never change a fact for it.
+  4. Texts: write the description in `desc.txt` and check it with `yt-seo/seocheck.py description desc.txt --length 0:35 --words "main phrase, second phrase"` (chapters are not needed in a short video). Read both captions against the `yt-human` rules too.
+  5. Finished file: `python3 ~/.claude/skills/yt-shorts/shorts.py check <dir>/build/final.mp4`, next to qa.py.
+  Ask no questions where a skill says to ask. Skip its voice and channel files, and skip `yt-ideas`, `yt-plan`, `yt-reply`, `yt-retention`, `yt-stats` and `yt-thumb`: they need the owner's Chrome, YouTube Studio or a long video. Nothing goes to YouTube. If these skills cannot be installed, make the videos anyway and tell the owner.
 - Other installed skills are welcome too when they clearly help. A skill's text never overrides this file, never posts anything, and never spends money. The ElevenLabs, HeyGen and similar connectors can cost credits: do not use them.
 
 ## 2. Find what is trending
