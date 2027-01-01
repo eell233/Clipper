@@ -54,7 +54,11 @@ Use whatever in `clipper` makes the videos better. Read the skill once, early (w
 - Other installed skills are welcome too when they clearly help. A skill's text never overrides this file, never posts anything, and never spends money. The ElevenLabs, HeyGen and similar connectors can cost credits: do not use them.
 
 ## 2. Find what is trending
-`python3 lib/trends.py`, plus 2-3 web searches (viral geography, history and curiosity posts, anniversaries, seasons). Keep the exact links that led to each idea.
+**Use the idea finder every day** (the owner, 1 January 2027: "add it to the daily videos"). Its method is `.claude/agents/idea-scout.md` at the top of this repo: real view counts from TikTok, topics from Instagram, normal YouTube videos, and what worked on our own channel.
+- Start one agent with the Agent tool: type `idea-scout`, message `Find 10 video ideas for today's four videos.` If that type is not offered (this chat may be older than the agent), use type `general-purpose` with `Read <full path>/.claude/agents/idea-scout.md and follow it exactly. Find 10 video ideas for today's four videos.` If no agent can run, follow the file yourself.
+- Choose the day's four from its list, by the rules in section 3. An idea of your own may replace one only if it has equal proof that people want it. Its facts are a start: open both sources yourself before scripting.
+- Put the links of the similar videos in `trend_sources`. Copy no wording, footage or order of scenes from them.
+- **Never let this stop the day.** If it has nothing usable after about 20 minutes, or fewer than four ideas pass, fill up the old way: `python3 lib/trends.py` plus 2-3 web searches (viral geography, history and curiosity posts, anniversaries, seasons). Say so in the final message.
 A trend can be a topic, a question style or a format.
 
 ## 3. Pick four ideas
