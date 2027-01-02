@@ -3207,6 +3207,57 @@
     }
    },
    "asset": "6b37b8868396a525d2ad189a"
+  },
+  {
+   "id": "2027-01-02-coffee-ban",
+   "inspection": "PASS",
+   "date": "2027-01-02",
+   "mode": "live",
+   "slot": 1,
+   "sha256": "43c5dd3c1f0adf392e391e52b842311e3f6556f264fec843d14ad92845c6eedb",
+   "seconds": 24.7,
+   "voice": "gemini:Algieba",
+   "topic": "Sweden banned coffee five times between 1756 and 1823 and lost",
+   "title": "Sweden Banned Coffee. Five Times.",
+   "style": "vox",
+   "format": "a losing fight told as a scoreboard: the law against one small coffee cup, ban after ban, until the king gives up",
+   "hook": "In Sweden, police once came for your coffee cups!",
+   "look": "vox cut-outs with white edges and bold signs, because it is a tale of laws and dates; the cups and the pot are characters; hero shot: the cup running at the camera down a checked table in true perspective, and the dive from the funeral through the soil into the secret cellar; Lemo touch: layered printed paper; depth: table and planks to the horizon, house rows, blur by distance; motion blur",
+   "trend_sources": [
+    "https://www.tiktok.com/@zackdfilms92/video/7582260675813182734"
+   ],
+   "fact_sources": [
+    "https://www.bakkecoffeemuseum.com/post/coffee-s-renegade-history-in-sweden",
+    "https://en.wikipedia.org/wiki/Gustav_III_of_Sweden%27s_coffee_experiment",
+    "https://en.wikipedia.org/wiki/Coffee_in_Sweden",
+    "https://www.popsci.com/story/science/weirdest-thing-coffee-ban-radium-girls-eyeliner-history/"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke",
+    "short"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b3910835491fab350c5e45b",
+     "due": "2027-01-02T17:40:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3910847dc5efb273dc6060",
+     "due": "2027-01-02T17:40:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b3910815f09f26543ed76df"
   }
  ],
  "errors": [

@@ -35,12 +35,6 @@
    "text": "The tower went to Finland, and Sweden lost no land at all."
   },
   {
-   "text": "Now the border is just holes drilled in the rock."
-  },
-  {
-   "text": "Any post would be snapped off by the winter ice."
-  },
-  {
    "text": "And one step across takes you an hour into the future!"
   }
  ],
@@ -62,51 +56,44 @@
    "len": 1.0
   },
   {
-   "t": 12.35,
+   "t": 12.25,
    "make": "dumbbell/place",
-   "gain": 0.4,
+   "gain": 0.35,
    "sound": "dumbbell/place"
   },
   {
-   "t": 18.5,
-   "make": "whoosh/airy",
+   "t": 16.1,
+   "make": "floor/creak",
    "gain": 0.3,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 18.7,
+   "make": "whoosh/airy",
+   "gain": 0.25,
    "sound": "whoosh/airy"
   },
   {
-   "t": 23.7,
+   "t": 23.75,
    "make": "cloth/flag",
-   "gain": 0.4,
+   "gain": 0.35,
    "sound": "cloth/flag"
   },
   {
    "t": 24.9,
-   "make": "drill/electric",
-   "gain": 0.15,
-   "sound": "drill/electric",
-   "len": 0.9
-  },
-  {
-   "t": 26.65,
-   "make": "break/crate",
-   "gain": 0.3,
-   "sound": "break/crate"
-  },
-  {
-   "t": 29.2,
    "make": "bell/desk",
-   "gain": 0.3,
+   "gain": 0.25,
    "sound": "bell/desk"
   },
   {
-   "t": 28.0,
+   "t": 24.0,
    "make": "wind/open",
    "gain": 0.13,
    "sound": "wind/open",
    "bed": true,
-   "len": 3.8,
+   "len": 3.5,
    "seed": 2
   }
  ],
- "take": 1
+ "take": 11
 }

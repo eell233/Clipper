@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2027-01-02 | Sweden Banned Coffee. Five Times. | - | scheduled | scheduled |
 | 2027-01-01 | The Army That Lost a War to Birds | - | [sent, 128 views](https://tiktok.com/@/video/7726042466020871438) | [sent, 299 views](https://www.instagram.com/reel/DhrYYSkhpd5/) |
 | 2027-01-01 | This Dog's Job Was Cooking Dinner | - | [sent, 130 views](https://tiktok.com/@/video/7726011783516933390) | [sent, 178 views](https://www.instagram.com/reel/DhrK3DSy0Yp/) |
 | 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | [sent, 269 views](https://tiktok.com/@/video/7725952805902486798) | [sent, 1,701 views](https://www.instagram.com/reel/Dhqwna5hatZ/) |
@@ -116,6 +117,7 @@
 
 ## Sources
 
+- **Sweden Banned Coffee. Five Times.**: ideas from https://www.tiktok.com/@zackdfilms92/video/7582260675813182734; facts from https://www.bakkecoffeemuseum.com/post/coffee-s-renegade-history-in-sweden, https://en.wikipedia.org/wiki/Gustav_III_of_Sweden%27s_coffee_experiment, https://en.wikipedia.org/wiki/Coffee_in_Sweden, https://www.popsci.com/story/science/weirdest-thing-coffee-ban-radium-girls-eyeliner-history/
 - **The Army That Lost a War to Birds**: ideas from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War; facts from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War
 - **This Dog's Job Was Cooking Dinner**: ideas from https://www.tiktok.com/@miniminuteman/video/7622014954756984078; facts from https://www.kqed.org/bayareabites/82052/turnspit-dogs-the-rise-and-fall-of-the-vernepator-cur, https://www.dogsinhistory.org/stories-dogs-in-history/whiskey-last-turnspit-dog-abergavenny, https://en.wikipedia.org/wiki/Turnspit_dog, https://www.zmescience.com/feature-post/natural-sciences/animals/pets/turnspit-dog-extinct-kitchen/
 - **The Corner Kentucky Lost to a Ruler**: ideas from https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/, https://en.wikipedia.org/wiki/Kentucky_Bend; facts from https://www.kentuckytourism.com/the-fascinating-story-of-kentucky-bend/, https://en.wikipedia.org/wiki/Kentucky_Bend, https://www.worldatlas.com/exclaves/kentucky-bend.html, https://www.gutenberg.org/files/245/245-0.txt, https://www.mentalfloss.com/article/28816/welcome-bubbleland-life-strange-little-chunk-kentucky
