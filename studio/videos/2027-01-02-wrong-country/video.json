@@ -56,9 +56,9 @@
    "len": 1.0
   },
   {
-   "t": 12.25,
+   "t": 11.9,
    "make": "dumbbell/place",
-   "gain": 0.35,
+   "gain": 0.5,
    "sound": "dumbbell/place"
   },
   {
