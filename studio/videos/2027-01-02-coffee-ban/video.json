@@ -3,7 +3,7 @@
  "voice": "gemini:Algieba",
  "speed": 1.09,
  "tail": 0.8,
- "take": 10,
+ "take": 20,
  "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
  "lines": [
   {
@@ -27,11 +27,11 @@
    "say": "In seventeen-ninety-four, people held funerals for their coffee pots."
   },
   {
-   "text": "Then they brewed more in secret."
+   "text": "Then they brewed more in secret.",
+   "gap": 0.8
   },
   {
-   "text": "In 1823, Sweden finally gave up.",
-   "say": "In eighteen-twenty-three, Sweden finally gave up."
+   "text": "Sweden finally gave up."
   },
   {
    "text": "Now it drinks more coffee than almost anywhere!"
@@ -79,19 +79,19 @@
    "sound": "bubble/rise"
   },
   {
-   "t": 21.45,
+   "t": 20.98,
    "make": "cloth/flag",
-   "gain": 0.35,
+   "gain": 0.4,
    "sound": "cloth/flag"
   },
   {
-   "t": 23.72,
+   "t": 23.55,
    "make": "plate/set",
-   "gain": 0.45,
+   "gain": 0.4,
    "sound": "plate/set"
   },
   {
-   "t": 22.4,
+   "t": 22.05,
    "make": "wind/open",
    "gain": 0.12,
    "sound": "wind/open",
