@@ -42,13 +42,10 @@
  },
  "sfx": [
   {
-   "t": 0.2,
-   "make": "wind/open",
-   "gain": 0.14,
-   "sound": "wind/open",
-   "bed": true,
-   "len": 2.8,
-   "seed": 2
+   "t": 0.3,
+   "make": "cloth/flag",
+   "gain": 0.35,
+   "sound": "cloth/flag"
   },
   {
    "t": 2.5,
