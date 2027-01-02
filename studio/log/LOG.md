@@ -2,13 +2,14 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2027-01-02 | They Built It in the Wrong Country | - | scheduled | scheduled |
 | 2027-01-02 | These Houses Lean on Purpose | - | scheduled | scheduled |
 | 2027-01-02 | Sweden Banned Coffee. Five Times. | - | scheduled | scheduled |
-| 2027-01-01 | The Army That Lost a War to Birds | - | [sent, 128 views](https://tiktok.com/@/video/7726042466020871438) | [sent, 299 views](https://www.instagram.com/reel/DhrYYSkhpd5/) |
-| 2027-01-01 | This Dog's Job Was Cooking Dinner | - | [sent, 130 views](https://tiktok.com/@/video/7726011783516933390) | [sent, 178 views](https://www.instagram.com/reel/DhrK3DSy0Yp/) |
-| 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | [sent, 269 views](https://tiktok.com/@/video/7725952805902486798) | [sent, 1,701 views](https://www.instagram.com/reel/Dhqwna5hatZ/) |
-| 2027-01-01 | Chicago Is as Far North as Rome | - | [sent, 399 views](https://tiktok.com/@/video/7725895813871717645) | [sent, 1,469 views](https://www.instagram.com/reel/DhqXRylxQar/) |
-| 2026-12-31 | This Mule Delivers the U.S. Mail | error | [sent, 252 views](https://tiktok.com/@/video/7725673245256518926) | [sent, 375 views](https://www.instagram.com/reel/Dho0Yz2Irt9/) |
+| 2027-01-01 | The Army That Lost a War to Birds | - | [sent, 128 views](https://tiktok.com/@/video/7726042466020871438) | [sent, 361 views](https://www.instagram.com/reel/DhrYYSkhpd5/) |
+| 2027-01-01 | This Dog's Job Was Cooking Dinner | - | [sent, 130 views](https://tiktok.com/@/video/7726011783516933390) | [sent, 239 views](https://www.instagram.com/reel/DhrK3DSy0Yp/) |
+| 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | [sent, 269 views](https://tiktok.com/@/video/7725952805902486798) | [sent, 1,702 views](https://www.instagram.com/reel/Dhqwna5hatZ/) |
+| 2027-01-01 | Chicago Is as Far North as Rome | - | [sent, 399 views](https://tiktok.com/@/video/7725895813871717645) | [sent, 1,472 views](https://www.instagram.com/reel/DhqXRylxQar/) |
+| 2026-12-31 | This Mule Delivers the U.S. Mail | error | [sent, 252 views](https://tiktok.com/@/video/7725673245256518926) | [sent, 377 views](https://www.instagram.com/reel/Dho0Yz2Irt9/) |
 | 2026-12-31 | People Used to Rent Pineapples | error | [sent, 275 views](https://tiktok.com/@/video/7725642044030405901) | [sent, 291 views](https://www.instagram.com/reel/DhomiegIlgK/) |
 | 2026-12-31 | The Night Britain Lost 11 Days | error | [sent, 272 views](https://tiktok.com/@/video/7725583885400149262) | [sent, 182 views](https://www.instagram.com/reel/DhoM0JDBieX/) |
 | 2026-12-31 | videos/2026-12-31-mule-mail (skipped: Inspector failed it twice: second time one spoken line was too long, a waving man held still too long, and two shadows were in the wrong place) | - | - | - |
@@ -60,7 +61,7 @@
 | 2026-12-27 | The Coin at the Bottom of the Ocean | error | [sent, 272 views](https://www.tiktok.com/@/video/7724157232429976845?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,509 views](https://www.instagram.com/reel/DheTJ1mCiRB/) |
 | 2026-12-27 | The Giant Hedge the British Grew Across India | error | [sent, 261 views](https://www.tiktok.com/@/video/7724098391881370893?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,655 views](https://www.instagram.com/reel/Dhd5CQDxYag/) |
 | 2026-12-27 | They Lifted Chicago With People Inside | [sent, 1,016 views](https://www.youtube.com/shorts/xiWXs1jFERc) | [sent, 236 views](https://www.tiktok.com/@/video/7724040923469860109?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 278 views](https://www.instagram.com/reel/DhdfnTDMhu6/) |
-| 2026-12-26 | Why the World Has Two Words for Tea | error | [sent, 272 views](https://www.tiktok.com/@/video/7723817273563024654?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,421 views](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
+| 2026-12-26 | Why the World Has Two Words for Tea | error | [sent, 272 views](https://www.tiktok.com/@/video/7723817273563024654?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,424 views](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
 | 2026-12-26 | They Sawed a Temple Into Pieces to Save It | error | [sent, 190 views](https://www.tiktok.com/@/video/7723785798977408269?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,422 views](https://www.instagram.com/reel/DhbuTwhStzE/) |
 | 2026-12-26 | He Found a City Behind His Wall | error | [sent, 170 views](https://www.tiktok.com/@/video/7723726812441791758?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,441 views](https://www.instagram.com/reel/DhbUGZvhF2l/) |
 | 2026-12-26 | Your Front Door Decides Your Country | [sent, 1,310 views](https://www.youtube.com/shorts/2TjAW-KGy0E) | [sent, 271 views](https://www.tiktok.com/@/video/7723670314546203917?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 867 views](https://www.instagram.com/reel/Dha68uapJqH/) |
@@ -118,6 +119,7 @@
 
 ## Sources
 
+- **They Built It in the Wrong Country**: ideas from https://www.tiktok.com/@geoglobetales/video/7616384846293781791; facts from https://barrysborderpoints.com/market-island/, https://en.wikipedia.org/wiki/M%C3%A4rket, https://www.amusingplanet.com/2015/10/the-unusual-border-of-market-island.html, https://geodiode.com/?p=1319
 - **These Houses Lean on Purpose**: ideas from https://www.tiktok.com/@theclevercaveman/video/7703925406121987341, https://www.tiktok.com/@designsecretsss/video/7149274869329366314; facts from https://www.expatica.com/nl/about/culture-history/the-history-of-crooked-amsterdam-houses-are-they-safe-1126943/, https://dutchreview.com/culture/dutchness/amsterdam-canal-houses/, https://en.wikipedia.org/wiki/Canal_house
 - **Sweden Banned Coffee. Five Times.**: ideas from https://www.tiktok.com/@zackdfilms92/video/7582260675813182734; facts from https://www.bakkecoffeemuseum.com/post/coffee-s-renegade-history-in-sweden, https://en.wikipedia.org/wiki/Gustav_III_of_Sweden%27s_coffee_experiment, https://en.wikipedia.org/wiki/Coffee_in_Sweden, https://www.popsci.com/story/science/weirdest-thing-coffee-ban-radium-girls-eyeliner-history/
 - **The Army That Lost a War to Birds**: ideas from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War; facts from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War
