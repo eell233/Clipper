@@ -3247,14 +3247,27 @@
     "tiktok": {
      "id": "6b3910835491fab350c5e45b",
      "due": "2027-01-02T17:40:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://tiktok.com/@/video/7726266457419418910",
+     "metrics": {
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0,
+      "views": 0,
+      "shares": 0,
+      "reach": 0,
+      "totalTimeWatched": 0,
+      "averageTimeWatched": 0
+     },
+     "metrics_at": "2027-01-02T14:58:11.611Z"
     },
     "instagram": {
      "id": "6b3910847dc5efb273dc6060",
      "due": "2027-01-02T17:40:00.000Z",
-     "status": "scheduled",
-     "tries": 1
+     "status": "sent",
+     "tries": 1,
+     "link": "https://www.instagram.com/reel/Dhs7-0kpOBF/"
     }
    },
    "asset": "6b3910815f09f26543ed76df"
@@ -3358,6 +3371,56 @@
     }
    },
    "asset": "6b3934c36e8ec2f4b1565838"
+  },
+  {
+   "id": "2027-01-02-rained-cats",
+   "inspection": "PASS",
+   "date": "2027-01-02",
+   "mode": "live",
+   "slot": 4,
+   "sha256": "68b158f3647a0a3b53881d28d14fa808c04013fb5877a59afd542feb9eba3b28",
+   "seconds": 30.8,
+   "voice": "gemini:Sadaltager",
+   "topic": "British planes parachuted 23 cats into a Borneo village in 1960 to fight rats",
+   "title": "The Day It Really Rained Cats",
+   "style": "atlas",
+   "format": "a rescue mission told as a recruitment drive: the problem, the call for volunteers, the packing, the jump, the thank-you note, and back to the rain",
+   "hook": "In 1960, it really rained cats!",
+   "look": "atlas because it is a journey across a paper island: layered hills, raised relief map with standing mountains, flooded rice fields in true perspective; hero shot: five cats under striped parachutes leaving the plane, falling through a cloud bank onto the target; Lemo touch: printed paper with light rims and warm evening glow; depth: fields to the horizon, near leaves by the lens, map with thickness; motion blur",
+   "trend_sources": [
+    "https://www.tiktok.com/@ayaxbader/video/7449846227744656662"
+   ],
+   "fact_sources": [
+    "https://biblioasia.nlb.gov.sg/history/2024/4/cats-rats-parachute-malaya/",
+    "https://www.discoverwildlife.com/animal-facts/operation-cat-drop-borneo",
+    "https://en.wikipedia.org/wiki/Operation_Cat_Drop"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke",
+    "loop"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b393a806f411e80c73253c0",
+     "due": "2027-01-03T03:21:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b393a808cfcedbdef4488a1",
+     "due": "2027-01-03T03:21:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b393a7eadffc8919b81edbb"
   }
  ],
  "errors": [
