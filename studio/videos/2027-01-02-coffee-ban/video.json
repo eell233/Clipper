@@ -28,7 +28,7 @@
   },
   {
    "text": "Then they brewed more in secret.",
-   "gap": 0.8
+   "gap": 0.96
   },
   {
    "text": "Sweden finally gave up."
@@ -80,19 +80,19 @@
    "len": 1.0
   },
   {
-   "t": 20.98,
+   "t": 21.13,
    "make": "cloth/flag",
    "gain": 0.4,
    "sound": "cloth/flag"
   },
   {
-   "t": 23.55,
+   "t": 23.7,
    "make": "plate/set",
    "gain": 0.4,
    "sound": "plate/set"
   },
   {
-   "t": 22.05,
+   "t": 22.2,
    "make": "wind/open",
    "gain": 0.12,
    "sound": "wind/open",
