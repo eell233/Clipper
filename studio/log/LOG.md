@@ -2,13 +2,13 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
-| 2027-01-01 | The Army That Lost a War to Birds | - | scheduled | scheduled |
-| 2027-01-01 | This Dog's Job Was Cooking Dinner | - | scheduled | scheduled |
-| 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | scheduled | scheduled |
-| 2027-01-01 | Chicago Is as Far North as Rome | - | scheduled | scheduled |
-| 2026-12-31 | This Mule Delivers the U.S. Mail | error | [sent, 247 views](https://tiktok.com/@/video/7725673245256518926) | [sent, 330 views](https://www.instagram.com/reel/Dho0Yz2Irt9/) |
-| 2026-12-31 | People Used to Rent Pineapples | error | [sent, 270 views](https://tiktok.com/@/video/7725642044030405901) | [sent, 244 views](https://www.instagram.com/reel/DhomiegIlgK/) |
-| 2026-12-31 | The Night Britain Lost 11 Days | error | [sent, 267 views](https://tiktok.com/@/video/7725583885400149262) | [sent, 170 views](https://www.instagram.com/reel/DhoM0JDBieX/) |
+| 2027-01-01 | The Army That Lost a War to Birds | - | [sent, 128 views](https://tiktok.com/@/video/7726042466020871438) | [sent, 299 views](https://www.instagram.com/reel/DhrYYSkhpd5/) |
+| 2027-01-01 | This Dog's Job Was Cooking Dinner | - | [sent, 130 views](https://tiktok.com/@/video/7726011783516933390) | [sent, 178 views](https://www.instagram.com/reel/DhrK3DSy0Yp/) |
+| 2027-01-01 | The Corner Kentucky Lost to a Ruler | - | [sent, 269 views](https://tiktok.com/@/video/7725952805902486798) | [sent, 1,701 views](https://www.instagram.com/reel/Dhqwna5hatZ/) |
+| 2027-01-01 | Chicago Is as Far North as Rome | - | [sent, 399 views](https://tiktok.com/@/video/7725895813871717645) | [sent, 1,469 views](https://www.instagram.com/reel/DhqXRylxQar/) |
+| 2026-12-31 | This Mule Delivers the U.S. Mail | error | [sent, 252 views](https://tiktok.com/@/video/7725673245256518926) | [sent, 375 views](https://www.instagram.com/reel/Dho0Yz2Irt9/) |
+| 2026-12-31 | People Used to Rent Pineapples | error | [sent, 275 views](https://tiktok.com/@/video/7725642044030405901) | [sent, 291 views](https://www.instagram.com/reel/DhomiegIlgK/) |
+| 2026-12-31 | The Night Britain Lost 11 Days | error | [sent, 272 views](https://tiktok.com/@/video/7725583885400149262) | [sent, 182 views](https://www.instagram.com/reel/DhoM0JDBieX/) |
 | 2026-12-31 | videos/2026-12-31-mule-mail (skipped: Inspector failed it twice: second time one spoken line was too long, a waving man held still too long, and two shadows were in the wrong place) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-lost-corner (skipped: Inspector failed it twice: second time part of Kentucky was coloured wrong on the map and ten people were shown where the narrator says nine) | - | - | - |
 | 2026-12-31 | videos/2026-12-31-emu-war (skipped: Inspector failed it twice: second time for a flat look without paper texture, sheet shadows and edges, plus heads and elbows too near the screen edge) | - | - | - |
@@ -27,7 +27,7 @@
 | 2026-12-30 | videos/2026-12-30-eleven-cities (skipped: Failed the inspector twice: a skater glides over the hole in the ice, and the main skater's sleeves cover the faces next to her) | - | - | - |
 | 2026-12-30 | videos/2026-12-30-ship-of-ice (skipped: Failed the inspector twice: loose hand after the plan is dropped, blocks vanish from hands, one sign too short, diver's hose across the mask) | - | - | - |
 | 2026-12-30 | Whittier, Alaska: almost the whole town in one tower (skipped: failed the inspector twice (last: the church is in the basement, not at the top; a floating boat chimney)) | - | - | - |
-| 2026-12-30 | An Island in a Lake on an Island in a Lake | error | [sent, 273 views](https://www.tiktok.com/@/video/7725211456580455694?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,380 views](https://www.instagram.com/reel/DhlnTsjxCwy/) |
+| 2026-12-30 | An Island in a Lake on an Island in a Lake | error | [sent, 279 views](https://www.tiktok.com/@/video/7725211456580455694?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,380 views](https://www.instagram.com/reel/DhlnTsjxCwy/) |
 | 2026-12-30 | Curfew: from couvre-feu, cover the fire (skipped: failed the inspector twice (last: the raking did not match a source, a floating bucket)) | - | - | - |
 | 2026-12-30 | One Small Hole Drained This Whole Lake | error | [sent, 217 views](https://www.tiktok.com/@/video/7725153486962183438?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 215 views](https://www.instagram.com/reel/DhlOtvWhtSe/) |
 | 2026-12-30 | Dagen H: the morning Sweden switched sides of the road (1967) (skipped: failed the inspector twice (last: labels too short, a sock that looked like a Christmas stocking, voice speed)) | - | - | - |
@@ -45,7 +45,7 @@
 | 2026-12-29 | Horses captured a navy fleet (Den Helder 1795) (skipped: failed inspection twice: 'at night' and exact 14 ships disputed by sources, 15 sound effects) | - | - | - |
 | 2026-12-29 | The City That Used to Be an Island (skipped: Failed the inspector twice: map edge cut off, captions over faces, water strip with a cut edge, city drawn half on the mainland. Its one re-make was used.) | - | - | - |
 | 2026-12-28 | The Easternmost State Is Alaska | error | [sent, 373 views](https://www.tiktok.com/@/video/7724560503917268237?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,698 views](https://www.instagram.com/reel/DhhGOumTxFZ/) |
-| 2026-12-28 | Los Angeles Is East of Reno | error | [sent, 275 views](https://www.tiktok.com/@/video/7724527242277031182?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,359 views](https://www.instagram.com/reel/Dhg3d3xh2o8/) |
+| 2026-12-28 | Los Angeles Is East of Reno | error | [sent, 277 views](https://www.tiktok.com/@/video/7724527242277031182?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,359 views](https://www.instagram.com/reel/Dhg3d3xh2o8/) |
 | 2026-12-28 | videos/2026-12-28-east-of-reno (skipped: Failed the inspector twice: first arrows cut by the screen edge and a boat drawn over a pier (fixed), then a sign sliding under a card for half a second and the compass's face too small in two reactions) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-ninety-second-flight (skipped: Failed the inspector twice: first people holding one pose and pupils arriving late (fixed), then an almost silent ending and flames cut flat) | - | - | - |
 | 2026-12-28 | videos/2026-12-28-easternmost-state (skipped: Failed the inspector twice: first missing feet and loose arms (fixed), then a short fanfare sound that counts as music. Everything else passed) | - | - | - |
@@ -60,15 +60,15 @@
 | 2026-12-27 | They Lifted Chicago With People Inside | [sent, 1,016 views](https://www.youtube.com/shorts/xiWXs1jFERc) | [sent, 236 views](https://www.tiktok.com/@/video/7724040923469860109?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 278 views](https://www.instagram.com/reel/DhdfnTDMhu6/) |
 | 2026-12-26 | Why the World Has Two Words for Tea | error | [sent, 272 views](https://www.tiktok.com/@/video/7723817273563024654?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,421 views](https://www.instagram.com/reel/Dhb8R9ggcc6/) |
 | 2026-12-26 | They Sawed a Temple Into Pieces to Save It | error | [sent, 190 views](https://www.tiktok.com/@/video/7723785798977408269?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,422 views](https://www.instagram.com/reel/DhbuTwhStzE/) |
-| 2026-12-26 | He Found a City Behind His Wall | error | [sent, 169 views](https://www.tiktok.com/@/video/7723726812441791758?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,441 views](https://www.instagram.com/reel/DhbUGZvhF2l/) |
+| 2026-12-26 | He Found a City Behind His Wall | error | [sent, 170 views](https://www.tiktok.com/@/video/7723726812441791758?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 1,441 views](https://www.instagram.com/reel/DhbUGZvhF2l/) |
 | 2026-12-26 | Your Front Door Decides Your Country | [sent, 1,310 views](https://www.youtube.com/shorts/2TjAW-KGy0E) | [sent, 271 views](https://www.tiktok.com/@/video/7723670314546203917?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 867 views](https://www.instagram.com/reel/Dha68uapJqH/) |
-| 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | [sent, 352 views](https://www.tiktok.com/@/video/7723445919479368974?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 137 views](https://www.instagram.com/reel/DhZXV3UBhKp/) |
-| 2026-12-25 | The Ship That Carried Ice to India | error | [sent, 282 views](https://www.tiktok.com/@/video/7723415767936552206?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 128 views](https://www.instagram.com/reel/DhZJ4sFAjL_/) |
+| 2026-12-25 | Why Anyone Lives in the Coldest Town on Earth | error | [sent, 356 views](https://www.tiktok.com/@/video/7723445919479368974?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 137 views](https://www.instagram.com/reel/DhZXV3UBhKp/) |
+| 2026-12-25 | The Ship That Carried Ice to India | error | [sent, 282 views](https://www.tiktok.com/@/video/7723415767936552206?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 129 views](https://www.instagram.com/reel/DhZJ4sFAjL_/) |
 | 2026-12-25 | When Chocolate Was Money | error | [sent, 263 views](https://www.tiktok.com/@/video/7723356474000428302?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 135 views](https://www.instagram.com/reel/DhYvp0tBQ9b/) |
-| 2026-12-25 | The War That Hit the Soup | [sent, 1,134 views](https://www.youtube.com/shorts/VOXTVVHKB9o) | [sent, 222 views](https://www.tiktok.com/@/video/7723299058516856077?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 325 views](https://www.instagram.com/reel/DhYWD5VK5Ad/) |
+| 2026-12-25 | The War That Hit the Soup | [sent, 1,134 views](https://www.youtube.com/shorts/VOXTVVHKB9o) | [sent, 222 views](https://www.tiktok.com/@/video/7723299058516856077?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 327 views](https://www.instagram.com/reel/DhYWD5VK5Ad/) |
 | 2026-12-24 | The Marathon That Took 54 Years | error | [sent, 249 views](https://www.tiktok.com/@/video/7723075876618882317?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 290 views](https://www.instagram.com/reel/DhWy764hli7/) |
 | 2026-12-24 | The Jungle That Is Fed by a Desert | error | [sent, 297 views](https://www.tiktok.com/@/video/7723045244274625823?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 337 views](https://www.instagram.com/reel/DhWlb-UOr6h/) |
-| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent, 155 views](https://www.tiktok.com/@/video/7722983390860889358?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 160 views](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
+| 2026-12-24 | The Army That Sailed Ships Over a Hill | error | [sent, 157 views](https://www.tiktok.com/@/video/7722983390860889358?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 160 views](https://www.instagram.com/reel/DhWJ2f_B8-H/) |
 | 2026-12-24 | The World Map You Know Is Stretched | [sent, 1,014 views](https://www.youtube.com/shorts/5s29rp6QsLQ) | [sent, 298 views](https://www.tiktok.com/@/video/7722926966667480350?utm_campaign=tt4d_open_api&utm_source=7103819247981182978) | [sent, 140 views](https://www.instagram.com/reel/DhVwzFTK2KG/) |
 | 2026-12-24 | The Lighthouse Keeper's Christmas Eve | error | cancelled | cancelled |
 | 2026-12-24 | Why Real Snowflakes Have Six Sides | error | cancelled | cancelled |

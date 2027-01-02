@@ -1,0 +1,121 @@
+{
+ "id": "2027-01-02-wrong-country",
+ "voice": "gemini:Algieba",
+ "speed": 1.06,
+ "tail": 0.7,
+ "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "They built this lighthouse in the wrong country!"
+  },
+  {
+   "text": "This tiny island is shared by Sweden and Finland."
+  },
+  {
+   "text": "In 1809, the border was drawn straight through the middle.",
+   "say": "In eighteen-oh-nine, the border was drawn straight through the middle."
+  },
+  {
+   "text": "Then, in 1885, Finland built a lighthouse on the highest rock.",
+   "say": "Then, in eighteen-eighty-five, Finland built a lighthouse on the highest rock."
+  },
+  {
+   "text": "One small problem. That rock was in Sweden!"
+  },
+  {
+   "text": "Move the lighthouse? No chance."
+  },
+  {
+   "text": "So they moved the border!"
+  },
+  {
+   "text": "Almost a hundred years later, the line got a wiggle."
+  },
+  {
+   "text": "The tower went to Finland, and Sweden lost no land at all."
+  },
+  {
+   "text": "Now the border is just holes drilled in the rock."
+  },
+  {
+   "text": "Any post would be snapped off by the winter ice."
+  },
+  {
+   "text": "And one step across takes you an hour into the future!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.3,
+   "make": "dumbbell/place",
+   "gain": 0.25,
+   "sound": "dumbbell/place"
+  },
+  {
+   "t": 0.0,
+   "make": "waves/sand",
+   "gain": 0.14,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 6.0,
+   "seed": 2
+  },
+  {
+   "t": 7.35,
+   "make": "pencil/write",
+   "gain": 0.4,
+   "sound": "pencil/write",
+   "len": 1.0
+  },
+  {
+   "t": 10.9,
+   "make": "dumbbell/place",
+   "gain": 0.3,
+   "sound": "dumbbell/place"
+  },
+  {
+   "t": 16.1,
+   "make": "floor/creak",
+   "gain": 0.3,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 20.3,
+   "make": "cloth/flag",
+   "gain": 0.35,
+   "sound": "cloth/flag"
+  },
+  {
+   "t": 24.9,
+   "make": "drill/electric",
+   "gain": 0.15,
+   "sound": "drill/electric",
+   "len": 0.9
+  },
+  {
+   "t": 26.65,
+   "make": "break/crate",
+   "gain": 0.3,
+   "sound": "break/crate"
+  },
+  {
+   "t": 29.2,
+   "make": "bell/desk",
+   "gain": 0.3,
+   "sound": "bell/desk"
+  },
+  {
+   "t": 28.2,
+   "make": "wind/open",
+   "gain": 0.13,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 3.6,
+   "seed": 2
+  }
+ ],
+ "take": 1
+}

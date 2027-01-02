@@ -1,0 +1,118 @@
+{
+ "id": "2027-01-02-rained-cats",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.06,
+ "tail": 0.35,
+ "direction": "your own natural voice and pitch, a little quicker, relaxed and clear, short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "In 1960, it really rained cats!",
+   "say": "In nineteen-sixty, it really rained cats!"
+  },
+  {
+   "text": "It happened in Bario, a village high up in Borneo."
+  },
+  {
+   "text": "Rats were eating the rice, and there was no road in."
+  },
+  {
+   "text": "So the city of Kuching put out a call: thirty cats wanted!"
+  },
+  {
+   "text": "It found twenty-three."
+  },
+  {
+   "text": "They were packed into wicker baskets, with parachutes on top."
+  },
+  {
+   "text": "Then a Royal Air Force plane flew low over the fields."
+  },
+  {
+   "text": "Ready? Out they went!"
+  },
+  {
+   "text": "They landed bang in the middle of the target."
+  },
+  {
+   "text": "A month later, Bario sent a message back."
+  },
+  {
+   "text": "\"Thanks for the cats. No more trouble with rats!\""
+  },
+  {
+   "text": "So the next time it pours, remember:"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.2,
+   "make": "wind/open",
+   "gain": 0.14,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 2.8,
+   "seed": 2
+  },
+  {
+   "t": 2.5,
+   "make": "cloth/rustle",
+   "gain": 0.4,
+   "sound": "cloth/rustle"
+  },
+  {
+   "t": 6.9,
+   "make": "dumbbell/place",
+   "gain": 0.15,
+   "sound": "dumbbell/place"
+  },
+  {
+   "t": 8.95,
+   "make": "hit/wood",
+   "gain": 0.5,
+   "sound": "hit/wood"
+  },
+  {
+   "t": 12.95,
+   "make": "bell/desk",
+   "gain": 0.22,
+   "sound": "bell/desk"
+  },
+  {
+   "t": 16.1,
+   "make": "cloth/flag",
+   "gain": 0.35,
+   "sound": "cloth/flag"
+  },
+  {
+   "t": 17.1,
+   "make": "whoosh_big/swell",
+   "gain": 0.25,
+   "sound": "whoosh_big/swell"
+  },
+  {
+   "t": 20.75,
+   "make": "whoosh/airy",
+   "gain": 0.35,
+   "sound": "whoosh/airy"
+  },
+  {
+   "t": 22.55,
+   "make": "heavy_drop/floor",
+   "gain": 0.25,
+   "sound": "heavy_drop/floor"
+  },
+  {
+   "t": 29.0,
+   "make": "wind/open",
+   "gain": 0.14,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 2.45,
+   "seed": 3
+  }
+ ],
+ "take": 10
+}

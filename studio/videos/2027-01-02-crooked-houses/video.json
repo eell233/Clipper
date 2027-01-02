@@ -1,0 +1,114 @@
+{
+ "id": "2027-01-02-crooked-houses",
+ "voice": "gemini:Sadaltager",
+ "speed": 1.06,
+ "tail": 0.7,
+ "direction": "your own natural voice and pitch, a little quicker, relaxed and clear, short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "These houses were built crooked on purpose!"
+  },
+  {
+   "text": "In old Amsterdam, many homes were also warehouses."
+  },
+  {
+   "text": "Spices, cotton and cocoa were stored up in the attic."
+  },
+  {
+   "text": "But the stairs inside were terribly narrow and steep."
+  },
+  {
+   "text": "So everything flew up outside, on a hook and a rope."
+  },
+  {
+   "text": "And if the front wall stood straight? Crash! Goodbye, window."
+  },
+  {
+   "text": "So builders tipped the whole front forward, and the load swung free."
+  },
+  {
+   "text": "But leaning sideways? Nobody planned that."
+  },
+  {
+   "text": "The houses stand on wooden poles in soft, wet ground."
+  },
+  {
+   "text": "Some poles rotted, and houses sank onto their neighbors."
+  },
+  {
+   "text": "And the hooks? People still use them to move the sofa!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.3,
+   "make": "floor/creak",
+   "gain": 0.3,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 5.0,
+   "make": "dumbbell/place",
+   "gain": 0.3,
+   "sound": "dumbbell/place"
+  },
+  {
+   "t": 9.0,
+   "make": "floor/creak",
+   "gain": 0.35,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 14.85,
+   "make": "break/crate",
+   "gain": 0.35,
+   "sound": "break/crate"
+  },
+  {
+   "t": 15.3,
+   "make": "ice/crack",
+   "gain": 0.2,
+   "sound": "ice/crack"
+  },
+  {
+   "t": 17.9,
+   "make": "floor/creak",
+   "gain": 0.35,
+   "sound": "floor/creak"
+  },
+  {
+   "t": 26.9,
+   "make": "break/crate",
+   "gain": 0.2,
+   "sound": "break/crate"
+  },
+  {
+   "t": 29.5,
+   "make": "ratchet/wrench",
+   "gain": 0.25,
+   "sound": "ratchet/wrench",
+   "len": 1.0
+  },
+  {
+   "t": 31.4,
+   "make": "wind/open",
+   "gain": 0.13,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 1.79,
+   "seed": 2
+  },
+  {
+   "t": 29.1,
+   "make": "waves/sand",
+   "gain": 0.12,
+   "sound": "waves/sand",
+   "bed": true,
+   "len": 2.3,
+   "seed": 2
+  }
+ ]
+}

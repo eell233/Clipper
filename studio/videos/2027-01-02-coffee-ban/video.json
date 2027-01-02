@@ -1,0 +1,103 @@
+{
+ "id": "2027-01-02-coffee-ban",
+ "voice": "gemini:Algieba",
+ "speed": 1.09,
+ "tail": 0.8,
+ "take": 10,
+ "direction": "your own natural low, warm voice and pitch, quick and lively, very short pauses, amused, telling a friend a funny true story",
+ "lines": [
+  {
+   "text": "In Sweden, police once came for your coffee cups!"
+  },
+  {
+   "text": "Because coffee was against the law."
+  },
+  {
+   "text": "The first ban came in 1756. People kept drinking.",
+   "say": "The first ban came in seventeen-fifty-six. People kept drinking."
+  },
+  {
+   "text": "So they banned it again. And again. Five times!"
+  },
+  {
+   "text": "Why? Buying beans abroad cost a fortune."
+  },
+  {
+   "text": "In 1794, people held funerals for their coffee pots.",
+   "say": "In seventeen-ninety-four, people held funerals for their coffee pots."
+  },
+  {
+   "text": "Then they brewed more in secret."
+  },
+  {
+   "text": "In 1823, Sweden finally gave up.",
+   "say": "In eighteen-twenty-three, Sweden finally gave up."
+  },
+  {
+   "text": "Now it drinks more coffee than almost anywhere!"
+  }
+ ],
+ "music": {
+  "mood": "none"
+ },
+ "sfx": [
+  {
+   "t": 0.15,
+   "make": "tick/glass",
+   "gain": 0.3,
+   "sound": "tick/glass"
+  },
+  {
+   "t": 2.42,
+   "make": "gate/metal",
+   "gain": 0.3,
+   "sound": "gate/metal",
+   "len": 0.9
+  },
+  {
+   "t": 4.95,
+   "make": "paper/card",
+   "gain": 0.5,
+   "sound": "paper/card"
+  },
+  {
+   "t": 10.0,
+   "make": "hit/wood",
+   "gain": 0.7,
+   "sound": "hit/wood"
+  },
+  {
+   "t": 13.25,
+   "make": "metal/drop",
+   "gain": 0.25,
+   "sound": "metal/drop"
+  },
+  {
+   "t": 19.25,
+   "make": "bubble/rise",
+   "gain": 0.25,
+   "sound": "bubble/rise"
+  },
+  {
+   "t": 21.45,
+   "make": "cloth/flag",
+   "gain": 0.35,
+   "sound": "cloth/flag"
+  },
+  {
+   "t": 23.72,
+   "make": "plate/set",
+   "gain": 0.45,
+   "sound": "plate/set"
+  },
+  {
+   "t": 22.4,
+   "make": "wind/open",
+   "gain": 0.12,
+   "sound": "wind/open",
+   "bed": true,
+   "len": 2.45,
+   "seed": 2
+  }
+ ]
+}
