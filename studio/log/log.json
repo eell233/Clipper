@@ -3258,6 +3258,56 @@
     }
    },
    "asset": "6b3910815f09f26543ed76df"
+  },
+  {
+   "id": "2027-01-02-crooked-houses",
+   "inspection": "PASS",
+   "date": "2027-01-02",
+   "mode": "live",
+   "slot": 2,
+   "sha256": "a35e9b0679d76cb072a19ed44b66fc2454cb8be591ed5157d1b4ad01682dc214",
+   "seconds": 32.1,
+   "voice": "gemini:Sadaltager",
+   "topic": "Amsterdam's canal houses lean forward on purpose so hoisted goods swing clear; sideways leaning comes from sinking poles",
+   "title": "These Houses Lean on Purpose",
+   "style": "mix",
+   "format": "an odd sight explained as a try-and-fail story: the bow, the full attic, the stairs, the crash, the clever lean, the accidental lean underground, and the sofa today",
+   "hook": "These houses were built crooked on purpose!",
+   "look": "mix: atlas paper city with printed signs; the houses are characters with windows for eyes; hero shot: the whole row bowing toward the viewer, and the crate crashing into the straight wall; Lemo touch: cut-open doll's house and layered facades; depth: facades tipped in space, climb from hearth to attic, dive under the street to the poles; motion blur",
+   "trend_sources": [
+    "https://www.tiktok.com/@theclevercaveman/video/7703925406121987341",
+    "https://www.tiktok.com/@designsecretsss/video/7149274869329366314"
+   ],
+   "fact_sources": [
+    "https://www.expatica.com/nl/about/culture-history/the-history-of-crooked-amsterdam-houses-are-they-safe-1126943/",
+    "https://dutchreview.com/culture/dutchness/amsterdam-canal-houses/",
+    "https://en.wikipedia.org/wiki/Canal_house"
+   ],
+   "techniques": [
+    "odd-opening",
+    "short-captions",
+    "own-sounds",
+    "acting",
+    "turn",
+    "new-often",
+    "object-change",
+    "joke"
+   ],
+   "posts": {
+    "tiktok": {
+     "id": "6b3926cc85d68a419ce20788",
+     "due": "2027-01-02T21:27:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    },
+    "instagram": {
+     "id": "6b3926cc5871fb99d51774e8",
+     "due": "2027-01-02T21:27:00.000Z",
+     "status": "scheduled",
+     "tries": 1
+    }
+   },
+   "asset": "6b3926ca6e8ec2f4b1563772"
   }
  ],
  "errors": [

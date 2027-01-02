@@ -2,6 +2,7 @@
 
 | Date | Video | YouTube | TikTok | Instagram |
 |---|---|---|---|---|
+| 2027-01-02 | These Houses Lean on Purpose | - | scheduled | scheduled |
 | 2027-01-02 | Sweden Banned Coffee. Five Times. | - | scheduled | scheduled |
 | 2027-01-01 | The Army That Lost a War to Birds | - | [sent, 128 views](https://tiktok.com/@/video/7726042466020871438) | [sent, 299 views](https://www.instagram.com/reel/DhrYYSkhpd5/) |
 | 2027-01-01 | This Dog's Job Was Cooking Dinner | - | [sent, 130 views](https://tiktok.com/@/video/7726011783516933390) | [sent, 178 views](https://www.instagram.com/reel/DhrK3DSy0Yp/) |
@@ -117,6 +118,7 @@
 
 ## Sources
 
+- **These Houses Lean on Purpose**: ideas from https://www.tiktok.com/@theclevercaveman/video/7703925406121987341, https://www.tiktok.com/@designsecretsss/video/7149274869329366314; facts from https://www.expatica.com/nl/about/culture-history/the-history-of-crooked-amsterdam-houses-are-they-safe-1126943/, https://dutchreview.com/culture/dutchness/amsterdam-canal-houses/, https://en.wikipedia.org/wiki/Canal_house
 - **Sweden Banned Coffee. Five Times.**: ideas from https://www.tiktok.com/@zackdfilms92/video/7582260675813182734; facts from https://www.bakkecoffeemuseum.com/post/coffee-s-renegade-history-in-sweden, https://en.wikipedia.org/wiki/Gustav_III_of_Sweden%27s_coffee_experiment, https://en.wikipedia.org/wiki/Coffee_in_Sweden, https://www.popsci.com/story/science/weirdest-thing-coffee-ban-radium-girls-eyeliner-history/
 - **The Army That Lost a War to Birds**: ideas from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War; facts from https://blogs.scientificamerican.com/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/, https://en.wikipedia.org/wiki/Emu_War
 - **This Dog's Job Was Cooking Dinner**: ideas from https://www.tiktok.com/@miniminuteman/video/7622014954756984078; facts from https://www.kqed.org/bayareabites/82052/turnspit-dogs-the-rise-and-fall-of-the-vernepator-cur, https://www.dogsinhistory.org/stories-dogs-in-history/whiskey-last-turnspit-dog-abergavenny, https://en.wikipedia.org/wiki/Turnspit_dog, https://www.zmescience.com/feature-post/natural-sciences/animals/pets/turnspit-dog-extinct-kitchen/
