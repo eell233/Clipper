@@ -68,16 +68,16 @@
    "sound": "break/crate"
   },
   {
-   "t": 15.3,
-   "make": "ice/crack",
-   "gain": 0.2,
-   "sound": "ice/crack"
-  },
-  {
    "t": 17.9,
    "make": "floor/creak",
    "gain": 0.35,
    "sound": "floor/creak"
+  },
+  {
+   "t": 20.1,
+   "make": "slide/panel",
+   "gain": 0.3,
+   "sound": "slide/panel"
   },
   {
    "t": 26.9,
@@ -93,21 +93,12 @@
    "len": 1.0
   },
   {
-   "t": 31.4,
+   "t": 31.2,
    "make": "wind/open",
    "gain": 0.13,
    "sound": "wind/open",
    "bed": true,
-   "len": 1.79,
-   "seed": 2
-  },
-  {
-   "t": 29.1,
-   "make": "waves/sand",
-   "gain": 0.12,
-   "sound": "waves/sand",
-   "bed": true,
-   "len": 2.3,
+   "len": 1.95,
    "seed": 2
   }
  ]

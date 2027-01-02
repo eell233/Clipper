@@ -55,15 +55,6 @@
    "sound": "dumbbell/place"
   },
   {
-   "t": 0.0,
-   "make": "waves/sand",
-   "gain": 0.14,
-   "sound": "waves/sand",
-   "bed": true,
-   "len": 6.0,
-   "seed": 2
-  },
-  {
    "t": 7.35,
    "make": "pencil/write",
    "gain": 0.4,
@@ -77,13 +68,13 @@
    "sound": "dumbbell/place"
   },
   {
-   "t": 16.1,
-   "make": "floor/creak",
+   "t": 18.5,
+   "make": "whoosh/airy",
    "gain": 0.3,
-   "sound": "floor/creak"
+   "sound": "whoosh/airy"
   },
   {
-   "t": 20.95,
+   "t": 23.7,
    "make": "cloth/flag",
    "gain": 0.4,
    "sound": "cloth/flag"
@@ -108,12 +99,12 @@
    "sound": "bell/desk"
   },
   {
-   "t": 28.2,
+   "t": 28.0,
    "make": "wind/open",
    "gain": 0.13,
    "sound": "wind/open",
    "bed": true,
-   "len": 3.6,
+   "len": 3.8,
    "seed": 2
   }
  ],

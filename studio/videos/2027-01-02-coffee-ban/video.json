@@ -73,10 +73,11 @@
    "sound": "metal/drop"
   },
   {
-   "t": 19.25,
-   "make": "bubble/rise",
-   "gain": 0.25,
-   "sound": "bubble/rise"
+   "t": 19.75,
+   "make": "water/sizzle",
+   "gain": 0.3,
+   "sound": "water/sizzle",
+   "len": 1.0
   },
   {
    "t": 20.98,

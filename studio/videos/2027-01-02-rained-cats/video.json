@@ -63,12 +63,6 @@
    "sound": "cloth/rustle"
   },
   {
-   "t": 6.9,
-   "make": "dumbbell/place",
-   "gain": 0.15,
-   "sound": "dumbbell/place"
-  },
-  {
    "t": 8.95,
    "make": "hit/wood",
    "gain": 0.5,
@@ -105,12 +99,12 @@
    "sound": "heavy_drop/floor"
   },
   {
-   "t": 29.0,
+   "t": 28.6,
    "make": "wind/open",
    "gain": 0.14,
    "sound": "wind/open",
    "bed": true,
-   "len": 2.45,
+   "len": 2.85,
    "seed": 3
   }
  ],
